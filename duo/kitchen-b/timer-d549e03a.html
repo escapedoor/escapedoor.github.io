@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A Quarter of an Hour · Salt to Taste</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="gran.css">
+<style>
+  body{--bg:#141428;--accent:#ff9a7a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(20,20,40,.96);--tc-ink:#f6efe8;--cap-bg:rgba(24,22,44,.93);--panel:#222040;--face-bg:#2e2a50;--q-ink:#ffc8b0;--fade:#08081a;--hud-bg:rgba(24,22,44,.84)}
+  .pcard{border-top-color:#ff9a7a}
+  .candle{animation:cd .7s steps(2,end) infinite alternate}
+  @keyframes cd{from{opacity:.7}to{opacity:1}}
+  #timer.run #dialt{animation:none}
+  #timer.ring{animation:ring .12s linear infinite}
+  @keyframes ring{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+  #ovenglow{opacity:0;transition:opacity .8s}
+  body.baking #ovenglow{opacity:1}
+  /* the timer and the card */
+  .tm{width:min(640px,94vw);background:#fff8ee;color:#2a1a2a;padding:18px 26px 16px;border-radius:10px;box-shadow:0 26px 70px rgba(0,0,0,.6);border-top:10px solid #c4372b}
+  .tm h5{margin:0 0 4px;font-family:'Fraunces',serif;font-style:italic;font-weight:700;font-size:26px}
+  .tm p{font-family:'EB Garamond',Georgia,serif;font-size:18.5px;line-height:1.38;margin:0 0 8px}
+  .tm .big{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 12px}
+  .tm .num{font-family:'Kalam',cursive;font-weight:700;font-size:46px;color:#2a1a5a;min-width:150px;text-align:center}
+  .tm .col{display:flex;flex-direction:column;gap:4px}
+  .tm button{padding:6px 12px 5px;border:1px solid #7a2a4a;border-radius:12px;background:#fff;color:#3a1a2a;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px}
+  .tm button:hover{background:#7a2a4a;color:#fff}
+  .tm .end{background:#3a1a2a;color:#fff8ee}
+  .tm .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .tm .msg{min-height:46px;color:#8a1a3a;margin-top:10px}
+  .tm svg{display:block;width:160px;height:auto;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="lamp4" cx="20%" cy="20%" r="80%"><stop offset="0" stop-color="#ffd8a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffd8a0" stop-opacity="0"/></radialGradient>
+  <pattern id="fl4" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#3a3050"/><g fill="#4a3c62"><circle cx="20" cy="20" r="7"/><circle cx="60" cy="60" r="7"/></g></pattern>
+  <radialGradient id="scr" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#7a4a3a"/><stop offset="1" stop-color="#2a1418"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#fl4)"/>
+<rect x="-1000" y="620" width="3600" height="1100" fill="#2a1a2a"/>
+<!-- the tablet, big, on the pile of books: the dining room with the lights down -->
+<g id="tablet" class="hot"><rect x="420" y="90" width="760" height="500" rx="26" fill="#111"/><rect x="446" y="116" width="708" height="448" fill="url(#scr)"/>
+  <rect x="446" y="430" width="708" height="134" fill="#2a1810"/><rect x="480" y="410" width="640" height="34" fill="#efe2cc"/>
+  <g fill="#ffd27a" class="candle"><circle cx="560" cy="398" r="6"/><circle cx="800" cy="394" r="6"/><circle cx="1040" cy="398" r="6"/></g><g stroke="#efe2cc" stroke-width="4"><path d="M560 404v12M800 400v14M1040 404v12"/></g>
+  <g fill="#1a0c10"><circle cx="520" cy="330" r="26"/><path d="M480 420q0-70 40-76q42 6 40 76z"/><circle cx="640" cy="320" r="24"/><path d="M604 420q0-74 36-80q38 6 36 80z"/><circle cx="960" cy="326" r="25"/><path d="M924 420q0-72 36-78q38 6 36 78z"/><circle cx="1080" cy="332" r="26"/><path d="M1040 420q0-70 40-76q42 6 40 76z"/></g>
+  <g><circle cx="800" cy="300" r="30" fill="#d9a888"/><path d="M772 292q28-36 56 0" stroke="#e6e2d8" stroke-width="10" fill="none"/><path d="M752 420q0-90 48-98q50 8 48 98z" fill="#3a4a6a"/><rect x="822" y="340" width="34" height="56" rx="5" fill="#111"/><rect x="826" y="346" width="26" height="40" fill="#7ab0e0"/></g>
+  <rect x="1040" y="140" width="96" height="140" fill="#2f5a4a"/><circle cx="1088" cy="190" r="22" fill="#ffe9a0" stroke="#c9cfd4" stroke-width="4"/><rect id="ovenglow" x="1060" y="230" width="56" height="30" fill="#ff8a3a" opacity="0"/>
+  <path d="M600 590l-40 120h480l-40-120z" fill="#6a3a24"/></g>
+<!-- the kitchen timer, on the arm of the chair -->
+<path d="M-1000 900q260-280 760-300h80v400H-1000z" fill="#6a2a3a"/>
+<g id="timer" class="hot"><ellipse cx="250" cy="600" rx="70" ry="62" fill="#c4372b" stroke="#7a1a10" stroke-width="4"/><path d="M230 540q20-18 40 0" stroke="#3a7a2a" stroke-width="8" fill="none"/>
+  <g id="dialt"><ellipse cx="250" cy="606" rx="46" ry="16" fill="#f6efe2"/><text id="tmin" x="250" y="612" class="sv" font-size="17" fill="#2a1a1a">0</text></g></g>
+<!-- the side table: the envelope for Ike, the telephone, the book -->
+<path d="M2600 900q-260-280-760-300h-80v400H2600z" fill="#6a2a3a"/>
+<g id="card" class="hot" transform="translate(-64 -66)"><rect x="1240" y="610" width="250" height="160" fill="#fffaf0" stroke="#c9b99a" stroke-width="3" transform="rotate(4 1365 690)"/><path d="M1240 610l125 80 125-80" stroke="#c9b99a" stroke-width="3" fill="none" transform="rotate(4 1365 690)"/>
+  <text x="1365" y="730" class="hw" font-size="22" fill="#2a1a5a" transform="rotate(4 1365 690)">Bring her in at</text><text id="ctime" x="1365" y="760" class="hw" font-size="26" fill="#2a1a5a" transform="rotate(4 1365 690)">?</text></g>
+<g id="book" class="hot"><path d="M640 790l300-30 20 120-310 30z" fill="#6a2a3a" stroke="#3a1420" stroke-width="4"/><path d="M654 800l276-26 16 100-284 26z" fill="#f6efe2"/><path d="M790 788l14 104" stroke="#c9b99a" stroke-width="3"/></g>
+<g id="receiver" class="hot"><path d="M1440 540q-10-40 30-50h80q40 10 30 50l-26 12q-4-24-22-26h-44q-18 2-22 26z" fill="#3a6a4a" stroke="#1a3a2a" stroke-width="3"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#lamp4)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Watch the door</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="gran.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, nextFile = null, runT = 0;
+  var T, C;
+
+  ER.init({
+    theme: 'duo', story: 'kitchen-b', storyTitle: 'Salt to Taste', id: 'timer', no: 'IV', title: 'A Quarter of an Hour',
+    go: 'Wind up the timer',
+    intro: [
+      'Ilan Kendrick is allergic to celery, and the stock cubes and Jacqui&rsquo;s own stock both had celery in them, in bold. Larbert&rsquo;s powder had none, but it has soya. So the card says: gluten (the flour is wheat), milk (butter and cream), eggs (the glaze), mustard (the powder in the sauce) and soya. No celery, and no nuts: Jasmine&rsquo;s allergy is real, but it was never about your pie. And two of your blue cups make a pint, 568 millilitres: the pint side of the jug, not Jinny&rsquo;s American cups.',
+      'At six, by your note in the margin, the pastry came out of the fridge. Now the lid, the oven, and the clock.'
+    ],
+    exit: {"next":"party","w":{"0400bcd0":"f1a76bb4"}}, tags: {"fast":["ca23f005"],"rest":["0ca351f4"]},
+    looks: { tablet: 'the tablet', timer: 'the kitchen timer', card: 'the envelope', book: 'the recipe book', receiver: 'the telephone' },
+    hints: hints, onBegin: begin
+  });
+
+  var told = ER.flag('b4-told') || {};
+  T = ER.flag('b4-timer') || { set: 0, left: 0, run: 0, rings: 0, inn: 0, down: 0 }; C = ER.flag('b4-card') || { h: 7, m: 0, set: 0 }; T.run = 0;
+  nextFile = ER.flag('b4-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b4-told', told); return true; }
+  function isBusy() { return busy; }
+  function save() { ER.flag('b4-timer', T); }
+  function paint() {
+    $('#tmin').textContent = T.run || T.left ? Math.ceil(T.left) : T.set;
+    $('#timer').classList.toggle('run', !!T.run);
+    document.body.classList.toggle('baking', !!T.inn);
+    $('#ctime').textContent = C.set ? C.h + '.' + (C.m < 10 ? '0' : '') + C.m : '?';
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((T.rings >= 1 ? 1 : 0) + (T.rings >= 2 ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) GR.card([['Tell your partner', ['&ldquo;Ike is texting Jinny. Jacqui comes in at &hellip;&rdquo;']], ['Ask your partner', ['&ldquo;Is it standing on the rack? Don&rsquo;t cut it yet!&rdquo;']]]);
+    else if (!T.inn && !T.rings) GR.card([['Ask your partner', ['&ldquo;Is your oven gas or electric? Has it got a fan? What does the sticker say?&rdquo;']], ['Tell your partner', ['&ldquo;A hot oven is gas mark &hellip;, that&rsquo;s &hellip; degrees.&rdquo;']]]);
+    else GR.card([['Ask your partner', ['&ldquo;What time did the kitchen clock say when the pie went in?&rdquo;', '&ldquo;What does the probe say, in the middle?&rdquo;']], ['Tell your partner', ['&ldquo;My timer says &hellip; minutes. I&rsquo;ll tell you when it rings.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The time is on the card, and Ike has texted Jinny. Watch the door.']];
+    if (!T.rings && !T.run) return ['oven', [
+      'Page 47 says &ldquo;a hot oven&rdquo;, then &ldquo;moderate&rdquo;. The flyleaf (My sums) has a table: what is each one in degrees?',
+      'Ask the cook about the oven at Jupp&rsquo;s: is it gas? Has it got a fan? What does the sticker on its door say? Work out the numbers together.',
+      'Set your kitchen timer (red, on the arm of your chair) for the first part of the baking, as page 47 says, and start it as soon as the cook says the pie is in.'
+    ]];
+    return ['card', [
+      'Ike needs a time for Jinny: when should she bring Jacqui in? The pie must be out of the oven, and it must have stood for as long as page 47 says.',
+      'When did the pie go in? Ask the cook what the kitchen clock said at that moment. Then remember what the flyleaf says about that clock.',
+      'The real time the pie went in, plus the two parts of the baking, plus the time it must stand. Click on the envelope on your right to write it for Ike.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('The card is up to the tablet. Ike has texted Jinny.'); return; }
+    if (tell('intro')) {
+      ER.narrate([
+        'At six, you told the cook: out of the fridge. Then you talked them through the rolling, the lid, the three leaves, the J and the fork, the way your hands remember it.',
+        'On the tablet, the dining room is full and the big lights are down. Ike has a phone in his hand, and keeps looking at the door. Jinny has texted him from the back row of the Lyric: the film ends at a quarter to seven, the Lyric is ten minutes away by car, and after that she can keep Jacqui talking in the car for as long as it takes. She is waiting for the word.',
+        '&ldquo;When, love?&rdquo; says Ike, very close to the camera. &ldquo;When do I tell Jinny to bring her in? You know Jacqui. She&rsquo;ll want the pie on the table the minute she walks in. And you&rsquo;ll want it cut properly.&rdquo;'
+      ], function () { busy = false; paint(); });
+    } else { busy = false; ER.say('The timer, the envelope for Ike, and the tablet.'); }
+  }
+
+  /* ---------- the kitchen timer: ten seconds of the real world stand for a story minute or two ---------- */
+  function run() {
+    if (T.run || !T.set) return false;
+    T.run = 1; T.left = T.set; save(); paint();
+    clearInterval(runT);
+    runT = setInterval(function () {
+      T.left = Math.max(0, T.left - 1); if (ER.sound() && T.left % 2 === 0) ER.burst({ dur: 0.02, f: 3000, q: 4, peak: 0.04 });
+      paint();
+      if (T.left <= 0) { clearInterval(runT); ring(); }
+    }, 450);
+    return true;
+  }
+  function ring() {
+    T.run = 0; T.rings++; T.set = 0; save();
+    $('#timer').classList.add('ring'); GR.sfx.bell(); setTimeout(function () { $('#timer').classList.remove('ring'); }, 1800);
+    GR.tell('iv-ring', T.rings);
+    ER.say(T.rings === 1 ? 'Brrrring! Your timer. Tell the cook: the first part is done.' : 'Brrrring! Your timer again. Tell the cook: that is the baking done.');
+    paint();
+  }
+  function openTimer() {
+    if (busy) return;
+    var box = ER.el('div', 'tm');
+    box.innerHTML = '<h5>Your kitchen timer</h5><p>Red, shaped like a tomato, wound up by turning the top. Ike bought it in 1979, and it has rung for every pie since.</p>' +
+      '<div class="big"><div class="col"><button data-t="5">+ 5</button><button data-t="-5">&minus; 5</button></div><span class="num"></span><span>minutes</span></div>' +
+      '<div class="row"><button id="start" class="end">Start it</button><button id="stop">Stop it</button></div><p class="msg"></p>';
+    function msg(t) { box.querySelector('.msg').innerHTML = ER.gloss(t || ''); }
+    function draw() { box.querySelector('.num').textContent = T.run ? Math.ceil(T.left) : T.set; }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      var d = b.getAttribute('data-t');
+      if (d) { if (T.run) { msg('It is running. Stop it first.'); return; } T.set = Math.max(0, Math.min(60, T.set + (+d))); save(); ER.sfx.click(); draw(); paint(); msg(''); return; }
+      if (b.id === 'start') { if (!T.set) { msg('Wind it up first: how many minutes?'); return; } if (run()) msg('Tick, tick, tick. (The story goes faster than the timer: every half second is a minute.)'); draw(); return; }
+      if (b.id === 'stop') { T.run = 0; clearInterval(runT); save(); paint(); draw(); msg('Stopped.'); }
+    });
+    var iv = setInterval(function () { if (!box.parentNode) { clearInterval(iv); return; } draw(); }, 300);
+    draw();
+    ER.open('ov-look', box);
+  }
+  /* linked: the cook puts the pie in, or turns the oven down, and the timer starts by itself if it is wound up */
+  function pieIn() { if (T.inn) return; T.inn = 1; save(); paint(); ER.say('Down the phone: the oven door, shutting. The pie is in.' + (T.set ? ' Your timer starts.' : ' Wind up your timer!')); run(); }
+  function turnedDown() { if (T.down) return; T.down = 1; save(); ER.say('Down the phone: the click of the oven dial. Turned down.' + (T.set ? ' Your timer starts again.' : ' Wind up your timer again!')); run(); }
+  GR.hear('iv-in', function () { GR.unsay('iv-in'); pieIn(); });
+  GR.hear('iv-down', function () { GR.unsay('iv-down'); turnedDown(); });
+  GR.hear('iv-out', function () { ER.say('Down the phone: the oven door, and a long breath out. It is out.'); });
+  GR.hearEach('iv-probe', function () { ER.say('The cook is using the probe. Ask what it says.'); });
+  setTimeout(function () {
+    if (GR.linked()) return;
+    if (!T.inn) GR.says('iv-in', 'The cook says the pie is in', pieIn);
+    if (!T.down) GR.says('iv-down', 'The cook says it is turned down', turnedDown);
+  }, 300);
+
+  /* ---------- the envelope for Ike: the lock ---------- */
+  function openCard() {
+    if (busy) return;
+    if (nextFile) { ER.say('On the envelope, big enough for Ike to read on a tablet: ' + C.h + '.' + (C.m < 10 ? '0' : '') + C.m + '.'); return; }
+    var box = ER.el('div', 'tm');
+    box.innerHTML = '<h5>For Ike: when to bring her in</h5><p>Ike will read it off the tablet and text Jinny. Jacqui must walk in just as the pie is ready to cut: out of the oven, and stood.</p>' +
+      '<div class="big"><span>Bring her in at</span><div class="col"><button data-h="1">&#9650;</button><button data-h="-1">&#9660;</button></div><span class="num"></span><div class="col"><button data-m="5">&#9650;</button><button data-m="-5">&#9660;</button></div></div>' +
+      '<div class="row"><button id="hold" class="end">Hold it up to the tablet</button></div><p class="msg"></p>';
+    function msg(t) { box.querySelector('.msg').innerHTML = ER.gloss(t || ''); }
+    function draw() { box.querySelector('.num').textContent = C.h + '.' + (C.m < 10 ? '0' : '') + C.m; }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      var h = b.getAttribute('data-h'), m = b.getAttribute('data-m');
+      if (h) { C.h = ((C.h - 1 + (+h) + 12) % 12) + 1; ER.sfx.click(); draw(); msg(''); return; }
+      if (m) { C.m = (C.m + (+m) + 60) % 60; ER.sfx.click(); draw(); msg(''); return; }
+      if (b.id === 'hold') {
+        var t = C.h + ':' + (C.m < 10 ? '0' : '') + C.m;
+        C.set = 1; ER.flag('b4-card', C); paint();
+        var file = ER.exit([t], { wait: true });
+        if (!file) {
+          ER.sfx.no();
+          msg(ER.check('fast', t) ? '&ldquo;' + C.h + '.' + (C.m < 10 ? '0' : '') + C.m + '?&rdquo; says Ike. &ldquo;By which clock, love?&rdquo;' :
+            ER.check('rest', t) ? '&ldquo;Straight out of the oven and on to the table?&rdquo; says Ike. &ldquo;Doesn&rsquo;t your book say something about that?&rdquo;' :
+            'Ike counts on his fingers, and frowns. &ldquo;Are you sure, love? When did it go in, by the real clock? And how long is it in for, all together?&rdquo;');
+          return;
+        }
+        nextFile = file; ER.flag('b4-file', file); GR.tell('iv-card');
+        msg('&ldquo;Ten past seven,&rdquo; says Ike, and he types it into his phone with one finger.');
+        setTimeout(function () {
+          ER.closeAll(); busy = true; paint();
+          ER.narrate([
+            'In at twenty-five past six by the kitchen clock: a quarter past, really. Twenty-five minutes hot, fifteen minutes moderate: out at five to seven. A quarter of an hour on the rack: ten past seven.',
+            'Ike holds his phone up to the camera so that you can see it: BRING HER IN AT 7.10. And Jinny&rsquo;s answer, one second later: OK!!!',
+            'All you can do now is sit here, with your leg up, and watch the door of your own restaurant on a screen the size of a tea tray.'
+          ], function () { busy = false; paint(); });
+        }, 2000);
+      }
+    });
+    draw();
+    ER.open('ov-lock', box);
+  }
+  $('#card').addEventListener('click', openCard);
+  $('#timer').addEventListener('click', openTimer);
+  $('#book').addEventListener('click', function () { if (!busy) GR.book({ page: 'p47', lock: false }); });
+  $('#tablet').addEventListener('click', function (e) { if (busy) return; ER.wordAt(e.clientX, e.clientY, 'tablet'); ER.say('The dining room, candles on the long table, everybody whispering. Ike is right in front of the camera, so that mostly you can see Ike.'); });
+  GR.thing('#receiver', 'telephone', 'The receiver, warm from your ear. The cook is in your kitchen, by your oven, with your pie.', isBusy);
+
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+  if (window.Link) Link.follow($('#go'), 'oven');
+})();
+</script>
+</body>
+</html>
