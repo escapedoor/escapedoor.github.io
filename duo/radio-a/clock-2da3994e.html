@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Last Ten Minutes · Last Song from Upstairs</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="radio.css">
+<style>
+  body{--bg:#1c0606;--accent:#ff6a4a;--font-display:'Fraunces',serif;--font-ui:'Oswald',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(22,6,6,.95);--tc-ink:#fde6e0;--cap-bg:rgba(24,6,6,.93);--panel:#220b0a;--face-bg:#3a1412;--q-ink:#ffd2c4;--fade:#080202;--hud-bg:rgba(24,6,6,.86)}
+  #hand{transform-origin:800px 410px;animation:hd 60s steps(60,end) infinite}
+  @keyframes hd{to{transform:rotate(360deg)}}
+  .lit{animation:lt 1s steps(2,end) infinite}
+  @keyframes lt{50%{opacity:.4}}
+  #l3c{fill:#3a2a1a}
+  body.tino #l3c{fill:#5fe08a}
+  .bt{width:min(760px,95vw);background:#220b0a;color:#fde6e0;padding:18px 24px 14px;border:1px solid #6a2a22}
+  .bt h5{margin:0 0 4px;font-family:'Fraunces',serif;font-size:25px}
+  .bt p{margin:0 0 8px;font-family:'EB Garamond',serif;font-size:18px;line-height:1.4}
+  .bt .row{display:flex;align-items:center;gap:8px;margin:12px 0;font-family:'Space Mono',monospace;font-size:24px}
+  .bt .pmsg{min-height:56px;color:#ffd2c4}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="glow" cx="50%" cy="46%" r="40%"><stop offset="0" stop-color="#ff3b2a" stop-opacity=".28"/><stop offset="1" stop-color="#ff3b2a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigC" cx="50%" cy="46%" r="74%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".66" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".9"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#2a1210"/>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#glow)"/>
+<!-- the big clock, close -->
+<g id="clock" class="hot"><circle cx="800" cy="410" r="330" fill="#120806" stroke="#3a1a14" stroke-width="20"/><circle cx="800" cy="410" r="290" fill="#060303"/><g id="ring"></g>
+  <text x="800" y="400" class="sm" font-size="120" fill="#ff3b2a">23:50</text><text x="800" y="470" class="sv" font-size="24" fill="#c97a6a" letter-spacing="8">FRI 30 OCT</text>
+  <g id="hand"><circle cx="800" cy="146" r="10" fill="#ffd2c4"/></g></g>
+<!-- Tino's last note, taped to the clock -->
+<g id="lnote" class="hot" transform="rotate(-6 1250 250)"><rect x="1160" y="150" width="200" height="200" fill="#ffe36a"/><path d="M1180 190h160M1180 214h140M1180 238h156M1180 262h130M1180 286h150M1180 310h110" stroke="#3a3a8a" stroke-width="3"/></g>
+<!-- Sal's warning -->
+<g id="snote" class="hot" transform="translate(150 230) rotate(4 340 250)"><rect x="240" y="160" width="200" height="170" fill="#e8f0f8"/><path d="M256 196h170M256 220h150M256 244h166M256 268h120" stroke="#3a3a3a" stroke-width="3"/><path d="M402 302l22 -22" stroke="#3a3a3a" stroke-width="5"/><circle cx="428" cy="276" r="7" fill="none" stroke="#3a3a3a" stroke-width="4"/></g>
+<!-- the desk edge: deck 1 fader and the phone lines -->
+<rect x="-1000" y="760" width="3600" height="1400" fill="#1a0c0a"/><path d="M-1000 760H2600" stroke="#3a1a14" stroke-width="8"/>
+<g id="deckc" class="hot"><rect x="1080" y="700" width="230" height="130" rx="8" fill="#c9c2b0" stroke="#5a5448" stroke-width="4"/><circle cx="1160" cy="766" r="52" fill="#141414"/><circle cx="1160" cy="766" r="18" fill="#e8c25a"/><rect x="1236" y="720" width="60" height="30" fill="#ffe36a"/><text x="1266" y="740" class="sm" font-size="10" fill="#3a3a8a">B · 33</text></g>
+<g id="linesc" class="hot"><rect x="1350" y="700" width="220" height="130" rx="8" fill="#1a1d24" stroke="#0a0b0e" stroke-width="4"/><circle cx="1400" cy="740" r="12" fill="#e0a84a"/><text x="1400" y="776" class="sv" font-size="13" fill="#e6eefb">LINE 2</text><circle id="l3c" cx="1490" cy="740" r="12"/><text x="1490" y="776" class="sv" font-size="13" fill="#e6eefb">LINE 3</text></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigC)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Midnight</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="radio.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null;
+  (function () {
+    var s = '', i;
+    for (i = 0; i < 60; i++) { var a = i * 6 * Math.PI / 180; s += '<circle cx="' + (800 + 264 * Math.sin(a)).toFixed(1) + '" cy="' + (410 - 264 * Math.cos(a)).toFixed(1) + '" r="' + (i % 5 ? 4 : 7) + '" fill="' + (i % 5 ? '#5a1a12' : '#ff3b2a') + '"/>'; }
+    $('#ring').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'radio-a', storyTitle: 'Last Song from Upstairs', id: 'clock', no: 'V', title: 'The Last Ten Minutes',
+    go: 'Look at the clock',
+    intro: [
+      'The request card of 1986 has no name, only a swallow drawn in one line, flying to the left. On the wall, Ettore&rsquo;s swallow flies to the right; Tino&rsquo;s flies to the left, on every note in this studio. The man who got wet anyway was Tino. And the night, the producer found, was Wednesday 5 November 1986: Bonfire Night, cold and wet, with fires on the beach. Not summer at all.',
+      'Ten to twelve. Mrs Aranda is on line 2, on hold, listening at home. She does not know any of it yet.',
+      'The last ten minutes: her song, then Mamma&rsquo;s jingle, finishing exactly at midnight, when Sal switches the transmitter over to the new studio. The record is on deck 1, side B, at 33. The clock has never been so big.'
+    ],
+    exit: {"next":"offair","w":{"c7d5602f":"fa89e90b"}}, tags: {"card":["55808513"],"noid":["823dd15f"],"both":["a29ec57e"]},
+    looks: { clock: 'the big clock', lnote: 'the yellow note', snote: 'the white note', deckc: 'deck 1', linesc: 'the telephone lines' },
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a5-told') || {}; nextFile = ER.flag('a5-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a5-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((told.tino ? 1 : 0) + (told.sal ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) RD.card([['Tell your partner', ['&ldquo;The song has started. Three minutes thirty-three to midnight.&rdquo;']]]);
+    else RD.card([['Tell your partner', ['&ldquo;It&rsquo;s on deck 1 at 33, not 45.&rdquo;', '&ldquo;Tino&rsquo;s note on his microphone said &hellip;&rdquo; (it is in your notebook)']], ['Ask your partner', ['&ldquo;How long does the song last at 33? How long is the jingle?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The song is playing. Go on to midnight when your partner is through too.']];
+    return ['time', [
+      'Read Tino&rsquo;s note on the clock, and Sal&rsquo;s. The song and then the jingle must end exactly at 00:00:00. Work backwards from midnight.',
+      'You need two lengths, and your partner has both: the jingle (on the label of its cartridge) and the song as it really plays tonight, at 33. The card says how long it lasts at 45: that is not tonight&rsquo;s speed. The archive log from 1986 says how long it lasted at 33.',
+      'Midnight, minus the jingle, minus the song at 33. Count back the seconds first, then the minutes. (And if your partner asks about Tino&rsquo;s microphone or his tea: his notes from the first room are in your notebook, if you read them.)'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('The last song is playing. Hold the rain a minute longer.'); return; }
+    if (told.intro) { busy = false; ER.say('The clock, Tino&rsquo;s last note, and Sal&rsquo;s.'); return; }
+    ER.narrate([
+      'There is a note taped to the clock in Tino&rsquo;s writing, and another one under it in Sal&rsquo;s. They were written days ago, for Tino. They are yours now.',
+      'Everything you say from now on, say before the last song. After the song there is only the jingle, and then there is no Radio Rondine upstairs any more.',
+      'Somewhere in the building, the producer is on the old switchboard. The phones have been moved to the new studio, and the only lines left come in on Ettore&rsquo;s board from 1966. The producer may ask you about Tino&rsquo;s notes from the start of the night: they are in your notebook.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  var LAST = '<h4>The last ten minutes</h4><p>Talk BEFORE the last song, not after. There is no after.</p><p>Her song. Then Mamma&rsquo;s jingle. Then Sal switches us over, at midnight.</p><p>Nothing still playing at midnight (it gets cut off in the middle). Nothing missing before it (dead air, and the whole town hears it).</p><p>So: work it BACKWARDS from midnight. That is called back-timing. Every presenter does it once a night, and every presenter gets it wrong once.</p><p class="bird">&mdash; the little bird, flying left</p>';
+  $('#lnote').addEventListener('click', function () {
+    if (busy) return;
+    ER.read({ html: LAST, cls: 'tino', clue: { id: 'last', title: 'Tino&rsquo;s note on the clock', kind: 'Taped to the clock' }, done: function () { if (tell('tino')) { paint(); ER.addWord('back-time', 'to work out when to start something so that it ends at the right time'); } } });
+  });
+  var SAL = '<h4>Switch-over</h4><p>At 00:00:00 EXACTLY I switch the transmitter to the new studio. Not a second early, not a second late. Whatever is going out from upstairs at that moment stops.</p><p>And please let it be music, not silence.</p><p class="hand">Sal (and a little spanner)</p>';
+  $('#snote').addEventListener('click', function () {
+    if (busy) return;
+    ER.read({ html: SAL, cls: 'sheet', clue: { id: 'sal', title: 'Sal&rsquo;s note on the clock', kind: 'Taped to the clock' }, done: function () { if (tell('sal')) { paint(); ER.addWord('transmitter', 'the machine that sends a radio station out through the air'); } } });
+  });
+
+  function openTime() {
+    if (busy) return;
+    if (nextFile) { ER.say('The song started at 23:56:27. It will end at 23:59:51, and the jingle at midnight.'); return; }
+    var box = ER.el('div', 'bt'), mm = RD.counter(RD.range(50, 59), '55', { id: 'c-mm' }), ss = RD.counter(RD.range(0, 59, 2), '00', { id: 'c-ss', big: true });
+    box.innerHTML = '<h5>When does the last song start?</h5><p>Set the second it has to start, so that the song and then the jingle end exactly at midnight. Then you open fader 4, the turntable, at that second.</p>' +
+      '<div class="row"><span>23 :</span><i id="t1"></i><span>:</span><i id="t2"></i></div><p class="pmsg"></p><button type="button" class="btn" id="setit">Start it at that second</button>';
+    box.querySelector('#t1').appendChild(mm.el); box.querySelector('#t2').appendChild(ss.el);
+    var msg = function (t) { box.querySelector('.pmsg').innerHTML = ER.gloss(t); };
+    box.querySelector('#setit').addEventListener('click', function () {
+      var cand = '23.' + mm.value() + '.' + ss.value(), file = ER.exit([cand], { wait: true });
+      if (!file) {
+        ER.sfx.no();
+        msg(ER.check('both', cand) ? 'You have counted the song as it plays at 45, and forgotten the jingle. Ask again: how long does it last at 33? And how long is Mamma&rsquo;s jingle?' :
+          ER.check('card', cand) ? 'That is the length on the record card: at 45. Tonight it is going to play at 33. How long does it last at that speed? Somebody wrote it down once.' :
+          ER.check('noid', cand) ? 'The song would end at midnight exactly. And Mamma&rsquo;s jingle? It has to fit before midnight too.' :
+          'Work it backwards from midnight: first take away the jingle, then the song. Ask your partner for the exact lengths, and say each one back.');
+        return;
+      }
+      nextFile = file; ER.flag('a5-file', file); RD.did('song');
+      msg('23:56:27. You put your hand on fader 4.');
+      setTimeout(function () {
+        ER.closeAll(); busy = true; paint();
+        ER.narrate([
+          '&ldquo;Mrs Aranda, on line 2: forty years ago, at 22.44 on Bonfire Night, somebody read this out on After Ten. Here it is again. For the lady with the green umbrella at the Number 9 stop, opposite the pier. From the man who got wet anyway.&rdquo;',
+          '&ldquo;And this is the song he chose. Played, tonight, at the wrong speed. On purpose.&rdquo;',
+          '23:56:27. You push up fader 4. A slow piano, like footsteps in the rain, and then a deep, warm voice: Hold the rain a minute longer &hellip;'
+        ], function () { busy = false; paint(); });
+      }, 1800);
+    });
+    msg('');
+    ER.open('ov-lock', box);
+  }
+  $('#clock').addEventListener('click', openTime);
+
+  /* ---------- the live moment: Tino on line 3 ---------- */
+  RD.live('tino', 'Tino is on line 3', function (fromLink, quiet) {
+    document.body.classList.add('tino');
+    if (!quiet) { RD.sfx.buzz(); ER.say('LINE 3 turns green. ' + (fromLink ? 'Your partner has put somebody through from the old switchboard. ' : '') + 'Out of the speaker comes a whisper, so quiet that the whole town leans closer to its radio: &ldquo;&hellip; it&rsquo;s me. I&rsquo;ve no voice. But I&rsquo;m here.&rdquo;'); }
+  });
+  RD.thing('#deckc', null, 'Deck 1: side B up, the switch at 33, and your note on it: LAST SONG. Its fader is number 4.', isBusy);
+  RD.thing('#linesc', null, function () { return document.body.classList.contains('tino') ? 'Line 2: Mrs Aranda, on hold, listening. Line 3: green, and a whisper.' : 'Line 2: Mrs Aranda, on hold, listening at home. The other lines are on the old switchboard now, with the producer.'; }, isBusy);
+  RD.follow($('#go'), 'board');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>
