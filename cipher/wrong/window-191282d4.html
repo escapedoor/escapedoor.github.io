@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Window · Wrong Number</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-cipher.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="../../assets/wordkit.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+  body{--bg:#06100c;--accent:#e6c873;--font-display:'Playfair Display',serif;--font-ui:'Oswald',sans-serif;--font-body:'Courier Prime','Special Elite',monospace;
+    --tc-bg:rgba(5,10,8,.94);--tc-ink:#f1eee2;--cap-bg:rgba(6,11,9,.93);--cap-ink:#f1eee2;--panel:#15161a;--fade:#000;--hud-bg:rgba(6,11,9,.74)}
+  .tc-room{font-weight:900;letter-spacing:.02em}
+  .fas{font-family:'Playfair Display',serif;font-weight:900;font-size:92px;letter-spacing:16px;fill:#d9b65c;text-anchor:middle}
+  .fas2{font-family:'Oswald',sans-serif;font-weight:500;font-size:19px;letter-spacing:9px;fill:#b9a47c;text-anchor:middle}
+  .nb1{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:3px;fill:#8ea2bd}
+  .nb2{font-family:'Playfair Display',serif;font-weight:700;font-size:30px;letter-spacing:2px;fill:#8d7c5c}
+  .pl{font-family:'Oswald',sans-serif;font-weight:600;font-size:8px;letter-spacing:1px;fill:#3a2a08;text-anchor:middle}
+  #rainA{animation:rain .62s linear infinite}
+  #rainB{animation:rain .9s linear infinite}
+  @keyframes rain{from{transform:translate(0,0)}to{transform:translate(-96px,480px)}}
+  #drips path{animation:drip 3.4s linear infinite}
+  #drips path:nth-child(2n){animation-duration:4.6s;animation-delay:-1.5s}
+  #drips path:nth-child(3n){animation-duration:5.8s;animation-delay:-3.1s}
+  @keyframes drip{from{transform:translateY(-60px);opacity:0}15%{opacity:.5}85%{opacity:.5}to{transform:translateY(300px);opacity:0}}
+  .rip{transform-box:fill-box;transform-origin:50% 50%;animation:rip 1.9s ease-out infinite;opacity:0}
+  .rip.r2{animation-delay:-.7s}.rip.r3{animation-delay:-1.3s}
+  @keyframes rip{0%{transform:scale(.15);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+  #camled{animation:led 1.7s steps(1,end) infinite}
+  @keyframes led{0%{opacity:1}60%{opacity:.15}}
+  #boxR{animation:bx 5.2s steps(1,end) infinite}
+  @keyframes bx{0%{opacity:.5}47%{opacity:.38}50%{opacity:.5}81%{opacity:.44}84%{opacity:.5}}
+  #watch{transform-box:fill-box;transform-origin:50% 0;animation:sway 4.4s ease-in-out infinite alternate}
+  @keyframes sway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+  #dopen{display:none}
+  .opened #dopen{display:block}
+  .opened #lock{display:none}
+
+  /* ---- the notice and the lock, close up ---- */
+  .sf{width:min(1120px,96vw)}
+  .sf-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;box-shadow:0 26px 70px rgba(0,0,0,.7)}
+  .sf-win{position:relative;padding:22px 34px 24px;background:#0b1522 linear-gradient(155deg,#1a2b44 0,#0b1522 38%,#0d1826 100%);border:12px solid #12352a;box-shadow:inset 0 0 0 2px #d9b65c,inset 0 0 90px rgba(0,0,0,.65);overflow:hidden}
+  .sf-win:before{content:'';position:absolute;left:-30px;top:40px;width:120px;height:330px;background:linear-gradient(90deg,rgba(194,46,34,0),rgba(194,46,34,.34),rgba(255,217,138,.3),rgba(194,46,34,.3),rgba(194,46,34,0));transform:skewX(-7deg);pointer-events:none}
+  .sf-drops{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(circle,rgba(200,225,255,.6) 0,rgba(200,225,255,.6) 1.5px,transparent 2.6px),radial-gradient(circle,rgba(200,225,255,.45) 0,rgba(200,225,255,.45) 2.4px,transparent 3.6px),linear-gradient(transparent,transparent);
+    background-size:67px 83px,113px 131px,auto;background-position:11px 7px,53px 61px,0 0}
+  .sf-notice{position:relative;padding:16px 28px 12px;background:#efe8d2 linear-gradient(175deg,rgba(255,255,255,.5),rgba(120,95,50,.17));color:#1c1b18;transform:rotate(-.4deg);
+    font-family:'Special Elite','Courier Prime',monospace;font-size:15px;line-height:1.37;box-shadow:0 12px 34px rgba(0,0,0,.7);-webkit-user-select:none;user-select:none}
+  .sf-notice:before,.sf-notice:after{content:'';position:absolute;top:-9px;width:74px;height:22px;background:rgba(244,224,77,.5);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .sf-notice:before{left:26px;transform:rotate(-4deg)}.sf-notice:after{right:26px;transform:rotate(3deg)}
+  .sf-notice h4{margin:0 0 8px;font-family:'Playfair Display',serif;font-weight:900;font-size:21px;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+  .sf-notice p{margin:0 0 7px}
+  .sf-notice .sig{margin:2px 0 0;font-family:'Homemade Apple',cursive;font-size:16px;text-align:right;color:#1d2a52}
+  .sf-notice .w{border-bottom-color:#8a8170}
+  .sf-notice .w:hover{color:inherit}
+  .sf-notice.wk-pick .wk-w{padding:1px 0}
+  .sf-notice.wk-pick .wk-w:hover{background:#f4e04d}
+  .sf-notice.wk-pick .wk-w.ok{background:#141518;color:#f4e04d}
+  .sf-side{display:flex;flex-direction:column;padding:20px 18px 16px;background:#0f2e24 linear-gradient(90deg,#0a2019,#15402f 30%,#0f2e24);border:3px solid #071711;border-left:0}
+  .sf-brass{position:relative;padding:14px 14px 10px;border-radius:5px;background:linear-gradient(135deg,#8a6a26,#e6c873 30%,#b08a35 55%,#f0d98f 78%,#8a6a26);border:2px solid #5a4313;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+  .sf-brass em{display:block;margin-bottom:9px;font-family:'Playfair Display',serif;font-style:normal;font-weight:900;font-size:13px;letter-spacing:.34em;text-align:center;text-transform:uppercase;color:#3a2a08}
+  .sf-brass u{display:block;margin-top:8px;text-decoration:none;font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:.22em;text-align:center;text-transform:uppercase;color:#4a3610}
+  .sf-slot{display:flex;align-items:center;height:44px;margin-bottom:8px;padding:0 10px;background:#0a0a08;border-radius:3px;box-shadow:inset 0 2px 6px #000}
+  .sf-slot small{font-family:'Oswald',sans-serif;font-size:12px;color:#8a6a26;margin-right:10px}
+  .sf-slot b{flex:1;font-family:'VT323',monospace;font-weight:normal;font-size:30px;letter-spacing:.1em;color:#f4e04d;text-shadow:0 0 8px rgba(244,224,77,.6)}
+  .sf-jewels{display:flex;justify-content:center;gap:12px;margin-top:10px}
+  .sf-jewels i{width:13px;height:13px;border-radius:50%;background:#3a1512;box-shadow:inset 0 0 0 2px #5a4313}
+  .sf-jewels i.on{background:#ff4a3a;box-shadow:inset 0 0 0 2px #5a4313,0 0 9px #ff4a3a}
+  .sf-jewels.ok i{background:#5dff9a;box-shadow:inset 0 0 0 2px #5a4313,0 0 9px #5dff9a}
+  .sf-jewels.count i.on{animation:jw .5s steps(1,end) infinite}
+  @keyframes jw{50%{opacity:.25}}
+  .sf-ask{margin-top:16px;padding:11px 14px 8px;background:#12130d;color:#f4d94a;font-family:'VT323',monospace;font-size:20px;line-height:1.02;border:2px solid #0a0a08;border-radius:4px;box-shadow:0 0 0 4px #4b5057,0 6px 14px rgba(0,0,0,.45)}
+  .sf-ask h5{margin:0 0 6px;font-family:'Oswald',sans-serif;font-weight:500;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#a39c88}
+  .sf-ask p{margin:0 0 8px}
+  .sf-ask p.done{text-decoration:line-through;opacity:.45}
+  @media (max-width:900px){.sf-main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="frontG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c241c"/><stop offset=".5" stop-color="#143a2c"/><stop offset="1" stop-color="#0a1e17"/></linearGradient>
+  <linearGradient id="glassD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22344e"/><stop offset=".4" stop-color="#0c1522"/><stop offset="1" stop-color="#101c2c"/></linearGradient>
+  <linearGradient id="paveG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232c3a"/><stop offset="1" stop-color="#0a0e15"/></linearGradient>
+  <linearGradient id="brassL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a26"/><stop offset=".3" stop-color="#e6c873"/><stop offset=".55" stop-color="#b08a35"/><stop offset=".78" stop-color="#f0d98f"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>
+  <linearGradient id="redG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#70130d"/><stop offset=".3" stop-color="#c62f23"/><stop offset="1" stop-color="#560d09"/></linearGradient>
+  <linearGradient id="lampC" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".2"/><stop offset=".6" stop-color="#ffd98a" stop-opacity="0"/></linearGradient>
+  <radialGradient id="goldG" cx="35%" cy="30%"><stop offset="0" stop-color="#fff0b0"/><stop offset=".55" stop-color="#d9b043"/><stop offset="1" stop-color="#7d5f1d"/></radialGradient>
+  <radialGradient id="boxGl"><stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset=".5" stop-color="#ff8a5a" stop-opacity=".1"/><stop offset="1" stop-color="#ff8a5a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="42%" cy="52%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".88"/></radialGradient>
+  <pattern id="brick" width="60" height="30" patternUnits="userSpaceOnUse"><rect width="60" height="30" fill="#221c24"/><path d="M0 0H60M0 15H60M0 0V15M30 15V30" stroke="#131017" stroke-width="2.400"/></pattern>
+  <pattern id="slabs" width="210" height="64" patternUnits="userSpaceOnUse"><path d="M0 0H210M70 0V64" stroke="#05070b" stroke-width="3" opacity=".7"/></pattern>
+  <clipPath id="glC"><rect x="150" y="286" width="880" height="436"/></clipPath>
+</defs>
+
+<!-- the wall above, and the shops on either side -->
+<rect x="-1000" y="-600" width="3600" height="720" fill="url(#brick)"/><rect x="-1000" y="-600" width="3600" height="720" fill="#04060a" opacity=".5"/>
+<rect x="-1000" y="100" width="1060" height="720" fill="#13243a"/><text x="-190" y="186" class="nb1">LOWRY&#8217;S FISH BAR</text><rect x="-1000" y="214" width="1060" height="6" fill="#d9cdb0" opacity=".25"/>
+<rect x="1540" y="100" width="1100" height="720" fill="#2a1e16"/><text x="1580" y="182" class="nb2">PASK &amp; SON</text><rect x="1540" y="214" width="1100" height="6" fill="#b9a47c" opacity=".25"/>
+<rect x="1600" y="270" width="700" height="460" fill="url(#glassD)"/><rect x="-900" y="270" width="900" height="460" fill="url(#glassD)"/>
+
+<!-- E. Garnet -->
+<rect x="60" y="100" width="1480" height="720" fill="url(#frontG)"/>
+<rect x="60" y="100" width="1480" height="132" fill="#0a2019"/><rect x="84" y="114" width="1432" height="104" fill="none" stroke="#d9b65c" stroke-width="2.500" opacity=".65"/>
+<text x="800" y="196" class="fas">E. GARNET</text>
+<rect x="60" y="232" width="1480" height="8" fill="#d9b65c" opacity=".5"/>
+<text x="590" y="266" class="fas2">WATCHMAKER AND JEWELLER</text>
+<g fill="#0a2019"><rect x="60" y="240" width="50" height="580"/><rect x="1490" y="240" width="50" height="580"/><rect x="1056" y="240" width="40" height="580"/></g>
+<g stroke="#1d4a39" stroke-width="3" opacity=".7"><path d="M72 250V810M98 250V810M1502 250V810M1528 250V810M1066 250V810M1086 250V810"/></g>
+
+<!-- the window -->
+<rect x="134" y="270" width="912" height="468" fill="#071711"/>
+<rect x="150" y="286" width="880" height="436" fill="url(#glassD)"/>
+<g id="stands" class="hot">
+  <rect x="150" y="620" width="880" height="102" fill="#0a0e15"/>
+  <g fill="#05080d"><path d="M190 620q0-110 54-110t54 110zM840 620q0-140 62-140t62 140z"/><rect x="690" y="560" width="120" height="60"/><rect x="706" y="540" width="88" height="22"/><ellipse cx="244" cy="508" rx="34" ry="8"/><ellipse cx="902" cy="478" rx="40" ry="9"/></g>
+  <g fill="none" stroke="#1c2738" stroke-width="3"><path d="M214 560q30 34 60 0M870 540q32 40 64 0"/><ellipse cx="750" cy="552" rx="30" ry="7"/></g>
+</g>
+<!-- the phone box, in the glass -->
+<g id="refl" class="hot" clip-path="url(#glC)">
+  <circle cx="930" cy="470" r="230" fill="url(#boxGl)"/>
+  <g id="boxR" opacity=".5"><path d="M884 372q46-34 92 0z" fill="#a5211a"/><rect x="884" y="372" width="92" height="250" fill="#a5211a"/><rect x="896" y="392" width="68" height="196" fill="#f1cc6c"/>
+    <path d="M896 430h68M896 470h68M896 510h68M896 550h68M918 392v196M942 392v196" stroke="#a5211a" stroke-width="4"/><path d="M936 470q-10 40 6 70" stroke="#30201a" stroke-width="3" fill="none"/></g>
+</g>
+<!-- the notice -->
+<g id="note" class="hot">
+  <g transform="rotate(-1.2 470 480)"><rect x="350" y="320" width="246" height="330" fill="#e9e2cb"/><rect x="350" y="320" width="246" height="330" fill="#7a5a2a" opacity=".1"/>
+    <rect x="376" y="312" width="52" height="16" fill="#f4e04d" opacity=".5"/><rect x="520" y="312" width="52" height="16" fill="#f4e04d" opacity=".5"/>
+    <path d="M400 350h146" stroke="#1c1b18" stroke-width="7"/>
+    <g stroke="#6d685c" stroke-width="2.600"><path d="M372 378h202M372 390h202M372 402h120M372 422h202M372 434h202M372 446h202M372 458h90M372 478h202M372 490h202M372 502h202M372 514h60M372 534h202M372 546h202M372 558h202M372 570h202M372 582h140M372 602h202M372 614h170"/></g>
+    <path d="M416 502h38" stroke="#1c1b18" stroke-width="2"/><path d="M418 494q18-8 36 0" stroke="#3a4a7a" stroke-width="2.400" fill="none"/>
+    <path d="M500 634q20-12 34 0t30-4" stroke="#1d2a52" stroke-width="2.600" fill="none"/></g>
+</g>
+<g clip-path="url(#glC)" pointer-events="none">
+  <path d="M170 300l150 410M240 300l90 250" stroke="#fff" stroke-width="22" opacity=".035"/>
+  <g id="drips" stroke="#b9d2ee" stroke-width="2.400" stroke-linecap="round" fill="none"></g>
+  <g id="beads" fill="#b9d2ee" opacity=".35"></g>
+</g>
+<rect x="150" y="286" width="880" height="436" fill="none" stroke="#d9b65c" stroke-width="3" opacity=".7"/>
+<rect x="120" y="736" width="940" height="22" fill="#0a2019"/><rect x="120" y="736" width="940" height="5" fill="#2a6a52" opacity=".5"/>
+<g fill="none" stroke="#071711" stroke-width="4"><rect x="150" y="768" width="280" height="44"/><rect x="450" y="768" width="280" height="44"/><rect x="750" y="768" width="280" height="44"/></g>
+
+<!-- the door -->
+<g id="door" class="hot">
+  <rect x="1110" y="250" width="366" height="570" fill="#071711"/><rect x="1124" y="264" width="338" height="556" fill="#113629"/>
+  <rect x="1150" y="290" width="286" height="240" fill="url(#glassD)"/><rect x="1150" y="290" width="286" height="240" fill="none" stroke="#d9b65c" stroke-width="2" opacity=".6"/>
+  <g transform="rotate(-3 1292 420)"><rect x="1236" y="392" width="112" height="52" fill="#e9e2cb"/><path d="M1252 412h80M1252 426h56" stroke="#3a3629" stroke-width="5"/></g>
+  <rect x="1150" y="560" width="286" height="230" fill="none" stroke="#071711" stroke-width="5"/>
+  <path d="M1126 266V818" stroke="#2a6a52" stroke-width="3" opacity=".6"/>
+  <g id="dopen"><rect x="1124" y="264" width="338" height="556" fill="#020304"/><path d="M1124 264l92 40v516h-92z" fill="#113629"/><path d="M1216 304v516" stroke="#d9b65c" stroke-width="3" opacity=".5"/></g>
+</g>
+<g id="slot" class="hot"><rect x="1236" y="640" width="130" height="34" rx="4" fill="url(#brassL)"/><rect x="1250" y="653" width="102" height="8" rx="3" fill="#0a0a08"/></g>
+<g id="lock" class="hot">
+  <rect x="1362" y="470" width="78" height="122" rx="6" fill="url(#goldG)"/><rect x="1362" y="470" width="78" height="122" rx="6" fill="none" stroke="#5a4313" stroke-width="3"/>
+  <rect x="1374" y="486" width="54" height="24" fill="#0a0a08"/><rect x="1374" y="520" width="54" height="24" fill="#0a0a08"/>
+  <g fill="#3a1512"><circle cx="1386" cy="562" r="5"/><circle cx="1401" cy="562" r="5"/><circle cx="1416" cy="562" r="5"/></g>
+  <text x="1401" y="582" class="pl">J. IMRIE</text>
+</g>
+<g id="bell" class="hot"><circle cx="1514" cy="520" r="24" fill="url(#goldG)"/><circle cx="1514" cy="520" r="24" fill="none" stroke="#5a4313" stroke-width="3"/><circle cx="1514" cy="520" r="9" fill="#f6efdc"/><circle cx="1514" cy="520" r="9" fill="none" stroke="#5a4313" stroke-width="2"/></g>
+<g id="cam" class="hot"><rect x="1250" y="212" width="96" height="56" fill="transparent"/><path d="M1296 222v14" stroke="#0a0a08" stroke-width="9"/><rect x="1266" y="230" width="62" height="28" rx="7" fill="#20242c"/><rect x="1320" y="236" width="16" height="16" rx="3" fill="#0a0a08"/>
+  <circle id="camled" cx="1278" cy="244" r="5.500" fill="#ff3a2a"/></g>
+<g id="gsign" class="hot">
+  <path d="M1560 -40h-150M1560 -76l-110 36" stroke="#0a0a08" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <g id="watch"><path d="M1424 -40v22" stroke="#7d5f1d" stroke-width="7"/><circle cx="1424" cy="-6" r="12" fill="none" stroke="#d9b043" stroke-width="7"/><rect x="1415" y="4" width="18" height="15" fill="#d9b043"/>
+    <circle cx="1424" cy="76" r="60" fill="url(#goldG)"/><circle cx="1424" cy="76" r="45" fill="#f6efdc"/>
+    <g stroke="#3a2a08" stroke-width="3.500"><path d="M1424 37v9M1424 106v9M1385 76h9M1454 76h9"/></g>
+    <path d="M1424 76l-21-14M1424 76l26-16" stroke="#1c1b18" stroke-width="6" stroke-linecap="round"/><circle cx="1424" cy="76" r="4.500" fill="#1c1b18"/></g>
+</g>
+
+<!-- pavement, and what is parked at the kerb -->
+<rect x="-1000" y="816" width="3600" height="600" fill="url(#paveG)"/><rect x="-1000" y="816" width="3600" height="600" fill="url(#slabs)"/><rect x="-1000" y="812" width="3600" height="8" fill="#060a10"/>
+<path d="M1600 240L1000 1300H1900Z" fill="url(#lampC)" pointer-events="none"/>
+<g pointer-events="none"><ellipse cx="760" cy="872" rx="210" ry="20" fill="#1d2b40"/><ellipse cx="1280" cy="858" rx="150" ry="13" fill="#1b283b"/>
+  <g fill="none" stroke="#a9c3e2" stroke-width="2.400"><ellipse class="rip" cx="700" cy="872" rx="44" ry="7"/><ellipse class="rip r2" cx="840" cy="876" rx="38" ry="6"/><ellipse class="rip r3" cx="1260" cy="858" rx="40" ry="6"/><ellipse class="rip r2" cx="1040" cy="838" rx="30" ry="5"/><ellipse class="rip" cx="1340" cy="860" rx="30" ry="5"/></g></g>
+<g id="bike" class="hot">
+  <ellipse cx="300" cy="884" rx="250" ry="16" fill="#000" opacity=".55"/>
+  <circle cx="150" cy="820" r="68" fill="#07090d" stroke="#2a303b" stroke-width="13"/><circle cx="150" cy="820" r="16" fill="#48505e"/>
+  <circle cx="458" cy="820" r="68" fill="#07090d" stroke="#2a303b" stroke-width="13"/><circle cx="458" cy="820" r="16" fill="#48505e"/>
+  <path d="M150 820l80-98h146l82 98M230 722l-20-44M376 722l28-84" stroke="#48505e" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240 680h118q32 0 38 44h-176z" fill="#8a1a12"/><path d="M248 690h104" stroke="#e0584a" stroke-width="6" opacity=".7"/>
+  <path d="M134 668h108l-10 34h-114z" fill="#0f1218"/><path d="M146 672h84" stroke="#7fa0cc" stroke-width="4" opacity=".5"/>
+  <path d="M82 790q68-66 136 0" stroke="#0f1218" stroke-width="18" fill="none"/>
+  <path d="M376 634l48-16M392 646l42 8" stroke="#aab0b8" stroke-width="10" stroke-linecap="round"/><circle cx="444" cy="678" r="22" fill="#d9dee4"/><circle cx="444" cy="678" r="11" fill="#8d959c"/>
+  <path d="M290 770l-38 106" stroke="#48505e" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g id="rainB" stroke="#a9c3e2" stroke-width="1.500" stroke-linecap="round" opacity=".28" pointer-events="none"></g>
+<g id="rainA" stroke="#cfe0f4" stroke-width="2" stroke-linecap="round" opacity=".32" pointer-events="none"></g>
+<rect x="-1000" y="-600" width="3600" height="2100" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/wordkit.js"></script>
+<script src="kit.js"></script>
+<script>
+(function () {
+  var $ = ER.$, svg = $('#scene'), busy = false, cap = null, strikes = 0, locked = false;
+  var rv = (ER.readStore()['cipher/wrong'] && ER.readStore()['cipher/wrong'].flags || {}).rv;
+
+  /* rain in the air, and rain on the glass */
+  (function () {
+    var s = '', i, x, y;
+    function rain(n, len, seed) {
+      var out = '', k, rx, ry, dy;
+      for (k = 0; k < n; k++) {
+        rx = -160 + ((k * 7919 + seed * 131) % 1960); ry = (k * 5903 + seed * 977) % 480;
+        for (dy = -480; dy <= 960; dy += 480) out += '<path d="M' + rx + ' ' + (ry + dy) + 'l' + (-len / 5).toFixed(1) + ' ' + len + '"/>';
+      }
+      return out;
+    }
+    $('#rainA').innerHTML = rain(40, 50, 5);
+    $('#rainB').innerHTML = rain(60, 32, 13);
+    for (i = 0; i < 16; i++) { x = 170 + (i * 211) % 840; y = 300 + (i * 97) % 150; s += '<path d="M' + x + ' ' + y + 'v' + (26 + (i * 13) % 30) + '"/>'; }
+    $('#drips').innerHTML = s; s = '';
+    for (i = 0; i < 70; i++) s += '<circle cx="' + (160 + (i * 173) % 860) + '" cy="' + (296 + (i * 131) % 416) + '" r="' + (2 + i % 3) + '"/>';
+    $('#beads').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'cipher', story: 'wrong', storyTitle: 'Wrong Number', id: 'window', no: 'II', title: 'The Window', go: 'Cross the road', backLabel: 'Files',
+    sound: ['wire', { root: 45, bpm: 80, drop: ['mel'], level: 1 }],
+    intro: [
+      'You mended three of Mr Garnet&rsquo;s messages, and you answered the telephone exchange twice. Its record had a catch in it. Twelve people have walked past the phone box since six, and you are one of the twelve. ' +
+        (rv === 'b' ? 'The receiver was lifted at 21:12 and again at 23:41, by two different hands, so TEN people have never lifted it.'
+          : 'Somebody lifted the receiver at 21:12 and put it down after four seconds, but no words were delivered. So only you have read anything, and ELEVEN have not.'),
+      'Now the door. Mr Garnet would not send its two words. He has only told you where they are, and what each of them says.',
+      'It is twelve minutes to midnight.'
+    ],
+    exit: {"next":"office","w":{"2a5d6b14":"2958b514"}}, tags: {"d1":["ac615806"],"d2":["119d9066"]},
+    hints: hints,
+    onBegin: begin
+  });
+  WN.clock('23:48');
+  if ((ER.flag('time') || '') < '23:48') WN.time('23:48');
+
+  var NOTICE = '<h4 class="wk-skip">To my customers</h4>' +
+    '<p>I am deaf. Please do not shout through the letter box. It does not help me, and it frightens the clocks.</p>' +
+    '<p>If the door is locked, press the brass bell. It does not ring. It lights a lamp on my bench, and I shall come when I have put down what I am mending. It is usually small, and it is usually somebody else&rsquo;s.</p>' +
+    '<p>A good repair is slow. My customers are rarely wrong about what they want, and often wrong about how long it will take. I am <s>never</s> <span class="nt-new">seldom</span> wrong about a watch, and never about the time: this shop shuts at six. ' +
+    '<span class="nt-pen wk-skip">Corrected. Ask him about the station clock. J.I.</span></p>' +
+    '<p>Please use the right word in this shop. A thing is expensive if you paid a great deal for it, and that is your business. It is precious if you love it, and that is your business too. It is valuable only if a stranger would pay a great deal for it tomorrow, and that is mine. A cheap watch with a cracked glass may be precious. It is not, I am sorry to say, valuable.</p>' +
+    '<p>At six, everything valuable goes into the strongroom, which locks itself until morning. On Fridays it locks itself until Monday. Nothing is left in this window at night but this notice.</p>' +
+    '<p>Burglars are welcome to read it.</p>' +
+    '<p class="sig wk-skip">E. Garnet</p>';
+  var ASK1 = 'THE FIRST SAYS HOW OFTEN I AM WRONG ABOUT A WATCH. MISS IMRIE CHOSE IT. I DO NOT AGREE.';
+  var ASK2 = 'THE SECOND IS MY WORD FOR A THING THAT IS WORTH A GREAT DEAL TO A STRANGER, WHETHER ITS OWNER LOVES IT OR NOT.';
+
+  function stage() { return ER.flag('w') || 0; }
+  function isBusy() { return busy; }
+
+  function hints() {
+    var w = stage();
+    if (w >= 2) return null;
+    if (w === 0) return ['w1', [
+      'The two words are in the notice, and the notice is stuck inside the shop window: click on it. This time Mr Garnet has not told you what the first word means. He has told you what it says: how often he is wrong about a watch. Find the sentence that is about exactly that.',
+      'That sentence has been changed. One word is printed and crossed out, and another is written over it in pencil. Now read message 3 again: who chose the word for the lock, and does Mr Garnet agree with her?',
+      'Mr Garnet printed one word, and Miss Imrie crossed it out and wrote another. He says that she chose the word for the lock and that he does not agree. So the lock wants her word, not his. Be careful of the second NEVER in that sentence: it is about the time.'
+    ]];
+    return ['w2', [
+      'The second word is Mr Garnet&rsquo;s own word for a thing that is worth a great deal to a stranger, whether its owner loves it or not. One paragraph of the notice explains exactly how he uses three words. Read it slowly.',
+      'He gives one rule for each word. One rule is about what you paid. One is about what you love. One is about what somebody else would pay tomorrow. Which rule fits what he asked for?',
+      'It is not the word about what you paid, and it is not the word about love. It is the third, and he uses it again in the sentence about six o&rsquo;clock.'
+    ]];
+  }
+
+  function begin() {
+    ER.amb.rain(0.06); ER.pips(Math.min(stage(), 2), 2);
+    if (stage() >= 2) { svg.classList.add('opened'); return; }
+    if (ER.flag('wIn')) return;
+    ER.flag('wIn', 1);
+    ER.narrate([
+      'The pavement under the gold watch. The window is as dark as a pond, and the only thing left in it is a sheet of paper, stuck to the inside of the glass.',
+      'Beside the window, a green door. Where the keyhole ought to be there is a brass lock with two small windows in it, and both are empty.'
+    ]);
+  }
+
+  /* ---------- the notice, and the lock on the door ---------- */
+  function openFront() {
+    if (busy) return;
+    var p = stage();
+    if (p >= 2) { ER.say('The green door is open. Inside, a great many clocks are ticking.'); return; }
+    var box = ER.el('div', 'sf'), notice, o, w1 = ER.flag('w1') || '';
+    box.innerHTML = '<div class="sf-main"><div class="sf-win"><div class="sf-drops"></div><div class="sf-notice">' + ER.gloss(NOTICE) + '</div></div>' +
+      '<div class="sf-side"><div class="sf-brass"><em>Garnet</em><div class="sf-slot"><small>1</small><b></b></div><div class="sf-slot"><small>2</small><b></b></div>' +
+      '<div class="sf-jewels"><i></i><i></i><i></i></div><u>Words by J. Imrie</u></div>' +
+      '<div class="sf-ask"><h5>Message 3 said</h5><p>' + ASK1 + '</p><p>' + ASK2 + '</p></div></div></div>';
+    cap = WN.cap(box); notice = box.querySelector('.sf-notice');
+    var slots = ER.$$('.sf-slot b', box), jew = box.querySelector('.sf-jewels'), ask = ER.$$('.sf-ask p', box);
+    function paint() {
+      var q = stage();
+      slots[0].textContent = q >= 1 ? (ER.flag('w1') || '').toUpperCase() : '';
+      ask[0].classList.toggle('done', q >= 1);
+      ER.$$('.wk-w.ok', notice).forEach(function (n) { if (q < 1) n.classList.remove('ok'); });
+      ER.$$('i', jew).forEach(function (n, i) { n.classList.toggle('on', i < strikes); });
+      o.key = q >= 1 ? 'd2' : 'd1';
+    }
+    o = { key: 'd1',
+      onRight: function (word, node) {
+        if (locked) { node.classList.remove('ok'); cap.say('The lock is still counting. It will not look at a word until it has finished.'); return; }
+        strikes = 0; ER.sfx.clunk();
+        if (stage() === 0) {
+          WK.learn(word); ER.flag('w1', word); ER.flag('w', 1); ER.pips(1, 2); paint();
+          cap.say(word.toUpperCase() + '. Something inside the lock turns over, and the word stays in the first little window. Her word, in her pencil, and not his. Now the second.');
+          return;
+        }
+        var file = ER.exitOk([ER.flag('w1') + '-' + word]);
+        if (!file) { node.classList.remove('ok'); cap.say('The lock does not move. Something has gone wrong with the first word. Close this, and try again.'); ER.flag('w', 0); paint(); return; }
+        WK.learn(word); slots[1].textContent = word.toUpperCase(); ask[1].classList.add('done'); jew.classList.add('ok'); paint(); o.key = 'done';
+        win(file, word);
+      },
+      onWrong: function (word, node) {
+        if (busy) return;
+        if (locked) { cap.say('The lock is still counting. It will not look at a word until it has finished.'); return; }
+        var q = stage(), W = word.toUpperCase(), s, old = !!(node.closest && node.closest('s'));
+        strikes++; paint();
+        if (word.length < 4 && word !== 'six') s = W + '. The lock wants a word with some meaning in it, and that one has very little.';
+        else if (q === 0 && word === 'never' && old) s = 'NEVER, with a line through it. That is the word Mr Garnet printed. Somebody with a sharp pencil did not agree, and the brass plate says whose lock this is.';
+        else if (q === 0 && word === 'never') s = 'NEVER. Read on to the end of that sentence. What is it that he is never wrong about?';
+        else if (q === 0 && word === 'rarely') s = 'RARELY. That is how often his customers are wrong, and what they are wrong about is not a watch.';
+        else if (q === 0 && word === 'often') s = 'OFTEN. That is his customers again. Mr Garnet would be hurt.';
+        else if (q === 0 && word === 'usually') s = 'USUALLY. That says what he is usually mending. It does not say how often he is wrong.';
+        else if (q === 0 && word === 'fridays') s = 'FRIDAYS. That is when the strongroom does something. He asked about himself.';
+        else if (q === 0 && word === 'slow') s = 'SLOW. That says how fast, not how often.';
+        else if (q === 0 && (word === 'six' || word === 'night' || word === 'morning' || word === 'monday' || word === 'tomorrow')) s = W + '. That says when. He asked how often.';
+        else if (q === 1 && word === 'expensive') s = 'EXPENSIVE. Close, and the lock nearly turns. But read his own rule for that word: it is about what somebody has paid already.';
+        else if (q === 1 && word === 'precious') s = 'PRECIOUS. That is his word for a thing its owner loves. He said: whether its owner loves it or not.';
+        else if (q === 1 && word === 'cheap') s = 'CHEAP. He has plenty to say about a cheap watch. A stranger would not give a great deal for one.';
+        else if (q === 1 && word === 'stranger') s = 'STRANGER. The stranger is the one with the money. The lock wants the word for the thing.';
+        else if (q === 1 && word === 'good') s = 'GOOD. A good repair is a fine thing, but &ldquo;good&rdquo; does not say what a stranger would give for it.';
+        else if (q === 1 && word === 'brass') s = 'BRASS. Brass looks like gold, and that is the nicest thing anybody can say about it.';
+        else if (q === 1 && word === 'burglars') s = 'BURGLARS. They would agree with you. The lock does not.';
+        else if (q === 1 && word === 'strongroom') s = 'STRONGROOM. That is where the things go. He wants his word for what kind of things.';
+        else if (q === 1 && word === 'everything') s = 'EVERYTHING. That is a great deal, but it is not a price.';
+        else if (word === 'deaf') s = 'DEAF. That is what Mr Garnet is. It is not what he asked for.';
+        else s = [W + '? The lock clicks, thinks about it, and stays shut.', W + ' is in the notice, but it does not say that.', W + '. No.'][(strikes - 1) % 3];
+        if (strikes < 3) { cap.say(s); return; }
+        locked = true; jew.classList.add('count'); ER.sfx.no();
+        cap.say(s + ' That makes three wrong words. The lock shuts both its little windows and begins to count' + (q === 1 ? ', and when it has finished, the first word will have to go in again.' : '.') +
+          ' There is a camera over this door. You can feel it looking at you.');
+        setTimeout(function () {
+          locked = false; strikes = 0; jew.classList.remove('count');
+          if (stage() === 1) { ER.flag('w', 0); ER.pips(0, 2); }
+          if (cap && box.parentNode) { paint(); cap.say('The lock is awake again, and waiting for its first word. Read first. Then choose.'); }
+        }, 6000);
+      } };
+    WK.pick(notice, o);
+    ER.addClue('notice', 'The notice in the window', NOTICE, 'wn-notice', 'Notice');
+    ER.$$('.wk-w', notice).forEach(function (n) { if (w1 && p >= 1 && WK.norm(n.textContent) === w1) n.classList.add('ok'); });
+    paint();
+    ER.open('ov-lock', box, function () { cap = null; });
+    cap.say(p >= 1 ? 'The first word is in the lock. Now the second: his word for a thing that is worth a great deal to a stranger, whether its owner loves it or not.'
+      : 'The notice is stuck to the inside of the glass, and the rain runs down the outside. Somebody has been at it with a pencil. The lock wants its first word: the one that says how often Mr Garnet is wrong about a watch.');
+  }
+  function win(file, word) {
+    busy = true; WN.solved();
+    var st = ER.state(); st.done = st.done || {}; st.done.window = 1;
+    ER.flag('w2', word); ER.flag('w', 2); ER.pips(2, 2); WN.time('23:50');
+    if (cap) cap.say(word.toUpperCase() + '. Two clicks, one for each word, and the green door moves under your hand.');
+    setTimeout(function () {
+      ER.closeAll(); svg.classList.add('opened'); ER.sfx.creak();
+      ER.narrate([
+        'The door opens on to darkness, and the smell of oil and brass, and the sound of a great many clocks.',
+        'Behind you, across the road, the light in the phone box is still on. You go in.'
+      ], function () { ER.leave(file); });
+    }, 2600);
+  }
+
+  /* ---------- the shop front ---------- */
+  $('#note').addEventListener('click', openFront);
+  $('#lock').addEventListener('click', function (e) {
+    if (busy) return;
+    ER.wordAt(e.clientX, e.clientY, 'lock');
+    openFront();
+  });
+  $('#door').addEventListener('click', function () {
+    if (busy) return;
+    ER.say(stage() >= 2 ? 'The green door is open. Inside, a great many clocks are ticking.'
+      : 'A green door, and a small card in its glass: CLOSED. The brass lock beside it has two small windows, and under them, cut very small into the brass: J. IMRIE.');
+  });
+  WN.thing('#bike', 'motorbike', 'A motorbike at the kerb, right outside the shop. Its seat is full of rain, and its engine is as cold as the pavement. It has been standing here for hours.', isBusy);
+  WN.thing('#cam', 'camera', 'The camera over the door turns a little, and looks down at you. Mr Garnet is watching. He cannot hear the rain.', isBusy);
+  WN.thing('#bell', 'bell', 'You press the brass bell. It does not ring. Somewhere inside, presumably, a lamp lights up on a bench. Nobody comes to put down what he is mending.', isBusy);
+  WN.thing('#slot', 'letter box', 'A brass letter box. The notice asks you not to shout through it, and you find that you have no wish to.', isBusy);
+  WN.thing('#refl', null, 'In the wet glass you can see the phone box behind you, with its light on and its receiver hanging on its wire.', isBusy);
+  WN.thing('#stands', null, 'Empty stands, and the shapes of necklaces on black cloth. Whatever lies here in the daytime is somewhere safer tonight.', isBusy);
+  WN.thing('#gsign', 'sign', 'The gold watch, as big as a dinner plate, swinging a little in the rain. Its hands say ten past ten. They are painted on.', isBusy);
+})();
+</script>
+</body>
+</html>

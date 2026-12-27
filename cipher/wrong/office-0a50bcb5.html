@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Miss Imrie&rsquo;s Office · Wrong Number</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-cipher.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="../../assets/wordkit.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+  body{--bg:#120c08;--accent:#f4e04d;--font-display:'Special Elite',monospace;--font-ui:'Oswald',sans-serif;--font-body:'Courier Prime','Special Elite',monospace;
+    --tc-bg:rgba(14,9,6,.94);--tc-ink:#f1eee2;--cap-bg:rgba(14,10,7,.93);--cap-ink:#f1eee2;--panel:#15161a;--fade:#000;--hud-bg:rgba(14,10,7,.74)}
+  .tc-room{letter-spacing:.01em;font-size:clamp(34px,5vw,68px)}
+  .calA{font-family:'Oswald',sans-serif;font-weight:600;font-size:11px;letter-spacing:2px;fill:#f6efdc;text-anchor:middle}
+  .calB{font-family:'Playfair Display',serif;font-weight:900;font-size:34px;fill:#1c1b18;text-anchor:middle}
+  .calC{font-family:'Oswald',sans-serif;font-weight:600;font-size:10px;letter-spacing:2px;fill:#6d685c;text-anchor:middle}
+  .lab{font-family:'Caveat',cursive;font-weight:700;font-size:15px;fill:#3a3629;text-anchor:middle}
+  .tinT{font-family:'Oswald',sans-serif;font-weight:600;font-size:9px;letter-spacing:1px;fill:#f6efdc;text-anchor:middle}
+  .outT{font-family:'Oswald',sans-serif;font-weight:600;font-size:11px;letter-spacing:3px;fill:#d9d3bd;text-anchor:middle}
+  #glow{animation:glow 7s steps(1,end) infinite}
+  @keyframes glow{0%{opacity:1}58%{opacity:.93}61%{opacity:1}}
+  .live #mpaper{animation:mp .36s steps(2,end) infinite}
+  @keyframes mp{50%{transform:translateY(-4px)}}
+  .live #mled{animation:mled .36s steps(1,end) infinite}
+  @keyframes mled{50%{opacity:.15}}
+  #curt{transform-box:fill-box;transform-origin:50% 0;animation:curt 6s ease-in-out infinite alternate}
+  @keyframes curt{from{transform:skewX(-.5deg)}to{transform:skewX(.7deg)}}
+
+  /* ---- the machine on her desk ---- */
+  .tm{width:min(900px,96vw)}
+  .tm-paper{position:relative;margin:0 48px;padding:18px 56px 14px;min-height:300px;background:#f6f3e8;
+    background-image:repeating-linear-gradient(#f6f3e8 0,#f6f3e8 26px,#e2efdf 26px,#e2efdf 52px);color:#1c1b18;
+    font-family:'Courier Prime',monospace;font-weight:700;font-size:17px;line-height:26px;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+  .tm-paper:before,.tm-paper:after{content:'';position:absolute;top:0;bottom:0;width:30px;background-image:radial-gradient(circle,#101114 0,#101114 5px,rgba(16,17,20,0) 6px);background-size:30px 26px}
+  .tm-paper:before{left:8px}.tm-paper:after{right:8px}
+  .tm-text p{margin:0 0 13px}
+  .tm-text .w{border-bottom-color:#8a8170}.tm-text .w:hover{color:#c8372d}
+  .tm-text .wk-gap,.tm-text .wk-gap .wk-part{display:inline;margin:0}
+  .tm-text .wk-gap .wk-cell{display:inline-block;width:auto;height:auto;margin:0;border-bottom:0;font-size:1em;font-weight:700;line-height:inherit;vertical-align:baseline;background:transparent}
+  .tm-text .wk-gap .wk-cell.blank{min-width:.48em;margin:0 1px;padding:0 1px;border-bottom:2px solid #c8372d;font-family:'Caveat',cursive;font-size:1.6em;line-height:.62;text-align:center;color:#c8372d}
+  .tm-text .wk-gap .wk-cell.blank:empty{height:.62em}
+  .tm-text .wk-gap .wk-cell.cur{background:#f4e04d;animation:tmcur 1s steps(1,end) infinite}
+  @keyframes tmcur{50%{background:rgba(244,224,77,.35)}}
+  .tm-text .wk-gap .wk-cell.blank.fix,.tm-text .wk-gap.ok .wk-cell.blank{min-width:0;margin:0;border-bottom-color:transparent;background:transparent}
+  .tm-text .wk-gap.bad .wk-cell.blank:not(.fix){color:#6d685c}
+  .tm-text .wn-word i{font-size:1.6em}
+  .tm-body{position:relative;padding:12px 28px 14px;background:#cfc7ad linear-gradient(180deg,#f4efdd 0,#ddd5bd 30%,#bdb497 100%);border:3px solid #6d6650;border-radius:16px 16px 10px 10px;box-shadow:0 26px 70px rgba(0,0,0,.7)}
+  .tm-body:before{content:'';position:absolute;left:44px;right:44px;top:-3px;height:9px;background:#3a3629;border-radius:0 0 5px 5px}
+  .tm-top{display:flex;align-items:center;margin:4px 0 2px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#4d4838}
+  .tm-top b{margin-right:14px;font-weight:600;font-size:15px;letter-spacing:.3em;color:#1c1b18}
+  .tm-led{margin-left:auto;width:12px;height:12px;border-radius:50%;background:#5dff9a;box-shadow:0 0 8px #5dff9a}
+  .tm-keys{min-height:150px}
+  .tm-keys .wk-board{margin:8px 0 0;--s:38px;font-family:'Oswald',sans-serif;color:#1c1b18}
+  .tm-keys .wk-row{margin:5px 0}
+  .tm-keys .wk-key{background:linear-gradient(#fdfbf2,#d9d2ba);color:#1c1b18;border:1px solid #6d6650;border-bottom-width:3px;border-radius:6px;font-weight:600}
+  .tm-keys .wk-key:hover:not(:disabled){border-color:#1c1b18;background:#f4e04d}
+
+  /* ---- everything on her desk: the rules, the diary, the price list ---- */
+  .dk{width:min(1180px,97vw)}
+  .dk-top{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) 318px;gap:16px;align-items:start;padding:20px 20px 18px;background:#5a3a22 linear-gradient(160deg,#6e4a2c,#3f2716);
+    border:3px solid #1c1109;box-shadow:0 26px 70px rgba(0,0,0,.7)}
+  .dk-top>div{box-shadow:0 8px 20px rgba(0,0,0,.5)}
+  .dk-top .wn-card{transform:rotate(-.5deg)}
+  .dk-top .wn-diary{transform:rotate(.4deg)}
+  .pl{padding:14px 16px 12px;background:#f6f3e8;color:#1c1b18;font-family:'Courier Prime',monospace;font-size:14.5px;line-height:1.2;transform:rotate(-.3deg);-webkit-user-select:none;user-select:none}
+  .pl h4{margin:0;font-family:'Playfair Display',serif;font-weight:900;font-size:18px;letter-spacing:.1em;text-align:center}
+  .pl h5{margin:1px 0 8px;font-family:'Oswald',sans-serif;font-weight:400;font-size:10.5px;letter-spacing:.24em;text-align:center;text-transform:uppercase;color:#6d685c}
+  .pl-row{position:relative;display:flex;width:100%;padding:2.5px 4px 1.5px;border-bottom:1px dotted #9c8b68;text-align:left;font:inherit;color:inherit;cursor:pointer}
+  .pl-row b{width:5.4em;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.12em}
+  .pl-row span{flex:1;white-space:nowrap;overflow:hidden}
+  .pl-row i{font-style:normal}
+  .pl-row:hover{background:#f4e04d}
+  .pl.off .pl-row{cursor:default}.pl.off .pl-row:hover{background:transparent}
+  .pl-row.x{color:#a39c88}
+  .pl-row.x:after{content:'';position:absolute;left:2px;right:2px;top:52%;height:2.5px;background:#4a4a55;transform:rotate(-.8deg);border-radius:2px}
+  .pl-foot{display:flex;align-items:center;margin-top:9px}
+  .pl-foot small{flex:1;font-family:'Caveat',cursive;font-size:19px;line-height:.95;color:#4a4a55}
+  .pl-foot .btn{--accent:#141518;font-size:12px;padding:7px 11px;white-space:nowrap}
+  .pl-foot .btn:hover:not([disabled]){color:#f6f3e8}
+  @media (max-width:900px){.dk-top{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e5a3c"/><stop offset=".6" stop-color="#b59a68"/><stop offset="1" stop-color="#8a7248"/></linearGradient>
+  <linearGradient id="deskG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#5a3820"/></linearGradient>
+  <linearGradient id="frontG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2e1a"/><stop offset="1" stop-color="#1c1109"/></linearGradient>
+  <linearGradient id="curtG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a0f16"/><stop offset=".25" stop-color="#6e1f2a"/><stop offset=".45" stop-color="#40121a"/><stop offset=".7" stop-color="#7a2530"/><stop offset="1" stop-color="#3a0f16"/></linearGradient>
+  <linearGradient id="shadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e79aa6"/><stop offset="1" stop-color="#b85a6c"/></linearGradient>
+  <linearGradient id="brassL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a26"/><stop offset=".3" stop-color="#e6c873"/><stop offset=".55" stop-color="#b08a35"/><stop offset=".78" stop-color="#f0d98f"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>
+  <radialGradient id="glowG"><stop offset="0" stop-color="#fff0c8" stop-opacity=".8"/><stop offset=".3" stop-color="#ffd98a" stop-opacity=".28"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="60%" cy="52%" r="80%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#1a0a04" stop-opacity=".3"/><stop offset="1" stop-color="#0a0502" stop-opacity=".92"/></radialGradient>
+  <pattern id="stripe" width="44" height="10" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="5" height="10" fill="#5a4426" opacity=".28"/><rect x="22" y="0" width="1.500" height="10" fill="#5a4426" opacity=".3"/></pattern>
+</defs>
+
+<!-- wall, picture rail, skirting, floor -->
+<rect x="-1000" y="-600" width="3600" height="1340" fill="url(#wallG)"/><rect x="-1000" y="-600" width="3600" height="1340" fill="url(#stripe)"/>
+<rect x="-1000" y="96" width="3600" height="12" fill="#4a3320"/><rect x="-1000" y="108" width="3600" height="4" fill="#2a1a10" opacity=".5"/>
+<rect x="-1000" y="716" width="3600" height="30" fill="#3a2416"/><rect x="-1000" y="744" width="3600" height="760" fill="#24160c"/>
+<g stroke="#120a05" stroke-width="3" opacity=".8"><path d="M-900 800H2500M-900 868H2500M100 746V800M620 800V868M1180 746V800M1500 800V868M380 868V1400M980 868V1400"/></g>
+
+<!-- the way back into the shop -->
+<g id="curtain" class="hot">
+  <rect x="24" y="112" width="290" height="634" fill="#05070a"/>
+  <g opacity=".5"><circle cx="216" cy="300" r="22" fill="#cfc8b2"/><circle cx="262" cy="392" r="15" fill="#cfc8b2"/><circle cx="230" cy="470" r="19" fill="#cfc8b2"/><path d="M216 300v-14M216 300l10 6M262 392v-10M230 470l-12 2" stroke="#16130a" stroke-width="3"/></g>
+  <rect x="14" y="104" width="310" height="14" rx="6" fill="url(#brassL)"/>
+  <g id="curt"><path d="M24 118h190q-14 300 6 628H24z" fill="url(#curtG)"/><path d="M60 118q-8 300 4 628M110 118q-10 320 6 628M162 118q-8 300 10 628" stroke="#2a0a10" stroke-width="5" fill="none" opacity=".7"/>
+    <path d="M24 118h190" stroke="#2a0a10" stroke-width="8"/></g>
+  <rect x="10" y="112" width="16" height="640" fill="#3a2416"/><rect x="312" y="112" width="16" height="640" fill="#3a2416"/>
+</g>
+
+<!-- one hook, one hanger -->
+<g id="hook" class="hot">
+  <rect x="352" y="170" width="96" height="150" fill="transparent"/>
+  <rect x="380" y="176" width="40" height="14" rx="4" fill="url(#brassL)"/><path d="M400 190v14q0 10 10 10" stroke="#b08a35" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M400 214v10" stroke="#8d98a6" stroke-width="3"/><path d="M356 262q44-40 88 0" stroke="#7a4c2a" stroke-width="9" fill="none" stroke-linecap="round"/>
+</g>
+
+<!-- her rules, pinned up -->
+<g id="rules" class="hot">
+  <g transform="rotate(-1.5 800 330)"><rect x="690" y="236" width="220" height="176" fill="#f3ead0"/><rect x="690" y="236" width="220" height="176" fill="#8a6a3a" opacity=".08"/>
+    <path d="M714 262h130" stroke="#1c1b18" stroke-width="6"/>
+    <g stroke="#55504a" stroke-width="2.400"><path d="M714 286h172M714 298h120M714 316h172M714 328h150M714 346h172M714 358h172M714 370h90M714 388h130"/></g>
+    <g fill="#8a1a12"><circle cx="706" cy="286" r="3"/><circle cx="706" cy="316" r="3"/><circle cx="706" cy="346" r="3"/><circle cx="706" cy="388" r="3"/></g>
+    <circle cx="800" cy="244" r="7" fill="#c8372d"/><circle cx="798" cy="242" r="2.500" fill="#ffb0a6"/></g>
+</g>
+
+<!-- shelf: box files, and a tin -->
+<g id="shelf" class="hot">
+  <rect x="1010" y="318" width="500" height="14" fill="#4a3320"/><path d="M1040 332l-14 34M1480 332l14 34" stroke="#3a2416" stroke-width="8" stroke-linecap="round"/>
+  <g id="files"></g>
+  <rect x="1392" y="254" width="98" height="64" rx="6" fill="#2c5a8a"/><rect x="1392" y="254" width="98" height="14" rx="6" fill="#3d74ac"/><ellipse cx="1441" cy="292" rx="30" ry="15" fill="#f1e2b8"/>
+  <text x="1441" y="290" class="tinT" fill="#2c5a8a" style="fill:#2c5a8a">NOT FOR</text><text x="1441" y="300" class="tinT" style="fill:#2c5a8a">MR GARNET</text>
+</g>
+
+<!-- the lamp -->
+<circle id="glow" cx="1300" cy="500" r="560" fill="url(#glowG)" pointer-events="none"/>
+
+<!-- the typewriter, on its own small table -->
+<g id="letter" class="hot">
+  <rect x="1404" y="640" width="260" height="14" fill="#6b4528"/><path d="M1424 654V900M1640 654V900" stroke="#3a2416" stroke-width="14"/>
+  <g transform="rotate(2 1500 520)"><rect x="1452" y="470" width="108" height="126" fill="#fbf8ee"/><path d="M1466 494h56M1466 510h80" stroke="#3a3629" stroke-width="3"/></g>
+  <rect x="1428" y="584" width="164" height="14" rx="6" fill="#16191d"/>
+  <path d="M1420 640l14-46h152l14 46z" fill="#20242c"/><path d="M1434 594h152l4 12h-160z" fill="#3a4049"/>
+  <g fill="#cfc8b2"><circle cx="1452" cy="618" r="4"/><circle cx="1470" cy="618" r="4"/><circle cx="1488" cy="618" r="4"/><circle cx="1506" cy="618" r="4"/><circle cx="1524" cy="618" r="4"/><circle cx="1542" cy="618" r="4"/><circle cx="1560" cy="618" r="4"/>
+    <circle cx="1460" cy="630" r="4"/><circle cx="1478" cy="630" r="4"/><circle cx="1496" cy="630" r="4"/><circle cx="1514" cy="630" r="4"/><circle cx="1532" cy="630" r="4"/><circle cx="1550" cy="630" r="4"/></g>
+</g>
+
+<!-- the desk -->
+<path d="M352 598H1372L1448 692H276Z" fill="url(#deskG)"/><path d="M352 598H1372" stroke="#b98a5a" stroke-width="3" opacity=".6"/>
+<rect x="276" y="692" width="1172" height="26" fill="#3f2716"/><rect x="296" y="718" width="1132" height="300" fill="url(#frontG)"/>
+<g fill="none" stroke="#150c06" stroke-width="3"><rect x="320" y="738" width="330" height="240"/><rect x="1074" y="738" width="330" height="110"/><rect x="1074" y="862" width="330" height="116"/></g>
+<g fill="url(#brassL)"><rect x="1214" y="786" width="50" height="10" rx="4"/><rect x="1214" y="912" width="50" height="10" rx="4"/><circle cx="620" cy="858" r="8"/></g>
+
+<g id="cal" class="hot">
+  <path d="M372 646l10-88h64l10 88z" fill="#3a2416"/><rect x="384" y="562" width="60" height="74" fill="#f6efdc"/><rect x="384" y="562" width="60" height="17" fill="#8a1a12"/>
+  <text x="414" y="575" class="calA">FRIDAY</text><text x="414" y="613" class="calB">20</text><text x="414" y="630" class="calC">NOVEMBER</text>
+</g>
+<g id="machine" class="hot">
+  <g id="mpaper"><rect x="522" y="506" width="124" height="96" fill="#f6f3e8"/><rect x="522" y="506" width="124" height="96" fill="#e2efdf" opacity=".6"/>
+    <g stroke="#55524a" stroke-width="2.400"><path d="M536 524h96M536 537h96M536 550h70M536 567h96M536 580h54"/></g></g>
+  <path d="M488 596h192l20 56H468z" fill="#d6cfb6"/><path d="M488 596h192l5 14H483z" fill="#f4efdd"/><rect x="514" y="598" width="140" height="7" fill="#3a3629"/>
+  <rect x="506" y="618" width="66" height="20" rx="3" fill="#12130d"/><rect x="510" y="622" width="58" height="12" fill="#3f7a4a"/>
+  <g fill="#8d8674"><rect x="586" y="618" width="10" height="7"/><rect x="600" y="618" width="10" height="7"/><rect x="614" y="618" width="10" height="7"/><rect x="628" y="618" width="10" height="7"/><rect x="642" y="618" width="10" height="7"/>
+    <rect x="586" y="630" width="10" height="7"/><rect x="600" y="630" width="10" height="7"/><rect x="614" y="630" width="10" height="7"/><rect x="628" y="630" width="10" height="7"/><rect x="642" y="630" width="10" height="7"/></g>
+  <circle id="mled" cx="670" cy="628" r="5" fill="#5dff9a"/>
+</g>
+<g id="diary" class="hot">
+  <path d="M748 616l92-10 96 10 14 56-110 8-108-8z" fill="#6e1f2a"/>
+  <path d="M756 614l84-8v62l-98 6z" fill="#f6efdc"/><path d="M924 614l-84-8v62l98 6z" fill="#efe6cf"/>
+  <g stroke="#55504a" stroke-width="1.800"><path d="M764 626l66-5M762 636l68-5M760 646l70-5M758 656l50-3M850 621l66 5M850 631l68 5M850 641l70 5M850 651l44 3"/></g>
+  <path d="M840 606v64" stroke="#b9a47c" stroke-width="2"/><path d="M846 606l4 78-8-6-6 6z" fill="#c8372d"/>
+</g>
+<g id="list" class="hot">
+  <g transform="rotate(4 1040 640)"><path d="M968 606h150l10 68H962z" fill="#f6f3e8"/><path d="M1006 616h74" stroke="#1c1b18" stroke-width="4"/>
+    <g stroke="#55504a" stroke-width="1.800"><path d="M982 628h30M1022 628h84M981 636h30M1021 636h86M980 644h30M1020 644h88M979 652h30M1019 652h90M978 660h30M1018 660h92"/></g></g>
+  <path d="M1060 690l96-30" stroke="#e2b21f" stroke-width="6" stroke-linecap="round"/><path d="M1156 660l10-3" stroke="#30201a" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g id="tray" class="hot">
+  <path d="M1176 622h150l14 44h-178z" fill="none" stroke="#8d98a6" stroke-width="4"/><path d="M1182 644h156M1200 622l-8 44M1250 622v44M1302 622l8 44" stroke="#8d98a6" stroke-width="2"/>
+  <path d="M1190 628h124l8 26h-140z" fill="#c9a877"/><path d="M1206 638h70M1206 646h50" stroke="#5a4020" stroke-width="2"/>
+  <rect x="1218" y="668" width="66" height="16" fill="#2a1a10"/><text x="1251" y="680" class="outT">OUT</text>
+</g>
+<g id="lamp" class="hot">
+  <ellipse cx="1356" cy="668" rx="42" ry="9" fill="url(#brassL)"/><path d="M1356 664q4-100-40-150" stroke="#b08a35" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M1216 520q14-78 94-78t94 78z" fill="url(#shadeG)"/><path d="M1234 520h152l-10 16h-132z" fill="#fff3d8"/><path d="M1240 484q22-26 66-28" stroke="#ffd0d8" stroke-width="4" fill="none" opacity=".6"/>
+</g>
+
+<!-- her chair, and her cardigan -->
+<g id="chair" class="hot">
+  <path d="M806 760V930M1010 760V930" stroke="#3a2416" stroke-width="16"/>
+  <path d="M790 742q118-34 236 0v120q-118-22-236 0z" fill="#4a2e1a"/>
+  <path d="M780 730q128-40 256 0l8 96q-136-26-272 0z" fill="#7d8791"/><path d="M908 716v108" stroke="#5b646f" stroke-width="4"/>
+  <g fill="#cfd6dc"><circle cx="908" cy="740" r="5"/><circle cx="908" cy="766" r="5"/><circle cx="908" cy="792" r="5"/></g>
+  <path d="M792 742q-10 40 0 84M1024 742q10 40 0 84" stroke="#5b646f" stroke-width="5" fill="none"/>
+</g>
+<rect x="-1000" y="-600" width="3600" height="2100" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/wordkit.js"></script>
+<script src="kit.js"></script>
+<script>
+(function () {
+  var $ = ER.$, svg = $('#scene'), busy = false, cap = null, paper = null, keysEl = null, gaps = null, had = {}, clat = 0, wrongs = 0, crossed = {};
+
+  /* box files along the shelf */
+  (function () {
+    var s = '', i, COL = ['#7a5a3a', '#4a5a4a', '#6a3a34', '#3a4a5e', '#7a6a3a', '#5a4a5a'], LAB = ['Bills', 'Gold', 'Repairs', 'Tax', 'Letters', 'Clocks'];
+    for (i = 0; i < 6; i++) {
+      s += '<rect x="' + (1028 + i * 58) + '" y="' + (206 + (i % 2) * 6) + '" width="52" height="' + (112 - (i % 2) * 6) + '" fill="' + COL[i] + '"/>' +
+        '<rect x="' + (1034 + i * 58) + '" y="236" width="40" height="46" fill="#f3ead0"/><circle cx="' + (1054 + i * 58) + '" cy="300" r="5" fill="#1c1109"/>' +
+        '<text x="' + (1054 + i * 58) + '" y="264" class="lab" transform="rotate(-90 ' + (1054 + i * 58) + ' 260)">' + LAB[i] + '</text>';
+    }
+    $('#files').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'cipher', story: 'wrong', storyTitle: 'Wrong Number', id: 'office', no: 'III', title: 'Miss Imrie&rsquo;s Office', go: 'Go through', backLabel: 'Files',
+    sound: ['wire', { root: 47, bpm: 72, drop: ['mel'], level: 1 }],
+    intro: [
+      'Both words were in the notice, and neither was where it first seemed to be. How often is Mr Garnet wrong about a watch? He printed NEVER. Miss Imrie crossed it out and wrote SELDOM, and the lock was hers. His word for a thing that a stranger would pay a great deal for, loved or not, was VALUABLE: by his own rules EXPENSIVE is about what was paid, and PRECIOUS is about love.',
+      'Inside, the shop is nearly dark, and it is full of ticking. But behind the counter a line of brighter light lies under a curtain, and behind the curtain something has begun to clatter.',
+      'It is nine minutes to midnight. After midnight, nothing on earth will open that strongroom until Monday morning.'
+    ],
+    exit: {"next":"shop","w":{"bc137a99":"632cd608"}}, tags: {"e1":["5bf54b55"],"e1@":["d6dcc5b9","aa32e857","c2dc557d","f1ca3d58","2770307a","0b0f10d4","047fe9a0","2b1db0be"],"e1?":["e35be5b4","e8125731","3252ac3e","40306e9f","42964f60","82268d0b","1f4704c0","7f1b7a0f"],"e1#":["f9951668"],"e2":["59f2dc0a"],"e2@":["5bf3e553","89cda561","da39fefa","a8a2d7d1","de1ed3d4","cbe9f39e"],"e2?":["3342d8de","68c39bb8","1074e768","5fa4cd9d","120aa7b3","c549e8cd"],"e2#":["abeb2e1c"],"f1":["33ff3ac9"],"f1@":["fa1baefb","6bbb85f1","5abf038f","53b5b90a","c5e92c31","6c478738","8bbe0eba"],"f1?":["16b3e2e7","8e96efb3","20be4f33","01d36fe8","210f8a44","643152ec","053def29"],"f1#":["2c76a330"],"f2":["57aebdf7"],"f2@":["cbe5ed40","058431bb","4aca3735","8b25fb44","f9516881","1de55a1f"],"f2?":["1c7433a0","45a4a873","490247cb","9210d1d3","1a40f610","a04364d9"],"f2#":["85be553e"],"used":["532cb06c","5af72f8f","ab831649","f3d01700","2f595bf6","b53ae184","32b6e1ce","a9b77031"],"seen":["d86ec152","752e3b0a","cbb39d9c"],"struck":["5dacdf2a"],"old":["cac82883"],"free":["9401c8c6"]},
+    hints: hints,
+    onBegin: begin
+  });
+  WN.clock('23:51');
+  if ((ER.flag('time') || '') < '23:51') WN.time('23:51');
+
+  /* ---------- what comes out of the machine ---------- */
+  var MSG = {
+    0: { id: 'm4', title: 'Message 4 \u00b7 23:51', time: '23:52',
+      html: '<p>I SAW YOU GO IN. I CANNOT SEE YOU NOW: MY CAMERA ONLY LOOKS AT THE STREET.</p>' +
+        '<p>THE STRONGROOM IS THE STEEL DOOR AT THE BACK OF THE SHOP, {e1:__POSITE} THE COUNTER. IT WILL OPEN FOR ONE WORD.</p>' +
+        '<p>EVERY FRIDAY MISS IMRIE GIVES THE DOOR A NEW WORD BEFORE SHE GOES HOME. SHE DOES NOT TELL ME WHAT IT IS, SO THAT NOBODY CAN MAKE ME SAY IT.</p>' +
+        '<p>I KNOW THIS MUCH, BUT IT IS NOT {e2:__OUGH}: SHE ALWAYS CHOOSES ONE OF THE THINGS ON THE PRICE LIST, AND IT HAS FIVE LETTERS. SHE HAS OTHER RULES. SHE ALWAYS HAS. THEY ARE IN HER OFFICE, BEHIND THE CURTAIN.</p>',
+      open: 'The same capital letters as before, on paper this time. And the same holes.',
+      after: 'You look round. A card is pinned to the wall over the desk, in a hand so neat that it might have been printed. Miss Imrie, it seems, writes her rules down.' },
+    1: { id: 'm5', title: 'Message 5 \u00b7 23:52', time: '23:53',
+      html: '<p>THE DOOR HAS FIVE LAMPS AND A ROW OF LETTER KEYS. TYPE A WORD OF FIVE LETTERS, AND EACH LAMP WILL TELL YOU {f1:EXAC_L_} ONE THING ABOUT ONE LETTER.</p>' +
+        '<p>GREEN: THE RIGHT LETTER, IN THE RIGHT PLACE.<br>YELLOW: THE RIGHT LETTER, IN THE WRONG PLACE.<br>DARK: THAT LETTER IS NOT IN THE WORD.</p>' +
+        '<p>MISS IMRIE SAYS THERE IS A GAME LIKE IT. I {f2:EX__CT} YOU HAVE PLAYED IT.</p>' +
+        '<p>BUT THE DOOR ALLOWS ONLY TWO WORDS. DO NOT GUESS. FIND OUT WHICH WORDS HER RULES LEAVE, AND TAKE NO OTHERS TO THE DOOR.</p>',
+      open: 'The machine clatters again, and more paper comes.',
+      after: 'Five letters, two tries, and a woman with rules. Everything that she would not tell Mr Garnet is somewhere on this desk.' }
+  };
+  var MISS = ['That is not a word he would send. Any letter that was right has stayed where it is. Read the whole sentence again.',
+    'Still not right. What kind of word does the sentence need in that place?'];
+
+  /* ---------- Miss Imrie's papers ---------- */
+  var RULES = '<h4>The Friday word</h4><h5>My rules. Mr Garnet knows the first two, and does not need the rest.</h5><ol>' +
+    '<li>A thing from the price list on this desk.</li>' +
+    '<li>Five letters, because the door has five lamps.</li>' +
+    '<li>Never a word that the door has had on any of the eight Fridays before.</li>' +
+    '<li>Never a word that can be read in our shop window, in any form (lamp, lamps). Burglars are welcome to the notice. They are not welcome to the door.</li>' +
+    '<li>I write each word in the diary on the Monday after, never sooner. A word goes on paper only when it has stopped being worth stealing.</li>' +
+    '<li>If I change my mind, I cross the first word out. A word that I have crossed out was never given to the door.</li></ol>' +
+    '<p class="sig">J. Imrie</p>';
+  var DIARY = '<h4>Friday words</h4>' +
+    '<p><b>Mon 21 Sept</b> Last Friday&rsquo;s word: CLASP.</p>' +
+    '<p><b>Mon 28 Sept</b> STRAP.</p>' +
+    '<p><b>Mon 5 Oct</b> BEADS.</p>' +
+    '<p><b>Mon 12 Oct</b> MEDAL.</p>' +
+    '<p><b>Mon 19 Oct</b> CROWN.</p>' +
+    '<p><b>Mon 26 Oct</b> WATCH. I was away, and Mr G. chose it himself. It is in the window. I have spoken to him.</p>' +
+    '<p><b>Mon 2 Nov</b> HINGE.</p>' +
+    '<p><b>Mon 9 Nov</b> <s>PEARL</s> STONE. He said &ldquo;pearl&rdquo; to a customer eleven times that afternoon, so I changed it at five.</p>' +
+    '<p><b>Mon 16 Nov</b> CHARM.</p>';
+  var PRICES = [['BATTERY', 'for a watch', '&pound;6'], ['STRAP', 'leather, fitted', '&pound;14'], ['GLASS', 'for a watch', '&pound;18'], ['CROWN', 'for winding a watch', '&pound;12'],
+    ['RING', 'size changed', '&pound;25'], ['CLASP', 'for a necklace', '&pound;9'], ['CHAIN', 'mended', '&pound;22'], ['CHARM', 'fixed to a bracelet', '&pound;7'],
+    ['BEADS', 'put on a new string', '&pound;16'], ['BROOCH', 'new pin', '&pound;8'], ['HINGE', 'for a locket', '&pound;11'], ['PEARL', 'one, replaced', '&pound;30'],
+    ['STONE', 'put back', '&pound;27'], ['MEDAL', 'new ribbon', '&pound;5'], ['WATCH', 'cleaned', '&pound;35'], ['CLOCK', 'cleaned and oiled', '&pound;45'], ['LETTER', 'cut into gold, each', '60p']];
+  var LIST = '<h4>E. Garnet</h4><h5>Prices from 1 September</h5><table>' + PRICES.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') +
+    '</table><p class="sig">Repairs take one week. Advice is free.</p>';
+  var LETTER = '<p>Dear Mr Garnet,</p><p>It is with great regret that, after eleven years, I must</p>';
+
+  function q() { return ER.flag('o') || 0; }
+  function isBusy() { return busy; }
+  function setLive() {
+    var on = q() < 2;
+    svg.classList.toggle('live', on);
+    clearInterval(clat); clat = 0;
+    if (on) clat = setInterval(function () { if (!ER.isOpen() && !busy) WN.sfx.clatter(7); }, 4200);
+  }
+
+  function hints() {
+    var s = q();
+    if (s >= 3) return null;
+    if (s < 2) return ['m' + (s + 4), [
+      'The cream-coloured machine on the desk is the other end of Mr Garnet&rsquo;s line. Click on it. His letters are missing in here too, and you mend them in the same way as before.',
+      'Read the whole sentence, decide what the word must be, and type the missing letters. The yellow block shows where your letter will go.',
+      s === 0 ? 'The two words mean, in order: on the other side of the room from, and facing; and as much as is needed.'
+        : 'The two words mean, in order: no more and no less; and think that something is probably true.'
+    ]];
+    return ['list', [
+      'Miss Imrie&rsquo;s rules are on the card over her desk, and her diary and her price list lie on the desk itself. Click on any of them to see all three side by side. Then cross off, on the price list, every word that tonight&rsquo;s word cannot be.',
+      'Rule 2 leaves thirteen words. For rule 3, look at the desk calendar: tonight is Friday 20 November. Count back eight Fridays, and remember that she writes each word down on the Monday after. One word in the diary is older than that, and one was crossed out before the door ever had it.',
+      'Rule 4 is about the shop window, and you have read everything in that window: the notice is in your notebook. Three things on the price list are named in it, and one of the three you will have crossed off already. When you have finished, three words should be left.'
+    ]];
+  }
+
+  function begin() {
+    var s = q();
+    ER.pips(Math.min(s, 3), 3); setLive();
+    if (s > 0 || ER.flag('oIn')) return;
+    ER.flag('oIn', 1); WN.sfx.clatter(12);
+    ER.narrate([
+      'A small back office, and the tidiest room you have ever stood in. One desk, one lamp, one chair with a cardigan over the back of it.',
+      'On the desk a cream-coloured machine is clattering, and a strip of paper is climbing out of it, one line at a time.'
+    ]);
+  }
+
+  /* ---------- the machine on the desk ---------- */
+  function openMachine() {
+    if (busy) return;
+    var s = q(), box = ER.el('div', 'tm');
+    box.innerHTML = '<div class="tm-paper"><div class="tm-text"></div></div>' +
+      '<div class="tm-body"><div class="tm-top"><b>Textphone</b><span>Line 7 &middot; strongroom &middot; office</span><i class="tm-led"></i></div><div class="tm-keys"></div></div>';
+    cap = WN.cap(box); paper = box.querySelector('.tm-text'); keysEl = box.querySelector('.tm-keys');
+    ER.open('ov-lock', box, function () { cap = null; paper = null; if (gaps) { gaps.destroy(); gaps = null; } });
+    showMsg(s);
+  }
+  function showMsg(s) {
+    if (!cap) return;
+    cap.stop(); keysEl.innerHTML = '';
+    if (gaps) { gaps.destroy(); gaps = null; }
+    if (s >= 2) {
+      paper.innerHTML = WN.roll(['m5']).replace(/<h4>.*?<\/h4>/, '');
+      cap.say('Nothing new has come. Whatever Mr Garnet could tell you, he has told you. The rest is Miss Imrie&rsquo;s.');
+      return;
+    }
+    var m = MSG[s];
+    WN.sfx.clatter(10);
+    gaps = WN.mend(paper, m.html, { had: had, board: true, boardIn: keysEl,
+      onWord: function () { ER.sfx.paper(); },
+      onMiss: function (key, node, n) { if (cap) cap.say(MISS[Math.min(n, 2) - 1]); },
+      onDone: function () { msgDone(s); } });
+    cap.say(m.open);
+    if (gaps.done()) msgDone(s);
+  }
+  function msgDone(s) {
+    var m = MSG[s];
+    WN.file(paper, m.id, m.title);
+    ER.flag('o', s + 1); ER.pips(s + 1, 3); WN.time(m.time); setLive(); WN.done();
+    if (!cap) return;
+    cap.say(m.after);
+    if (s === 0) cap.go('Go on', function () { showMsg(1); });
+    else cap.go('Look at her desk', function () { ER.close(); ER.say('The card on the wall, the diary and the price list. Click on any of them.'); });
+  }
+
+  /* ---------- the card, the diary and the price list, side by side ---------- */
+  function openDesk() {
+    if (busy) return;
+    var s = q(), box = ER.el('div', 'dk'), rows, msg;
+    box.innerHTML = '<div class="dk-top"><div class="doc wn-card">' + ER.gloss(RULES) + '</div><div class="doc wn-diary">' + ER.gloss(DIARY) + '</div>' +
+      '<div class="pl' + (s === 2 ? '' : ' off') + '"><h4>E. Garnet</h4><h5>Prices from 1 September</h5>' +
+      PRICES.map(function (r) { return '<button type="button" class="pl-row" data-w="' + r[0].toLowerCase() + '"><b>' + r[0] + '</b><span>' + r[1] + '</span><i>' + r[2] + '</i></button>'; }).join('') +
+      '<div class="pl-foot"><small></small><button type="button" class="btn pl-go">Take what is left to the door</button></div></div></div>';
+    cap = WN.cap(box); rows = ER.$$('.pl-row', box); msg = box.querySelector('.pl-foot small');
+    ER.addClue('rules', 'Miss Imrie&rsquo;s rules', RULES, 'wn-card', 'Card');
+    ER.addClue('diary', 'Miss Imrie&rsquo;s diary', DIARY, 'wn-diary', 'Diary', true);
+    ER.addClue('prices2', 'Miss Imrie&rsquo;s price list', LIST, 'wn-list', 'Price list', true);
+    function paint() {
+      var n = 0;
+      rows.forEach(function (b) { var x = !!crossed[b.getAttribute('data-w')]; b.classList.toggle('x', x); if (!x) n++; });
+      msg.textContent = s === 2 ? n + (n === 1 ? ' word left' : ' words left') : '';
+      box.querySelector('.pl-go').style.display = s === 2 ? '' : 'none';
+    }
+    rows.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (busy || q() !== 2) return;
+        var w = b.getAttribute('data-w');
+        if (crossed[w]) delete crossed[w]; else crossed[w] = 1;
+        ER.sfx.paper(); ER.flag('oX', Object.keys(crossed)); paint();
+      });
+    });
+    box.querySelector('.pl-go').addEventListener('click', function () {
+      if (busy || q() !== 2) return;
+      var left = [], gone = [], t = '', file;
+      rows.forEach(function (b) { var w = b.getAttribute('data-w'); (crossed[w] ? gone : left).push(w); });
+      function some(list, test) { return list.filter(test).length; }
+      var nLong = some(left, function (w) { return w.length !== 5; }), nUsed = some(left, function (w) { return ER.check('used', w); }),
+        nSeen = some(left, function (w) { return ER.check('seen', w) && !ER.check('used', w); });
+      if (!left.length) t = 'You have crossed off every word on the list. One of them is the word in the door at this moment.';
+      else if (nLong) t = (nLong === 1 ? 'One of the words you have left' : 'Some of the words you have left') + ' would not fit a door with five lamps. Count the letters.';
+      else if (nUsed) t = (nUsed === 1 ? 'One of the words you have left has' : 'Some of the words you have left have') + ' been the Friday word too lately. Find tonight on the calendar, count back eight Fridays, and remember on which day she writes each word down.';
+      else if (nSeen) t = (nSeen === 1 ? 'One of the words you have left' : 'Some of the words you have left') + ' can be read from the pavement by anybody with a torch. Read rule 4 again, and then the notice in your notebook, slowly.';
+      else if (some(gone, function (w) { return ER.check('struck', w); })) t = 'You have crossed off a word that the door has never had. Not everything that is written in a diary happened. Read rule 6.';
+      else if (some(gone, function (w) { return ER.check('old', w); })) t = 'You have crossed off a word that her rules allow again. Count the eight Fridays before tonight once more. Where exactly do they stop?';
+      else if (some(gone, function (w) { return ER.check('free', w); })) t = 'You have crossed off a word that is not in the diary and not in the window. No rule of hers is against it.';
+      if (!t) {
+        file = ER.exitOk([left.slice().sort().join('-')]);
+        if (file) { done(file, left); return; }
+        t = 'Something is wrong with the list. Rub it out, and begin again.';
+      }
+      wrongs++; ER.sfx.no(); ER.shake(box.querySelector('.pl'));
+      if (wrongs % 3 === 0) {
+        crossed = {}; ER.flag('oX', []); paint();
+        t += ' That is the third list you have got wrong, and Miss Imrie&rsquo;s paper is grey with pencil. You rub out every line and begin again. She would not be pleased.';
+      }
+      cap.say(t);
+    });
+    function done(file, left) {
+      var st = ER.state(), names = left.map(function (w) { return w.toUpperCase(); });
+      busy = true; st.done = st.done || {}; st.done.office = 1;
+      ER.flag('o', 3); ER.flag('next3', file); ER.pips(3, 3); WN.time('23:54'); WN.solved();
+      ER.addClue('three', 'Three words that her rules leave', '<h4>What her rules leave</h4><p>Thirteen things on Miss Imrie&rsquo;s price list have five letters. Eight were given to the door on the eight Fridays before tonight. Of the other five, two can be read in the window.</p>' +
+        '<p>That leaves <b>' + names.join(' &middot; ') + '</b>, and the door allows two words.</p>', 'wn-card', 'My own note');
+      cap.say(names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] + '. Three words out of seventeen, and tonight&rsquo;s is one of them. The door allows two. You write the three on the back of your hand.');
+      cap.go('Go back to the door', function () { leave(file); });
+      setTimeout(function () { busy = false; }, 600);
+    }
+    paint();
+    ER.open('ov-lock', box, function () { cap = null; });
+    cap.say(s < 2 ? 'Miss Imrie&rsquo;s papers, side by side. But the machine is still clattering at your elbow. You had better read what it has to say before you touch her pencil.'
+      : s >= 3 ? 'Her rules, her diary and her list, and three words that are not crossed off.'
+      : 'Her rules, her diary and her price list, and her pencil. Click on a word in the price list to cross it off, and click again if you change your mind. Cross off every word that cannot be in the door tonight.');
+  }
+  function leave(file) {
+    if (busy) return;
+    busy = true; ER.closeAll();
+    ER.narrate(['You put her pencil back exactly where it was. Then you go out through the curtain, into the dark shop and the ticking.'], function () { ER.leave(file); });
+  }
+
+  /* ---------- the office ---------- */
+  crossed = {}; (ER.flag('oX') || []).forEach(function (w) { crossed[w] = 1; });
+  $('#machine').addEventListener('click', openMachine);
+  ['#rules', '#diary', '#list'].forEach(function (sel) { $(sel).addEventListener('click', openDesk); });
+  $('#curtain').addEventListener('click', function () {
+    if (busy) return;
+    if (q() >= 3 && ER.flag('next3')) { leave(ER.flag('next3')); return; }
+    ER.say('A heavy curtain, and the shop behind it: glass cases, a wall of clocks, and somewhere at the back a steel door. You are not ready for the door yet.');
+  });
+  $('#letter').addEventListener('click', function () {
+    if (busy) return;
+    ER.read({ html: LETTER, cls: 'wn-msg wn-typed', clue: { id: 'letter', title: 'A letter in the typewriter', kind: 'Unfinished' },
+      done: function () { ER.say('That is all there is. The sheet is still in the typewriter, and the rest of it is as white as the day it was made.'); } });
+  });
+  WN.thing('#hook', null, 'One hook, one hanger, and nothing on either. Wherever Miss Imrie is tonight, her coat and her umbrella are with her.', isBusy);
+  WN.thing('#shelf', null, 'Six box files, labelled in pencil, and a biscuit tin. On the lid of the tin: NOT FOR MR GARNET.', isBusy);
+  WN.thing('#cal', 'calendar', 'A desk calendar, with a page for every day. Today&rsquo;s page says FRIDAY 20 NOVEMBER. She tore off Thursday before she went home.', isBusy);
+  WN.thing('#tray', 'envelope', 'A wire tray marked OUT, and one long envelope in it, sealed. SERGEANT STOTT, MERCER ROW POLICE STATION. BY HAND. And under that, underlined twice: Not urgent until it is.', isBusy);
+  WN.thing('#lamp', null, 'A brass lamp with a pink glass shade. It is the only thing in the building that somebody chose because it was pretty.', isBusy);
+  WN.thing('#chair', 'cardigan', 'A grey cardigan, folded over the back of the chair with all its buttons done up. Miss Imrie tidies even the things she is not wearing.', isBusy);
+})();
+</script>
+</body>
+</html>
