@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A Hot Oven · Salt to Taste</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="cook.css">
+<style>
+  body{--bg:#1a120c;--accent:#ff8a3a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(26,18,12,.96);--tc-ink:#fbeedd;--cap-bg:rgba(30,20,12,.93);--panel:#2a1c10;--face-bg:#3a2614;--q-ink:#ffc48a;--fade:#0c0805;--hud-bg:rgba(30,20,12,.84)}
+  .pcard{border-top-color:#ff8a3a}
+  #ovenlight{opacity:0;transition:opacity .8s}
+  body.baking #ovenlight{opacity:1;animation:hum 2.4s steps(3,end) infinite alternate}
+  @keyframes hum{from{opacity:.8}to{opacity:1}}
+  #pie{transition:opacity .6s}
+  body.baking #pie,body.out #pie{opacity:0}
+  #rackpie{opacity:0;transition:opacity .8s}
+  body.out #rackpie{opacity:1}
+  /* the oven panel */
+  .ov2{width:min(940px,95vw);display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);background:#f6efe2;color:#2a1a10;border-top:10px solid #ff8a3a;box-shadow:0 26px 70px rgba(0,0,0,.6)}
+  .ov2-pic{background:#2a2a2a;display:flex;align-items:center;justify-content:center}
+  .ov2-pic svg{display:block;width:100%;height:auto}
+  .ov2-body{padding:16px 22px 14px;max-height:82vh;overflow:auto}
+  .ov2-body h5{margin:0 0 6px;font-family:'Fraunces',serif;font-weight:800;font-size:24px}
+  .ov2-body p{font-family:'EB Garamond',Georgia,serif;font-size:18.5px;line-height:1.36;margin:0 0 8px}
+  .ov2-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 9px}
+  .ov2-row b{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a33a24;width:84px}
+  .ov2-row button{padding:7px 11px 6px;border:1px solid #2a1a10;background:#fff;color:#2a1a10;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15.5px;letter-spacing:.03em;border-radius:2px}
+  .ov2-row button:hover{background:#2a1a10;color:#fff}
+  .ov2-row button.end{background:#2a1a10;color:#fff}
+  .ov2-row .deg{font-family:'Space Mono',monospace;font-weight:700;font-size:26px;min-width:110px;text-align:center}
+  .ov2-msg{min-height:52px;color:#8a2a14!important}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="bt" width="80" height="40" patternUnits="userSpaceOnUse"><rect width="80" height="40" fill="#5a2a1a"/><path d="M0 .5H80M0 20.5H80M40 0V20M0 20V40M80 20V40" stroke="#3a1a0e" stroke-width="3"/></pattern>
+  <radialGradient id="og" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ffb04a"/><stop offset="1" stop-color="#c4501a"/></radialGradient>
+  <linearGradient id="st4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dee2"/><stop offset="1" stop-color="#8f979e"/></linearGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="1360" fill="url(#bt)"/>
+<rect x="-1000" y="650" width="3600" height="1100" fill="#3a2a20"/>
+<!-- the old range, out of order -->
+<g id="range" class="hot"><rect x="120" y="250" width="420" height="400" fill="#202020" stroke="#0e0e0e" stroke-width="5"/><rect x="110" y="236" width="440" height="22" fill="#3a3a3a"/>
+  <rect x="160" y="320" width="340" height="240" rx="10" fill="#2c2c2c" stroke="#555" stroke-width="4"/><path d="M180 304h300" stroke="#9a9a9a" stroke-width="8" stroke-linecap="round"/>
+  <g transform="rotate(-4 330 430)"><rect x="236" y="384" width="190" height="92" fill="#f6efc0"/><text x="331" y="414" class="sv" font-size="20" fill="#b3261c">OVEN OUT OF ORDER</text><text x="331" y="440" class="sv" font-size="17" fill="#1d1d1d">HOB OK · ENGINEER TUESDAY</text><text x="380" y="464" class="hw" font-size="17" fill="#1d1d1d">I.J.</text></g>
+  <g fill="#9a9a9a"><circle cx="190" cy="600" r="12"/><circle cx="250" cy="600" r="12"/><circle cx="310" cy="600" r="12"/></g></g>
+<!-- the fan oven -->
+<g id="fan" class="hot"><rect x="640" y="230" width="380" height="420" fill="url(#st4)" stroke="#5a6068" stroke-width="4"/><rect x="660" y="248" width="340" height="56" fill="#1d2228"/>
+  <circle cx="712" cy="276" r="20" fill="#c9cfd4" stroke="#6a7078" stroke-width="3"/><path d="M712 260v16" stroke="#2a2a2a" stroke-width="4"/><text x="830" y="284" class="sm" font-size="18" fill="#5fe08a">00:00</text>
+  <circle id="dialg" cx="950" cy="276" r="20" fill="#c9cfd4" stroke="#6a7078" stroke-width="3"/><path d="M950 276v-16" stroke="#c4372b" stroke-width="4"/>
+  <rect x="664" y="324" width="332" height="300" rx="10" fill="#14181c" stroke="#3a4048" stroke-width="5"/><rect id="ovenlight" x="676" y="336" width="308" height="276" rx="6" fill="url(#og)"/>
+  <circle cx="830" cy="474" r="54" fill="none" stroke="#3a4048" stroke-width="3"/><path d="M830 430q20 44 0 88q-20-44 0-88M786 474q44-20 88 0q-44 20-88 0" fill="#3a4048" opacity=".7"/>
+  <rect x="890" y="590" width="96" height="26" fill="#fffdf6"/><text x="938" y="607" class="sv" font-size="10" fill="#1d1d1d">FAN OVEN · see door</text></g>
+<!-- the kitchen clock -->
+<g id="clockg" class="hot"></g>
+<!-- the worktop: the pie, the probe, the gloves, the rack -->
+<rect x="-1000" y="650" width="3600" height="24" fill="#c9cfd4"/>
+<g id="pie" class="hot"><ellipse cx="1260" cy="626" rx="150" ry="40" fill="#f6f1e6" stroke="#9a8a6a" stroke-width="3"/><path d="M1110 616q-24 0-24 10q0 10 24 10M1410 616q24 0 24 10q0 10-24 10" fill="#f6f1e6" stroke="#9a8a6a" stroke-width="3"/>
+  <ellipse cx="1260" cy="618" rx="130" ry="32" fill="#f2deb0"/><g stroke="#c9a46a" stroke-width="2" id="pieforks"></g>
+  <g fill="#ecd29a" stroke="#c9a46a" stroke-width="2"><path d="M1196 612q20-16 40 0q-20 16-40 0z"/><path d="M1284 610q20-16 40 0q-20 16-40 0z"/><path d="M1240 626q20-14 40 0q-20 14-40 0z"/></g>
+  <path d="M1266 596v14q0 8-8 8q-6 0-8-6" stroke="#c9a46a" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<g id="rackpie" pointer-events="none"><path d="M1100 646h320" stroke="#7a828a" stroke-width="5"/><ellipse cx="1260" cy="620" rx="150" ry="40" fill="#f6f1e6" stroke="#9a8a6a" stroke-width="3"/><ellipse cx="1260" cy="612" rx="130" ry="32" fill="#d9952e"/>
+  <g fill="#c07a20" stroke="#8a4a10" stroke-width="2"><path d="M1196 606q20-16 40 0q-20 16-40 0z"/><path d="M1284 604q20-16 40 0q-20 16-40 0z"/><path d="M1240 620q20-14 40 0q-20 14-40 0z"/></g><path d="M1266 590v14q0 8-8 8q-6 0-8-6" stroke="#7a3a10" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<g id="mug" class="hot"><rect x="1460" y="560" width="70" height="86" rx="8" fill="#3a6ab0"/><path d="M1530 580q26 4 18 40l-16 4" stroke="#3a6ab0" stroke-width="9" fill="none"/>
+  <path d="M1480 560l-10-80M1500 560l4-90M1516 560l14-70" stroke="#c9cfd4" stroke-width="5"/><circle cx="1504" cy="466" r="12" fill="#e8e0cc" stroke="#6a7078" stroke-width="3"/><text x="1504" y="470" class="sm" font-size="7" fill="#2a2a2a">&#176;C</text></g>
+<g id="gloves" class="hot"><path d="M1100 320q-20 60 10 120h60q20-60 0-120z" fill="#c4372b" stroke="#7a1a10" stroke-width="3"/><path d="M1100 380h80" stroke="#f6efe0" stroke-width="4"/><path d="M1140 300v20" stroke="#4a4a4a" stroke-width="3"/></g>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Through the swing door</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="cook.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, nextFile = null;
+  /* stage 0: the pie on the worktop. 1: in, at the first setting. 2: first time up, door open. 3: turned down. 4: second time up, door open */
+  var O;
+  var CLOCK = [[18, 25], [18, 25], [18, 50], [18, 50], [19, 5]];
+
+  ER.init({
+    theme: 'duo', story: 'kitchen-a', storyTitle: 'Salt to Taste', id: 'oven', no: 'IV', title: 'A Hot Oven',
+    go: 'Open the fridge',
+    intro: [
+      'The stock was Larbert&rsquo;s powder, because Ilan Kendrick is coming tonight and Ilan cannot eat celery: the cubes and Mum&rsquo;s own stock both had celery in them, in bold. And &ldquo;2 c.&rdquo; in Gran&rsquo;s book means two of HER cups: her blue cup holds half a pint, so two make a pint, 568 millilitres, not the 480 of Auntie Jinny&rsquo;s American cups. You poured to the 1 pint line, and stirred until the sauce coated the spoon.',
+      'At six, by the time Gran wrote in the margin of her book, the pastry had rested. Now the lid, and the oven.'
+    ],
+    exit: {"next":"pass","w":{"1df50eb2":"b79cae6d"}}, tags: {"one":["d3afcc67"],"two":["f0acf2bf"],"hot1":["0bf4b85a","66fa3d37","ffe48f4c","c1da1e5a","21da0418"],"hot2":["218b6c81","541dd693","163c98de","236944a7","e6cf827a","1bc10daf","52d1944e","e230bc6c","5a8a1ec9"]},
+    looks: { range: 'the old range', fan: 'the new oven', clockg: 'the kitchen clock', pie: 'the pie', mug: 'the mug of spoons', gloves: 'the oven gloves' },
+    hints: hints, onBegin: begin
+  });
+
+  var told = ER.flag('a4-told') || {};
+  O = ER.flag('a4-oven') || { stage: 0, dial: 50, d1: 0, d2: 0, probe: 'n' };
+  nextFile = ER.flag('a4-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a4-told', told); return true; }
+  function isBusy() { return busy; }
+  function save() { ER.flag('a4-oven', O); }
+  function paint() {
+    var c = CLOCK[nextFile ? 4 : O.stage];
+    $('#clockg').innerHTML = '<g transform="translate(1120 60) scale(.62)">' + CK.clock(c[0], c[1], true) + '</g>';
+    document.body.classList.toggle('baking', !nextFile && O.stage >= 1);
+    document.body.classList.toggle('out', !!nextFile);
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((O.stage >= 1 ? 1 : 0) + (O.stage >= 3 ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) CK.card([['Tell your partner', ['&ldquo;It&rsquo;s out! The top is &hellip; and the gravy is &hellip;&rdquo;']], ['Ask your partner', ['&ldquo;When can we cut it? When does Mum come in?&rdquo;']]]);
+    else if (O.stage === 0) CK.card([['Ask your partner', ['&ldquo;What does the book say: how hot? For how long?&rdquo;', '&ldquo;What is a hot oven in degrees?&rdquo;']], ['Tell your partner', ['&ldquo;My oven has a fan. The sticker on the door says &hellip;&rdquo;']]]);
+    else if (O.stage === 1) CK.card([['Tell your partner', ['&ldquo;The pie is in. By the kitchen clock it is &hellip;&rdquo;']], ['Ask your partner', ['&ldquo;Have you started your timer? Tell me when it rings.&rdquo;']]]);
+    else CK.card([['Tell your partner', ['&ldquo;The top is &hellip;. At the edge the probe says &hellip;, in the middle &hellip;&rdquo;']], ['Ask your partner', ['&ldquo;Is it done? What does the book say about the middle?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The pie is out and standing on the rack. Through the swing door when it is time.']];
+    if (O.stage === 0) return ['heat', [
+      'Gran&rsquo;s book says &ldquo;a hot oven&rdquo;, then &ldquo;moderate&rdquo;. Your oven has numbers. Ask Gran what those words mean in degrees: she has a table at the front of her book.',
+      'Read the sticker on the fan oven&rsquo;s door (click on the oven), and tell Gran what it says. A recipe written for an ordinary oven needs a different number in a fan oven.',
+      'Gran&rsquo;s old cooker was gas: &ldquo;hot&rdquo; is gas mark 7. Her table turns that into degrees for an ordinary oven. Then use the sticker. Set the dial, then put the pie in.'
+    ]];
+    if (O.stage === 1 || O.stage === 3) return ['wait', ['The pie is in. Gran has the timer: she tells you when the time is up. Click on the oven when she does (if your screens are linked, her timer rings on yours by itself).']];
+    return ['done', [
+      'It looks golden. But is it done? Gran&rsquo;s book has a rule about how hot the middle of the pie must be. Ask her.',
+      'Use the probe thermometer: the edge and the middle are not the same. Tell Gran both numbers. The middle is the slowest part to get hot.',
+      'First time up: turn the oven down to Gran&rsquo;s &ldquo;moderate&rdquo; (with the fan sticker again), and leave it for the rest of the time. Take it out only when the middle is hot enough.'
+    ]];
+  }
+  function begin() {
+    (function () { $('#pieforks').innerHTML = CK.forks(1260, 618, 130, 32, 48); })();
+    paint();
+    if (nextFile) { busy = false; ER.say('The pie is out, on the rack, standing.'); return; }
+    if (tell('intro')) {
+      ER.narrate([
+        'At six, the pastry comes out of the fridge, cold and firm. You roll it out on the floured worktop, turning it as you go, and it does not shrink back. Gran was right about the rest.',
+        'The filling goes into the oval dish. The pastry goes over it, like a blanket. You press the edge down all round with a fork, the way it is in the photo. Three leaves from the trimmings, and a J in the middle. A beaten egg, brushed on top, to make it shine.',
+        'Now: the oven. The old range has been out of order since Thursday. The new one has a fan, a dial, and a sticker on the door that nobody reads.'
+      ], function () { busy = false; paint(); });
+    } else { busy = false; ER.say(O.stage ? 'The pie is in the oven.' : 'The pie is ready for the oven.'); }
+  }
+
+  /* ---------- what the oven and the pie look like ---------- */
+  function topCol() {
+    if (O.stage <= 1) return '#f2deb0';
+    return O.stage >= 4 ? '#d9952e' : '#e0a84a';
+  }
+  function ovenSvg() {
+    var s = '<svg viewBox="0 0 360 380" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="380" fill="#2a2a2a"/><rect x="16" y="16" width="328" height="70" rx="6" fill="#1d2228"/>';
+    s += '<circle cx="290" cy="51" r="28" fill="#c9cfd4" stroke="#6a7078" stroke-width="3"/>';
+    var a = (O.dial - 50) / 200 * 270 - 135;
+    s += '<g transform="rotate(' + a.toFixed(1) + ' 290 51)"><path d="M290 51V27" stroke="#c4372b" stroke-width="5" stroke-linecap="round"/></g>';
+    s += '<text x="130" y="60" font-family="Space Mono,monospace" font-weight="700" font-size="28" fill="#5fe08a" text-anchor="middle">' + O.dial + '&#176;C</text>';
+    s += '<rect x="24" y="104" width="312" height="252" rx="10" fill="' + (O.stage >= 1 ? '#c4601e' : '#14181c') + '" stroke="#3a4048" stroke-width="5"/>';
+    if (O.stage === 2 || O.stage === 4) s += '<rect x="24" y="104" width="312" height="252" rx="10" fill="#1a1a1a"/>';
+    if (O.stage >= 1) s += '<ellipse cx="180" cy="246" rx="120" ry="40" fill="#f6f1e6" stroke="#9a8a6a" stroke-width="3"/><ellipse cx="180" cy="238" rx="104" ry="30" fill="' + topCol() + '"/>' +
+      '<g fill="' + (O.stage >= 4 ? '#c07a20' : '#d99a3c') + '"><path d="M128 234q16-14 32 0q-16 14-32 0z"/><path d="M198 232q16-14 32 0q-16 14-32 0z"/><path d="M164 248q16-12 32 0q-16 12-32 0z"/></g>' +
+      (O.stage >= 2 ? '<g fill="#8a4a14" opacity=".55"><circle cx="82" cy="242" r="6"/><circle cx="276" cy="240" r="5"/><circle cx="90" cy="258" r="4"/></g>' : '');
+    s += '<rect x="250" y="314" width="78" height="30" fill="#fffdf6"/><text x="289" y="334" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="12" fill="#1d1d1d" text-anchor="middle">FAN OVEN</text>';
+    return s + '</svg>';
+  }
+  var STICKER = '<div class="label"><b>Fan oven</b><br>Hot air is moved round by the fan, so this oven cooks faster and hotter than an ordinary one. For a recipe written for an ordinary oven, set the temperature <b>20 &deg;C lower</b>.</div>';
+
+  function openOven() {
+    if (busy) return;
+    if (nextFile) { ER.say('The oven is off, and cooling down with little ticks.'); return; }
+    var box = ER.el('div', 'ov2');
+    box.innerHTML = '<div class="ov2-pic"></div><div class="ov2-body"><h5></h5><div class="tx"></div>' +
+      '<div class="ov2-row dialrow"><b>The dial</b><button data-d="-10">Turn it down</button><span class="deg"></span><button data-d="10">Turn it up</button></div>' +
+      '<div class="ov2-row acts"></div><p class="ov2-msg"></p></div>';
+    var api = {};
+    function msg(t) { box.querySelector('.ov2-msg').innerHTML = ER.gloss(t || ''); }
+    api.msg = msg;
+    function draw() {
+      box.querySelector('.ov2-pic').innerHTML = ovenSvg();
+      box.querySelector('.deg').innerHTML = O.dial + '&deg;C';
+      box.querySelector('h5').textContent = ['The fan oven', 'The pie is in', 'Twenty-five minutes later', 'The pie is in, turned down', 'Time is up'][O.stage];
+      var tx = '';
+      if (O.stage === 0) tx = '<p>The oven door has a sticker on it.</p>' + STICKER;
+      else if (O.stage === 1) tx = '<p>Through the glass, the pastry is beginning to colour, slowly and evenly. Gran is keeping the time.</p>';
+      else if (O.stage === 2) tx = '<p>You open the door. A wave of heat, and a smell that makes your stomach talk. The top is golden, like the photo. At the edge, a little gravy is bubbling up.</p>' + STICKER;
+      else if (O.stage === 3) tx = '<p>The door is shut. Through the glass, the gravy bubbles at the edges, slowly.</p>';
+      else tx = '<p>You open the door. The top is a deep golden brown, the J is dark, and the gravy is bubbling up all round the edge.</p>';
+      box.querySelector('.tx').innerHTML = ER.gloss(tx);
+      var acts = [];
+      if (O.stage === 0) acts = [['in', 'Put the pie in, and shut the door']];
+      if (O.stage === 1) acts = [['ring1', 'Gran says: the time is up']];
+      if (O.stage === 2) acts = [['pe', 'Probe the edge'], ['pc', 'Probe the middle'], ['down', 'Shut the door at this setting'], ['take', 'Take it out']];
+      if (O.stage === 3) acts = [['ring2', 'Gran says: the time is up']];
+      if (O.stage === 4) acts = [['pe', 'Probe the edge'], ['pc', 'Probe the middle'], ['take', 'Take it out']];
+      box.querySelector('.acts').innerHTML = acts.map(function (x) { return '<button id="' + x[0] + '"' + (x[0] === 'take' || x[0] === 'in' ? ' class="end"' : '') + '>' + x[1] + '</button>'; }).join('');
+      box.querySelector('.dialrow').style.display = O.stage === 0 || O.stage === 2 ? '' : 'none';
+      save(); paint();
+    }
+    api.draw = draw;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      var d = b.getAttribute('data-d');
+      if (d) { O.dial = Math.max(50, Math.min(250, O.dial + (+d))); ER.sfx.click(); msg(''); draw(); return; }
+      act(b.id, api);
+    });
+    draw();
+    panelApi = api;
+    ER.open('ov-lock', box, function () { panelApi = null; });
+  }
+  var panelApi = null;
+  function act(id, api) {
+    var msg = api ? api.msg : function (t) { ER.say(t); };
+    if (id === 'in') {
+      if (ER.check('one', String(O.dial))) {
+        O.d1 = O.dial; O.stage = 1; O.probe = 'n'; CK.sfx.thunk(); CK.tell('iv-in');
+        msg('In it goes. You shut the door. Now Gran keeps the time.');
+      } else {
+        ER.sfx.no();
+        msg(ER.check('hot1', String(O.dial)) ? 'Five minutes later you look through the glass: the tips of the leaves are already brown and the edge is spitting. Too fierce. You take it out again, quickly, before any harm is done. Check the oven with Gran.' : 'Five minutes later you look through the glass: nothing is happening. The pastry is as pale as when it went in. You take it out again. Check the oven with Gran.');
+      }
+    } else if (id === 'ring1') { O.stage = 2; O.probe = 'n'; ER.sfx.click(); msg('Gran&rsquo;s twenty-five minutes are up. You open the door with the oven gloves.'); }
+    else if (id === 'ring2') { O.stage = 4; O.probe = 'n'; ER.sfx.click(); msg('Gran&rsquo;s fifteen minutes are up. You open the door again.'); }
+    else if (id === 'pe' || id === 'pc') {
+      O.probe = id === 'pc' ? 'c' : 'e';
+      var t = O.stage === 2 ? (id === 'pc' ? 54 : 80) : (id === 'pc' ? 78 : 91);
+      ER.sfx.click(); CK.tell('iv-probe', O.stage * 10 + (id === 'pc' ? 2 : 1));
+      msg('You push the probe in ' + (id === 'pc' ? 'right in the middle, through the J, down into the filling' : 'near the edge, into the filling') + ', and wait. The thermometer says <b>' + t + ' &deg;C</b>.');
+    } else if (id === 'down') {
+      if (ER.check('two', String(O.dial))) {
+        O.d2 = O.dial; O.stage = 3; CK.sfx.thunk(); CK.tell('iv-down');
+        msg('You turn it down and shut the door. Tell Gran: her timer again.');
+      } else {
+        ER.sfx.no();
+        msg(O.dial >= O.d1 ? 'You shut the door and leave it like that. Five minutes later the top is going from golden to brown, fast. That is not &ldquo;moderate&rdquo;. You open the door again. Check with Gran.' : ER.check('hot2', String(O.dial)) ? 'Five minutes later the top is darkening faster than it should. Is that really &ldquo;moderate&rdquo;, in a fan oven? Check with Gran.' : 'Five minutes later the bubbling at the edges has stopped. It is hardly cooking at all. Check the number with Gran.');
+      }
+    } else if (id === 'take') {
+      var cand = O.d1 + '-' + (O.stage >= 4 ? O.d2 : 'x') + '-' + O.probe;
+      var file = ER.exit([cand], { wait: true });
+      if (!file) {
+        ER.sfx.no();
+        if (O.stage === 2) msg('You lift it out, and cut a tiny corner from the middle to taste. The edge is hot. The middle is not: the filling in the centre is only warm. Back in the oven it goes. What does the book say about the middle?');
+        else msg('It looks done. But is it done all the way through? Gran&rsquo;s book says how to be sure. Check the middle before you take it out.');
+        return;
+      }
+      nextFile = file; ER.flag('a4-file', file); CK.tell('iv-out');
+      msg('Out it comes.');
+      setTimeout(function () {
+        ER.closeAll(); busy = true; paint();
+        ER.narrate([
+          'Out it comes, in both gloved hands, and on to the rack: golden brown, the three leaves shining, the J dark in the middle, the gravy bubbling up through the fork marks at the edge. It looks exactly like the photo, only better, because it is real and it is here.',
+          'Seventy-eight degrees in the middle. Safe, and more. Now it has to stand before anybody cuts it, or the gravy will run all over the plates.',
+          'Through the round window, the dining room is full. Somebody has turned the big lights down.'
+        ], function () { busy = false; paint(); });
+      }, 1400);
+      draw2(); return;
+    }
+    if (api) api.draw(); else { save(); paint(); }
+  }
+  function draw2() { save(); paint(); }
+  /* linked: Gran's timer rings on her screen; here, the "time is up" button is pressed for the player */
+  CK.hearEach('iv-ring', function (n) {
+    if (nextFile) return;
+    if ((n === 1 && O.stage === 1) || (n === 2 && O.stage === 3)) {
+      ER.say('Gran&rsquo;s timer is ringing, down the phone.');
+      ER.tone({ f: 2100, dur: 0.12, peak: 0.04 }); ER.tone({ f: 2100, dur: 0.12, peak: 0.04, when: 0.2 });
+      setTimeout(function () { act(n === 1 ? 'ring1' : 'ring2', panelApi); }, 1500);
+    }
+  });
+
+  $('#fan').addEventListener('click', openOven);
+  $('#pie').addEventListener('click', function () { if (!busy) { if (O.stage === 0) openOven(); } });
+  CK.thing('#range', 'range', 'OVEN OUT OF ORDER. HOB OK. ENGINEER TUESDAY. I.J. The hob was fine for the sauce. The oven has not worked since Thursday.', isBusy);
+  CK.thing('#mug', 'probe', 'A mug of spoons, and the probe thermometer: a round dial on a long metal spike. Mum makes everybody use it. It reads in degrees Celsius.', isBusy);
+  CK.thing('#gloves', 'oven gloves', 'Oven gloves, red, with burn marks on the thumbs from forty years of being in a hurry.', isBusy);
+  CK.thing('#clockg', 'clock', 'The kitchen clock. Tell Gran what it says.', isBusy);
+
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+  if (window.Link) Link.follow($('#go'), 'timer');
+})();
+</script>
+</body>
+</html>

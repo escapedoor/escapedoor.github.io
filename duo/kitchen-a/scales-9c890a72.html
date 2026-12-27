@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Scales · Salt to Taste</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="cook.css">
+<style>
+  body{--bg:#dfe3df;--accent:#2f6aa8;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(244,246,242,.97);--tc-ink:#1d2430;--cap-bg:rgba(250,250,246,.95);--panel:#fbfaf6;--face-bg:#e6e9e4;--q-ink:#2f6aa8;--fade:#f4f6f2;--hud-bg:rgba(250,250,246,.88)}
+  .cap{color:#1d2430}
+  .pcard{border-top-color:#2f6aa8}
+  .pcard h6{color:#2f6aa8}
+  #dust circle{animation:dust 5s ease-in-out infinite}
+  #dust circle:nth-child(2n){animation-duration:7s;animation-delay:1.3s}
+  @keyframes dust{0%{opacity:0;transform:translateY(0)}40%{opacity:.7}100%{opacity:0;transform:translateY(-40px)}}
+  /* the weighing panel */
+  .wt{width:min(980px,96vw);display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);background:#fbfaf6;color:#1d2430;border-top:10px solid #2f6aa8;box-shadow:0 26px 70px rgba(0,0,0,.4)}
+  .wt-pic{background:#e9ece8;padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px}
+  .wt-pic svg{display:block;width:100%;height:auto}
+  .wt-read{font-family:'Space Mono',monospace;font-weight:700;font-size:40px;letter-spacing:.04em;text-align:right;background:#1c2420;color:#7dffb0;padding:8px 14px 6px;border-radius:4px}
+  .wt-read small{font-size:18px;margin-left:6px}
+  .wt-zero{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.14em;padding:8px;border:2px solid #1c2420;background:#fff;cursor:pointer}
+  .wt-zero:hover{background:#1c2420;color:#fff}
+  .wt-body{padding:14px 20px 12px;max-height:82vh;overflow:auto}
+  .wt-body h5{margin:0 0 6px;font-family:'Fraunces',serif;font-weight:800;font-size:24px;line-height:1.05}
+  .wt-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 7px;padding:0 0 7px;border-bottom:1px dashed #c7ccc4}
+  .wt-row b{width:96px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#2f6aa8}
+  .wt-row button{padding:6px 10px 5px;border:1px solid #1d2430;background:#fff;color:#1d2430;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.03em;border-radius:2px}
+  .wt-row button:hover{background:#1d2430;color:#fff}
+  .wt-row button.on{background:#2f6aa8;border-color:#2f6aa8;color:#fff}
+  .wt-row .end{background:#1d2430;color:#fff}
+  .wt-msg{min-height:48px;margin:2px 0 0;font-family:'EB Garamond',Georgia,serif;font-size:18.5px;line-height:1.32;color:#8a2a14}
+  .wt-feel{font-family:'EB Garamond',Georgia,serif;font-size:17px;line-height:1.3;color:#1d2430;margin:0}
+  @media (max-height:760px){.wt-row{margin-bottom:5px;padding-bottom:5px}.wt-read{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="tl2" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#dce6ec"/><path d="M0 .5H44M.5 0V44" stroke="#b6c4cc" stroke-width="1.4"/></pattern>
+  <linearGradient id="top2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset="1" stop-color="#b8bfc5"/></linearGradient>
+  <radialGradient id="win" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="1300" fill="url(#tl2)"/>
+<rect x="-1000" y="560" width="3600" height="40" fill="#5a4a3a"/>
+<rect x="-1000" y="596" width="3600" height="1100" fill="url(#top2)"/>
+<path d="M-1000 600H2600" stroke="#8f979e" stroke-width="3"/>
+<rect x="-1000" y="-700" width="3600" height="1300" fill="url(#win)" pointer-events="none"/>
+<!-- a shelf with the recipe-card tin, and the clock -->
+<path d="M120 250H520" stroke="#7a5230" stroke-width="12"/>
+<g><rect x="150" y="190" width="90" height="60" rx="4" fill="#c4372b"/><rect x="262" y="176" width="40" height="74" rx="4" fill="#e8c23a"/><rect x="320" y="200" width="160" height="50" rx="6" fill="#f6f1e6" stroke="#9a8a6a" stroke-width="2"/><text x="400" y="232" class="hw" font-size="20" fill="#3a2a14">Tea</text></g>
+<g id="clockg" class="hot"></g>
+<!-- the fridge door, at the right -->
+<g id="fridge" class="hot"><rect x="1460" y="60" width="260" height="560" rx="8" fill="#c9cfd4" stroke="#7a828a" stroke-width="3"/><path d="M1478 200v180" stroke="#7a828a" stroke-width="9" stroke-linecap="round"/>
+  <rect x="1500" y="90" width="70" height="50" fill="#fffdf6" transform="rotate(4 1535 115)"/><text x="1535" y="114" class="hw" font-size="13" fill="#c4372b" transform="rotate(4 1535 115)">Happy</text><text x="1535" y="130" class="hw" font-size="13" fill="#c4372b" transform="rotate(4 1535 115)">45th!</text></g>
+<!-- the flour, the scales and Gran's bowl, the fats, the salt pig, the spoons, the iced water -->
+<g id="flour" class="hot"><path d="M200 640V460l12-16h120l12 16V640z" fill="#f6f3ea" stroke="#9a9a8a" stroke-width="3"/><rect x="200" y="500" width="144" height="60" fill="#3a6ab0"/><text x="272" y="538" class="sv" font-size="24" fill="#fff">PLAIN</text><text x="272" y="590" class="sv" font-size="15" fill="#3a6ab0">FLOUR 1.5 kg</text></g>
+<g id="scales" class="hot"><rect x="430" y="600" width="330" height="56" rx="10" fill="#e8eaec" stroke="#6a7078" stroke-width="3"/><rect x="560" y="618" width="120" height="30" rx="4" fill="#1c2420"/><text id="sread" x="672" y="641" class="sm" font-size="20" fill="#7dffb0" text-anchor="end">412 g</text>
+  <circle cx="712" cy="633" r="10" fill="#c4372b"/><text x="712" y="669" class="sm" font-size="9" fill="#3a3a3a">ZERO</text>
+  <path d="M440 600q12-170 155-176q143 6 155 176z" fill="#efe2c4" stroke="#b39a6a" stroke-width="3"/><path d="M452 560q143 22 286 0" stroke="#3a6ab0" stroke-width="10" fill="none"/>
+  <ellipse cx="595" cy="430" rx="150" ry="20" fill="#e2d2ae" stroke="#b39a6a" stroke-width="3"/><ellipse id="mix" cx="595" cy="432" rx="132" ry="14" fill="#efe2c4"/></g>
+<g id="fats" class="hot"><rect x="820" y="610" width="220" height="16" rx="8" fill="#f6f1e6" stroke="#9a8a6a" stroke-width="2"/>
+  <rect x="840" y="566" width="84" height="46" fill="#f6e08a" stroke="#9a8a3a" stroke-width="2"/><text x="882" y="595" class="sv" font-size="13" fill="#3a2a08">BUTTER</text>
+  <rect x="936" y="566" width="84" height="46" fill="#fbfbf6" stroke="#9a9a8a" stroke-width="2"/><text x="978" y="595" class="sv" font-size="13" fill="#3a3a3a">LARD</text></g>
+<g id="salt" class="hot"><path d="M1080 630q0-90 44-98q44 8 44 98z" fill="#8a5a3a" stroke="#4a2a14" stroke-width="3"/><path d="M1096 590q28-30 56 0" fill="#3a1a08"/><text x="1124" y="618" class="hw" font-size="16" fill="#f6efe0">Salt</text></g>
+<g id="spoons" class="hot"><rect x="1194" y="612" width="210" height="34" fill="#c4372b" opacity=".85"/><path d="M1194 620h210M1194 638h210" stroke="#f6efe0" stroke-width="3"/>
+  <ellipse cx="1240" cy="622" rx="15" ry="8" fill="#c9cfd4" stroke="#6a7078" stroke-width="2"/><path d="M1254 622h70" stroke="#6a7078" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="1240" cy="640" rx="9" ry="5" fill="#c9cfd4" stroke="#6a7078" stroke-width="2"/><path d="M1248 640h50" stroke="#6a7078" stroke-width="3.5" stroke-linecap="round"/></g>
+<g id="jug" class="hot"><path d="M1296 520h80l-6 110h-68z" fill="#cfe9f4" opacity=".8" stroke="#6a9ab0" stroke-width="3"/><path d="M1376 540q30 8 18 50l-14 6" stroke="#6a9ab0" stroke-width="6" fill="none"/>
+  <g fill="#fff" opacity=".85"><rect x="1312" y="552" width="16" height="16" rx="3"/><rect x="1336" y="566" width="16" height="16" rx="3"/><rect x="1320" y="590" width="16" height="16" rx="3"/></g></g>
+<g id="film" class="hot"><rect x="900" y="660" width="260" height="42" rx="20" fill="#e6eef2" stroke="#9aa4ac" stroke-width="2"/><rect x="900" y="660" width="40" height="42" rx="20" fill="#c9d4da"/><text x="1040" y="688" class="sv" font-size="14" fill="#5a6a72">CLING FILM</text></g>
+<g id="dust" pointer-events="none" fill="#fff"><circle cx="560" cy="400" r="3"/><circle cx="600" cy="380" r="2"/><circle cx="640" cy="404" r="2.5"/><circle cx="580" cy="390" r="1.8"/></g>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">To the stove</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="cook.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, nextFile = null, panel = null;
+  var BOWL = 412;
+  /* what is in Gran's bowl */
+  var S;
+  var SALTG = { pinch: 0.4, half: 3, one: 6, big: 18 }, SALTW = { pinch: 'a pinch', half: 'half a teaspoon', one: 'a teaspoon', big: 'a tablespoon' };
+
+  ER.init({
+    theme: 'duo', story: 'kitchen-a', storyTitle: 'Salt to Taste', id: 'scales', no: 'II', title: 'The Scales',
+    go: 'Wash your hands',
+    intro: [
+      'The pie at Mum&rsquo;s tenth birthday was Gran&rsquo;s own pie, the one on page 47 of her book, written in 1979: the oval dish with two little handles, three pastry leaves, a J, and the edge pressed down all round with a fork. In Gran&rsquo;s shorthand its pastry is &ldquo;pl. fl.&rdquo;, &ldquo;bt&rdquo;, &ldquo;ld&rdquo; and &ldquo;s.&rdquo;: plain flour, butter, lard and salt. The bought puff pastry was for Grandad&rsquo;s way of making it, the 1985 page with his star on it.',
+      'Gran&rsquo;s book was written in ounces and pounds, years before anybody in the family had heard of a gram. The scales on the worktop have never heard of an ounce.'
+    ],
+    exit: {"next":"stove","w":{"2fd770ff":"0ee10008"}}, tags: {"fl":["f6c6b6bc"],"bt":["5f961228"],"ld":["63393944"],"salt":["1a1fc76b"]},
+    looks: { clockg: 'the kitchen clock', fridge: 'the fridge', flour: 'the bag of flour', scales: 'the scales', fats: 'the butter and lard', salt: 'the salt pig', spoons: 'the spoons', jug: 'the iced water', film: 'the cling film' },
+    hints: hints, onBegin: begin
+  });
+
+  var told = ER.flag('a2-told') || {};
+  S = ER.flag('a2-bowl') || { f: 0, b: 0, l: 0, salt: '', sg: 0, w: 0, wt: 0, wT: 0, rub: 0, paste: 0, tare: 0 };
+  nextFile = ER.flag('a2-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a2-told', told); return true; }
+  function isBusy() { return busy; }
+  function save() { ER.flag('a2-bowl', S); }
+  function reading() { return Math.round(BOWL + S.f + S.b + S.l + (SALTG[S.salt] || 0) + S.sg + S.w - S.tare); }
+  function inBowl() { var a = []; if (S.f) a.push('fl'); if (S.salt) a.push('s'); if (S.b) a.push('bt'); if (S.l) a.push('ld'); if (S.rub >= 5) a.push('rub'); if (S.w) a.push('w'); return a; }
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile);
+    $('#sread').textContent = nextFile ? '0 g' : reading() + ' g';
+    $('#clockg').innerHTML = '<g transform="translate(1186 70) scale(.62)">' + CK.clock(17, nextFile ? 40 : 15) + '</g>';
+    $('#mix').setAttribute('fill', S.w && S.rub >= 5 ? '#e8cc8a' : S.rub >= 5 ? '#efd9a0' : S.f ? '#fbf8f0' : '#efe2c4');
+    ER.pips((S.f && S.b && S.l ? 1 : 0) + (S.rub >= 5 ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) CK.card([['Tell your partner', ['&ldquo;The pastry is in the fridge. By the kitchen clock it is &hellip;&rdquo;']], ['Ask your partner', ['&ldquo;How long does it have to rest? What do I do while it rests?&rdquo;']]]);
+    else if (S.rub >= 5 && S.w) CK.card([['Tell your partner', ['&ldquo;When I squeeze it, it &hellip;&rdquo;', '&ldquo;I&rsquo;ve put in &hellip; spoons of water.&rdquo;']], ['Ask your partner', ['&ldquo;Is that right? Do I add more?&rdquo;']]]);
+    else CK.card([['Ask your partner', ['&ldquo;How much flour? Can you say it in grams?&rdquo;', '&ldquo;What comes first, the fat or the water?&rdquo;']], ['Tell your partner', ['&ldquo;The scales say &hellip; grams.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['clock', ['The pastry is resting. Tell Gran what time it is by the kitchen clock (it is on the wall, top right), then go on to the stove.']];
+    return ['weigh', [
+      'Gran&rsquo;s list is in pounds and ounces; the scales are in grams. She has a table of sums at the front of her book. Ask her for each amount in grams, and say each number back to check it.',
+      'Click on the scales. Put the bowl on first and press ZERO, so that the scales show only what goes in. Press ZERO again before each new thing, or add up as you go. For the salt and the water: ask Gran how she writes &ldquo;teaspoon&rdquo; and &ldquo;tablespoon&rdquo;.',
+      'Flour and salt first, then the two fats, then rub the fat in with your fingertips until it looks like fine breadcrumbs. Only then the iced water, one spoon at a time. Squeeze a little after each spoon and tell Gran exactly what it feels like.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('The pastry is resting in the fridge.'); return; }
+    if (tell('intro')) {
+      ER.narrate([
+        'You wash your hands in water as cold as you can bear. Gran always said that pastry likes cold hands.',
+        'Digital scales, Gran&rsquo;s old cream bowl with the blue stripe, a bag of plain flour, butter, lard, the salt pig, two spoons and the jug of iced water. And the phone, tucked under your ear.'
+      ], function () { busy = false; paint(); });
+    } else { busy = false; ER.say('The scales, the bowl, and the phone under your ear.'); }
+  }
+
+  /* ---------- the weighing panel ---------- */
+  function feel() {
+    if (S.paste) return 'paste';
+    if (S.rub < 5 || !S.w) return null;
+    var q = S.w * 340 / Math.max(S.f, 1);
+    if (q < 35) return 'sand';
+    if (q < 70) return 'nearly';
+    if (q < 85) return 'right';
+    return 'sticky';
+  }
+  var FEEL = {
+    sand: 'You squeeze a little in your hand. It is like dry sand on a beach: it will not hold together at all.',
+    nearly: 'You squeeze a little in your hand. It holds together while you squeeze, but when you open your hand it cracks and breaks into crumbs. There are dry crumbs in the bottom of the bowl.',
+    right: 'You squeeze a little in your hand. It comes together in one smooth ball, and the bowl is left almost clean.',
+    sticky: 'You squeeze a little in your hand. It sticks to your fingers, and to the bowl, and a bit to the phone.',
+    paste: 'Lumps of fat swimming in wet flour. That is not pastry. That is something you would put on wallpaper.'
+  };
+  function bowlSvg() {
+    var f = feel(), s = '<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#e9ece8"/>' +
+      '<path d="M30 70q10 120 120 124q110-4 120-124z" fill="#efe2c4" stroke="#b39a6a" stroke-width="3"/><path d="M40 120q110 26 220 0" stroke="#3a6ab0" stroke-width="9" fill="none"/><ellipse cx="150" cy="70" rx="120" ry="18" fill="#e2d2ae" stroke="#b39a6a" stroke-width="3"/>';
+    if (S.f) {
+      if (f === 'right') s += '<ellipse cx="150" cy="74" rx="56" ry="20" fill="#e8c27a" stroke="#b38a3a" stroke-width="2"/><path d="M118 70q30-12 62 0" stroke="#f6e0a8" stroke-width="3" fill="none"/>';
+      else if (f === 'sticky' || f === 'paste') s += '<path d="M70 76q20-20 40-6t40-4t40 6t40-2q-10 18-80 18t-80-12z" fill="' + (f === 'paste' ? '#efe6cc' : '#e0b86a') + '" stroke="#a0782a" stroke-width="2"/>' + (f === 'paste' ? '<g fill="#f6e08a"><rect x="100" y="66" width="18" height="12"/><rect x="160" y="62" width="14" height="10"/><rect x="190" y="70" width="16" height="10" fill="#fbfbf6"/></g>' : '');
+      else if (S.rub >= 5) { s += '<ellipse cx="150" cy="74" rx="104" ry="14" fill="#efd9a0"/>'; for (var i = 0; i < 40; i++) s += '<circle cx="' + (60 + (i * 37) % 180) + '" cy="' + (66 + (i * 13) % 16) + '" r="' + (f === 'nearly' ? 4 : 2) + '" fill="' + (f ? '#d9b46a' : '#e6cc8a') + '"/>'; }
+      else { s += '<ellipse cx="150" cy="70" rx="' + Math.min(100, 30 + S.f / 6) + '" ry="' + Math.min(22, 6 + S.f / 30) + '" fill="#fbf8f0"/>'; if (S.b) s += '<rect x="112" y="56" width="26" height="14" fill="#f6e08a" stroke="#9a8a3a"/>'; if (S.l) s += '<rect x="160" y="58" width="26" height="14" fill="#fbfbf6" stroke="#9a9a8a"/>'; }
+    }
+    return s + '</svg>';
+  }
+  function openScales() {
+    if (busy) return;
+    if (nextFile) { ER.say('The bowl is empty and washed. The pastry is in the fridge, resting.'); return; }
+    var box = ER.el('div', 'wt');
+    box.innerHTML = '<div class="wt-pic"><div class="bowlpic"></div><div class="wt-read" id="wread"></div><button type="button" class="wt-zero" id="zero">ZERO</button><p class="wt-feel" id="wfeel"></p></div>' +
+      '<div class="wt-body"><h5>Gran&rsquo;s bowl, on the scales</h5>' +
+      '<div class="wt-row"><b>Flour</b><button data-a="f+50">A big scoop</button><button data-a="f+10">A small scoop</button><button data-a="f-10">Take a little out</button></div>' +
+      '<div class="wt-row"><b>Salt</b><button data-s="pinch">A pinch</button><button data-s="half">Half a teaspoon</button><button data-s="one">A teaspoon</button><button data-s="big">A tablespoon</button></div>' +
+      '<div class="wt-row"><b>Butter</b><button data-a="b+25">A thick slice</button><button data-a="b+10">A thin slice</button><button data-a="b+5">A sliver</button><button data-a="b-5">Cut a sliver off</button></div>' +
+      '<div class="wt-row"><b>Lard</b><button data-a="l+25">A thick slice</button><button data-a="l+10">A thin slice</button><button data-a="l+5">A sliver</button><button data-a="l-5">Cut a sliver off</button></div>' +
+      '<div class="wt-row"><b>Hands</b><button id="rub">Rub the fat in with your fingertips</button></div>' +
+      '<div class="wt-row"><b>Iced water</b><button data-w="5">A teaspoon of it</button><button data-w="15">A tablespoon of it</button><button id="squeeze">Squeeze a little in your hand</button></div>' +
+      '<div class="wt-row"><button id="again">Start again</button><button id="wrap" class="end">Wrap it, and put it in the fridge</button></div>' +
+      '<p class="wt-msg" id="wmsg"></p></div>';
+    function msg(t) { box.querySelector('#wmsg').innerHTML = ER.gloss(t || ''); }
+    function draw() {
+      box.querySelector('.bowlpic').innerHTML = bowlSvg();
+      box.querySelector('#wread').innerHTML = reading() + '<small>g</small>';
+      ER.$$('[data-s]', box).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-s') === S.salt); });
+      box.querySelector('#rub').textContent = S.rub >= 5 ? 'Rubbed in: like fine breadcrumbs' : S.rub ? 'Keep rubbing (' + S.rub + ' of 5)' : 'Rub the fat in with your fingertips';
+      box.querySelector('#wfeel').textContent = S.w ? 'Iced water so far: ' + (S.wT ? S.wT + (S.wT === 1 ? ' tablespoon' : ' tablespoons') : '') + (S.wT && S.wt ? ' and ' : '') + (S.wt ? S.wt + (S.wt === 1 ? ' teaspoon' : ' teaspoons') : '') + '.' : '';
+      save(); paint(); CK.tell('ii-in', inBowl());
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      var a = b.getAttribute('data-a'), sv = b.getAttribute('data-s'), w = b.getAttribute('data-w');
+      if (b.id === 'zero') { S.tare = Math.round(BOWL + S.f + S.b + S.l + (SALTG[S.salt] || 0) + S.sg + S.w); ER.sfx.click(); msg('The scales say 0 g. Whatever goes in next, they weigh by itself.'); draw(); return; }
+      if (S.paste && b.id !== 'again') { ER.sfx.no(); msg('There is no saving this. Start again: there is plenty of flour and fat.'); return; }
+      if (a) {
+        var k = a.charAt(0), n = parseInt(a.slice(1), 10);
+        if (S.w && n > 0) { ER.sfx.no(); msg('The water is in already. You cannot add more of that now without starting again.'); return; }
+        S[k] = Math.max(0, S[k] + n);
+        if (k !== 'f' && n > 0 && S.rub >= 5) { S.rub = 2; msg('New lumps of fat in your breadcrumbs. You will have to rub it in again.'); }
+        else msg(k === 'f' ? (n > 0 ? 'Flour falls into the bowl in a soft white cloud.' : 'You tip a little back into the bag.') : n > 0 ? 'Into the bowl, in little pieces.' : 'You take a sliver back out.');
+        if (k === 'f') CK.sfx.flour(); else ER.sfx.click();
+        draw(); return;
+      }
+      if (sv) { S.salt = sv; ER.sfx.click(); msg('Salt: ' + SALTW[sv] + '.'); draw(); return; }
+      if (b.id === 'rub') {
+        if (!S.f || !(S.b + S.l)) { ER.sfx.no(); msg('You need flour and fat in the bowl before there is anything to rub in.'); return; }
+        if (S.rub >= 5) { msg('It already looks like fine breadcrumbs. More rubbing only warms the fat.'); return; }
+        S.rub++; CK.sfx.flour();
+        msg(S.rub >= 5 ? 'Lift, rub, let it fall. Lift, rub, let it fall. Now it looks like fine breadcrumbs, with no lumps of fat left.' : 'You lift the flour and fat and rub them lightly between your fingertips, and let them fall back into the bowl.');
+        draw(); return;
+      }
+      if (w) {
+        if (!S.f) { ER.sfx.no(); msg('Water into an empty bowl? Flour first.'); return; }
+        S.w += +w; if (w === '5') S.wt++; else S.wT++;
+        CK.sfx.pour();
+        if (S.rub < 5) { S.paste = 1; ER.sfx.no(); msg(FEEL.paste + ' Start again, and ask Gran what comes first.'); }
+        else msg(w === '5' ? 'A teaspoon of iced water. Hardly a splash.' : 'A tablespoon of iced water. You mix it in with a knife.');
+        draw(); return;
+      }
+      if (b.id === 'squeeze') {
+        var f = feel();
+        if (!f) { msg(S.w ? 'Rub the fat in first.' : 'There is no water in it yet: it is dry crumbs, of course.'); return; }
+        ER.sfx.click(); msg(FEEL[f]); return;
+      }
+      if (b.id === 'again') {
+        S = { f: 0, b: 0, l: 0, salt: '', sg: 0, w: 0, wt: 0, wT: 0, rub: 0, paste: 0, tare: 0 };
+        ER.sfx.paper(); msg('You tip it all into the bin (sorry, Gran), wash the bowl, and put it back on the scales.'); draw(); return;
+      }
+      if (b.id === 'wrap') {
+        var g = feel();
+        if (!S.f) { ER.sfx.no(); msg('There is nothing to wrap.'); return; }
+        if (g !== 'right') {
+          ER.sfx.no();
+          msg(g === 'sand' || !g ? 'It falls apart in your hands. You cannot wrap something that will not hold together.' : g === 'nearly' ? 'It holds for a moment, then cracks and crumbles. Not yet: tell Gran exactly how it feels.' : g === 'sticky' ? 'It sticks to everything, including you. Too wet: start again, and go slowly.' : 'Start again.');
+          return;
+        }
+        var r5 = function (x) { return Math.round(x / 5) * 5; };
+        var cand = 'fl' + r5(S.f) + '-bt' + r5(S.b) + '-ld' + r5(S.l) + '-' + (S.salt || 'none');
+        var file = ER.exit([cand], { wait: true });
+        if (!file) {
+          ER.sfx.no();
+          var bad = [];
+          if (!ER.check('fl', String(r5(S.f)))) bad.push('the flour');
+          if (!ER.check('bt', String(r5(S.b)))) bad.push('the butter');
+          if (!ER.check('ld', String(r5(S.l)))) bad.push('the lard');
+          if (!ER.check('salt', S.salt || 'none')) bad.push('the salt');
+          var list = bad.length > 1 ? bad.slice(0, -1).join(', ') + ' and ' + bad[bad.length - 1] : bad[0];
+          msg('It holds, and it looks like pastry. But before it goes in the fridge you read your numbers back to Gran, and ' + list + (bad.length > 1 ? ' are' : ' is') + ' not what the book says. Start again: there is plenty of everything.');
+          return;
+        }
+        nextFile = file; ER.flag('a2-file', file);
+        ER.sfx.ok(); msg('A smooth ball, cold and firm. You wrap it in cling film.');
+        CK.tell('ii-in', inBowl()); CK.tell('ii-fridge');
+        setTimeout(function () {
+          ER.closeAll(); busy = true; CK.sfx.thunk(); paint();
+          ER.narrate([
+            'Into the fridge it goes, wrapped up like a present. You shut the door with your elbow.',
+            'Pastry has to rest in the cold: the fat goes firm again, the flour relaxes, and later it will roll out without shrinking back. Kneading it would make it tough. You leave it alone.',
+            'You look up at the kitchen clock, so that you will know when the half hour is up.'
+          ], function () { busy = false; paint(); });
+        }, 1800);
+      }
+    });
+    draw();
+    msg('The bowl is on the scales. Click a button to put something in. The panel works like your hands: one scoop, one slice, one spoon at a time.');
+    panel = box;
+    ER.open('ov-lock', box, function () { panel = null; });
+  }
+  ['#scales', '#flour', '#fats', '#salt', '#spoons', '#jug'].forEach(function (s) { $(s).addEventListener('click', openScales); });
+  CK.thing('#film', 'cling film', 'Cling film. It sticks to everything except the thing you want it to stick to.', isBusy);
+  CK.thing('#clockg', 'clock', function () { return nextFile ? 'The kitchen clock. Tell Gran what it says.' : 'The kitchen clock, high on the wall. JUPP&rsquo;S, in red, under the twelve.'; }, isBusy);
+  $('#fridge').addEventListener('click', function () {
+    if (busy) return;
+    if (nextFile) ER.say('The pastry is in there, resting. Leave it alone. Opening the door every minute will not make it rest faster.');
+    else ER.say('A card on the fridge door, in Grandad&rsquo;s writing: Happy 45th! Mum has not seen it, because Mum has been told the fridge is broken.');
+  });
+
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+  if (window.Link) Link.follow($('#go'), 'sums');
+})();
+</script>
+</body>
+</html>

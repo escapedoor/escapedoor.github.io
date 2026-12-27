@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lights On · Salt to Taste</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="cook.css">
+<style>
+  body{--bg:#0b0f18;--accent:#e0563b;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(14,16,22,.95);--tc-ink:#f6f1e6;--cap-bg:rgba(22,18,16,.93);--panel:#1d1714;--face-bg:#2b211a;--q-ink:#ffc2ae;--fade:#05070c;--hud-bg:rgba(22,18,16,.82)}
+  #dark{transition:opacity 1.2s steps(4,end)}
+  body.lit #dark{opacity:0}
+  #glow{animation:glow 4s ease-in-out infinite alternate}
+  @keyframes glow{from{opacity:.75}to{opacity:1}}
+  #switch .lamp{fill:#ff7a4a}
+  body.lit #switch .lamp{fill:#7f8a84}
+  #phone.ring{animation:ring .18s linear infinite}
+  @keyframes ring{0%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}100%{transform:translateX(0)}}
+  .tube{fill:#3a4048}
+  body.lit .tube{fill:#f4fbff}
+  .item{cursor:pointer}
+  .item.gone{opacity:0;pointer-events:none}
+  #steam path{animation:steam 3s ease-in-out infinite}
+  @keyframes steam{from{opacity:0;transform:translateY(6px)}50%{opacity:.6}to{opacity:0;transform:translateY(-10px)}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="tiles" width="60" height="30" patternUnits="userSpaceOnUse"><rect width="60" height="30" fill="#e7ecec"/><path d="M0 0.5H60M0 15.5H60M30 0V15M0 15V30M60 15V30" stroke="#c5cdcd" stroke-width="1.6"/></pattern>
+  <pattern id="quarry" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#9a4630"/><path d="M0 1H90M1 0V90" stroke="#6e2c1c" stroke-width="3"/></pattern>
+  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dee2"/><stop offset="1" stop-color="#8f979e"/></linearGradient>
+  <radialGradient id="pglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="50%" cy="45%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="1340" fill="url(#tiles)"/>
+<rect x="-1000" y="-700" width="3600" height="760" fill="#2c2f33"/>
+<rect x="-1000" y="56" width="3600" height="10" fill="#1b1d20"/>
+<g><rect class="tube" x="300" y="22" width="300" height="14" rx="7"/><rect class="tube" x="1000" y="22" width="300" height="14" rx="7"/></g>
+<rect x="-1000" y="640" width="3600" height="1100" fill="url(#quarry)"/>
+<rect x="-1000" y="636" width="3600" height="10" fill="#5a4a40"/>
+
+<!-- the back door, and the switch beside it -->
+<g id="backdoor" class="hot"><rect x="40" y="250" width="160" height="390" fill="#6a4a2e" stroke="#3a2614" stroke-width="6"/><rect x="66" y="280" width="108" height="130" fill="#1b2433"/><path d="M120 280v130M66 345h108" stroke="#3a2614" stroke-width="5"/>
+  <circle cx="182" cy="460" r="8" fill="#c9a94e"/><path d="M60 600h120" stroke="#3a2614" stroke-width="4"/></g>
+<g id="switch" class="hot"><rect x="218" y="400" width="40" height="58" rx="4" fill="#f2efe6" stroke="#8a8a80" stroke-width="2"/><rect x="232" y="412" width="12" height="22" rx="2" fill="#d8d4c8" stroke="#8a8a80"/><circle class="lamp" cx="238" cy="446" r="3.5"/></g>
+
+<!-- the dry store shelves -->
+<g id="shelves"><rect x="280" y="140" width="340" height="490" fill="#c79a62" opacity=".25"/>
+  <path d="M276 300H624M276 450H624M276 600H624" stroke="#7a5230" stroke-width="12"/><path d="M282 140V636M618 140V636" stroke="#7a5230" stroke-width="10"/>
+  <g fill="#5a5f66"><ellipse cx="340" cy="290" rx="46" ry="10"/><rect x="294" y="254" width="92" height="36" fill="#6a7078"/><rect x="420" y="232" width="70" height="64" rx="6" fill="#8a6a3a"/><rect x="514" y="250" width="84" height="44" rx="4" fill="#b4b8bc"/></g></g>
+<g id="items"></g>
+
+<!-- pans on a rail -->
+<g id="pans" class="hot"><path d="M650 130H1100" stroke="#4a4a4a" stroke-width="7"/>
+  <g fill="#b0703a" stroke="#6a3a14" stroke-width="3"><path d="M690 134v34"/><circle cx="690" cy="206" r="40"/><path d="M790 134v30"/><circle cx="790" cy="190" r="28"/><path d="M880 134v40"/><circle cx="880" cy="222" r="46"/><path d="M990 134v28"/><circle cx="990" cy="186" r="26"/><path d="M1070 134v36"/><circle cx="1070" cy="206" r="34"/></g></g>
+
+<!-- the old black range, and the new fan oven -->
+<g id="range" class="hot"><rect x="660" y="372" width="250" height="268" fill="#232323" stroke="#0f0f0f" stroke-width="4"/><rect x="652" y="360" width="266" height="20" fill="#3a3a3a"/>
+  <g fill="#111"><ellipse cx="710" cy="368" rx="30" ry="6"/><ellipse cx="785" cy="368" rx="30" ry="6"/><ellipse cx="860" cy="368" rx="30" ry="6"/></g>
+  <rect x="686" y="430" width="198" height="150" rx="6" fill="#2f2f2f" stroke="#555" stroke-width="3"/><path d="M700 418h170" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="728" y="466" width="114" height="58" fill="#f6efc0" transform="rotate(-3 785 495)"/><text x="785" y="486" class="sv" font-size="13" fill="#b3261c" transform="rotate(-3 785 495)">OVEN OUT OF ORDER</text>
+  <text x="785" y="503" class="sv" font-size="12" fill="#1d1d1d" transform="rotate(-3 785 495)">HOB OK · ENGINEER TUESDAY</text><text x="808" y="518" class="hw" font-size="12" fill="#1d1d1d" transform="rotate(-3 785 495)">I.J.</text></g>
+<g id="fan" class="hot"><rect x="930" y="380" width="180" height="260" fill="url(#steel)" stroke="#5a6068" stroke-width="3"/><rect x="944" y="392" width="152" height="34" fill="#1d2228"/>
+  <circle cx="970" cy="409" r="11" fill="#c9cfd4"/><circle cx="1070" cy="409" r="11" fill="#c9cfd4"/><text x="1020" y="415" class="sm" font-size="11" fill="#5fe08a">00:00</text>
+  <rect x="948" y="446" width="144" height="150" rx="6" fill="#20262c" stroke="#3a4048" stroke-width="3"/><circle cx="1020" cy="520" r="30" fill="none" stroke="#3a4048" stroke-width="2"/><path d="M1020 494q12 26 0 52q-12-26 0-52M994 520q26-12 52 0q-26 12-52 0" fill="#3a4048"/></g>
+
+<!-- the photograph -->
+<g id="photo" class="hot"><rect x="1136" y="232" width="94" height="72" fill="#3a2614"/><rect x="1142" y="238" width="82" height="60" fill="#c98a4a"/><ellipse cx="1183" cy="278" rx="26" ry="11" fill="#e8b45a"/><rect x="1142" y="238" width="82" height="24" fill="#b8763c"/></g>
+
+<!-- the kitchen clock, the swing door with its round window, the wall phone, the fridge -->
+<g id="clockg" class="hot"></g>
+<g id="door" class="hot"><rect x="1252" y="250" width="166" height="390" fill="#2f5a4a" stroke="#183a2c" stroke-width="5"/><rect x="1262" y="560" width="146" height="60" fill="#c9cfd4" opacity=".8"/>
+  <circle cx="1335" cy="345" r="42" fill="#3a2414" stroke="#c9cfd4" stroke-width="8"/></g>
+<g id="glow" pointer-events="none"><circle cx="1335" cy="345" r="36" fill="#ffcf7a"/><circle cx="1335" cy="345" r="120" fill="url(#pglow)"/>
+  <g fill="#c4372b"><circle cx="1318" cy="330" r="7"/><circle cx="1352" cy="324" r="6" fill="#3a7ab0"/><circle cx="1340" cy="350" r="6" fill="#e8c23a"/></g><path d="M1318 337v20M1352 330v18M1340 356v14" stroke="#7a5a3a" stroke-width="1.4"/></g>
+<g id="phone" class="hot"><rect x="1438" y="330" width="48" height="96" rx="8" fill="#efe6cc" stroke="#9a8a6a" stroke-width="3"/><rect x="1446" y="338" width="32" height="60" rx="14" fill="#e2d6b4" stroke="#9a8a6a" stroke-width="2"/>
+  <path d="M1462 426q-20 30 6 46q24 14 0 40q-26 18 0 40" stroke="#9a8a6a" stroke-width="3" fill="none"/><g fill="#9a8a6a"><circle cx="1454" cy="410" r="3"/><circle cx="1462" cy="410" r="3"/><circle cx="1470" cy="410" r="3"/></g></g>
+<g id="fridge" class="hot"><rect x="1506" y="196" width="220" height="444" rx="6" fill="url(#steel)" stroke="#5a6068" stroke-width="3"/><path d="M1506 360H1726" stroke="#5a6068" stroke-width="3"/><path d="M1522 230v100M1522 390v140" stroke="#5a6068" stroke-width="8" stroke-linecap="round"/></g>
+
+<!-- the worktop, in front -->
+<g id="worktop" class="hot"><rect x="600" y="640" width="680" height="22" fill="#e0e5e8" stroke="#8f979e" stroke-width="2"/><rect x="614" y="662" width="652" height="300" fill="url(#steel)"/><path d="M614 700H1266M614 820H1266" stroke="#7a828a" stroke-width="2"/>
+  <g fill="#6a7078"><rect x="680" y="740" width="90" height="8" rx="4"/><rect x="1060" y="740" width="90" height="8" rx="4"/></g></g>
+<g id="dish" class="hot"><ellipse cx="1170" cy="628" rx="84" ry="20" fill="#f6f1e6" stroke="#9a8a6a" stroke-width="3"/><path d="M1086 622q-18 0-18 6q0 6 18 6M1254 622q18 0 18 6q0 6-18 6" fill="#f6f1e6" stroke="#9a8a6a" stroke-width="3"/><ellipse cx="1170" cy="625" rx="64" ry="12" fill="#e8e0cc"/></g>
+<g id="ontop"></g>
+
+<rect id="dark" x="-1000" y="-700" width="3600" height="2400" fill="#060a14" opacity=".88" pointer-events="none"/>
+<g pointer-events="none" opacity=".9"><circle cx="1335" cy="345" r="36" fill="#ffcf7a" opacity=".85"/><circle cx="238" cy="446" r="9" fill="#ff7a4a" opacity=".35"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">To the scales</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="cook.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, lit = false, called = false, nextFile = null, top = [], fridgeBox = null;
+
+  /* what stands on the shelves and in the fridge: the pies of 1972, 1979, 1985 and 1998 all used something from here */
+  var ITEMS = {
+    fl: { name: 'Plain flour', where: 'shelf', label: '<b>Plain flour</b> · 1.5 kg<br>Ingredients: <b>wheat</b> flour, calcium carbonate, iron, niacin, thiamin.<br>For sauces, pastry and biscuits.', col: '#3a6ab0', word: 'PLAIN' },
+    sr: { name: 'Self-raising flour', where: 'shelf', label: '<b>Self-raising flour</b> · 1.5 kg<br>Ingredients: <b>wheat</b> flour, raising agents (baking powder), calcium carbonate, iron, niacin, thiamin.<br>For cakes and puddings that rise.', col: '#c4372b', word: 'SELF-RAISING' },
+    st: { name: 'Strong white bread flour', where: 'shelf', label: '<b>Strong white bread flour</b> · 1.5 kg<br>Ingredients: <b>wheat</b> flour, calcium carbonate, iron, niacin, thiamin.<br>Extra gluten: for bread made with yeast.', col: '#7a5a2a', word: 'STRONG' },
+    sg: { name: 'Sugar', where: 'shelf', label: '<b>Granulated sugar</b> · 1 kg', col: '#e8e0cc', word: 'SUGAR' },
+    s: { name: 'Salt', where: 'shelf', label: 'Gran&rsquo;s salt pig: brown clay, with a wooden lid. On the lid, in her writing: <b>Salt</b>. Inside: fine sea salt.', col: '#8a5a3a', word: 'SALT' },
+    oi: { name: 'Sunflower oil', where: 'shelf', label: '<b>Sunflower oil</b> · 1 litre', col: '#e8c23a', word: 'OIL' },
+    su: { name: 'Suet', where: 'shelf', label: '<b>Beef suet</b>, shredded · 240 g<br>Ingredients: beef fat, <b>wheat</b> flour.<br>For dumplings and suet puddings.', col: '#2f6a4a', word: 'SUET' },
+    mg: { name: 'Margarine', where: 'shelf', label: '<b>Soft margarine</b> · 500 g<br>Ingredients: vegetable oils, water, salt, colour.', col: '#e8a83a', word: 'MARGARINE' },
+    bt: { name: 'Butter', where: 'fridge', label: '<b>Butter</b>, salted · 250 g<br>Ingredients: butter (<b>milk</b>), salt.' },
+    ld: { name: 'Lard', where: 'fridge', label: '<b>Lard</b> · 250 g<br>Ingredients: lard (pork fat).' },
+    pf: { name: 'Bought puff pastry', where: 'fridge', label: '<b>Ready-rolled puff pastry</b> · 320 g<br>Ingredients: <b>wheat</b> flour, vegetable fats, water, salt.' },
+    fo: { name: 'Bought filo pastry', where: 'fridge', label: '<b>Filo pastry</b> · 6 sheets<br>Ingredients: <b>wheat</b> flour, water, salt, corn starch, vinegar, rapeseed oil.' }
+  };
+  var SHORT = { fl: 'PLAIN FL.', sr: 'S-R FLOUR', st: 'STRONG FL.', sg: 'SUGAR', s: 'SALT', oi: 'OIL', su: 'SUET', mg: 'MARG.', bt: 'BUTTER', ld: 'LARD', pf: 'PUFF', fo: 'FILO' };
+  var SHELF = ['fl', 'sr', 'st', 'sg', 's', 'oi', 'su', 'mg'];
+  /* what the partner's tag says while the cook looks at a packet (link.js, data-look) */
+  var LOOK = { fl: 'the plain flour', sr: 'the self-raising flour', st: 'the bread flour', sg: 'the sugar', s: 'the salt pig', oi: 'the oil', su: 'the suet', mg: 'the margarine' };
+
+  function packet(id, x, y, big) {
+    var it = ITEMS[id], c = it.col, s = '';
+    if (id === 's') s = '<path d="M' + (x - 30) + ' ' + y + 'q0-64 30-70q30 6 30 70z" fill="#8a5a3a" stroke="#4a2a14" stroke-width="2"/><ellipse cx="' + x + '" cy="' + (y - 64) + '" rx="14" ry="5" fill="#c9a06a"/><path d="M' + (x - 18) + ' ' + (y - 28) + 'q18-22 36 0" fill="#3a1a08"/>';
+    else if (id === 'oi') s = '<rect x="' + (x - 16) + '" y="' + (y - 86) + '" width="32" height="86" rx="8" fill="#f2d24a" opacity=".85" stroke="#9a7a1a" stroke-width="2"/><rect x="' + (x - 6) + '" y="' + (y - 100) + '" width="12" height="16" fill="#3a6a2a"/>';
+    else if (id === 'sg' || id === 'mg') s = '<rect x="' + (x - 32) + '" y="' + (y - 54) + '" width="64" height="54" rx="6" fill="' + (id === 'sg' ? '#f6f3ea' : '#f2c84a') + '" stroke="#8a7a5a" stroke-width="2"/><rect x="' + (x - 34) + '" y="' + (y - 60) + '" width="68" height="10" rx="3" fill="' + (id === 'sg' ? '#3a6ab0' : '#2f6a4a') + '"/>';
+    else if (id === 'su') s = '<rect x="' + (x - 26) + '" y="' + (y - 70) + '" width="52" height="70" fill="#2f6a4a" stroke="#183a2c" stroke-width="2"/><rect x="' + (x - 20) + '" y="' + (y - 52) + '" width="40" height="22" fill="#f6efc0"/>';
+    else s = '<path d="M' + (x - 30) + ' ' + y + 'V' + (y - 92) + 'l6-8h48l6 8V' + y + 'z" fill="#f6f3ea" stroke="#9a9a8a" stroke-width="2"/><rect x="' + (x - 30) + '" y="' + (y - 64) + '" width="60" height="30" fill="' + c + '"/>';
+    if (it.word) s += '<text x="' + x + '" y="' + (id === 's' ? y - 8 : id === 'oi' ? y - 40 : id === 'sg' || id === 'mg' ? y - 22 : id === 'su' ? y - 37 : y - 44) + '" class="sv" font-size="' + (it.word.length > 8 ? 9 : 11) + '" fill="' + (id === 'sg' || id === 'su' || id === 'oi' ? '#1d1d1d' : '#fff') + '">' + it.word + '</text>';
+    return s;
+  }
+  (function draw() {
+    var s = '';
+    SHELF.forEach(function (id, i) { var x = 322 + (i % 4) * 86, y = i < 4 ? 444 : 594; s += '<g class="item hot" data-i="' + id + '" data-look="' + LOOK[id] + '">' + packet(id, x, y) + '<rect x="' + (x - 40) + '" y="' + (y - 104) + '" width="80" height="104" fill="#000" fill-opacity="0"/></g>'; });
+    $('#items').innerHTML = s;
+    $('#clockg').innerHTML = '<g transform="translate(1285 108) scale(.45)">' + CK.clock(17, 5) + '</g>';
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'kitchen-a', storyTitle: 'Salt to Taste', id: 'lights', no: 'I', title: 'Lights On',
+    go: 'Go in',
+    intro: [
+      '<b class="two">This is a story for two. Your partner plays GRAN (part B) on another screen. Do not show each other your screens: talk. You can link your two screens with the tag in the bottom left corner, and then you will see some of what your partner does as it happens. You still have to say everything.</b>',
+      'Saturday, nearly five o&rsquo;clock. Jupp&rsquo;s, the family restaurant in Lamb Street, is closed tonight for a private party.',
+      'Tonight your mum, Jacqui, is forty-five. At seven she thinks she is coming home from the cinema with Auntie Jinny. In fact she is coming back to a surprise party, and a party at Jupp&rsquo;s has to have Gran&rsquo;s pie. It always has, since the restaurant opened in 1979. And Mum has said, every year, that no pie was ever as good as the one at her tenth birthday: the one in the photo on the kitchen wall.',
+      'This morning Gran stood on a chair to get that dish down from a high cupboard, and came down faster than she went up. Her leg is in plaster, she is at home in her armchair, and the book with the recipe is on her lap. You are the cook tonight. You have never made the pie. Nobody has, except Gran.'
+    ],
+    exit: {"next":"scales","w":{"ccf8c874":"e2bd1714"}}, tags: {},
+    looks: { backdoor: 'the back door', 'switch': 'the light switch', pans: 'the copper pans', range: 'the old range', fan: 'the new oven', photo: 'the photo', clockg: 'the kitchen clock', door: 'the swing door', phone: 'the wall phone', fridge: 'the fridge', worktop: 'the worktop', dish: 'the big dish' },
+    hints: hints, onBegin: begin
+  });
+
+  var told = ER.flag('a1-told') || {};
+  lit = !!ER.flag('a1-lit'); called = !!ER.flag('a1-called'); nextFile = ER.flag('a1-file') || null; top = ER.flag('a1-top') || [];
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a1-told', told); return true; }
+  function isBusy() { return busy || !lit; }
+  function paint() {
+    document.body.classList.toggle('lit', lit);
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.$$('.item').forEach(function (n) { n.classList.toggle('gone', top.indexOf(n.getAttribute('data-i')) >= 0); });
+    var s = '';
+    top.forEach(function (id, i) {
+      var x = 620 + (i % 6) * 74, y = 632 - Math.floor(i / 6) * 0;
+      s += '<g transform="translate(' + (x - 22) + ' ' + (y - 40) + ')"><rect width="58" height="34" rx="3" fill="#fffdf6" stroke="#7a3a1c" stroke-width="2"/><text x="29" y="22" class="sv" font-size="11" fill="#2a1a12">' + SHORT[id] + '</text></g>';
+    });
+    $('#ontop').innerHTML = s;
+    ER.pips((lit ? 1 : 0) + (called ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (!lit) CK.card([['First', ['It is dark. Find the light switch.']]]);
+    else if (nextFile) CK.card([['Tell your partner', ['&ldquo;Everything for the pastry is on the worktop: &hellip;, &hellip;, &hellip; and &hellip;.&rdquo;', '&ldquo;What do I do first?&rdquo;']]]);
+    else if (!called) CK.card([['Tell your partner', ['&ldquo;Hi, Gran, it&rsquo;s me. I&rsquo;m in the kitchen. The lights are on.&rdquo;']], ['Ask your partner', ['&ldquo;How is your leg? Have you got the book?&rdquo;']]]);
+    else CK.card([['Tell your partner', ['&ldquo;There&rsquo;s a photo on the wall. In the middle there&rsquo;s a pie in a &hellip; dish. On top there are &hellip;, and round the edge &hellip;&rdquo;']], ['Ask your partner', ['&ldquo;What does your list say? What does &lsquo;pl.&rsquo; mean?&rdquo;', '&ldquo;Is that a teaspoon or a tablespoon?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['Everything for the pastry is on the worktop. The scales are next.']];
+    if (!lit) return ['switch', ['It is dark. The light switch is on the wall just to the right of the back door, on the left of the kitchen.']];
+    if (!called) return ['phone', ['The wall phone is by the swing door, on the right. Ring Gran, or wait for her to ring you: she has the book.']];
+    return ['list', [
+      'Gran&rsquo;s book has more than one pie in it, and she made the pie more than one way. You have the photo of the right one, on the wall by the clock. Describe the pie in the photo to her: the dish, the top, the edge.',
+      'Gran&rsquo;s list is written in her own shorthand. Ask her to say each line in full words: which flour? which fats? Then find each thing on the shelves, or in the fridge, and put it on the worktop.',
+      'The pastry is a flour, two fats and one more thing (the iced water is already in the fridge). If the list says &ldquo;bought&rdquo; anything, or &ldquo;suet&rdquo;, check the page with Gran: is it really the pie in the photo?'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('Everything for the pastry is on the worktop.'); return; }
+    if (told.intro) { busy = false; ER.say(lit ? 'The kitchen, lit up. The phone is by the swing door.' : 'The kitchen, in the dark. The switch is by the back door.'); return; }
+    ER.narrate([
+      'The back door of the kitchen shuts behind you. It is dark, and it smells of forty years of Sunday lunches.',
+      'Through the round window in the far door the dining room is lit up, and you can hear Grandad Ike counting balloons. Grandad Ike is not allowed in the kitchen. Not since 1993.',
+      'In here: nothing, and nobody. The light switch is somewhere by the back door.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the switch ---------- */
+  $('#switch').addEventListener('click', function (e) {
+    if (busy) return;
+    ER.wordAt(e.clientX, e.clientY, 'switch', 'the thing on the wall that you press to turn a light on');
+    if (lit) { ER.say('The lights are on. Leave them on: you will need to see what you are doing.'); return; }
+    lit = true; ER.flag('a1-lit', 1); ER.sfx.click(); paint();
+    CK.tell('i-lights');
+    busy = true;
+    setTimeout(function () {
+      ER.narrate([
+        'Click. The long lights blink, think about it, and come on: white tiles, a steel worktop, the shelves of the dry store, two ovens, and Gran&rsquo;s big oval dish, waiting in the middle of it all.',
+        'The phone is on the wall by the swing door. Gran will be waiting.'
+      ], function () { busy = false; paint(); });
+    }, 900);
+  });
+
+  /* ---------- the phone: either of you may ring the other ---------- */
+  function answer(why) {
+    called = true; ER.flag('a1-called', 1); $('#phone').classList.remove('ring'); paint();
+    ER.say(why === 'rang' ? 'You pick up. It is Gran, of course: she has been sitting next to her phone all afternoon. Talk to her.' : 'You ring Gran&rsquo;s number. She answers before the first ring has finished. Talk to her.');
+  }
+  $('#phone').addEventListener('click', function (e) {
+    if (isBusy()) return;
+    ER.wordAt(e.clientX, e.clientY, 'phone', 'a telephone');
+    if (called) { ER.say('The phone is tucked under your ear. Gran is on the other end, breathing like somebody who is not allowed to cook.'); return; }
+    var ringing = $('#phone').classList.contains('ring');
+    if (!ringing) CK.tell('i-ring');
+    answer(ringing ? 'rang' : 'rings');
+  });
+  /* linked: when Gran dials the restaurant on her screen, this phone rings */
+  CK.hear('i-ring', function () {
+    if (called) return;
+    $('#phone').classList.add('ring');
+    for (var i = 0; i < 3; i++) setTimeout(function () { ER.tone({ f: 950, dur: 0.12, peak: 0.05 }); ER.tone({ f: 1150, dur: 0.12, peak: 0.04, when: 0.14 }); }, i * 700);
+    ER.say('The wall phone is ringing. It can only be Gran.');
+  });
+
+  /* ---------- the photo, the dish, and the rest of the kitchen ---------- */
+  var PHOTO_DOC = '<h4>On the wall by the clock</h4>' + CK.PHOTO +
+    '<p>A photograph in a frame, gone orange with age: a long table, paper bunting, people laughing. At the end of the table sits a girl of ten in a paper crown: Mum, at her tenth birthday party. At the back, a woman in an apron holds a knife and looks very serious. In the middle of the table is a pie.</p>' +
+    '<p>There is nothing written on the front, and the back is stuck to the wall. Look closely at the pie: Gran can&rsquo;t see it from where she is.</p>';
+  $('#photo').addEventListener('click', function () { if (!isBusy()) ER.read({ html: PHOTO_DOC, cls: 'photo', clue: { id: 'photo', title: 'The photo on the kitchen wall', kind: 'Kitchen wall' } }); });
+  CK.thing('#dish', 'oval', 'Gran&rsquo;s big oval dish. Grandad Ike brought it round this afternoon, in a blanket, like a baby. It is the one she was getting down when she fell.', isBusy);
+  CK.thing('#clockg', 'clock', 'The kitchen clock, above the swing door, with JUPP&rsquo;S on its face. It has hung there since the night the restaurant opened.', isBusy);
+  CK.thing('#range', 'range', 'The big old black range. A note on the oven door, in Grandad&rsquo;s capitals: OVEN OUT OF ORDER. HOB OK. ENGINEER TUESDAY. I.J.', isBusy);
+  CK.thing('#fan', 'fan oven', 'The new oven, silver, with a fan inside it. Mum bought it last year. Its clock has said 00:00 since the power cut in March.', isBusy);
+  CK.thing('#pans', null, 'Copper pans on a rail, from the biggest to the smallest, like a family photo.', isBusy);
+  CK.thing('#backdoor', null, 'The back door. You came in this way, with Mum&rsquo;s spare key, so that she would not see the lights from the street.', isBusy);
+  $('#door').addEventListener('click', function (e) {
+    if (isBusy()) return;
+    ER.wordAt(e.clientX, e.clientY, 'swing door');
+    ER.say('Through the round window: the dining room, a long table, balloons, and Grandad Ike on a chair with balloon number forty. He sees you and waves, then remembers it is a secret and stops.');
+  });
+
+  /* ---------- shelves, fridge and worktop ---------- */
+  function choose(id, api) {
+    var on = top.indexOf(id) >= 0;
+    if (on) top.splice(top.indexOf(id), 1); else top.push(id);
+    ER.flag('a1-top', top); ER.sfx.click(); paint();
+    if (api) api.msg(on ? 'Back where it came from.' : 'On the worktop.');
+  }
+  function lookItem(id) {
+    var it = ITEMS[id], on = top.indexOf(id) >= 0;
+    var api = CK.look({
+      kicker: it.where === 'fridge' ? 'In the fridge' : 'On the shelf', title: it.name,
+      pic: '<svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="260" fill="#efe6d4"/><g transform="translate(150 230) scale(2) translate(-150 -230)">' + (it.where === 'fridge' ? fridgePack(id, 150, 230) : packet(id, 150, 230)) + '</g></svg>',
+      text: '<div class="label">' + it.label + '</div>',
+      lock: false,
+      acts: [{ id: 'take', label: on ? 'Put it back' : 'Put it on the worktop', fn: function (a, b) { choose(id, a); b.textContent = top.indexOf(id) >= 0 ? 'Put it back' : 'Put it on the worktop'; } }]
+    });
+    return api;
+  }
+  function fridgePack(id, x, y) {
+    if (id === 'bt') return '<rect x="' + (x - 40) + '" y="' + (y - 34) + '" width="80" height="34" fill="#f6e08a" stroke="#9a8a3a" stroke-width="2"/><text x="' + x + '" y="' + (y - 13) + '" class="sv" font-size="12" fill="#3a2a08">BUTTER</text>';
+    if (id === 'ld') return '<rect x="' + (x - 40) + '" y="' + (y - 34) + '" width="80" height="34" fill="#f6f6f0" stroke="#9a9a8a" stroke-width="2"/><text x="' + x + '" y="' + (y - 13) + '" class="sv" font-size="12" fill="#3a3a3a">LARD</text>';
+    if (id === 'pf') return '<rect x="' + (x - 34) + '" y="' + (y - 60) + '" width="68" height="60" rx="4" fill="#3a6ab0" stroke="#1a3a6a" stroke-width="2"/><text x="' + x + '" y="' + (y - 32) + '" class="sv" font-size="11" fill="#fff">PUFF</text><text x="' + x + '" y="' + (y - 18) + '" class="sv" font-size="8" fill="#fff">READY-ROLLED</text>';
+    return '<rect x="' + (x - 40) + '" y="' + (y - 28) + '" width="80" height="28" rx="4" fill="#e8d6a8" stroke="#8a7a4a" stroke-width="2"/><text x="' + x + '" y="' + (y - 10) + '" class="sv" font-size="12" fill="#3a2a08">FILO</text>';
+  }
+  ER.$$('.item').forEach(function (n) { n.addEventListener('click', function () { if (!isBusy() && !nextFile) lookItem(n.getAttribute('data-i')); }); });
+  $('#fridge').addEventListener('click', function (e) {
+    if (isBusy()) return;
+    if (nextFile) { ER.say('The fridge: cold, humming, and full of things for other days.'); return; }
+    ER.wordAt(e.clientX, e.clientY, 'fridge');
+    var s = '<svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="260" fill="#dfe6ea"/><path d="M10 90H290M10 170H290" stroke="#9aa4ac" stroke-width="4"/>' +
+      fridgePack('bt', 70, 84) + fridgePack('ld', 170, 84) + fridgePack('pf', 90, 166) + fridgePack('fo', 210, 166) +
+      '<rect x="40" y="186" width="60" height="64" rx="6" fill="#bfe2f2" stroke="#6a9ab0" stroke-width="2"/><path d="M52 200h12v12h-12zM70 214h12v12h-12z" fill="#fff" opacity=".8"/><text x="70" y="244" class="sv" font-size="9" fill="#2a4a5a">ICED WATER</text></svg>';
+    CK.look({ kicker: 'The fridge', title: 'Cold things', pic: s, lock: false,
+      text: '<p>Butter, lard, a packet of bought puff pastry, a packet of filo, and the jug of iced water that always lives on the bottom shelf. You will take the water when you need it.</p>' +
+        ['bt', 'ld', 'pf', 'fo'].map(function (id) { return '<div class="label">' + ITEMS[id].label + '</div>'; }).join(''),
+      acts: ['bt', 'ld', 'pf', 'fo'].map(function (id) { return { id: 'f-' + id, label: (top.indexOf(id) >= 0 ? 'Put back: ' : 'Take: ') + ITEMS[id].name.toLowerCase(), fn: function (a, b) { choose(id, a); b.textContent = (top.indexOf(id) >= 0 ? 'Put back: ' : 'Take: ') + ITEMS[id].name.toLowerCase(); } }; })
+    });
+  });
+  function checkTop(api) {
+    if (top.length < 4) { ER.sfx.no(); api.msg('Is that all? Gran&rsquo;s pastry has more in it than that. Read the list again with her.'); return; }
+    var file = ER.exit([top.slice().sort().join('-')], { wait: true });
+    if (!file) {
+      ER.sfx.no();
+      if (top.indexOf('pf') >= 0 || top.indexOf('fo') >= 0) api.msg('Bought pastry. Look at the photo again: that edge was pressed down by hand, with a fork. Is this really the list for THAT pie? Check the page with Gran.');
+      else if (top.indexOf('su') >= 0 || top.indexOf('sr') >= 0) api.msg('Suet and self-raising flour make a soft, thick crust that rises like a pudding. Is that the crust in the photo? Check the page with Gran.');
+      else api.msg('You look from the worktop to the photo, and back. Something here is not right: something is missing, or something is here that should not be. Read the list back to Gran, one line at a time.');
+      return;
+    }
+    nextFile = file; ER.flag('a1-file', file);
+    api.msg('Four things on the worktop, and the iced water in the fridge.');
+    CK.tell('i-gathered');
+    setTimeout(function () {
+      ER.closeAll(); busy = true; paint();
+      ER.narrate([
+        'Plain flour, butter, lard and salt, and the jug of iced water from the fridge. That is all shortcrust pastry is: four things, cold hands, and not too much fuss.',
+        'Next, the scales. This is where it stops being shopping and starts being cooking.'
+      ], function () { busy = false; paint(); });
+    }, 2000);
+  }
+  $('#worktop').addEventListener('click', function () {
+    if (isBusy()) return;
+    if (nextFile) { ER.say('Flour, butter, lard, salt. The pastry starts here.'); return; }
+    CK.look({
+      kicker: 'The steel worktop', title: top.length ? 'On the worktop' : 'Nothing yet',
+      pic: '<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#d9dee2"/><rect y="150" width="300" height="70" fill="#a9b0b6"/>' + top.map(function (id, i) { return '<g transform="translate(' + (20 + (i % 4) * 70) + ' ' + (60 + Math.floor(i / 4) * 60) + ')"><rect width="60" height="40" rx="3" fill="#fffdf6" stroke="#7a3a1c" stroke-width="2"/><text x="30" y="25" class="sv" font-size="11" fill="#2a1a12">' + SHORT[id] + '</text></g>'; }).join('') + '</svg>',
+      text: top.length ? '<p>' + top.map(function (id) { return ITEMS[id].name; }).join(', ') + '.</p><p>When everything for the pastry on Gran&rsquo;s list is here, and nothing else, say so.</p>' : '<p>Find the things on Gran&rsquo;s list, on the shelves and in the fridge, and put them here.</p>',
+      acts: top.length ? top.map(function (id) { return { id: 'back-' + id, label: 'Put back: ' + ITEMS[id].name.toLowerCase(), fn: function (a, b) { choose(id, a); b.disabled = true; } }; })
+        .concat([{ id: 'check', label: 'That&rsquo;s everything for the pastry', cls: 'go', fn: function (a) { checkTop(a); } }]) : []
+    });
+  });
+
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+  /* linked screens: pressed by itself when the partner is through the room that goes with this one */
+  if (window.Link) Link.follow($('#go'), 'armchair');
+})();
+</script>
+</body>
+</html>

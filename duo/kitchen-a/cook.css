@@ -1,0 +1,130 @@
+/* Salt to Taste, part A (the cook) - what the five rooms share: the lettering of a restaurant kitchen (order tickets,
+   stencilled labels), the ticket that tells a shy cook what to say first, the close look at one thing, the tray of
+   "your partner says" buttons for unlinked play, and a skin for the notebook and hints (a chef's order pad).
+   Each room sets its own palette on <body>. */
+
+.tc-theme{font-family:'Space Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase}
+.tc-room{font-family:'Fraunces',serif;font-weight:800;letter-spacing:-.015em;font-size:clamp(36px,5vw,66px)}
+.tc-text{font-family:'EB Garamond',Georgia,serif;font-size:clamp(18px,1.5vw,22px);line-height:1.5}
+.tc-text p{margin:0 0 12px}
+.tc-text .two{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(17px,1.4vw,20px);letter-spacing:.03em;line-height:1.35;
+  border:2px dashed var(--accent);padding:10px 14px 9px;color:var(--accent)}
+.cap{font-family:'EB Garamond',Georgia,serif;font-size:clamp(18.5px,1.5vw,22.5px);line-height:1.46}
+.chip,.hbtn,.ov-x{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.14em}
+.btn{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.12em}
+.hot{cursor:pointer}
+.hot:hover{filter:brightness(1.18) saturate(1.1)}
+.sv{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-anchor:middle}
+.sm{font-family:'Space Mono',monospace;font-weight:700;text-anchor:middle}
+.hw{font-family:'Kalam',cursive;font-weight:700;text-anchor:middle}
+
+.gobtn{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);z-index:35;display:none;padding:13px 30px 11px;border:2px solid var(--accent,#e0563b);
+  color:#2a1a12;background:#fbf6ea;font-family:'Space Mono',monospace;font-weight:700;font-size:16px;letter-spacing:.16em;
+  text-transform:uppercase;border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.gobtn.on{display:block}
+.gobtn:hover{background:var(--accent,#e0563b);color:#fff}
+
+/* ---- the order ticket: what to say first ---- */
+.pcard{position:fixed;left:14px;top:58px;z-index:31;width:296px;padding:14px 16px 10px;background:#fffdf6;color:#2a1a12;
+  border-top:8px solid var(--accent,#e0563b);border-radius:1px;box-shadow:0 12px 30px rgba(0,0,0,.42);cursor:pointer;transition:opacity .3s;
+  background-image:radial-gradient(circle at 8px -2px,transparent 6px,#fffdf6 6.5px);background-size:16px 100%;background-repeat:repeat-x;background-position:0 100%}
+.pcard h6{margin:0 0 3px;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a33a24}
+.pcard p{margin:0 0 7px;font-family:'Kalam',cursive;font-size:17px;line-height:1.22}
+.pcard p:last-child{margin-bottom:0}
+.pcard.min p{display:none}
+.pcard.min h6{margin:0}
+.pcard.min h6+h6{display:none}
+.pcard .fold{position:absolute;right:9px;top:6px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#a33a24;opacity:.7}
+.pcard.ping{animation:pc .8s ease-out}
+@keyframes pc{30%{transform:translateX(8px)}}
+
+/* ---- "your partner says": for two people who are not linked ---- */
+.ptray{position:fixed;right:14px;bottom:14px;z-index:30;display:none;flex-direction:column;align-items:flex-end;gap:6px;max-width:330px}
+.ptray.on{display:flex}
+.ptray small{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;color:#fff;background:rgba(20,14,10,.72);padding:3px 8px;border-radius:2px}
+.ptray button{padding:8px 13px 7px;border:1px solid #2a1a12;border-left:6px solid var(--accent,#e0563b);background:#fffdf6;color:#2a1a12;cursor:pointer;
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.05em;text-align:left;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.ptray button:hover{background:#fff1d8}
+
+/* ---- a close look at one thing ---- */
+.ck{width:min(900px,94vw);display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);background:#fbf7ee;color:#2a1a12;
+  box-shadow:0 26px 70px rgba(0,0,0,.6);border-top:10px solid var(--accent,#e0563b)}
+.ck-pic{background:#efe6d4;display:grid;place-items:center;min-height:300px}
+.ck-pic svg{display:block;width:100%;height:auto}
+.ck-body{padding:18px 24px 16px;display:flex;flex-direction:column;max-height:76vh;overflow:auto}
+.ck-body h5{margin:0 0 8px;font-family:'Fraunces',serif;font-weight:800;font-size:26px;line-height:1.08}
+.ck-body h5 small{display:block;font-family:'Space Mono',monospace;font-weight:700;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#a33a24;margin-bottom:5px}
+.ck-text{font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.42;flex:1}
+.ck-text p{margin:0 0 9px}
+.ck-text .label{font-family:'Barlow Condensed',sans-serif;font-size:16.5px;line-height:1.3;background:#fff;border:1px solid #c9b99a;padding:8px 11px;margin:4px 0 10px}
+.ck-text .label b{font-weight:700;text-transform:uppercase}
+.ck-msg{margin:6px 0 10px;min-height:24px;font-family:'EB Garamond',Georgia,serif;font-size:18.5px;line-height:1.35;color:#8a2a14}
+.ck-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ck-acts .btn{--accent:#7a3a1c;color:#2a1a12;background:#fff;border-color:#7a3a1c}
+.ck-acts .btn:hover:not([disabled]){background:#7a3a1c;color:#fff}
+.ck-acts .btn.go{background:#2a1a12;color:#fffdf6}
+
+/* ---- papers ---- */
+.doc.photo{width:min(620px,92vw);background:#f4eee0;color:#2a1a12;padding:16px 18px 14px;font-family:'Kalam',cursive;font-size:19px;line-height:1.3;transform:rotate(-.6deg)}
+.doc.photo svg{display:block;width:100%;height:auto;margin-bottom:8px}
+.doc.photo h4{margin:0 0 4px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a33a24}
+.doc.card{width:min(560px,92vw);background:#fffdf6;color:#2a1a12;font-family:'EB Garamond',Georgia,serif;font-size:18.5px;line-height:1.4;padding:18px 24px 16px;border-top:10px solid var(--accent,#e0563b)}
+.doc.card h4{margin:0 0 8px;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#a33a24}
+.doc.card .hand{font-family:'Kalam',cursive;font-size:20px;line-height:1.3}
+
+/* ---- the notebook and the hints: a chef's order pad ---- */
+.nb{background:#fffdf6;border-color:#c9b99a;box-shadow:0 30px 90px rgba(0,0,0,.7),inset 0 10px 0 #e0563b}
+.nb-tabs{border-bottom-color:#c9b99a}
+.nb-tabs button{font-family:'Space Mono',monospace;font-weight:700;font-size:13px;color:#7a5a3a}
+.nb-tabs button.on{background:#2a1a12;color:#fffdf6;border-color:#2a1a12}
+.nb-list{border-right-color:#c9b99a}
+.nb-list button{color:#2a1a12}
+.nb-list button small{font-family:'Space Mono',monospace;font-weight:700;color:#a33a24}
+.nb-list button.on{background:#2a1a12;color:#fffdf6}
+.nb-list button.on small{color:#ffb39e}
+.nb-view{background:#f3ece0}
+.nb-words{background:#fffdf6}
+.nb-words b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px}
+.wtip b,.wtag b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px}
+.wtip,.wtag{background:#fffdf6;color:#2a1a12;box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 4px 0 #e0563b}
+.hintbox{background:#fffdf6;border-top-color:#e0563b}
+.hintbox h6{font-family:'Space Mono',monospace;font-weight:700;color:#a33a24}
+.toast{font-family:'Barlow Condensed',sans-serif;font-weight:600}
+
+/* ---- the card at the end, and the last task ---- */
+.done{position:fixed;right:2.2vw;top:62px;z-index:34;width:min(440px,94vw);max-height:calc(100vh - 100px);overflow:auto;padding:16px 24px 12px;display:none;background:#fffdf6;color:#2a1a12;
+  border-top:10px solid #e0563b;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.done.on{display:block}
+.done h3{margin:0 0 6px;font-family:'Fraunces',serif;font-weight:800;font-size:27px;line-height:1.05}
+.done h3 small{display:block;font-family:'Space Mono',monospace;font-weight:700;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#a33a24;margin-bottom:4px}
+.done p{margin:0 0 3px;font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.42}
+.done h4{margin:10px 0 4px;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a33a24}
+.done ul{margin:0;padding-left:18px;font-family:'EB Garamond',Georgia,serif;font-size:15.5px;line-height:1.27}
+.done li{margin:0 0 2px}
+.done .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.done .btn{--accent:#7a3a1c;font-size:14px;padding:9px 13px 7px}
+.done .btn:hover:not([disabled]){color:#fffdf6}
+.done small{display:block;margin-top:8px;font-family:'Space Mono',monospace;font-size:11.5px;opacity:.8;line-height:1.5}
+.done small button{text-decoration:underline;font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.rp{width:min(760px,94vw);max-height:84vh;overflow:auto;background:#fffdf6;color:#2a1a12;padding:22px 34px 18px;box-shadow:0 26px 70px rgba(0,0,0,.5);
+  -webkit-user-select:text;user-select:text;border-top:14px solid #e0563b}
+.rp h4{margin:0 0 3px;font-family:'Space Mono',monospace;font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#a33a24}
+.rp h3{margin:0 0 8px;font-family:'Fraunces',serif;font-weight:800;font-size:28px;line-height:1.1}
+.rp p,.rp label{display:block;font-family:'EB Garamond',serif;font-size:18px;line-height:1.4;margin:0 0 7px}
+.rp textarea,.rp input[type=text]{width:100%;font-family:'Kalam',cursive;font-size:21px;line-height:30px;color:#2a1a12;
+  background:#fffef8 repeating-linear-gradient(transparent 0 29px,rgba(224,86,59,.25) 29px 30px);border:1px solid #c9b99a;padding:0 12px;border-radius:0;resize:vertical;
+  -webkit-user-select:text;user-select:text}
+.rp textarea{min-height:184px}
+.rp input[type=text]{height:32px}
+.rp .count{font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;text-align:right;margin-top:3px}
+.rp .foot{display:flex;gap:10px;align-items:center;margin-top:10px}
+.rp .foot span{flex:1;font-family:'Space Mono',monospace;font-size:12px;opacity:.75}
+.rp .btn{--accent:#7a3a1c}.rp .btn:hover:not([disabled]){color:#fffdf6}
+@media print{
+  body{overflow:visible;background:#fff}
+  body>*:not(.ov){display:none!important}
+  .ov{position:static!important;display:block!important;background:#fff!important;padding:0!important;overflow:visible!important}
+  .ov-bar,.rp .foot{display:none!important}
+  .rp{box-shadow:none;max-height:none;width:auto;overflow:visible}
+}
+@media (max-height:760px){.ck-pic{min-height:240px}.ck-text{font-size:18px}}
