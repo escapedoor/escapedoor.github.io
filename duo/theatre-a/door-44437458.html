@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Last Page · On Cue</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="th.css">
+<style>
+  body{--bg:#0a0c08;--accent:#e8d27a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(10,12,8,.95);--tc-ink:#f6f2e2;--cap-bg:rgba(12,14,10,.93);--panel:#16180f;--face-bg:#262a1a;--q-ink:#f0e2a0;--fade:#030402;--hud-bg:rgba(12,14,10,.84)}
+  #shut{transition:opacity .9s}
+  #open{opacity:0;transition:opacity .9s}
+  body.open #shut{opacity:0}
+  body.open #open{opacity:1}
+  #moon{opacity:0;transition:opacity 2.4s}
+  body.moon #moon{opacity:1}
+  #flame{animation:fl .5s steps(2,end) infinite alternate;transform-origin:1040px 300px}
+  @keyframes fl{to{transform:scaleY(1.2)}}
+  .dc{width:min(900px,95vw);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);background:#16180f;color:#f6f2e2;box-shadow:0 26px 70px rgba(0,0,0,.7);border:1px solid rgba(232,210,122,.3)}
+  .dc .pic{background:#0a0b07;display:grid;place-items:center}
+  .dc .pic svg{display:block;width:100%;height:auto}
+  .dc .body{padding:18px 22px 14px;display:flex;flex-direction:column}
+  .dc h5{margin:0 0 6px;font-family:'Fraunces',serif;font-weight:700;font-size:24px}
+  .dc h5 small{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#e8d27a}
+  .dc .txt{font-family:'EB Garamond',serif;font-size:18.5px;line-height:1.4}
+  .dc .msg{min-height:52px;margin:8px 0;font-family:'EB Garamond',serif;font-size:18px;line-height:1.35;color:#ffe6a0}
+  .dc .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .dc .acts .btn{background:rgba(0,0,0,.3);text-align:left}
+  .dc .acts .btn.line{grid-column:1 / -1;border-style:double;border-width:3px}
+  .dc .done-acts{font-family:'Barlow Condensed',sans-serif;letter-spacing:.08em;font-size:15px;color:#c9c09a;min-height:20px}
+  #hcorner{opacity:0}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a5a46"/><stop offset="1" stop-color="#2e4a3a"/></linearGradient>
+  <radialGradient id="warm" cx="55%" cy="45%" r="70%"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".25"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1a3a"/><stop offset="1" stop-color="#2a4a7a"/></linearGradient>
+  <radialGradient id="moonG" cx="30%" cy="40%" r="80%"><stop offset="0" stop-color="#bcd4ff" stop-opacity=".5"/><stop offset="1" stop-color="#bcd4ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#0a0c08"/>
+<!-- the stage left wall of Morvoren House, seen face on: the door, and further downstage the fireplace -->
+<rect x="-1000" y="40" width="2300" height="760" fill="url(#paper)"/>
+<g stroke="#4a6a54" stroke-width="10" opacity=".55"><path d="M-960 40v760M-860 40v760M-760 40v760M-660 40v760M-560 40v760M-460 40v760M-360 40v760M-260 40v760M-160 40v760M-60 40v760M40 40v760M140 40v760M240 40v760M340 40v760M440 40v760M540 40v760M640 40v760M740 40v760M840 40v760M940 40v760M1040 40v760M1140 40v760M1240 40v760"/></g>
+<rect x="-1000" y="760" width="2300" height="40" fill="#3c2018"/>
+<!-- beyond the end of the wall, on your right: the edge of the stage, and the audience in the dark -->
+<rect x="1300" y="-700" width="1300" height="2400" fill="#060304"/>
+<g fill="#24161a"><circle cx="1400" cy="560" r="26"/><circle cx="1470" cy="600" r="28"/><circle cx="1540" cy="560" r="26"/><circle cx="1410" cy="660" r="30"/><circle cx="1490" cy="700" r="32"/><circle cx="1570" cy="650" r="30"/></g>
+<rect x="1300" y="40" width="40" height="760" fill="#5a0e16"/>
+<!-- the door: it opens away from you, so its hinges are on the far side and you cannot see them -->
+<g id="door" class="hot">
+  <rect x="340" y="150" width="300" height="620" fill="#3a2416"/>
+  <g id="open"><rect x="356" y="164" width="268" height="606" fill="url(#night)"/><g fill="#f6f2e2"><circle cx="420" cy="230" r="3"/><circle cx="560" cy="200" r="2"/><circle cx="500" cy="300" r="2.5"/><circle cx="590" cy="320" r="2"/></g><circle cx="560" cy="260" r="34" fill="#f2f0dc"/>
+    <polygon points="356,164 390,180 390,756 356,770" fill="#6a4a2c"/></g>
+  <g id="shut"><rect x="356" y="164" width="268" height="606" fill="#8a5a34" stroke="#4a2c18" stroke-width="5"/><rect x="384" y="196" width="212" height="220" fill="none" stroke="#5a3a20" stroke-width="7"/><rect x="384" y="470" width="212" height="260" fill="none" stroke="#5a3a20" stroke-width="7"/>
+    <rect x="481" y="418" width="18" height="44" rx="4" fill="#c9a24a"/><circle cx="490" cy="448" r="13" fill="#d9b860"/></g></g>
+<!-- the fireplace, and the candle Mrs Angove blew out for the blackout -->
+<g id="fire" class="hot"><rect x="900" y="420" width="300" height="350" fill="#d9cdb8"/><rect x="940" y="520" width="220" height="250" fill="#1a0c06"/><rect x="970" y="680" width="160" height="90" fill="#e0702a" opacity=".8"/><rect x="880" y="406" width="340" height="22" fill="#b8a888"/>
+  <rect x="1030" y="320" width="20" height="86" fill="#f3ecdc"/><path id="flame" d="M1040 300q10 12 0 22q-10 -10 0 -22z" fill="#ffd060"/></g>
+<!-- Mrs Angove (Eluned) -->
+<g id="eluned" class="hot"><path d="M700 780q0 -200 80 -220q80 20 80 220z" fill="#5a2a4a"/><path d="M752 572l28 26 28 -26" fill="#f3ecdc"/><circle cx="780" cy="520" r="42" fill="#e2b896"/><path d="M736 526q-8 -64 44 -66q54 2 44 66q-4 -30 -16 -38q-28 -12 -56 0q-12 8 -16 38z" fill="#d8d4cc"/><circle cx="780" cy="464" r="20" fill="#d8d4cc"/>
+  <circle cx="766" cy="522" r="3.5" fill="#2a1810"/><circle cx="794" cy="522" r="3.5" fill="#2a1810"/><path d="M768 544q12 7 24 0" stroke="#9a4a3a" stroke-width="3" fill="none"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#warm)" pointer-events="none"/>
+<rect id="moon" x="-1000" y="-700" width="3600" height="2400" fill="url(#moonG)" pointer-events="none"/>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="act" id="last">The last line, and the door</button>
+<button type="button" class="gobtn" id="go">The curtain call</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="th.js"></script>
+<script src="stage.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, seq = [], said = false;
+  var LINE = 'Only if you mind the door, Mrs Angove.';
+  var WHISPER = '&ldquo;The door&rsquo;s swollen again, love: it&rsquo;s the rain. So say your last line first, then open it. If it sticks, keep smiling. I&rsquo;ll look after the audience.&rdquo;';
+
+  ER.init({
+    theme: 'duo', story: 'theatre-a', storyTitle: 'On Cue', id: 'door', no: 'V', title: 'The Last Page',
+    go: 'Act Two',
+    intro: [
+      'Emrys&rsquo;s notes said: square glow marks only, all three upstage of the sofa, starting from its stage right end. The round ones were Aladdin&rsquo;s, from the panto, and they led to the trap. You counted seven steps from the sofa to the umbrella stand, and seven back: so Huw would bring the lights up on fifteen.',
+      'Twenty to nine: Act Two. At five past nine, on page 44, Mrs Angove blew out the candle, and the whole theatre went black.'
+    ],
+    looks: { door: 'the door', last: 'the door', fire: 'the fireplace', eluned: 'Mrs Angove' },
+    exit: {"next":"bow","w":{"72e3f02a":"ca79bd2a","9e71958e":"64a8dfe6"}}, tags: {"door":["64c88739"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a5-told') || {}; nextFile = ER.flag('a5-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a5-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    document.body.classList.toggle('open', !!nextFile);
+    document.body.classList.toggle('moon', !!nextFile);
+    $('#last').classList.toggle('on', !nextFile && !!told.intro);
+    TH.ready('a5-file', null, 'The curtain call', 'last');
+    ER.pips((told.intro ? 1 : 0) + (told.whisper ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) TH.card([['Tell your partner', ['&ldquo;The door&rsquo;s open! Moonlight, please. Thank you, box.&rdquo;']]]);
+    else TH.card([['Tell your partner', ['&ldquo;Eluned whispered that I should &hellip; first, and then &hellip;&rdquo;', '&ldquo;The door is stuck again.&rdquo;']], ['Ask your partner', ['&ldquo;Box, on your plan, which edge of the door are the hinges on: upstage or downstage?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The door is open, and the play is over. The button at the bottom takes you to the curtain call.']];
+    return ['door', [
+      'Mrs Angove has asked her last question. Eluned whispered to you what to do: click on her to hear it again, and tell the box exactly what she told you (She told me to &hellip;). The box has to call the last cues in the right order.',
+      'The door is swollen, like before. The speech the director cut from page 21 says how to open it: read your old script again, in your notebook. It says which corner to push: the one away from the hinges.',
+      'From the stage you cannot see the hinges: the door opens away from you, and in the dark of the wing you never saw its edges. The box&rsquo;s plan of the set shows the hinges: ask which edge of the door they are on, upstage or downstage. Then work out which side that is for you, facing the door: the audience is on your right.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('The door is open, and the moonlight is pouring in.'); return; }
+    if (told.intro) { busy = false; ER.say('Mrs Angove has asked: &ldquo;Will you stay, Doctor?&rdquo; The door is in front of you, and it is stuck. Eluned whispered: ' + WHISPER); return; }
+    ER.narrate([
+      'In the dark you found the first square mark behind the sofa, then the second, then the third, and the umbrella stand, and the blue envelope. Seven steps back. You sat. Huw counted fifteen, and the lights came up on the Doctor, on the sofa, with the letter in his hand. The audience gasped, and then clapped. Somebody in row C said &ldquo;How?&rdquo; out loud.',
+      'Twenty-seven minutes past nine. The last page. You and Mrs Angove stand by the door of Morvoren House, the door you could not open at half past seven. The fireplace is on your right; beyond it, the edge of the stage and the dark hall.',
+      'Mrs Angove looks at you. &ldquo;Will you stay, Doctor?&rdquo; she asks. And while the audience is still sighing, she turns her head, as if to look at the door, and whispers: ' + WHISPER,
+      'You put your hand on the handle. It is swollen tight. Your last line, the door, and sixty-two people waiting.'
+    ], function () { busy = false; tell('intro'); tell('whisper'); paint(); });
+  }
+
+  /* ---------- the last line, and the door ---------- */
+  var PIC = '<svg viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="420" fill="#2e4a3a"/><rect x="50" y="20" width="240" height="390" fill="#3a2416"/><rect x="62" y="30" width="216" height="380" fill="#8a5a34" stroke="#4a2c18" stroke-width="4"/>' +
+    '<rect x="84" y="56" width="172" height="140" fill="none" stroke="#5a3a20" stroke-width="6"/><rect x="84" y="230" width="172" height="160" fill="none" stroke="#5a3a20" stroke-width="6"/><rect x="162" y="192" width="16" height="40" rx="4" fill="#c9a24a"/><circle cx="170" cy="218" r="12" fill="#d9b860"/>' +
+    '<text x="62" y="18" font-family="Barlow Condensed" font-size="14" fill="#e8d27a">top left</text><text x="278" y="18" font-family="Barlow Condensed" font-size="14" fill="#e8d27a" text-anchor="end">top right</text></svg>';
+  function openDoor() {
+    if (busy || nextFile) return;
+    seq = []; said = false;
+    var box = ER.el('div', 'dc');
+    box.innerHTML = '<div class="pic">' + PIC + '</div><div class="body"><h5><small>The last page &middot; Mrs Angove waits</small>The door of Morvoren House</h5>' +
+      '<div class="txt"><p>It opens away from you, into the wing. From here you cannot see its hinges, and the big brass handle is in the middle, so the door itself does not say which edge it hangs on.</p></div><p class="done-acts"></p><p class="msg"></p><div class="acts">' +
+      '<button type="button" class="btn line" id="d-line">Say the last line</button><button type="button" class="btn" id="d-lift">Lift the handle</button><button type="button" class="btn" id="d-turn">Turn the handle</button>' +
+      '<button type="button" class="btn" id="d-tl">Push the top left corner</button><button type="button" class="btn" id="d-tr">Push the top right corner</button><button type="button" class="btn" id="d-pull">Pull the door</button></div></div>';
+    var msg = function (t) { box.querySelector('.msg').innerHTML = ER.gloss(t); };
+    function trail() { box.querySelector('.done-acts').textContent = seq.length ? 'So far: ' + seq.map(function (s) { return { line: 'the line', lift: 'lift', turn: 'turn', tl: 'push top left', tr: 'push top right', pull: 'pull' }[s]; }).join(', then ') : ''; }
+    function reset(t) { seq = seq.filter(function (s) { return s === 'line'; }); trail(); msg(t); }
+    box.querySelector('#d-line').addEventListener('click', function () {
+      if (said) { msg('You have said it. Mrs Angove is waiting for the door.'); return; }
+      said = true; seq.push('line'); trail();
+      msg('&ldquo;' + LINE + '&rdquo; A little sigh goes round the hall.');
+    });
+    box.querySelector('#d-lift').addEventListener('click', function () {
+      if (seq.indexOf('lift') >= 0) { msg('You are holding the handle up already.'); return; }
+      seq.push('lift'); trail(); TH.sfx.thud();
+      msg('You lift the handle, and the whole door rises in its frame: only a few millimetres, but you feel it come free at the bottom.');
+    });
+    box.querySelector('#d-turn').addEventListener('click', function () {
+      msg('The handle turns easily. The catch was never the trouble: the door is swollen with damp.');
+    });
+    box.querySelector('#d-pull').addEventListener('click', function () {
+      ER.sfx.no(); reset('It opens away from you, into the wing. Pulling it only makes the wall wobble, and somebody in row C giggles. You let go of the handle.');
+    });
+    ['tl', 'tr'].forEach(function (c) {
+      box.querySelector('#d-' + c).addEventListener('click', function () {
+        seq.push(c); trail();
+        var doorPart = seq.filter(function (s) { return s !== 'line'; }).join('-');
+        if (!ER.check('door', doorPart)) {
+          ER.sfx.no(); TH.sfx.rattle();
+          reset(seq.indexOf('lift') < 0 ? 'Stuck fast. It has not moved at all. The handle sits where it is, and so does the door.' : 'The door shudders, but it does not open. You let go of the handle, and it sinks back into its frame.');
+          return;
+        }
+        if (!said) {
+          TH.sfx.rattle();
+          reset('The door swings open, onto the night! But Mrs Angove puts her hand on it and pushes it shut again. &ldquo;Not yet, Doctor,&rdquo; she says. &ldquo;You&rsquo;ll let the weather in.&rdquo; The audience laughs. Under the laugh she whispers: &ldquo;Line first, love.&rdquo;');
+          return;
+        }
+        var file = ER.exit([seq.join('-')], { wait: true });
+        if (!file) { ER.sfx.no(); reset('The door opens, but not the way Eluned asked. You close it again quietly.'); return; }
+        nextFile = file; ER.flag('a5-file', file); TH.tell('a5open');
+        msg('The door swings away from you, into the dark, and the cold night air comes in.');
+        setTimeout(function () {
+          ER.closeAll(); busy = true; paint();
+          ER.narrate([
+            'The door swings open. Beyond it there is no wing, no Kerensa, no brace: only a painted night sky, the sound of the sea coming up softly, and moonlight pouring across the floor of Morvoren House. The box has called it exactly.',
+            'Mrs Angove takes your arm, and the two of you stand in the doorway, looking out at a sea that is not there. The lights fade until there is only the lamp. And the tabs come in, slowly, like a big red tide.',
+            'For one second, there is no sound at all. Then the noise begins.'
+          ], function () { busy = false; paint(); });
+        }, 1800);
+      });
+    });
+    ER.open('ov-lock', box);
+  }
+  $('#last').addEventListener('click', openDoor);
+  $('#door').addEventListener('click', function () { if (!busy && !nextFile) openDoor(); else if (!busy) ER.say('The door is open. Beyond it: the moon, and a sea that is not there.'); });
+
+  /* ---------- what the box does on the other screen ---------- */
+  TH.hear('b5sea', function () { if (!nextFile) ER.say('Softly, from somewhere behind the set, the sound of the sea begins: the box has called it, just after your line.'); });
+
+  $('#eluned').addEventListener('click', function () {
+    if (busy) return;
+    ER.say(nextFile ? 'Mrs Angove squeezes your arm, and does not let go.' : 'Mrs Angove waits, with her question still in the air. What she whispered was: ' + WHISPER);
+    if (!nextFile && tell('quoted')) ER.addClue('whisper', 'What Eluned whispered', '<h4>What Eluned whispered (the last page)</h4><p>' + WHISPER + '</p>', 'script', 'Heard on stage', true);
+  });
+  TH.thing('#fire', null, 'The fireplace, on your right as you face the door, and the candle Mrs Angove blew out for the blackout. Somebody has lit it again. Kerensa, probably. Kerensa thinks of everything.', isBusy);
+
+  $('#go').addEventListener('click', function () { var f = ER.flag('a5-file'); if (f && !busy) ER.leave(f); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Under the Stage · On Cue</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="th.css">
+<style>
+  body{--bg:#060810;--accent:#8fd0ff;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(6,8,16,.95);--tc-ink:#eef2f8;--cap-bg:rgba(8,10,20,.93);--panel:#10141f;--face-bg:#1a2030;--q-ink:#bfe4ff;--fade:#020306;--hud-bg:rgba(8,10,20,.84)}
+  #red{fill:#5a1010}
+  body.standby #red{fill:#ff3a2a}
+  #green{fill:#103a18}
+  body.green #green{fill:#4aff6a}
+  body.green #red{fill:#5a1010}
+  #slw,#srw{transition:opacity .8s}
+  #srw{opacity:0;pointer-events:none}
+  body.sr #slw{opacity:0;pointer-events:none}
+  body.sr #srw{opacity:1;pointer-events:auto}
+  #flash{opacity:0;pointer-events:none}
+  body.flash #flash{animation:fl 1.2s steps(6,end)}
+  @keyframes fl{0%{opacity:.9}20%{opacity:.1}35%{opacity:.8}60%{opacity:0}}
+  .run{animation:run 4s linear infinite}
+  @keyframes run{50%{opacity:.4}}
+  .pn .pick{display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="blue" cx="50%" cy="20%" r="70%"><stop offset="0" stop-color="#3a5aa8" stop-opacity=".35"/><stop offset="1" stop-color="#3a5aa8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+  <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a050"/><stop offset="1" stop-color="#8a4a2a"/></linearGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#06080f"/>
+<!-- the stage left wing: the back of the set, flats and braces -->
+<g id="slw">
+  <rect x="-1000" y="-700" width="3600" height="2400" fill="url(#blue)"/>
+  <rect x="-1000" y="780" width="3600" height="900" fill="#14120f"/>
+  <g fill="#b9ab8e" stroke="#5a4a32" stroke-width="10"><rect x="80" y="90" width="300" height="690"/><rect x="380" y="90" width="300" height="690"/><rect x="680" y="90" width="300" height="690"/><rect x="980" y="90" width="300" height="690"/></g>
+  <g stroke="#6a5a40" stroke-width="12"><path d="M80 300H380M80 560H380M380 300H680M980 300H1280M980 560H1280"/></g>
+  <g fill="#3a3024" font-family="Stardos Stencil" font-size="26" text-anchor="middle"><text x="230" y="200">MORVOREN HSE</text><text x="230" y="232">FLAT 3</text><text x="1130" y="200">FLAT 5</text></g>
+  <path d="M1280 780l-150 -420M380 780l-160 -380" stroke="#4a3a24" stroke-width="16"/><rect x="1270" y="752" width="70" height="30" fill="#2a2a2a"/><rect x="360" y="752" width="70" height="30" fill="#2a2a2a"/>
+  <!-- the back of the door: a cross brace and a handle in the middle; its edges are lost in the dark (which edge has the hinges is on the box's plan) -->
+  <g id="door" class="hot"><rect x="720" y="290" width="220" height="490" fill="#8a6a44" stroke="#3a2a18" stroke-width="10"/><path d="M730 300L930 770M730 520H930" stroke="#6a4a2c" stroke-width="14"/>
+    <rect x="704" y="282" width="34" height="506" fill="#06080f" opacity=".82"/><rect x="922" y="282" width="34" height="506" fill="#06080f" opacity=".82"/>
+    <rect x="812" y="500" width="36" height="18" fill="#c9a24a"/><circle cx="830" cy="532" r="12" fill="#c9a24a"/></g>
+  <!-- the cue light: red for standby, green for go -->
+  <g id="cuelight" class="hot"><rect x="990" y="320" width="64" height="130" rx="8" fill="#1c1c1c" stroke="#3a3a3a" stroke-width="4"/><circle id="red" cx="1022" cy="356" r="20"/><circle id="green" cx="1022" cy="414" r="20"/>
+    <text x="1022" y="474" class="sv" font-size="14" fill="#9ab">DOCTOR</text></g>
+  <!-- the props table -->
+  <g id="props" class="hot"><rect x="1330" y="560" width="250" height="18" fill="#3a2a1a"/><path d="M1340 578v200M1570 578v200" stroke="#3a2a1a" stroke-width="12"/>
+    <rect x="1350" y="500" width="110" height="64" rx="10" fill="#3a1a12"/><path d="M1370 500q35 -40 70 0" stroke="#3a1a12" stroke-width="8" fill="none"/><rect x="1398" y="524" width="16" height="10" fill="#c9a24a"/>
+    <path d="M1490 560l60 -150" stroke="#1a1a2a" stroke-width="10"/><path d="M1550 410q14 -10 6 -30" stroke="#1a1a2a" stroke-width="8" fill="none"/><path d="M1520 470q30 -40 0 -100q-30 60 0 100z" fill="#2a3a5a"/></g>
+  <!-- the stairs down to the space under the stage -->
+  <g id="stairs" class="hot"><rect x="1170" y="650" width="170" height="160" fill="#fff" fill-opacity="0"/><polygon points="1060,900 1180,800 1330,800 1300,900" fill="#050505"/><path d="M1180 800v-90M1330 800v-90M1180 720h150" stroke="#c9b84a" stroke-width="7"/>
+    <rect x="1190" y="660" width="130" height="40" fill="#f2d84a"/><text x="1255" y="687" class="sv" font-size="18" fill="#1a1a1a">UNDERSTAGE</text><g class="run" fill="#3a5aff"><circle cx="1200" cy="896" r="5"/><circle cx="1240" cy="860" r="5"/><circle cx="1280" cy="828" r="5"/></g></g>
+  <!-- Kerensa -->
+  <g id="kerensa" class="hot"><path d="M500 780q0 -170 60 -186q60 16 60 186z" fill="#1a1a1e"/><circle cx="560" cy="560" r="34" fill="#c99a78"/><path d="M526 556q0 -40 34 -42q36 2 36 42q-8 -24 -36 -26q-26 2 -34 26z" fill="#2a1810"/><path d="M524 560q-4 -44 36 -48q40 4 36 48" stroke="#3a3a3a" stroke-width="5" fill="none"/></g>
+</g>
+<!-- the stage right wing, behind the French windows: the warm room on the other side of the glass -->
+<g id="srw">
+  <rect x="-1000" y="-700" width="3600" height="2400" fill="#0a0a10"/>
+  <rect x="420" y="80" width="760" height="700" fill="url(#room)"/>
+  <circle cx="980" cy="330" r="160" fill="#ffe2a0" opacity=".35"/>
+  <path d="M640 780q0 -170 70 -190q70 20 70 190z" fill="#3a1a2a" opacity=".85"/><circle cx="710" cy="545" r="40" fill="#3a1a2a" opacity=".85"/>
+  <g stroke="#1c1612" stroke-width="18" fill="none"><rect x="420" y="80" width="760" height="700"/><path d="M800 80V780M420 260H1180M420 440H1180M420 620H1180M610 80V780M990 80V780"/></g>
+  <rect x="-1000" y="780" width="3600" height="900" fill="#141210"/>
+  <g id="glass" class="hot"><rect x="420" y="80" width="760" height="700" fill="#fff" fill-opacity="0"/></g>
+</g>
+<rect id="flash" x="-1000" y="-700" width="3600" height="2400" fill="#eef4ff"/>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">On with the play</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="th.js"></script>
+<script src="stage.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, phase = 0, nextFile = null, lightning = null;
+  /* phase: 0 waiting for the cue light, 1 green, 2 the door is stuck, 3 behind the French windows, 4 through */
+
+  ER.init({
+    theme: 'duo', story: 'theatre-a', storyTitle: 'On Cue', id: 'under', no: 'II', title: 'Under the Stage',
+    go: 'Wait for the doorbell',
+    intro: [
+      'The plan in the box is drawn from the seats, so everything on it is the other way round for an actor. The cleaners had put the armchair by the fire, and swapped the hat stand and the umbrella stand. You moved the armchair downstage right, beside the tea table, put the hat stand beside the door and the umbrella stand beside the French windows, and the box said: thank you, stage.',
+      'Half past seven. The house lights went down, the tabs went out, and Mind the Door began. Mrs Angove is alone on stage, knitting. You are in the stage left wing, behind the door, with the Doctor&rsquo;s bag and a wet umbrella, waiting for the doorbell and the cue light.'
+    ],
+    looks: { door: 'the back of the door', cuelight: 'the cue light', props: 'the props table', stairs: 'the stairs down', kerensa: 'Kerensa', glass: 'the French windows' },
+    exit: {"next":"line","w":{"07d63c64":"66ed1ec3"}}, tags: {"r1":["9334ea43"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a2-told') || {}; phase = ER.flag('a2-phase') || 0; nextFile = ER.flag('a2-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a2-told', told); return true; }
+  function setPhase(n) { phase = n; ER.flag('a2-phase', n); paint(); }
+  function isBusy() { return busy; }
+  function paint() {
+    document.body.classList.toggle('standby', phase === 0);
+    document.body.classList.toggle('green', phase === 1);
+    document.body.classList.toggle('sr', phase >= 3);
+    TH.ready('a2-none', null, null, 'cues');
+    $('#go').classList.toggle('on', phase === 4 && !!nextFile);
+    ER.pips(Math.min(phase, 4), 4);
+    if (phase === 0) TH.card([['Ask your partner', ['&ldquo;Box, this is the Doctor, behind the door. Please tell me when the cue light goes green.&rdquo;']], ['Tell your partner', ['&ldquo;I&rsquo;m in the stage left wing. The cue light is red.&rdquo;']]]);
+    else if (phase === 1) TH.card([['Tell your partner', ['&ldquo;Green. I&rsquo;m going on.&rdquo;']]]);
+    else if (phase === 2) TH.card([['Tell your partner', ['&ldquo;Box, the door is stuck! Mrs Angove wants me to come in through the French windows.&rdquo;', 'Then say what you can see under the stage, and what is in the way.']], ['Ask your partner', ['&ldquo;How do I get to the stage right wing from under the stage? Please hurry.&rdquo;']]]);
+    else if (phase === 3) TH.card([['Tell your partner', ['&ldquo;I&rsquo;m behind the French windows. Ready.&rdquo;', 'Read the stage directions on pages 3 and 4 of your script, in order.']], ['Ask your partner', ['&ldquo;Will you tell me when the lightning goes?&rdquo;']]]);
+    else TH.card([['Tell your partner', ['&ldquo;I&rsquo;m on. Thank you, box.&rdquo;']]]);
+  }
+  function hints() {
+    if (phase === 4) return ['go', ['You are on stage, and the play goes on. The button at the bottom takes you to page 21.']];
+    if (phase <= 1) return ['cue', [
+      'You go on through the door on the doorbell, as soon as the cue light beside it turns from red to green. The stage manager switches it from the box. Ask them to tell you.',
+      'When your partner says the light is green, press the button in the bottom right corner (if your screens are linked, the light changes by itself). Then push the door.'
+    ]];
+    if (phase === 2) return ['route', [
+      'Tell the box that the door is stuck, and what Mrs Angove has just said. To reach the French windows you must cross to the other side of the stage, and there is no way behind the set: go down the stairs, bottom right.',
+      'At the bottom of the stairs you are facing upstage, towards the back wall. Tell the box everything you can see: on your left, ahead of you, behind you. If a way is blocked, say what is blocking it. The box has a plan of the space under the stage.',
+      'The plan in the box is drawn from the seats, with the back wall at the top. At the bottom of the stairs you face the top of the plan, so its left is your left. At the far end of the back wall passage you face stage right: then the back wall is on your right.'
+    ]];
+    return ['light', [
+      'You are behind the French windows. While you wait, the box needs your script: pages 3 and 4 are in your notebook. Read them the stage directions, in order.',
+      'The windows blow open on the lightning. Ask the box to tell you when they call it. Then press the button in the bottom right corner, unless your screens are linked: then you will see it.'
+    ]];
+  }
+  function begin() {
+    ER.addClue('script34', 'Your script, pages 3 and 4', ST.SCRIPT34, 'script', 'In the Doctor&rsquo;s bag', true);
+    paint();
+    if (phase === 4) { busy = false; ER.say('Through the glass, the lamp, the armchair and Mrs Angove. The French windows are open.'); return; }
+    if (phase === 3) { busy = false; ER.say('Behind the French windows, in the stage right wing. Waiting for the lightning.'); waitLight(); return; }
+    if (phase === 2) { busy = false; ER.say('The door is stuck. The stairs to the space under the stage are on your right.'); return; }
+    if (told.intro) { busy = false; ER.say('The stage left wing. The cue light is red.'); waitCue(); return; }
+    ER.narrate([
+      'The stage left wing is narrow and dark, lit by small blue lamps. In front of you is the back of the set: tall wooden frames covered in canvas, held up by braces and heavy iron weights. In the middle of it is the back of the door you will come in by.',
+      'Through the canvas you can hear Mrs Angove: &ldquo;Nobody comes out on a day like this.&rdquo; Click, click, go her knitting needles. Sixty-two people are listening to her. Next comes the doorbell, and then you.',
+      'Beside the door, the cue light glows red. Red means standby: get ready. When it turns green, you open the door and go on. Kerensa gives you a thumbs up, and then, to be safe, another one.'
+    ], function () { busy = false; tell('intro'); paint(); waitCue(); });
+  }
+
+  /* ---------- the cue light, switched from the box ---------- */
+  function waitCue() {
+    if (phase !== 0) return;
+    TH.partner('b2cue', 'Your partner says: the cue light is green', function () {
+      TH.sfx.doorbell(); setPhase(1);
+      ER.say('Ding, dong: the doorbell. The cue light turns green. Go!');
+    });
+  }
+  $('#door').addEventListener('click', function () {
+    if (busy) return;
+    if (phase === 0) { ER.say('Not yet. The light is still red. Kerensa holds your sleeve and shakes her head.'); return; }
+    if (phase >= 2) { look(); return; }
+    busy = true; TH.sfx.rattle(); TH.tell('a2rattle');
+    ER.narrate([
+      'You turn the handle and push. The door does not move. You push harder. It moves a finger&rsquo;s width, shudders, and sticks fast. The whole wall of the set wobbles. On the other side of it, somebody in the audience giggles.',
+      'Kerensa puts her shoulder to it with you. Nothing. &ldquo;The rain,&rdquo; she whispers. &ldquo;It&rsquo;s swollen. It was fine on Tuesday.&rdquo;',
+      'And through the canvas comes Eluned&rsquo;s voice, as calm as tea: &ldquo;That&rsquo;ll be the Doctor. The front door always sticks in this weather. He&rsquo;ll come round by the garden, I expect, and in at the French windows, like a burglar.&rdquo; The audience laughs. She has bought you about three minutes.',
+      'The French windows are on the other side of the stage. &ldquo;No way round the back,&rdquo; hisses Kerensa. &ldquo;The back wall&rsquo;s the back wall. Go under! Down the stairs, and ask the box the way: the plan of under the stage is up there.&rdquo;'
+    ], function () {
+      busy = false; setPhase(2); look(true);
+      ER.addClue('adlib', 'What Mrs Angove told the audience', '<h4>What Mrs Angove said when the door stuck</h4><p>&ldquo;That&rsquo;ll be the Doctor. The front door always sticks in this weather. He&rsquo;ll come round by the garden, I expect, and in at the French windows, like a burglar.&rdquo;</p><p class="pencil">Not in the script. She made it up, to give you time.</p>', 'script', 'Heard through the set', true);
+    });
+  });
+  function look(quiet) {
+    ER.addClue('doorback', 'The back of the door', ST.DOORBACK, 'script', 'What you saw', !!quiet);
+    if (!quiet) ER.say('The back of the door: plain wood, a cross brace, a brass handle in the middle. Its edges are lost in the dark. Swollen, and stuck.');
+    ER.addWord('hinge', 'the metal joint on one side of a door that lets it swing');
+  }
+
+  /* ---------- under the stage ---------- */
+  var PIC1 = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#0a0806"/><rect x="0" y="230" width="400" height="70" fill="#1a1510"/>' +
+    '<rect x="110" y="40" width="260" height="190" fill="#3a2a22"/><g stroke="#2a1e18" stroke-width="3"><path d="M110 70h260M110 100h260M110 130h260M110 160h260M110 190h260"/></g>' +
+    '<rect x="290" y="150" width="34" height="80" fill="#4a3a2a"/><text x="307" y="144" font-family="Barlow Condensed" font-size="11" fill="#8a7a6a" text-anchor="middle">a door</text>' +
+    '<rect x="160" y="90" width="60" height="140" fill="#7a4a3a" stroke="#4a2a1a" stroke-width="3"/><text x="190" y="84" font-family="Barlow Condensed" font-size="11" fill="#c9b8a8" text-anchor="middle">pillar</text>' +
+    '<polygon points="0,90 110,120 110,230 0,280" fill="#050403"/><path d="M60 110v140M84 116v126M60 140h24M60 170h24M60 200h24" stroke="#8a8070" stroke-width="3"/>' +
+    '<path d="M0 290l40 -30h40" stroke="#6a6050" stroke-width="4" fill="none"/>' +
+    '<ellipse cx="200" cy="250" rx="120" ry="30" fill="#fff2c0" opacity=".08"/></svg>';
+  var PIC2 = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#0a0806"/><rect x="0" y="230" width="400" height="70" fill="#1a1510"/>' +
+    '<rect x="120" y="50" width="160" height="180" fill="#3a2a22"/><path d="M180 60v170M220 60v170M180 90h40M180 120h40M180 150h40M180 180h40M180 210h40" stroke="#8a8070" stroke-width="4"/>' +
+    '<polygon points="280,50 400,0 400,300 280,230" fill="#2a2018"/><g stroke="#6a5a40" stroke-width="5"><path d="M290 220l100 -40M290 196l100 -46M290 172l100 -52M290 148l100 -58M290 124l100 -64"/></g>' +
+    '<polygon points="0,0 120,50 120,230 0,300" fill="#050403"/><path d="M20 290l80 -50" stroke="#6a6050" stroke-width="4"/>' +
+    '<ellipse cx="200" cy="250" rx="120" ry="30" fill="#fff2c0" opacity=".08"/></svg>';
+  var STEP1 = [
+    ['mid', 'The low passage on your left', 'Ten steps along it, your torch finds a face: green scales, yellow eyes and a red tongue as long as your arm. It is the dragon from last Christmas&rsquo;s panto, Aladdin, lying on its side and filling the passage from wall to wall. There is no way past it. You go back to the stairs.'],
+    ['trap', 'The ladder on your left, a little way along that passage', 'You climb. At the top is a square wooden lid: the trap, in the middle of the stage. Just above it you can hear Mrs Angove&rsquo;s knitting needles. If you push it open, you will come up through the floor like the genie in a panto. You climb down again, quickly.'],
+    ['pit', 'The three steps down, behind you on your left', 'Down three steps, and along a low passage under the front of the stage. At the end there is a door marked PIT, and behind it, very close, somebody is unwrapping a sweet. That is the audience. You go back.'],
+    ['pillar', 'Straight on, past the brick pillar, to the back wall', 'You squeeze past the pillar, keeping it on your left, and reach the back wall. A long low passage runs along it, to your left. You follow it, bent double, a long way, until it ends.'],
+    ['boiler', 'The small door far ahead, in the back wall', 'BOILER ROOM, says the door. It is locked. It is warm, though.']
+  ];
+  var STEP2 = [
+    ['right', 'The stairs going up, on your right'],
+    ['ahead', 'The ladder on the wall, ahead of you', 'Up and up and up: the fly floor, high above the stage, where the ropes for the scenery are tied. Far below, you can see the top of Mrs Angove&rsquo;s head. You climb down again. Your knees have opinions about it.'],
+    ['left', 'The passage on your left, going down towards the front', 'It slopes down towards the front of the stage, and the sound of the audience grows louder. Wrong way. You come back.']
+  ];
+  var path1 = null;
+  function openUnder() {
+    if (busy) return;
+    if (phase < 2) { ER.say(phase === 0 ? 'The stairs to the space under the stage. Your entrance is through the door, on the green light.' : 'The light is green: the door, now!'); return; }
+    if (phase >= 3) { ER.say('You are through already: behind the French windows.'); return; }
+    path1 = null;
+    var api = TH.look({
+      kicker: 'At the bottom of the stage left stairs', title: 'Under the stage', pic: PIC1,
+      text: '<p>A low space, under the floor of the stage. Your torch shows bricks, pipes and dust. You are facing upstage, towards the back wall of the theatre. Which way?</p>',
+      acts: STEP1.map(function (o) { return { id: 'u-' + o[0], label: o[1], fn: function (a) { choose1(o, a); } }; })
+    });
+    api.box.querySelector('.pn-acts').classList.add('pick');
+    api.box.setAttribute('data-look', 'under the stage');
+  }
+  function choose1(o, api) {
+    TH.sfx.step();
+    if (!ER.check('r1', o[0])) {
+      api.msg(o[2]);
+      if (o[0] === 'mid' && tell('dragon')) ER.addWord('panto', 'a funny Christmas play for families, with songs');
+      return;
+    }
+    path1 = o[0];
+    api.pic(PIC2);
+    api.title('The end of the back wall passage');
+    api.text('<p>' + o[2] + '</p><p>Now you are facing the stage right wall. Which way?</p>');
+    api.msg('');
+    api.acts(STEP2.map(function (q) { return { id: 'v-' + q[0], label: q[1], fn: function (a) { choose2(q, a); } }; }));
+    api.box.querySelector('.pn-acts').classList.add('pick');
+  }
+  function choose2(q, api) {
+    TH.sfx.step();
+    var file = ER.exit([path1 + '|' + q[0]], { wait: true });
+    if (!file) { api.msg(q[2] || 'That is not the way to the French windows. You come back to the end of the passage.'); return; }
+    nextFile = file; ER.flag('a2-file', file);
+    api.acts([]);
+    api.msg('Up the stairs, and out into the stage right wing, just upstage of the French windows. Through the glass: the lamp, the armchair, and Mrs Angove, who is telling the audience about her late husband&rsquo;s feet.');
+    TH.tell('a2ready');
+    setTimeout(function () {
+      ER.closeAll(); setPhase(3); busy = true;
+      ER.narrate([
+        'You are behind the French windows, out of breath, with the Doctor&rsquo;s bag in one hand and the umbrella in the other. The windows are made to blow open in the storm: on the lightning, Kerensa&rsquo;s friend on this side will pull the catch.',
+        'Now: wait for the lightning. The box calls it.'
+      ], function () { busy = false; paint(); waitLight(); });
+    }, 2600);
+  }
+  function waitLight() {
+    if (lightning) return;
+    lightning = TH.partner('b2light', 'Your partner says: lightning, go', function () {
+      document.body.classList.remove('flash'); void document.body.offsetWidth; document.body.classList.add('flash');
+      setTimeout(function () { ER.sfx.thunder(); }, 900);
+      busy = true; ER.closeAll();
+      ER.narrate([
+        'White light floods the glass: lightning! The French windows fly open, and you step through them into the light, dripping, with an umbrella and a bag. Behind you, the thunder rolls.',
+        '&ldquo;Doctor!&rdquo; cries Mrs Angove. &ldquo;You came round by the garden!&rdquo; The audience laughs, and then claps. They think it was meant. Eluned winks at you with the eye the audience cannot see.'
+      ], function () { busy = false; setPhase(4); });
+    });
+  }
+  $('#stairs').addEventListener('click', openUnder);
+  $('#cuelight').addEventListener('click', function () { if (!busy) ER.say(phase === 0 ? 'The cue light. Red: standby. Wait for green.' : phase === 1 ? 'Green. Go!' : 'The cue light. It says go, and the door says no.'); });
+  $('#props').addEventListener('click', function () { if (!busy) ER.read({ html: ST.SCRIPT34, cls: 'script', clue: { id: 'script34', title: 'Your script, pages 3 and 4', kind: 'In the Doctor&rsquo;s bag' } }); });
+  $('#kerensa').addEventListener('click', function () {
+    if (busy) return;
+    ER.say(phase === 0 ? 'Kerensa mouths: WAIT. FOR. GREEN.' : phase === 1 ? 'Kerensa points at the door with both hands.' : 'Kerensa points at the stairs, and then at her ear: ask the box.');
+  });
+  TH.thing('#glass', null, 'Through the glass: the parlour of Morvoren House, warm and bright, and Mrs Angove, alone, talking to the lamp.', isBusy);
+
+  $('#go').addEventListener('click', function () { if (!busy && phase === 4 && nextFile) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Interval · On Cue</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="th.css">
+<style>
+  body{--bg:#030806;--accent:#9dffb8;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(4,12,8,.95);--tc-ink:#eaf8ee;--cap-bg:rgba(4,14,10,.93);--panel:#0c1a12;--face-bg:#14281c;--q-ink:#c2ffd2;--fade:#010302;--hud-bg:rgba(4,14,10,.84)}
+  #night{opacity:0;transition:opacity 1.6s}
+  body.dark #night{opacity:.9}
+  #marks{opacity:.15;transition:opacity 1.6s}
+  body.dark #marks{opacity:1}
+  .gm{cursor:pointer}
+  .gm .g{fill:#b8ffcc;filter:drop-shadow(0 0 6px #6aff9a)}
+  .gm:hover .g{fill:#fff}
+  .gm.on .g{fill:#fff6a0;filter:drop-shadow(0 0 10px #fff6a0)}
+  #trap{opacity:0}
+  body.dark #trap{opacity:.35}
+  .fp{opacity:0;fill:#d6ffe0;filter:drop-shadow(0 0 5px #6aff9a)}
+  .fp.on{opacity:1;transition:opacity .4s}
+  #tannoy{opacity:0}
+  body.call #tannoy{opacity:1}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="wl" cx="50%" cy="10%" r="80%"><stop offset="0" stop-color="#fff6e0" stop-opacity=".25"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#06080a"/>
+<g stroke="#1c1a22" stroke-width="6"><path d="M-1000 40H2600M-1000 120H2600M-1000 200H2600"/></g>
+<rect x="430" y="250" width="740" height="40" fill="#1a0c10"/>
+<g id="set"></g>
+<g id="layer"></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#wl)" pointer-events="none"/>
+<rect id="night" x="-1000" y="-700" width="3600" height="2400" fill="#010403" pointer-events="none"/>
+<g id="trap" pointer-events="none"></g>
+<g id="marks"></g>
+<g id="feet"></g>
+<!-- the speaker on the wall of the wing, that carries the calls from the box -->
+<g id="tannoy"><rect x="1330" y="100" width="240" height="56" rx="6" fill="#1a1a1a" stroke="#9dffb8" stroke-width="2"/><text x="1450" y="124" class="sv" font-size="15" fill="#9dffb8" letter-spacing="1">ACT TWO BEGINNERS,</text><text x="1450" y="144" class="sv" font-size="15" fill="#9dffb8" letter-spacing="1">PLEASE</text></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="act" id="again">Start again from the sofa</button>
+<button type="button" class="gobtn" id="go">Act Two</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="th.js"></script>
+<script src="stage.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, dark = false, nextFile = null, walk = [];
+  var POS = { arm: 'dsr', hat: 'usl', umb: 'usr' };
+  /* the glow marks: square ones Kerensa put down for the Doctor, and round ones left over from the panto */
+  var GLOW = {
+    a: ['sq', 0.27, 0.34], b: ['sq', 0.5, 0.25], c: ['sq', 0.66, 0.19],
+    d: ['sq', 0.3, 0.62], e: ['sq', 0.57, 0.66],
+    r1: ['rd', 0.18, 0.56], r2: ['rd', -0.06, 0.6], r3: ['rd', 0.08, 0.72]
+  };
+  var START = [0.36, 0.45];          /* the stage right end of the sofa, where the Doctor sits */
+  var STEPS = [2, 3, 2];             /* footprints: sofa to the first mark, first to second, second to third */
+  var WHERE = { a: 'just behind the sofa, at its right-hand end', b: 'upstage, on your right, between the sofa and the French windows', c: 'right beside the umbrella stand',
+    d: 'just in front of the sofa, on your right', e: 'downstage, on your right, near the armchair', r1: 'in front of the sofa, a little to your right', r2: 'in front of the sofa, a little to your left', r3: 'downstage centre, near the tabs' };
+
+  $('#set').innerHTML = ST.room();
+  (function () {
+    var list = [], k, p, g, s = '';
+    ['sofa', 'table', 'lamp'].forEach(function (id) { list.push({ n: document.getElementById(id), t: { sofa: 0.46, table: 0.72, lamp: 0.97 }[id] }); });
+    for (k in POS) {
+      p = ST.P(ST.MARKS[POS[k]][0], ST.MARKS[POS[k]][1]);
+      g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') scale(' + p.k.toFixed(3) + ')'); g.innerHTML = ST.item(k);
+      list.push({ n: g, t: ST.MARKS[POS[k]][1] });
+    }
+    list.sort(function (a, b) { return b.t - a.t; }).forEach(function (o) { $('#layer').appendChild(o.n); });
+    for (k in GLOW) {
+      p = ST.P(GLOW[k][1], GLOW[k][2]);
+      s += '<g class="gm" data-g="' + k + '" data-look="a glow mark" transform="translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') scale(' + p.k.toFixed(3) + ')">' +
+        (GLOW[k][0] === 'sq' ? '<path class="g" d="M-30 -10L30 -10L34 10L-34 10Z"/>' : '<ellipse class="g" cx="0" cy="0" rx="30" ry="11"/>') + '<ellipse cx="0" cy="0" rx="70" ry="30" fill="transparent"/></g>';
+    }
+    $('#marks').innerHTML = s;
+    p = [ST.P(-0.12, 0.6), ST.P(0.12, 0.6), ST.P(0.12, 0.74), ST.P(-0.12, 0.74)];
+    $('#trap').innerHTML = '<polygon points="' + p.map(ST.pt).join(' ') + '" fill="none" stroke="#6a8a7a" stroke-width="3" stroke-dasharray="8 6"/>';
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'theatre-a', storyTitle: 'On Cue', id: 'glow', no: 'IV', title: 'The Interval',
+    go: 'Back on stage',
+    intro: [
+      'Mrs Angove&rsquo;s new line was on a yellow slip in the prompt script. Your old script had two things the director had cut: the Tuesday joke, and the speech about the sticking door. So you kept &ldquo;Did I?&rdquo;, &ldquo;Then I was wrong&rdquo;, the sea air and the tea, and the hat got the biggest laugh of the night.',
+      'Twenty past eight. The tabs came in on Act One, and the house lights went up: twenty minutes of interval. Five minutes later, the stage is yours again, and the working lights are on.'
+    ],
+    looks: { door: 'the door', fire: 'the fireplace', windows: 'the French windows', tabs: 'the tabs', sofa: 'the sofa', table: 'the tea table', lamp: 'the standard lamp' },
+    exit: {"next":"door","w":{"9cbf8a06":"b886b1cb"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a4-told') || {}; dark = !!told.dark; nextFile = ER.flag('a4-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a4-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    document.body.classList.toggle('dark', dark);
+    $('#again').classList.toggle('on', dark && !nextFile && walk.length > 0);
+    ER.$$('.gm').forEach(function (g) { g.classList.toggle('on', walk.indexOf(g.getAttribute('data-g')) >= 0); });
+    TH.ready('a4-file', null, 'Act Two', 'notes');
+    ER.pips((dark ? 1 : 0) + (nextFile ? 1 : 0) + (told.counted ? 1 : 0), 3);
+    if (!dark) TH.card([['Ask your partner', ['&ldquo;Box, could you switch the working lights off, please? I need to see the glow tape.&rdquo;']], ['Tell your partner', ['&ldquo;I&rsquo;m on the stage, by the sofa.&rdquo;']]]);
+    else if (!nextFile) TH.card([['Tell your partner', ['&ldquo;I can see &hellip; glow marks. There&rsquo;s a square one just behind the sofa, on my right &hellip;&rdquo;', 'Say for each one: square or round? In front of the sofa, or behind it?']], ['Ask your partner', ['&ldquo;Which marks does Emrys walk on? Where does he start?&rdquo;']]]);
+    else TH.card([['Tell your partner', ['&ldquo;From the sofa to the umbrella stand it&rsquo;s &hellip; steps, and the same back.&rdquo;']], ['Ask your partner', ['&ldquo;What will Huw count to?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['count', [
+      'Count the glowing footprints from the sofa to the umbrella stand, and tell the box. The Doctor comes back the same way, step for step: the box sets the count for the lights from your number.',
+      'When the box has the count, the button at the bottom takes you into Act Two.'
+    ]];
+    if (!dark) return ['dark', [
+      'Kerensa needs the stage dark to show you the glow tape. The box can switch the working lights off: ask them.',
+      'When your partner says the lights are off, press the button in the bottom right corner. If your screens are linked, the stage goes dark by itself.'
+    ]];
+    return ['walk', [
+      'There are glow marks all over the floor: square ones and round ones, in front of the sofa and behind it. Tell the box where each one is, from where you stand: upstage or downstage of the sofa, on your left or on your right, square or round.',
+      'Emrys wrote down his way in the dark, and the box has his notes. Ask which marks he walks on, where he starts, and which side of the sofa he keeps to.',
+      'Click on the marks you would walk on, in order, starting from the sofa. Three marks take you from the sofa to the umbrella stand.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; feet(true); ER.say('The footprints glow on the floor, from the sofa to the umbrella stand.'); waitCall(); return; }
+    if (dark) { busy = false; ER.say('The stage is dark. The glow tape shines.'); return; }
+    if (told.intro) { busy = false; ER.say('The interval. Ask the box to switch off the working lights.'); waitDark(); return; }
+    ER.narrate([
+      'In the interval the stage is a different place: no audience, no warm lights, only the working lights and Kerensa with a broom. Through the tabs you can hear the hall: sixty-two people eating ice cream and talking about you. Some of them are saying nice things. You decide not to listen.',
+      'Kerensa puts a letter in a blue envelope into the umbrella stand, beside the French windows. &ldquo;Act Two, page 44,&rdquo; she says. &ldquo;The blackout. Mrs Angove blows out the candle, and every light goes out. In the dark, the Doctor goes from the sofa to the umbrella stand, takes out the letter, and comes back to the sofa. When the lights come up, the letter is in your hand, and nobody saw you move.&rdquo;',
+      '&ldquo;Emrys can do it with his eyes shut. You can&rsquo;t. So there&rsquo;s glow tape on the floor: it shines in the dark. Ask the box to black us out, and you&rsquo;ll see it. Then ask them how Emrys does it: he wrote it all down for them.&rdquo;'
+    ], function () { busy = false; tell('intro'); paint(); waitDark(); });
+  }
+  function waitDark() {
+    if (dark) return;
+    TH.partner('b4dark', 'Your partner says: the working lights are off', function () {
+      dark = true; tell('dark'); TH.sfx.switch(); paint();
+      ER.say('Clunk. Darkness, total and soft, like a blanket over your head. Then, slowly, the floor begins to shine: small pale green marks, here and there. Some are square. Some are round.');
+      ER.addWord('glow tape', 'tape that shines a little in the dark');
+    });
+  }
+
+  /* ---------- the walk in the dark ---------- */
+  ER.$$('.gm').forEach(function (g) {
+    g.addEventListener('click', function () {
+      if (busy || nextFile) return;
+      var k = g.getAttribute('data-g');
+      if (!dark) { ER.say('In this light, the glow tape is just pale tape. It needs the dark.'); return; }
+      if (walk.indexOf(k) >= 0) { ER.say('You have already stepped there.'); return; }
+      walk.push(k); TH.sfx.step(); paint();
+      ER.say((GLOW[k][0] === 'sq' ? 'A square mark, ' : 'A round mark, ') + WHERE[k] + '. You step onto it.' + (walk.length < 3 ? '' : ''));
+      if (walk.length === 3) setTimeout(tryWalk, 700);
+    });
+  });
+  function tryWalk() {
+    var file = ER.exit([walk.join('-')], { wait: true });
+    if (!file) {
+      ER.sfx.no();
+      if (walk.some(function (k) { return GLOW[k][0] === 'rd'; })) ER.say('You end up standing on a big square lid in the middle of the stage. &ldquo;That&rsquo;s the trap,&rdquo; says Kerensa&rsquo;s voice in the dark. &ldquo;The round marks are Aladdin&rsquo;s, from the panto. The genie came up there. Ask the box which marks Emrys uses.&rdquo;');
+      else ER.say('&ldquo;That&rsquo;s not the way Emrys does it,&rdquo; says Kerensa&rsquo;s voice in the dark. &ldquo;Ask the box: he wrote it all down. Then start again from the sofa.&rdquo;');
+      walk = []; paint();
+      return;
+    }
+    nextFile = file; ER.flag('a4-file', file); busy = true; paint();
+    ER.closeAll();
+    feet(false, function () {
+      TH.tell('a4walked');
+      ER.narrate([
+        'You walk it slowly, from the stage right end of the sofa to the umbrella stand, and Kerensa sticks a small glowing dot where each foot lands. At the umbrella stand your hand finds the blue envelope. Then back, the same way, step for step, and you sit.',
+        'There they are, shining on the floor: your footprints, from the sofa to the umbrella stand. The way back is the same. Count them for the box: the lights will come up on the count.'
+      ], function () { busy = false; tell('counted'); paint(); waitCall(); });
+    });
+  }
+  function feet(quick, done) {
+    var pts = [START, [GLOW.a[1], GLOW.a[2]], [GLOW.b[1], GLOW.b[2]], [GLOW.c[1], GLOW.c[2]]], s = '', n = 0, i, j, a, b, f, p;
+    for (i = 0; i < 3; i++) {
+      a = pts[i]; b = pts[i + 1];
+      for (j = 1; j <= STEPS[i]; j++) {
+        f = j / STEPS[i]; n++;
+        p = ST.P(a[0] + (b[0] - a[0]) * f + (n % 2 ? -0.025 : 0.025), a[1] + (b[1] - a[1]) * f - 0.02);
+        s += '<ellipse class="fp" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" rx="' + (13 * p.k).toFixed(1) + '" ry="' + (6 * p.k).toFixed(1) + '"/>';
+      }
+    }
+    $('#feet').innerHTML = s;
+    var list = ER.$$('.fp');
+    if (quick) { list.forEach(function (e) { e.classList.add('on'); }); return; }
+    list.forEach(function (e, k) { setTimeout(function () { e.classList.add('on'); TH.sfx.step(); }, 450 * (k + 1)); });
+    setTimeout(done, 450 * (list.length + 2));
+  }
+  function waitCall() {
+    TH.hear('b4beginners', function () { document.body.classList.add('call'); ER.say('The speaker in the wing crackles: &ldquo;Act Two beginners, please. Act Two beginners.&rdquo; The box has its count.'); });
+  }
+  $('#again').addEventListener('click', function () { if (busy) return; walk = []; paint(); ER.say('You go back and sit on the stage right end of the sofa, in the dark, and start again.'); });
+  $('#go').addEventListener('click', function () { var f = ER.flag('a4-file'); if (f && !busy) ER.leave(f); });
+})();
+</script>
+</body>
+</html>

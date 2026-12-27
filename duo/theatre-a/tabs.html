@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Behind the Tabs · On Cue</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="th.css">
+<style>
+  body{--bg:#07060c;--accent:#f2c75c;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(10,8,16,.95);--tc-ink:#f6eee4;--cap-bg:rgba(12,9,18,.93);--panel:#1a1220;--face-bg:#2a1a22;--q-ink:#ffd98f;--fade:#030206;--hud-bg:rgba(12,9,18,.84)}
+  #dim{transition:opacity 1.4s}
+  body.lit #dim{opacity:0}
+  #workers{opacity:0;transition:opacity 1.4s}
+  body.lit #workers{opacity:1}
+  #ghost .bulb{animation:gl 2.4s steps(2,end) infinite alternate}
+  @keyframes gl{from{opacity:.8}to{opacity:1}}
+  body.lit #ghost{display:none}
+  .mk ellipse{fill:transparent}
+  .mk{cursor:pointer}
+  body.hold .mk path{stroke:#f2c75c}
+  .mv{cursor:pointer}
+  .mv.sel{filter:drop-shadow(0 0 10px #f2c75c) brightness(1.15)}
+  #gap.peek{stroke:#ffd98f;stroke-width:8}
+  #kerensa .beam{animation:tb 3.3s ease-in-out infinite alternate}
+  @keyframes tb{from{opacity:.05}to{opacity:.11}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="wl" cx="50%" cy="10%" r="80%"><stop offset="0" stop-color="#fff6e0" stop-opacity=".28"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2c0" stop-opacity=".55"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#07060c"/>
+<!-- the flies above the set: battens and ropes going up into the dark -->
+<g stroke="#1c1a22" stroke-width="6"><path d="M-1000 40H2600M-1000 120H2600M-1000 200H2600"/></g>
+<g stroke="#2a2630" stroke-width="2"><path d="M300 -700V40M520 -700V120M760 -700V40M1040 -700V200M1300 -700V120"/></g>
+<rect x="430" y="250" width="740" height="40" fill="#1a0c10"/>
+<g id="set"></g>
+<g id="marks"></g>
+<g id="layer"></g>
+<!-- the ghost light: a bare bulb on a stand, downstage centre, left burning on an empty stage -->
+<g id="ghost" class="hot"><circle cx="800" cy="440" r="90" fill="url(#gh)"/><path d="M800 528v-80" stroke="#3a3a3a" stroke-width="5"/><path d="M780 528h40" stroke="#3a3a3a" stroke-width="6"/><circle class="bulb" cx="800" cy="440" r="11" fill="#fff4cc"/></g>
+<rect id="workers" x="-1000" y="-700" width="3600" height="2400" fill="url(#wl)" pointer-events="none"/>
+<rect id="dim" x="-1000" y="-700" width="3600" height="2400" fill="#0a1030" opacity=".72" pointer-events="none"/>
+<!-- Kerensa, the assistant stage manager, with her torch -->
+<g id="kerensa" class="hot" transform="translate(692 524) scale(.42)"><path d="M-70 0q0 -200 70 -220q70 20 70 220z" fill="#1a1a1e"/><circle cx="0" cy="-260" r="38" fill="#c99a78"/><path d="M-38 -264q0 -46 38 -48q40 2 40 48q-8 -26 -40 -28q-30 2 -38 28z" fill="#2a1810"/>
+  <path d="M-40 -260q-4 -50 40 -54q44 4 40 54" stroke="#3a3a3a" stroke-width="5" fill="none"/><path d="M-50 -140l-50 -20" stroke="#2a2a2a" stroke-width="16" stroke-linecap="round"/></g>
+
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="act" id="done-btn">Tell the box: preset done</button>
+<button type="button" class="gobtn" id="go">Places, please</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="th.js"></script>
+<script src="stage.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, pos, sel = null, lit = false, solved = false, peeks = 0;
+  var START = { arm: 'dsl', umb: 'usl', hat: 'usr' };
+  var NAME = { arm: 'armchair', umb: 'umbrella stand', hat: 'hat stand' };
+  /* the hat stand is mostly air: each thing gets a clear box over it, so that a click anywhere on it takes hold of it */
+  var HIT = { arm: '<rect x="-146" y="-224" width="292" height="230" fill="transparent"/>', umb: '<rect x="-56" y="-312" width="112" height="318" fill="transparent"/>', hat: '<rect x="-96" y="-482" width="162" height="498" fill="transparent"/>' };
+  var WHERE = {
+    dsl: 'downstage, by the tabs, on your left, in front of the fireplace',
+    dsr: 'downstage, by the tabs, on your right, beside the tea table',
+    usl: 'upstage, near you, on your left, beside the door',
+    usr: 'upstage, near you, on your right, beside the French windows',
+    uc: 'upstage centre, just behind the sofa',
+    dc: 'downstage centre, just in front of the tabs'
+  };
+
+  $('#set').innerHTML = ST.room();
+  (function () {
+    var s = '', k, p;
+    for (k in ST.MARKS) { p = ST.P(ST.MARKS[k][0], ST.MARKS[k][1]); s += '<g class="mk" data-m="' + k + '" data-look="a tape mark" transform="translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') scale(' + p.k.toFixed(3) + ')">' + ST.mark() + '<ellipse cx="0" cy="0" rx="80" ry="34"/></g>'; }
+    $('#marks').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'theatre-a', storyTitle: 'On Cue', id: 'tabs', no: 'I', title: 'Behind the Tabs',
+    go: 'Go on stage',
+    intro: [
+      '<b class="two">This is a story for two. Your partner plays THE STAGE MANAGER (part B) on another screen. Do not show each other your screens: talk. Everything one of you can see, the other one needs. You can also link your two screens with the tag in the bottom left corner: then some of what one of you does will show on the other screen. The clues will not go across. You still have to say them.</b>',
+      'The Seren Theatre, Harbour Street, on Thursday 12 November, at five past seven in the evening. Tonight is the opening night of Mind the Door, a comedy by Lowena Polglaze. Sixty-two seats, and every one of them is sold.',
+      'At twenty to seven, Emrys Penberthy, who plays the Doctor, opened his mouth to warm up his voice, and what came out was a squeak. Laryngitis. You are his understudy. You know every line. You have rehearsed on this stage exactly twice.',
+      'Up in the box at the back of the hall sits the stage manager, with the prompt script, the cue sheet, the plan of the set and a headset. You have spoken to each other once, by the kettle. Tonight you will be the only voice in each other&rsquo;s ear.'
+    ],
+    looks: { door: 'the door', fire: 'the fireplace', windows: 'the French windows', tabs: 'the tabs', sofa: 'the sofa', table: 'the tea table', lamp: 'the standard lamp', ghost: 'the ghost light', kerensa: 'Kerensa' },
+    exit: {"next":"under","w":{"6f55c720":"7191b46a"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a1-told') || {}; pos = ER.flag('a1-pos') || { arm: START.arm, umb: START.umb, hat: START.hat };
+  lit = !!told.lit; solved = !!ER.flag('a1-file');
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a1-told', told); return true; }
+  function isBusy() { return busy; }
+
+  /* ---------- the three things that can move, and the depth they are drawn at ---------- */
+  function drawItems() {
+    var layer = $('#layer'), list = [], k, p, g;
+    ['sofa', 'table', 'lamp'].forEach(function (id) { var n = document.getElementById(id); list.push({ n: n, t: { sofa: 0.46, table: 0.72, lamp: 0.97 }[id] }); });
+    for (k in pos) {
+      g = document.querySelector('.mv[data-i="' + k + '"]');
+      if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'mv'); g.setAttribute('data-i', k); g.setAttribute('data-look', 'the ' + NAME[k]); g.innerHTML = ST.item(k) + HIT[k]; g.addEventListener('click', function (e) { e.stopPropagation(); pick(this.getAttribute('data-i')); }); }
+      p = ST.P(ST.MARKS[pos[k]][0], ST.MARKS[pos[k]][1]);
+      g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') scale(' + p.k.toFixed(3) + ')');
+      g.classList.toggle('sel', sel === k);
+      list.push({ n: g, t: ST.MARKS[pos[k]][1] });
+    }
+    list.sort(function (a, b) { return b.t - a.t; }).forEach(function (o) { layer.appendChild(o.n); });
+    document.body.classList.toggle('hold', !!sel);
+  }
+
+  function paint() {
+    document.body.classList.toggle('lit', lit);
+    drawItems();
+    $('#done-btn').classList.toggle('on', lit && !solved);
+    TH.ready('a1-file', null, 'Places, please', 'box');
+    ER.pips((lit ? 1 : 0) + (told.looked3 ? 1 : 0) + (solved ? 1 : 0), 3);
+    if (solved) TH.card([['Tell your partner', ['&ldquo;Box, this is the stage. Preset done. Thank you for the plan.&rdquo;']], ['Ask your partner', ['&ldquo;Is the house open? How many people are out there?&rdquo;']]]);
+    else if (!lit) TH.card([['Ask your partner', ['&ldquo;Hello, box? This is the stage. Could you put the working lights on, please? I can&rsquo;t see a thing.&rdquo;']], ['Tell your partner', ['&ldquo;I&rsquo;m upstage, behind the tabs, facing the audience.&rdquo;']]]);
+    else TH.card([['Tell your partner', ['&ldquo;The armchair is downstage, on my left, in front of the fireplace.&rdquo;', 'Say where the door, the fireplace and the French windows are too.']], ['Ask your partner', ['&ldquo;Where does the plan say the armchair should be? Is that my left, or yours?&rdquo;']]]);
+  }
+  function hints() {
+    if (solved) return ['go', ['The preset is done. The button at the bottom takes you to your place for the start of the play.']];
+    if (!lit) return ['lights', [
+      'It is too dark to move furniture. The stage manager in the box can switch on the working lights. Ask for them politely, and quickly.',
+      'When your partner says the working lights are on, press the button in the bottom right corner, or wait: if your screens are linked, the lights come on by themselves.'
+    ]];
+    return ['preset', [
+      'Click on each thing on the stage. The words that come up say where it is, from where you are standing. Tell the box all of it, starting with the door, the fireplace and the French windows: they cannot move, so your partner can use them to turn the plan the right way round.',
+      'The plan in the box is drawn from the seats, so its left is your right. Ask your partner to say where each thing should be by what it stands next to (the door, the fireplace, the tea table, the French windows), not only by left and right.',
+      'Some things are not on their marks: the box knows which, and where they belong. To move one, click on it, then click on a white cross of tape (or on another thing, and the two change places). Move them all, then press &ldquo;Tell the box: preset done&rdquo;.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (solved) { busy = false; ER.say('The preset is done. Kerensa is wheeling the ghost light away.'); return; }
+    if (told.intro) { busy = false; ER.say(lit ? 'The working lights are on. Not everything is where the plan wants it.' : 'Behind the tabs, in the dark. Ask the box for the working lights.'); if (!lit) waitLights(); return; }
+    ER.narrate([
+      'Behind the tabs, the big red curtain, the stage is dark and smells of paint and dust. One bare bulb on a stand burns downstage, in the middle: the ghost light. From the other side of the curtain comes a sound like the sea: sixty-two people finding their seats.',
+      'You are standing upstage, at the back of the set, facing the tabs and the audience behind them. Around you is the parlour of Morvoren House, the guest house in the play: a door, a fireplace, French windows, a sofa.',
+      'Kerensa Nance, the assistant stage manager, clips a tiny radio to your collar and pushes a little speaker into your ear. &ldquo;The box can hear every whisper,&rdquo; she says. &ldquo;The cleaners mopped this stage at four o&rsquo;clock and put the furniture back wherever they liked. The plan is up in the box. Down here, we have a torch.&rdquo;'
+    ], function () { busy = false; tell('intro'); paint(); waitLights(); });
+  }
+  function waitLights() {
+    if (lit) return;
+    TH.partner('b1workers', 'Your partner says: the working lights are on', function () {
+      lit = true; tell('lit'); TH.sfx.switch(); paint();
+      ER.say('Clunk. The working lights come on: plain white light from above, for working, not for acting. Kerensa wheels the ghost light into the wing. Now you can see the marks: little white crosses of tape on the floor.');
+      ER.addWord('working lights', 'plain white lights for working on a stage, not for a show');
+    });
+  }
+
+  /* ---------- moving things ---------- */
+  function pick(k) {
+    if (busy || solved) return;
+    if (!lit) { ER.say('Too dark to move furniture. You could break a leg, and not in the lucky way. Ask the box for the working lights.'); return; }
+    var b = document.querySelector('.mv[data-i="' + k + '"]').getBoundingClientRect();
+    ER.wordAt(b.left + b.width / 2, b.top + 20, NAME[k]);
+    if (sel === k) { sel = null; paint(); ER.say('You put the ' + NAME[k] + ' down again where it was.'); return; }
+    if (sel) {                                   /* holding one thing and clicking another: they change places */
+      var a = sel, m = pos[a]; pos[a] = pos[k]; pos[k] = m; ER.flag('a1-pos', pos); sel = null; TH.sfx.thud(); paint();
+      ER.say('The ' + NAME[a] + ' and the ' + NAME[k] + ' change places. The ' + NAME[a] + ' is now ' + WHERE[pos[a]] + '.');
+      return;
+    }
+    sel = k; paint();
+    looked(k);
+    ER.say('The ' + NAME[k] + ': ' + WHERE[pos[k]] + '. You take hold of it. Click on a white cross to put it there.');
+  }
+  function looked(k) {
+    var l = ER.flag('a1-looked') || {}; l[k] = 1; ER.flag('a1-looked', l);
+    if (Object.keys(l).length >= 3 && tell('looked3')) paint();
+  }
+  ER.$$('.mk').forEach(function (n) {
+    n.addEventListener('click', function () {
+      if (busy || solved) return;
+      var m = n.getAttribute('data-m'), k, other = null;
+      if (!lit) { ER.say('In the dark, the white tape crosses are only grey smudges.'); return; }
+      if (!sel) { ER.say('A spike mark: a cross of white tape, ' + WHERE[m] + '. Furniture lives on these marks.'); ER.addWord('spike mark', 'a small mark of tape on the stage floor that shows where a thing goes'); return; }
+      for (k in pos) if (pos[k] === m && k !== sel) other = k;
+      if (other) pos[other] = pos[sel];
+      pos[sel] = m; ER.flag('a1-pos', pos);
+      TH.sfx.thud();
+      ER.say('You set the ' + NAME[sel] + ' down ' + WHERE[m] + '.' + (other ? ' The ' + NAME[other] + ' goes where it was.' : ''));
+      sel = null; paint();
+    });
+  });
+
+  $('#done-btn').addEventListener('click', function () {
+    if (busy || solved) return;
+    var cand = 'arm-' + pos.arm + '|hat-' + pos.hat + '|umb-' + pos.umb;
+    var file = ER.exit([cand], { wait: true });
+    if (!file) {
+      ER.sfx.no();
+      ER.say('Kerensa shines her torch on the marks and then on you. &ldquo;Are you sure? That isn&rsquo;t what the plan in the box says, I know that much. Ask them which things are wrong, and where they go.&rdquo;');
+      return;
+    }
+    solved = true; busy = true; TH.tell('a1preset'); paint();
+    ER.narrate([
+      'Kerensa looks at each mark in turn, and nods three times. &ldquo;That&rsquo;s the plan,&rdquo; she says. &ldquo;Armchair by the tea table. Hat stand by the door. Umbrella stand by the windows. Exactly as Emrys likes it.&rdquo;',
+      'In your ear, very small, the box says: &ldquo;Thank you, stage.&rdquo; It is a nice voice. You had not noticed that, by the kettle.',
+      '&ldquo;Twenty past seven,&rdquo; says Kerensa. &ldquo;Your first entrance is through that door, on the doorbell. Go and stand behind it. And don&rsquo;t whistle on stage: it&rsquo;s bad luck.&rdquo;'
+    ], function () { busy = false; TH.ready('a1-file', file); paint(); });
+  });
+
+  /* ---------- people and things ---------- */
+  $('#kerensa').addEventListener('click', function () {
+    if (busy) return;
+    ER.talk({
+      who: 'Kerensa Nance', role: 'Assistant stage manager · three pencils in her hair', face: ST.FACE.kerensa,
+      lines: [
+        { note: 'She has a headset round her neck and a torch in each hand.', a: '&ldquo;Welcome to the stage. Don&rsquo;t trip over the ghost light.&rdquo;' },
+        { q: 'Where is everything meant to be?', a: 'On the plan, and the plan is in the box, with the stage manager. The cleaners put the furniture back where they thought it went. Cleaners always think the furniture goes against a wall.' },
+        { q: 'What are the crosses on the floor?', a: 'Spike marks: little crosses of white tape. Every piece of furniture lives on one. Move it off its mark, and the lights miss it and the actors fall over it.' },
+        { q: 'Which way is stage left?', a: 'Your left, when you face the audience, which is what you&rsquo;re doing now: they&rsquo;re just behind those tabs. Upstage is the back, where we are. Downstage is the front, by the tabs. The plan in the box is drawn from the seats, like every plan. That always confuses somebody.' },
+        { q: 'Can the box hear me?', a: 'Every whisper. The radio on your collar goes straight to the stage manager&rsquo;s headset. Emrys never needed one. You do. Whisper. Don&rsquo;t sing.' },
+        { q: 'Can I move things now?', a: lit ? 'Go on. Click on a thing, then click on the cross where it goes. Then tell the box you&rsquo;re done.' : 'Not in the dark. Ask the box for the working lights: the big plain white ones.' }
+      ],
+      clue: { id: 'kerensa1', title: 'Kerensa, about the stage', kind: 'What she said' },
+      done: function (seen) { if (seen) { ER.addWord('upstage', 'the back part of a stage, away from the audience'); ER.addWord('downstage', 'the front part of a stage, near the audience'); } }
+    });
+  });
+  function dark() { return !lit ? 'In this light it is only a shape. Ask the box for the working lights.' : null; }
+  TH.thing('#door', 'door', function () { return dark() || 'The door of Morvoren House, in the stage left wall, upstage, quite near you, on your left. In the play, the Doctor comes in by this door. It opens away from you, into the wing.'; }, isBusy);
+  TH.thing('#fire', 'fireplace', function () { return dark() || 'The fireplace, in the stage left wall, downstage: on your left, by the tabs. The fire is painted. So is the clock on the mantelpiece: it is always half past four in Morvoren House.'; }, isBusy);
+  TH.thing('#windows', 'French windows', function () { return dark() || 'The French windows: two tall glass doors in the stage right wall, upstage, near you, on your right. Through them, in the play, there is a garden and a storm.'; }, isBusy);
+  TH.thing('#sofa', 'sofa', function () { return dark() || 'The sofa, in the middle of the stage, with its back to you. It is screwed to the floor, because once, in another play, an actor sat down on it too hard and rode it into the front row.'; }, isBusy);
+  TH.thing('#table', 'tea table', function () { return dark() || 'A small round tea table with a teapot on it, downstage, on your right, by the stage right wall. It is fixed to its place.'; }, isBusy);
+  TH.thing('#lamp', 'standard lamp', function () { return dark() || 'A tall standard lamp in the corner, downstage, on your left, just past the fireplace. Its wire is taped to the floor.'; }, isBusy);
+  TH.thing('#ghost', 'ghost light', 'The ghost light: a bare bulb on a stand, left burning on every empty stage so that nobody walks off the edge in the dark. Kerensa says theatres keep one for the ghosts, too. She does not seem to be joking.', isBusy);
+
+  /* the gap in the tabs: one eye to it, and the hall beyond */
+  var PEEK = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#140c10"/><rect x="170" y="30" width="60" height="26" fill="#ffd98f" opacity=".85"/><path d="M182 56v-16h8v16M206 56v-18h8v18" fill="#2a1a12"/>' +
+    '<rect x="14" y="40" width="34" height="16" fill="#2a8a4a"/><rect x="352" y="40" width="34" height="16" fill="#2a8a4a"/><text x="31" y="52" font-family="Barlow Condensed" font-size="10" fill="#e8ffe8" text-anchor="middle">EXIT</text><text x="369" y="52" font-family="Barlow Condensed" font-size="10" fill="#e8ffe8" text-anchor="middle">EXIT</text>' +
+    (function () { var s = '', r, i; for (r = 0; r < 6; r++) for (i = 0; i < 12 - r; i++) s += '<circle cx="' + (30 + r * 14 + i * (340 - r * 28) / (11 - r)).toFixed(1) + '" cy="' + (250 - r * 28) + '" r="' + (14 - r * 1.5) + '" fill="#3a2a2e" opacity="' + (0.95 - r * 0.1) + '"/>'; return s; })() +
+    '<circle cx="200" cy="246" r="15" fill="#c99a78"/><path d="M178 238q22 -26 44 0z" fill="#5a2a6a"/><rect x="214" y="250" width="18" height="24" fill="#f3ecdc" transform="rotate(-12 222 262)"/></svg>';
+  $('#tabs').addEventListener('click', function () {
+    if (busy) return;
+    peeks++; TH.tell('a1peek', peeks);
+    $('#gap').classList.add('peek'); setTimeout(function () { $('#gap').classList.remove('peek'); }, 1600);
+    TH.look({
+      kicker: 'Through the gap in the tabs', title: 'The house', pic: PEEK, lock: false,
+      text: '<p>One eye to the gap. The hall is nearly full: rows of heads, two green EXIT signs, and at the very back, high up, a small lit window: the box. Somebody is sitting in it. That is the voice in your ear.</p><p>In the middle of the front row, a woman in a purple hat has a notebook open on her knee and a pencil ready. The woman in the next seat leans over and says something, and the woman in the purple hat does not smile.</p>'
+    });
+    ER.addWord('tabs', 'the big curtain at the front of a stage');
+  });
+
+  $('#go').addEventListener('click', function () { var f = ER.flag('a1-file'); if (f && !busy) ER.leave(f); });
+})();
+</script>
+</body>
+</html>
