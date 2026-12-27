@@ -71,7 +71,7 @@
     var s = '';
     FL.STATEMENTS.forEach(function (x, i) {
       var p = SPOT[i], r = (i % 2 ? 3 : -3) + i;
-      s += '<g class="paper hot" data-s="' + x.id + '" transform="rotate(' + r + ' ' + p[0] + ' ' + p[1] + ')"><rect x="' + (p[0] - 90) + '" y="' + (p[1] - 60) + '" width="180" height="120" fill="#f6f1e2" stroke="#a89a7a" stroke-width="1.5"/>' +
+      s += '<g class="paper hot" data-s="' + x.id + '" data-look="a statement" transform="rotate(' + r + ' ' + p[0] + ' ' + p[1] + ')"><rect x="' + (p[0] - 90) + '" y="' + (p[1] - 60) + '" width="180" height="120" fill="#f6f1e2" stroke="#a89a7a" stroke-width="1.5"/>' +
         '<text x="' + p[0] + '" y="' + (p[1] - 36) + '" font-family="Special Elite,monospace" font-size="12.5" fill="#1f1d18" text-anchor="middle">' + x.who.replace(/^(Mr|Mrs|Miss) /, '').toUpperCase() + '</text>' +
         '<g stroke="#6a6458" stroke-width="2"><path d="M' + (p[0] - 74) + ' ' + (p[1] - 16) + 'h148M' + (p[0] - 74) + ' ' + (p[1] - 2) + 'h130M' + (p[0] - 74) + ' ' + (p[1] + 12) + 'h148M' + (p[0] - 74) + ' ' + (p[1] + 26) + 'h96"/></g>' +
         (stamped === x.id ? '<g transform="rotate(-14 ' + p[0] + ' ' + (p[1] + 10) + ')"><rect x="' + (p[0] - 56) + '" y="' + (p[1] - 10) + '" width="112" height="40" fill="none" stroke="#c4372b" stroke-width="5"/><text x="' + p[0] + '" y="' + (p[1] + 22) + '" font-family="Stardos Stencil,serif" font-weight="700" font-size="30" fill="#c4372b" text-anchor="middle">FALSE</text></g>' : '') + '</g>';
@@ -88,6 +88,7 @@
 
   ER.init({
     theme: 'duo', story: 'archive-b', storyTitle: 'Still Here', id: 'statements', no: 'IV', title: 'Six Statements',
+    looks: { chests: 'the map chests', lamp: 'the hanging lamp', stamp: 'the stamp', furnival: 'Mr Furnival' },
     go: 'Open the envelope',
     intro: [
       'Every note in PC Inskip&rsquo;s book has its name now. Your partner described Ivy&rsquo;s drawings in the visitors&rsquo; book, and you put each face to its note: the bald man with the bow tie was Mr Lightfoot, the long hair was Lewis, the round glasses were Mrs Applegarth, the bun was Ivy, the camera was June Kitto, and the thin man with the moustache and the pipe was Mr Gorringe. Your partner found that his pipe was lying under the floor where the door to his office used to be.',
@@ -128,7 +129,7 @@
   /* ---------- reading, and stamping ---------- */
   function makeSt() {
     var box = ER.el('div', 'bx'), pick = null;
-    box.innerHTML = '<div class="st"><div class="st-list">' + FL.STATEMENTS.map(function (x) { return '<button type="button" data-s="' + x.id + '">' + x.who + '</button>'; }).join('') + '</div><div class="st-view"><p class="none">Choose a statement to read it.</p></div></div>' +
+    box.innerHTML = '<div class="st"><div class="st-list" data-look="a statement">' + FL.STATEMENTS.map(function (x) { return '<button type="button" data-s="' + x.id + '">' + x.who + '</button>'; }).join('') + '</div><div class="st-view" data-look="a statement"><p class="none">Choose a statement to read it.</p></div></div>' +
       '<div class="bx-foot"><p class="pmsg"></p><button type="button" class="btn" id="stampit">Stamp it FALSE</button></div>';
     var view = box.querySelector('.st-view'), msg = function (t) { box.querySelector('.pmsg').innerHTML = ER.gloss(t); };
     function show(id) {

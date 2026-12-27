@@ -89,6 +89,7 @@
 
   ER.init({
     theme: 'duo', story: 'archive-b', storyTitle: 'Still Here', id: 'search', no: 'I', title: 'The Search Room',
+    looks: { win: 'the tall window', shelves: 'the shelves of boxes', furnival: 'Mr Furnival', index: 'the card index', lamp: 'the reading lamp', letter: 'the letter', cutting: 'the newspaper cutting', pencil: 'the pencil', slips: 'the order slips' },
     go: 'Sit down at the table',
     intro: [
       '<b class="two">This is a story for two. Your partner plays THE INVESTIGATOR (part A) on another screen. Do not show each other your screens: talk. You can link the two screens with the tag in the bottom left corner. Then some of the things your partner does will show on your screen, as they happen.</b>',
@@ -154,9 +155,9 @@
     'P/75/22': 'Corn Market, No. 3, 1975: a stolen bicycle. Chalkbourne has always had a weakness for bicycles.'
   };
   function makeIndex() {
-    var box = ER.el('div', 'bx'), pick = null, s = '<div class="ix"><div class="ix-dr">';
+    var box = ER.el('div', 'bx'), pick = null, s = '<div class="ix"><div class="ix-dr" data-look="a drawer of cards">';
     for (var i = 0; i < 26; i++) s += '<button type="button" data-l="' + String.fromCharCode(65 + i) + '">' + String.fromCharCode(65 + i) + '</button>';
-    box.innerHTML = s + '</div><div class="ix-cards"><p class="none">Police files, Chalkbourne, 1960 to 1989. One drawer for each letter. Every card gives the street, the house, the date, what kind of crime, and the number of its box. Open a drawer.</p></div></div>' +
+    box.innerHTML = s + '</div><div class="ix-cards" data-look="an index card"><p class="none">Police files, Chalkbourne, 1960 to 1989. One drawer for each letter. Every card gives the street, the house, the date, what kind of crime, and the number of its box. Open a drawer.</p></div></div>' +
       '<div class="bx-foot"><p class="pmsg"></p><button type="button" class="btn" id="order">Fill in a slip for this box</button></div>';
     var cards = box.querySelector('.ix-cards'), msg = function (t) { box.querySelector('.pmsg').innerHTML = ER.gloss(t); };
     function drawer(l) {
