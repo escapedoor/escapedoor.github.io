@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tulp&rsquo;s Basket · Wait for It</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="gb.css">
+<style>
+  body{--bg:#2a1a0e;--accent:#ffcf7a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(30,18,9,.95);--tc-ink:#f6ecd6;--cap-bg:rgba(32,20,10,.93);--panel:#2e2014;--face-bg:#3e2c1c;--q-ink:#ffe0a0;--fade:#0a0603;--hud-bg:rgba(32,20,10,.82)}
+  .tc-room{font-family:'Homemade Apple',cursive;font-weight:400;font-size:clamp(28px,3.6vw,48px)}
+  #cat{transition:opacity .8s}
+  #cat.gone{opacity:0}
+  #heap{opacity:0;transition:opacity .6s}
+  #heap.on{opacity:1}
+  .bx.bc{width:min(980px,96vw)}
+  .bc-in{padding:16px 18px 10px;background:#f4ecd6;color:#2a1a08}
+  .bc-in h5{margin:0 0 2px;font-family:'Fraunces',serif;font-weight:700;font-size:22px}
+  .bc-in .sub{margin:0 0 10px;font-family:'EB Garamond',serif;font-size:16.5px;font-style:italic}
+  .bc-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .slot{position:relative;min-height:140px;padding:30px 4px 6px;border:2px dashed #8a6a3a;border-radius:4px;background:#e8dcbc;display:flex;align-items:flex-start;justify-content:center}
+  .slot:before{content:attr(data-n);position:absolute;left:6px;top:4px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;color:#6a2a12}
+  .slot:after{content:'pot';position:absolute;left:22px;top:8px;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.1em;color:#6a2a12;opacity:.7}
+  .slot.torch{background:#fff3b8;box-shadow:inset 0 0 0 3px #f2b02a}
+  .slot.torch:after{content:'torch';color:#a86a00;opacity:1}
+  .tray{display:flex;flex-wrap:wrap;gap:8px;min-height:120px;margin-top:12px;padding:10px;background:#d4c49c;border-radius:4px}
+  .lab{width:132px;padding:7px 8px 18px;background:#fbfbf6;color:#1d1d1d;border-radius:2px;cursor:grab;box-shadow:0 2px 0 #9a9a8a;font-family:'Barlow Condensed',sans-serif;font-size:14px;line-height:1.15;text-align:center;
+    -webkit-clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),50% 100%,0 calc(100% - 12px));clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),50% 100%,0 calc(100% - 12px))}
+  .lab b{display:block;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.02em}
+  .lab i{display:block;font-family:'EB Garamond',serif;font-size:15.5px}
+  .lab.held{outline:3px solid #f2b02a}
+  .lab.fly{position:fixed;z-index:80;pointer-events:none}
+  .bx.cards{width:min(900px,96vw)}
+  .cards-in{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:420px;background:#3a2616}
+  .cards-list{padding:10px 8px;border-right:1px solid #6a4a2a;background:#4a3020}
+  .cards-list button{display:block;width:100%;text-align:left;margin:0 0 5px;padding:7px 10px 6px;background:#fbf8ee;color:#2a1a08;font-family:'Space Mono',monospace;font-size:13.5px;border-radius:2px 10px 0 0;cursor:pointer}
+  .cards-list button.on{background:#ffe48a}
+  .cards-view{padding:14px;display:grid;justify-items:center;align-content:start}
+  .cards-view .doc{width:100%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .doc.drawing{width:min(700px,94vw);background:#f2ead2;color:#3a2a10;padding:16px 22px 14px;font-family:'Caveat',cursive;font-size:22px;line-height:1.2}
+  .doc.drawing svg{display:block;width:100%;height:auto;max-height:52vh}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="lampD" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigD" cx="50%" cy="45%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".66" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+</defs>
+<!-- the desk, from above -->
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#5a3a20"/>
+<g id="planks" stroke="#4a2e18" stroke-width="3"></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#lampD)" pointer-events="none"/>
+<!-- the card box -->
+<g id="cardbox" class="hot" transform="translate(0 210)"><rect x="140" y="150" width="300" height="270" fill="#7a4a24" stroke="#3a200c" stroke-width="5"/><rect x="156" y="166" width="268" height="238" fill="#3a200c"/>
+  <g id="cardtops"></g><rect x="250" y="390" width="80" height="16" rx="4" fill="#c9a24a"/><text x="290" y="446" class="bc" font-size="16" fill="#f6e2b0" letter-spacing="3">RECORDS</text></g>
+<!-- the drawing of 1994 in its folder -->
+<g id="drawing" class="hot" transform="rotate(-3 760 330)"><rect x="520" y="100" width="470" height="460" fill="#2a3a4a"/><rect x="540" y="116" width="430" height="428" fill="#f2ead2"/><g id="mini"></g>
+  <text x="755" y="530" font-family="Caveat,cursive" font-size="20" fill="#5a4a2a" text-anchor="middle">W. Haverkamp, April 1994</text></g>
+<!-- the bench card -->
+<g id="benchcard" class="hot" transform="rotate(2 1220 260)"><rect x="1030" y="150" width="380" height="230" fill="#f4ecd6" stroke="#8a6a3a" stroke-width="3"/><text x="1220" y="186" class="fr" font-size="22" fill="#2a1a08">BENCH W3</text>
+  <g fill="none" stroke="#8a6a3a" stroke-width="2" stroke-dasharray="5 4"><rect x="1050" y="210" width="50" height="120"/><rect x="1108" y="210" width="50" height="120"/><rect x="1166" y="210" width="50" height="120"/><rect x="1224" y="210" width="50" height="120"/><rect x="1282" y="210" width="50" height="120"/><rect x="1340" y="210" width="50" height="120"/></g>
+  <text x="1220" y="360" class="se" font-size="13" fill="#5a2a12">pots numbered from the West Door end</text></g>
+<!-- the labels, once they are out of the basket -->
+<g id="heap"><g fill="#fbfbf6" stroke="#9a9a8a" stroke-width="1.5"><path d="M1020 470l120 -10 4 26 -110 18 -14 -8z"/><path d="M1040 500l122 8 -2 26 -116 -4 -10 -12z"/><path d="M1010 540l118 -22 6 26 -110 24 -14 -6z"/><path d="M1060 560l120 4 -2 26 -114 0 -10 -14z"/><path d="M1000 590l118 -6 2 26 -112 10 -12 -10z"/><path d="M1050 620l118 12 -4 26 -114 -8 -10 -14z"/></g></g>
+<!-- Tulp's basket, and Tulp -->
+<g id="basket" class="hot"><ellipse cx="1330" cy="660" rx="200" ry="150" fill="#8a6a3a"/><ellipse cx="1330" cy="660" rx="170" ry="122" fill="#6a4a22"/><g stroke="#5a3a14" stroke-width="4" fill="none" opacity=".6"><ellipse cx="1330" cy="660" rx="186" ry="136"/></g>
+  <g id="cat"><path d="M1230 680q20 -110 140 -96q90 20 70 90q-30 70 -120 60q-80 -10 -90 -54z" fill="#d88a3a"/><path d="M1260 640q40 -30 90 -20M1290 690q50 10 100 -20" stroke="#b86a24" stroke-width="6" fill="none"/>
+    <circle cx="1240" cy="640" r="36" fill="#d88a3a"/><path d="M1214 616l-4 -26 20 14zM1250 608l12 -22 6 26z" fill="#d88a3a"/><path d="M1226 646q8 5 16 0M1246 646q8 5 16 0" stroke="#5a2a10" stroke-width="3" fill="none"/>
+    <path d="M1430 680q50 40 0 70" stroke="#d88a3a" stroke-width="18" fill="none" stroke-linecap="round"/></g>
+  <g id="tips" stroke="#fbfbf6" stroke-width="7" stroke-linecap="round"><path d="M1200 700l-30 18M1440 610l30 -16M1380 760l10 26"/></g></g>
+<!-- the tea, the radio, the magnifier -->
+<g id="tea" class="hot"><circle cx="760" cy="680" r="56" fill="#eae2d0"/><circle cx="760" cy="680" r="44" fill="#6a3a1a"/><path d="M816 670q30 0 30 20t-30 20" stroke="#eae2d0" stroke-width="12" fill="none"/></g>
+<g id="radio" class="hot"><rect x="620" y="610" width="70" height="150" rx="10" fill="#1d1f1c" transform="rotate(-20 655 685)"/><text x="655" y="725" class="bc" font-size="13" fill="#e8e2c8" transform="rotate(-20 655 685)">BOSS</text></g>
+<g id="glass" class="hot"><circle cx="980" cy="690" r="48" fill="#cfe6f2" fill-opacity=".35" stroke="#1d1d1d" stroke-width="8"/><path d="M1014 724l70 60" stroke="#3a2010" stroke-width="18" stroke-linecap="round"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigD)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">The night lantern is found</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="gb.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, bench = null;
+  var LABS = {
+    pip: ['1988-0311', 'Piper nigrum', 'black pepper'],
+    col: ['2019-0077', 'Coleus scutellarioides', 'coleus'],
+    cac: ['1972-0150', 'Theobroma cacao', 'cocoa'],
+    cof: ['1965-0023', 'Coffea arabica', 'coffee'],
+    rij: ['1961-0042', 'Rijkensia lucerna', 'night lantern'],
+    ara: ['2003-0219', 'Araucaria heterophylla', 'Norfolk Island pine']
+  };
+  var NTH = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+  var ORDER = ['rij', 'cof', 'cac', 'pip', 'ara', 'col'];      /* the cards in the box, by number: the order has nothing to do with the bench */
+  var CARDS = {
+    rij: '<h4>1961-0042 &middot; <i>Rijkensia lucerna</i> &middot; night lantern</h4><p>Grown from seed collected by Dr Aleida Rijkens in 1961, in mountain forest. A shrub, up to a metre tall.</p>' +
+      '<p>LEAVES alternate (one at each joint of the stem, first on one side, then on the other), heart-shaped, edges toothed. Dark green above, purple underneath. New leaves, in spring, are bronze-red.</p>' +
+      '<p>FLOWER once in many years, at night. One bud, hanging, wrapped in five green sepals. Five white petals, wider than a hand. Scented.</p>' +
+      '<p>Flowered here once: Thursday 14 April 1994, opened 23.40.</p><p><b>KEEP ABOVE 15 &deg;C.</b> Below that, the bud drops unopened.</p><p class="hand">Moved to the Warm Wing, bench W3, 9 Oct 2026.</p>',
+    pip: '<h4>1988-0311 &middot; <i>Piper nigrum</i> &middot; black pepper</h4><p>A climbing vine. This one is a cutting from the big plant on pillar 7, grown on a cane.</p><p>LEAVES alternate, heart-shaped, edges smooth, glossy dark green; paler underneath. Stem with swollen joints.</p><p>The dried fruit is the pepper on your table.</p>',
+    col: '<h4>2019-0077 &middot; <i>Coleus scutellarioides</i> &middot; coleus</h4><p>A soft plant grown for its coloured leaves.</p><p>STEM square, like all the mint family.</p><p>LEAVES opposite (in pairs: two at each joint, facing each other), egg-shaped with a point, edges toothed. Purple, red and lime green; purple-red underneath.</p>',
+    cac: '<h4>1972-0150 &middot; <i>Theobroma cacao</i> &middot; cocoa</h4><p>A small tree. Its seeds are made into chocolate; they grow in pods, straight out of the trunk.</p><p>LEAVES alternate, long and oval, edges smooth, leathery. New leaves hang down, and are red or pink at first; they turn green later.</p>',
+    cof: '<h4>1965-0023 &middot; <i>Coffea arabica</i> &middot; coffee</h4><p>A small tree. Its seeds are coffee beans.</p><p>LEAVES opposite, oval, edges smooth and a little wavy, very glossy above, dull underneath.</p><p>Small white scented flowers, in clusters where the leaves join the stem.</p>',
+    ara: '<h4>2003-0219 &middot; <i>Araucaria heterophylla</i> &middot; Norfolk Island pine</h4><p>Not a true pine. From an island in the Pacific Ocean.</p><p>LEAVES needle-like: short, stiff and pointed. Branches in flat layers, like the floors of a building.</p>'
+  };
+  function labHtml(k) { var l = LABS[k]; return '<b>' + l[0] + '</b><i>' + l[1] + '</i>' + l[2]; }
+
+  /* the outline of a leaf with small teeth all the way round (the same construction as the volunteer's pot 5) */
+  var TOOTH = {};
+  function toothed(d) {
+    if (TOOTH[d]) return TOOTH[d];
+    var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+    svg.setAttribute('width', '1'); svg.setAttribute('height', '1'); svg.style.position = 'absolute'; svg.style.left = '-10px';
+    p.setAttribute('d', d); svg.appendChild(p); document.body.appendChild(svg);
+    var L = p.getTotalLength(), n = 52, pts = [], i;
+    for (i = 0; i < n; i++) {
+      var q = L * i / n, a = p.getPointAtLength(q), b = p.getPointAtLength(Math.min(L, q + 0.6)), dx = b.x - a.x, dy = b.y - a.y, m = Math.sqrt(dx * dx + dy * dy) || 1;
+      var o = (i > 2 && i < n - 2 && Math.abs(i - n / 2) > 2 && i % 2) ? 6 : 0;
+      pts.push((a.x + dy / m * o).toFixed(1) + ' ' + (a.y - dx / m * o).toFixed(1));
+    }
+    document.body.removeChild(svg);
+    return (TOOTH[d] = 'M' + pts.join('L') + 'z');
+  }
+  /* the drawing of 14 April 1994: new leaves, bronze-red, and the flower open */
+  function drawingSvg(w) {
+    var s = '<svg viewBox="0 0 420 400" xmlns="http://www.w3.org/2000/svg"' + (w ? ' width="' + w + '"' : '') + '><rect width="420" height="400" fill="#f2ead2"/>', i;
+    var H = 'M0 -4C-12 10 -50 4 -50 -36C-50 -70 -18 -90 0 -116C18 -90 50 -70 50 -36C50 4 12 10 0 -4z';
+    s += '<path d="M210 390C206 300 214 200 208 70" stroke="#6a5a2a" stroke-width="5" fill="none"/>';
+    [[210, 330, -58, 0.95, '#a8542a'], [210, 270, 58, 0.9, '#b8602e'], [210, 210, -58, 0.8, '#c06a34'], [210, 150, 58, 0.7, '#c8743a']].forEach(function (l) {
+      s += '<g transform="translate(' + l[0] + ' ' + l[1] + ') rotate(' + l[2] + ') scale(' + l[3] + ')"><path d="' + toothed(H) + '" fill="' + l[4] + '" fill-opacity=".85" stroke="#6a2a12" stroke-width="2" stroke-linejoin="round"/><path d="M0 -4V-108" stroke="#6a2a12" stroke-width="1.5"/></g>';
+    });
+    /* the flower: five sepals bent back, five white petals */
+    s += '<path d="M208 74q-60 0 -96 40" stroke="#6a5a2a" stroke-width="4" fill="none"/><g transform="translate(112 150)">';
+    for (i = 0; i < 5; i++) s += '<path d="M0 0l-8 -46 8 -12 8 12z" fill="#7aa04a" transform="rotate(' + (i * 72 + 36) + ')"/>';
+    for (i = 0; i < 5; i++) s += '<path d="M0 0C-26 -20 -24 -66 0 -78C24 -66 26 -20 0 0z" fill="#fffdf4" stroke="#b8ae94" stroke-width="1.5" transform="rotate(' + (i * 72) + ')"/>';
+    s += '<circle r="10" fill="#f2d86a"/></g>';
+    s += '<text x="300" y="40" font-family="Caveat,cursive" font-size="20" fill="#5a4a2a">Rijkensia lucerna</text><text x="300" y="62" font-family="Caveat,cursive" font-size="16" fill="#5a4a2a">from life, by lamplight</text></svg>';
+    return s;
+  }
+  (function draw() {
+    var s = '', i;
+    for (i = -1000; i < 2600; i += 120) s += '<path d="M' + i + ' -700V1700"/>';
+    $('#planks').innerHTML = s; s = '';
+    for (i = 0; i < 16; i++) s += '<rect x="' + (170 + i * 15) + '" y="' + (150 + (i % 3) * 4) + '" width="10" height="40" fill="' + (i % 4 ? '#fbf8ee' : '#f2d8a0') + '"/>';
+    $('#cardtops').innerHTML = s;
+    $('#mini').innerHTML = '<svg x="560" y="130" width="390" height="370" viewBox="0 0 420 400">' + drawingSvg().replace(/^<svg[^>]*>/, '');
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'garden-b', storyTitle: 'Wait for It', id: 'basket', no: 'II', title: 'Tulp’s Basket',
+    go: 'Look in the basket',
+    looks: { cardbox: 'the box of cards', drawing: 'the old drawing', benchcard: 'the bench card', basket: 'the cat basket', tea: 'the cup of tea', radio: 'the radio', glass: 'the magnifying glass' },
+    intro: [
+      'The volunteer read 50 on the West Door thermometer, and the old thermometers in the glasshouse are Fahrenheit: take away 32, multiply by 5, divide by 9, and 50 &deg;F is 10 &deg;C. Outside your window it was 2 below zero. And the lamp for the Warm Wing turned out to be switch 4, whose plate says THE CACTUS HOUSE: Mr Dahlberg was right about the plates.',
+      'Now the volunteer is at bench W3, with six pots and no labels. Every label in this garden carries a number, and every number has a record card in the box on your desk.',
+      'And a garden cat has a basket by the stove.'
+    ],
+    exit: {"next":"valves","w":{"7a016e46":"d9b69e89"}}, tags: {"p1":["b160d321"],"p2":["ade470e7"],"p3":["d566ac8d"],"p4":["8255294c"],"p5":["3b67b9ed"],"p6":["22b8ac2b"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b2-told') || {}; nextFile = ER.flag('b2-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b2-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile && !busy);
+    $('#cat').classList.toggle('gone', !!told.basket);
+    $('#tips').style.display = told.basket ? 'none' : '';
+    $('#heap').classList.toggle('on', !!told.basket && !nextFile);
+    ER.pips((told.basket ? 1 : 0) + (told.drawing ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) OF.card([['Tell your partner', ['&ldquo;It&rsquo;s pot 5. Wrap it up, and look at the pipes under the bench.&rdquo;']], ['Ask your partner', ['&ldquo;What colour are the pipes? Are they warm?&rdquo;']]]);
+    else OF.card([['Ask your partner', ['&ldquo;Describe pot 1, at the West Door end. What are its leaves like?&rdquo;', '&ldquo;Do the leaves grow in pairs, or one at a time? What colour are they underneath?&rdquo;']], ['Tell your partner', ['&ldquo;The night lantern&rsquo;s leaves are &hellip;, and underneath they are &hellip;.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['Every label is on the right pot. The night lantern is pot 5. Go on.']];
+    if (!told.basket) return ['basket', ['The labels from bench W3 are not on the bench. Somebody here collects white plastic things.', 'Lift Tulp out of her basket by the stove.']];
+    return ['labels', [
+      'Each label has a number, and the box of records on your desk has a card for every number: read all six. The volunteer must describe every pot to you, from the West Door end.',
+      'Ask about the leaves: their shape, their edges, whether they grow in pairs (opposite) or one at a time (alternate), and the colour underneath. The cards say the same things in a gardener&rsquo;s words. Then put each label on the bench card.',
+      'The drawing was made in April 1994, when the night lantern&rsquo;s leaves were new. Its record card says what colour the new leaves are, and what colour the leaves are the rest of the year.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; paint(); ER.say('The labels are on the bench card. The night lantern is pot 5.'); return; }
+    if (told.intro) { busy = false; paint(); ER.say('The desk: the records, the drawing, the bench card, and Tulp.'); return; }
+    ER.narrate([
+      '&ldquo;No labels,&rdquo; says the radio. &ldquo;Not one. There are some little footprints, though.&rdquo;',
+      'Tulp is in her basket by the stove, with her eyes shut, lying on a heap of white plastic, and pretending very hard to be asleep.',
+      'On your desk: the box of record cards, the bench card from October, and the folder with the only drawing of the night lantern that exists, made on the one night it flowered.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the basket ---------- */
+  $('#basket').addEventListener('click', function () {
+    if (busy) return;
+    if (told.basket) { ER.say('Tulp&rsquo;s basket: empty, warm, and smelling faintly of cat. Its owner has left the room.'); return; }
+    tell('basket'); OF.tell('tulp', 1); paint();
+    ER.narrate([
+      'You lift Tulp out of her basket. She is heavy, warm, and lying on six white plant labels, each one with a number and a name. The bench W3 labels. All six.',
+      'Tulp gives you a long look, walks to the cat flap in the door to the glasshouse, and goes through it without a word. Cats do not argue. They leave.'
+    ], function () { paint(); });
+    ER.addWord('label', 'a small piece of plastic with the name of a plant on it');
+  });
+
+  /* ---------- the record cards ---------- */
+  function cardBox() {
+    var box = ER.el('div', 'bx cards'), pick = -1;
+    box.innerHTML = '<div class="cards-in"><div class="cards-list"></div><div class="cards-view"></div></div><div class="bx-foot"><p class="pmsg"></p></div>';
+    var list = box.querySelector('.cards-list'), view = box.querySelector('.cards-view');
+    function fill() {
+      list.innerHTML = ''; view.innerHTML = pick < 0 ? '<p style="color:#f2d8a0;font-family:Special Elite,monospace;margin:40px 10px">Choose a card.</p>' : '';
+      ORDER.forEach(function (k, i) { var b = ER.el('button', i === pick ? 'on' : '', LABS[k][0]); b.type = 'button'; b.setAttribute('data-k', k); b.setAttribute('data-look', 'the ' + NTH[i] + ' record card'); list.appendChild(b); });
+      if (pick >= 0) view.appendChild(ER.el('div', 'doc rec', ER.gloss(CARDS[ORDER[pick]])));
+    }
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      pick = ORDER.indexOf(b.getAttribute('data-k')); fill(); ER.sfx.paper();
+      var k = ORDER[pick]; ER.addClue('card-' + k, LABS[k][0] + ': ' + LABS[k][2], CARDS[k], 'rec', 'Record card', true);
+      tell('card-' + k);
+    });
+    fill(); box.querySelector('.pmsg').innerHTML = ER.gloss('One card for every number in the garden. These are the six from bench W3.');
+    ER.open('ov-lock', box);
+  }
+  $('#cardbox').addEventListener('click', function () { if (!busy) cardBox(); });
+  $('#drawing').addEventListener('click', function () {
+    if (busy) return;
+    ER.read({ html: '<h4 style="font-family:Fraunces,serif;font-weight:700;font-size:20px">The night lantern, drawn from life</h4>' + drawingSvg() +
+      '<p>&ldquo;Rijkensia lucerna. From life, the night of Thursday 14 April 1994, by lamplight. The new leaves were just out. It opened at twenty to midnight, and smelt of lemons and honey.&rdquo; W. Haverkamp</p>', cls: 'drawing',
+      clue: { id: 'drawing', title: 'The drawing of 1994', kind: 'In the folder' }, done: function () { if (tell('drawing')) paint(); } });
+  });
+
+  /* ---------- the bench card: the labels back on their pots ---------- */
+  function makeBench() {
+    var box = ER.el('div', 'bx bc'), i, s = '';
+    for (i = 1; i <= 6; i++) s += '<div class="slot" data-n="' + i + '"></div>';
+    box.innerHTML = '<div class="bc-in"><h5>Bench W3</h5><p class="sub">Pots numbered from the West Door end. Put each label where the volunteer says it belongs: drag it, or click a label and then a pot.</p>' +
+      '<div class="bc-row">' + s + '</div><div class="tray"></div></div><div class="bx-foot"><p class="pmsg"></p><button type="button" class="btn" id="put">These are right</button></div>';
+    var tray = box.querySelector('.tray');
+    ['ara', 'cac', 'rij', 'pip', 'cof', 'col'].forEach(function (k) { var l = ER.el('div', 'lab dnd-item', labHtml(k)); l.setAttribute('data-k', k); tray.appendChild(l); });
+    function msg(t) { box.querySelector('.pmsg').innerHTML = ER.gloss(t); }
+    ER.dnd(box, { item: '.lab', slot: '.slot', home: tray, lock: function () { return !!nextFile; } });
+    box.querySelector('#put').addEventListener('click', function () {
+      var ks = [], n, right = 0;
+      for (n = 1; n <= 6; n++) { var l = box.querySelector('.slot[data-n="' + n + '"] .lab'); ks.push(l ? l.getAttribute('data-k') : '-'); if (l && ER.check('p' + n, l.getAttribute('data-k'))) right++; }
+      if (ks.indexOf('-') >= 0) { ER.sfx.no(); msg('Every pot needs its label. ' + (6 - ks.filter(function (k) { return k !== '-'; }).length) + ' still without one.'); return; }
+      var file = ER.exit([ks.join('-')], { wait: true });
+      if (!file) {
+        ER.sfx.no();
+        msg(right + ' of the six are on the right pots, and ' + (6 - right) + ' are not. Which? Only the volunteer can see. Go through the pots again, one at a time, and check each one against its card.');
+        return;
+      }
+      nextFile = file; ER.flag('b2-file', file); OF.sfx.pen();
+      ER.addClue('card-rij', LABS.rij[0] + ': ' + LABS.rij[2], CARDS.rij, 'rec', 'Record card', true);      /* room IV needs its 15 degrees */
+      msg('Six labels, six pots. And pot 5 is the night lantern.');
+      setTimeout(function () {
+        ER.closeAll(); busy = true; paint();
+        ER.narrate([
+          'Pot 5. Leaves one at a time up the stem, heart-shaped, toothed, purple underneath: the drawing had fooled you both for a minute with its red spring leaves, and the record card put it right.',
+          'On the radio, the rustle of fleece: the volunteer is wrapping it up. Good. But fleece is a coat, not a fire.',
+          'Under bench W3 runs the Warm Wing&rsquo;s own pipe. The boiler is hot; only its pump is dead. And somewhere on the shelf behind you is the old heating book from 1891, from the days before there were pumps.'
+        ], function () { busy = false; paint(); });
+      }, 2200);
+    });
+    msg('Six labels from Tulp&rsquo;s basket, six pots.');
+    return { box: box, open: function () { ER.open('ov-lock', box); } };
+  }
+  $('#benchcard').addEventListener('click', function () {
+    if (busy) return;
+    if (!told.basket) { ER.say('The bench card from October, with six empty boxes for six labels. And where are the labels?'); return; }
+    if (nextFile) { ER.say('All six labels are back on the bench card, in the right order.'); return; }
+    if (!bench) bench = makeBench(); bench.open(); torchMark();
+  });
+
+  /* ---------- live: the volunteer's torch on a pot ---------- */
+  var torchAt = 0;
+  function torchMark() { if (bench) ER.$$('.slot', bench.box).forEach(function (s) { s.classList.toggle('torch', +s.getAttribute('data-n') === torchAt); }); }
+  OF.hear('torch', function (n) { torchAt = +n; torchMark(); if (!busy && !ER.isOpen()) ER.say('On the radio: the volunteer is shining the torch on pot ' + n + '.'); });
+
+  /* ---------- other things ---------- */
+  OF.thing('#tea', null, 'Your tea, which went cold at about the same time as the glasshouse.', isBusy);
+  OF.thing('#radio', 'radio', 'Your radio. The volunteer&rsquo;s breathing, and the crunch of gravel.', isBusy);
+  OF.thing('#glass', null, 'A magnifying glass, for reading Mr Dahlberg&rsquo;s handwriting. It is not quite strong enough.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'bench');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

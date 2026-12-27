@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Plan of 1891 · Wait for It</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="gb.css">
+<style>
+  body{--bg:#101820;--accent:#8fd0ff;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(12,20,28,.95);--tc-ink:#eaf2f8;--cap-bg:rgba(14,22,30,.93);--panel:#16222c;--face-bg:#22303c;--q-ink:#cfe6ff;--fade:#04070a;--hud-bg:rgba(14,22,30,.82)}
+  .tc-room{font-family:'Cinzel',serif;letter-spacing:.04em}
+  .bx.route{width:min(1000px,96vw);background:#1d2a34}
+  .route .plan .pn{cursor:pointer}
+  .route .plan .pn:hover circle:first-child{fill:#ffe9a8}
+  .route .plan .pn.on circle:first-child{fill:#f2a23a}
+  .route .plan .pn.end circle:first-child{fill:#c4372b}
+  .route .plan .pe.on{stroke:#f28a1a;stroke-width:10}
+  .route .rt{padding:6px 16px 0;font-family:'Special Elite',monospace;font-size:15px;color:#f2e6c8;min-height:22px}
+  .route .bx-foot .btn{padding:8px 14px}
+  #lever{transition:transform .5s}
+  #vents.shut #lever{transform:rotate(60deg)}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="lampP" cx="55%" cy="20%" r="70%"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".32"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigP" cx="50%" cy="45%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".64" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".82"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#2e3a40"/>
+<g stroke="#26323a" stroke-width="2" id="panels"></g>
+<rect x="-1000" y="700" width="3600" height="1000" fill="#2a2018"/>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#lampP)" pointer-events="none"/>
+<!-- the drawing board with the plan -->
+<g id="board" class="hot"><path d="M380 130H1240L1290 700H330z" fill="#6a4a2a"/><path d="M400 150H1220L1266 680H354z" fill="#e8eef0"/><g id="miniplan"></g>
+  <path d="M340 700l-30 160M1280 700l30 160" stroke="#3a2a18" stroke-width="16" pointer-events="none"/><rect x="560" y="650" width="420" height="16" rx="3" fill="#c9a24a" transform="rotate(-2 770 658)"/></g>
+<!-- the vent switches for the Dome, on the wall -->
+<g id="vents" class="hot" transform="translate(0 170)"><rect x="90" y="200" width="200" height="250" rx="6" fill="#3a3a34" stroke="#1d1d1a" stroke-width="5"/><text x="190" y="236" class="bc" font-size="18" fill="#f2d8a0" letter-spacing="2">DOME VENTS</text>
+  <circle cx="190" cy="330" r="46" fill="#2a2a26" stroke="#6a6a60" stroke-width="4"/><g id="lever" style="transform-origin:190px 330px"><path d="M190 330L190 284" stroke="#c9a24a" stroke-width="12" stroke-linecap="round"/></g><circle cx="190" cy="330" r="10" fill="#c9a24a"/>
+  <text x="140" y="410" class="bc" font-size="16" fill="#e8e2c8">OPEN</text><text x="244" y="410" class="bc" font-size="16" fill="#e8e2c8">SHUT</text></g>
+<!-- Mr Dahlberg's note -->
+<g id="note" class="hot" transform="rotate(4 1400 320)"><rect x="1320" y="220" width="170" height="200" fill="#f6efd9"/><path d="M1336 260h130M1336 282h110M1336 304h136M1336 326h100M1336 348h120M1336 370h80" stroke="#1d3a8a" stroke-width="2"/><circle cx="1405" cy="228" r="5" fill="#2a6a2a"/></g>
+<g id="radio" class="hot"><rect x="1360" y="560" width="70" height="120" rx="10" fill="#1d1f1c"/><rect x="1370" y="530" width="10" height="34" fill="#1d1f1c"/><rect x="1368" y="652" width="54" height="16" fill="#e8e2c8"/><text x="1395" y="665" class="bc" font-size="12" fill="#1d1f1c">BOSS</text></g>
+<g id="crutch" class="hot"><path d="M1500 120L1540 860" stroke="#8a8a80" stroke-width="12"/><path d="M1470 130h70" stroke="#5a5a52" stroke-width="18" stroke-linecap="round"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigP)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Go and see it</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="gb.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, route = [], ventShut = false, box = null;
+  (function draw() {
+    var s = '', i;
+    for (i = -1000; i < 2600; i += 140) s += '<path d="M' + i + ' -700V700"/>';
+    $('#panels').innerHTML = s;
+    $('#miniplan').innerHTML = OF.plan({ paths: true }).replace('<svg class="plan"', '<svg x="420" y="170" width="820" height="470" preserveAspectRatio="none"');
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'garden-b', storyTitle: 'Wait for It', id: 'plan', no: 'IV', title: 'The Plan of 1891',
+    go: 'Spread out the plan',
+    looks: { board: 'the drawing board', vents: 'the vent lever', note: 'the pinned note', radio: 'the radio', crutch: 'the crutch' },
+    intro: [
+      'Run 3 was the one: the red pipe, flow and return, because the green pipe of Run 2 has a long crack in it under bench W3, and only the volunteer could see it. The volunteer let the air out at the top of the three steps, because air rises to the highest point of a pipe, and the book says so.',
+      'Now the red pipe is hot, and the night lantern is standing over the cold green one. It must go to the heat: on the garden trolley, along the paths, somewhere by the red pipe.',
+      'You have the plan, with the width of every path, and the record card says fifteen degrees. The volunteer has the trolley, and the thermometers.'
+    ],
+    exit: {"next":"pond","w":{"34487fe2":"17462069"}}, tags: {"dest":["24df7bd8"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b4-told') || {}; nextFile = ER.flag('b4-file') || null; ventShut = !!ER.flag('b4-vent');
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b4-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile && !busy);
+    $('#vents').classList.toggle('shut', ventShut);
+    ER.pips((told.note ? 1 : 0) + (told.plan ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) OF.card([['Tell your partner', ['&ldquo;I&rsquo;m coming in. Don&rsquo;t let it open without me.&rdquo;']], ['Ask your partner', ['&ldquo;What is the bud doing now?&rdquo;']]]);
+    else OF.card([['Ask your partner', ['&ldquo;What do the three thermometers say? And how wide is the trolley?&rdquo;', '&ldquo;Where are you now? What can you see on your left and on your right?&rdquo;']], ['Tell your partner', ['&ldquo;At the end of the Warm Wing, turn &hellip;.&rdquo;', 'And Mr Dahlberg&rsquo;s note: where exactly to stop.']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The night lantern is at the Pond Corner. Go and see it.']];
+    return ['route', [
+      'Where should the night lantern spend the night? Its record card says never below 15 &deg;C. The volunteer read three thermometers by the red pipe: ask for all three, and remember what kind of thermometers the old ones are.',
+      'The chart in your notebook: 59 &deg;F is 15 &deg;C. And before you trust the plan&rsquo;s legend about the warmest house in winter, think about which run is hot tonight.',
+      'The trolley cannot climb steps. Ask how wide it is, and what the paths look like tonight. Then, on the plan, click the places one after another from bench W3, and tell the volunteer which way to turn at each one. They know which way they are facing; you do not.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; paint(); ER.say('The route is on the plan in red pencil. The night lantern is at the Pond Corner.'); return; }
+    if (told.intro) { busy = false; paint(); ER.say('The plan on the drawing board, and the radio.'); return; }
+    ER.narrate([
+      'You pin the old plan of the glasshouse to the drawing board, under the lamp. Wessel &amp; Kooi drew every path on it, and wrote in its width, in feet and inches, in a beautiful small hand.',
+      'Some things on it have changed since 1891. Most have not. The Propagating House is still the warmest house in winter, when its own pipe is hot.',
+      'On the radio: the squeak of trolley wheels on gravel, and the volunteer, out of breath, asking which way.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- Mr Dahlberg's note ---------- */
+  var NOTE = '<h4>A note in Mr Dahlberg&rsquo;s hand, pinned by the board</h4><p class="hand">A plant that must not be cold, put by a hot pipe for the night (any pipe, any house): a pace from the pipe. NEVER touching it: the leaves scorch. NEVER against the glass: the frost comes through. H.D. 1987</p>';
+  $('#note').addEventListener('click', function () { if (!busy) ER.read({ html: NOTE, cls: 'ledger', clue: { id: 'note4', title: 'Mr Dahlberg&rsquo;s note: a pace from the pipe', kind: 'Pinned by the board' }, done: function () { if (tell('note')) paint(); } }); });
+
+  /* ---------- the route ---------- */
+  var NAME = { w3: 'bench W3', j1: 'the arch', dt: 'the top of the steps', dc: 'the Dome centre', j2: 'the Dome north door', cw: 'the Citrus Walk', j3: 'the Dome south door', pe: 'the pond east path', pc: 'the Pond Corner', fg: 'the Grotto Path', pw: 'the pond west path', dh: 'the Dry House', ph: 'the Propagating House' };
+  function makeRoute() {
+    box = ER.el('div', 'bx route');
+    box.innerHTML = OF.plan({ paths: true }) + '<p class="rt"></p><div class="bx-foot"><p class="pmsg"></p><button type="button" class="btn" id="r-undo">Back one</button><button type="button" class="btn" id="r-clear">Rub it out</button><button type="button" class="btn" id="r-send">This is the way</button></div>';
+    function msg(t) { box.querySelector('.pmsg').innerHTML = ER.gloss(t); }
+    function draw() {
+      ER.$$('.pn', box).forEach(function (n) { var k = n.getAttribute('data-n'); n.classList.toggle('on', route.indexOf(k) >= 0); n.classList.toggle('end', route[route.length - 1] === k); });
+      ER.$$('.pe', box).forEach(function (e) { e.classList.remove('on'); });
+      for (var i = 1; i < route.length; i++) {
+        var a = route[i - 1], b = route[i];
+        OF.EDGES.forEach(function (e, j) { if ((e[0] === a && e[1] === b) || (e[0] === b && e[1] === a)) box.querySelector('.pe[data-e="' + j + '"]').classList.add('on'); });
+      }
+      box.querySelector('.rt').textContent = route.length ? route.map(function (k) { return NAME[k]; }).join(' → ') : 'Click bench W3 to start.';
+    }
+    ER.$$('.pn', box).forEach(function (n) {
+      n.addEventListener('click', function () {
+        if (nextFile) return;
+        var k = n.getAttribute('data-n');
+        if (!route.length) { if (k !== 'w3') { msg('Start at bench W3, where the night lantern is now.'); return; } route.push(k); }
+        else if (route[route.length - 1] === k) route.pop();
+        else if (!OF.adjacent(route[route.length - 1], k)) { msg('No path joins ' + NAME[route[route.length - 1]] + ' to ' + NAME[k] + '.'); return; }
+        else route.push(k);
+        ER.sfx.tick(0.5); msg(''); draw();
+      });
+    });
+    box.querySelector('#r-undo').addEventListener('click', function () { if (!nextFile) { route.pop(); draw(); } });
+    box.querySelector('#r-clear').addEventListener('click', function () { if (!nextFile) { route = []; draw(); } });
+    box.querySelector('#r-send').addEventListener('click', function () {
+      if (nextFile) return;
+      if (route.length < 2) { msg('Draw the way first, from bench W3, place by place.'); return; }
+      var last = route[route.length - 1], file = ER.exit([route.join('-')], { wait: true });
+      if (!file) {
+        ER.sfx.no();
+        if (!ER.check('dest', last)) {
+          msg(last === 'ph' ? 'The Propagating House is the warmest house all winter: on its own pipe, Run 5. Is Run 5 hot tonight?' :
+            /^(dc|dt|j2|j3)$/.test(last) ? 'The Palm Dome. Will it stay above fifteen degrees there all night? What did the thermometer at the top of the steps say, and in what kind of degrees?' :
+            last === 'w3' ? 'Bench W3, over the cracked green pipe: that is where it is now, getting colder.' :
+            'Is that a place to spend the night, for a plant that must not go below fifteen degrees? Ask what the thermometers said.');
+          return;
+        }
+        var bad = '', i, e;
+        for (i = 1; i < route.length; i++) {
+          e = OF.adjacent(route[i - 1], route[i]);
+          if (/steps/.test(e[2])) { bad = 'Three steps, on this way. With a trolley, and thirty kilos of pot and plant?'; break; }
+          if (/^2 ft 6/.test(e[2])) { bad = 'Two feet six inches wide, this path. How wide did the volunteer say the trolley is?'; break; }
+          if (/footbridge/.test(e[2])) { bad = 'The footbridge is three feet wide on the plan. But the plan was drawn in 1891. Ask the volunteer what the bridge looks like tonight.'; break; }
+        }
+        msg(bad || 'It gets there, but by a strange way round. Is there a simpler way?');
+        return;
+      }
+      nextFile = file; ER.flag('b4-file', file); OF.sfx.pen();
+      msg('You go over the route in red pencil, and read it out once more, turn by turn.');
+      setTimeout(function () {
+        ER.closeAll(); busy = true; paint();
+        ER.narrate([
+          'The Pond Corner: sixty-three on an old Fahrenheit thermometer is seventeen degrees Centigrade, and the only place on the red pipe above fifteen. By the Citrus Walk, where the path is four feet wide, across the Dome, and round the east side of the pond, because the footbridge is closed. A pace from the pipe.',
+          'At eleven o&rsquo;clock the radio says: &ldquo;It&rsquo;s here. And the green flaps on the bud are opening. One by one.&rdquo;',
+          'You stand up. Your ankle says no. You take Mr Dahlberg&rsquo;s old crutch from the corner, a folding chair and the camera, and you tell your ankle that it has been outvoted.'
+        ], function () { busy = false; paint(); });
+      }, 2200);
+    });
+    draw(); msg('Click the places on the plan, one after another, from bench W3. Click the last one again to take it off.');
+  }
+  $('#board').addEventListener('click', function () { if (busy) return; if (!box) makeRoute(); ER.open('ov-lock', box); tell('plan'); paint(); });
+
+  /* ---------- the Dome vents: what you do here, the volunteer hears and feels ---------- */
+  $('#vents').addEventListener('click', function () {
+    if (busy) return;
+    ventShut = !ventShut; ER.flag('b4-vent', ventShut ? 1 : 0); OF.sfx.wheel(); paint();
+    OF.tell('vent', ventShut ? 'shut' : 'open');
+    ER.say(ventShut ? 'You pull the lever to SHUT. Far away, in the Dome, an old motor groans and a roof vent closes, if it is still working.' : 'You push the lever back to OPEN. Why would you do that?');
+  });
+
+  /* ---------- live: the trolley ---------- */
+  OF.hear('push', function () { if (!busy && !ER.isOpen()) ER.say('On the radio: the squeak of trolley wheels on gravel, and some heavy breathing.'); });
+
+  /* ---------- other things ---------- */
+  OF.thing('#radio', 'radio', 'Your radio. Ask the volunteer what they can see: left, straight ahead, right.', isBusy);
+  OF.thing('#crutch', null, 'Mr Dahlberg&rsquo;s old crutch, from the time he fell off a ladder in the Palm Dome in 1983. It has been waiting for you.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'trolley');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

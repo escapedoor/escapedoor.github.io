@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Office · Wait for It</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="gb.css">
+<style>
+  body{--bg:#1a120b;--accent:#f2c46b;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(24,16,9,.95);--tc-ink:#f3ead8;--cap-bg:rgba(26,17,9,.93);--panel:#2a1e14;--face-bg:#3a2a1c;--q-ink:#ffd98a;--fade:#0a0603;--hud-bg:rgba(26,17,9,.82)}
+  .flame{animation:flame 1.3s steps(3,end) infinite alternate}
+  @keyframes flame{from{opacity:.75}to{opacity:1}}
+  #room.dim #lampglow{opacity:0}
+  #lampglow{transition:opacity .4s}
+  #room.dim #lampshade{fill:#4a3a20}
+  #wallplan .pz{transition:fill .8s}
+  #wallplan .pz.lit{fill:#ffd860}
+  #roofglow{opacity:0;transition:opacity 1s}
+  #roofglow.on{opacity:1}
+  .bx.frost{width:min(820px,95vw)}
+  .fb-in{padding:18px 24px 8px;background:#f6efdc repeating-linear-gradient(#f6efdc 0 31px,#c9d3dc 31px 32px);color:#1d1a40;font-family:'Special Elite',monospace;font-size:16px;line-height:32px;border-left:30px solid #5a2a14}
+  .fb-in h5{margin:0;font-family:'Fraunces',serif;font-weight:700;font-size:21px;color:#5a2a14;line-height:32px}
+  .fb-in .rule{font-family:'EB Garamond',serif;font-size:16.5px;line-height:1.35;margin:4px 0 8px;color:#3a2a10}
+  .fb-in .old{font-family:'Caveat',cursive;font-size:23px;color:#1d3a8a;margin:0}
+  .fb-in .now{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 8px;padding:8px 0;border-top:1px dashed #8a7a5a;border-bottom:1px dashed #8a7a5a;line-height:1.3}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="lampG" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fireG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a3a" stop-opacity=".6"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1626"/><stop offset="1" stop-color="#1a2a3a"/></linearGradient>
+  <radialGradient id="vigO" cx="50%" cy="46%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".66" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient>
+</defs>
+<g id="room">
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#2a1c12"/>
+<rect x="-1000" y="-700" width="3600" height="1260" fill="#4a3424"/>
+<g stroke="#43301f" stroke-width="3" opacity=".7" id="paper"></g>
+<rect x="-1000" y="560" width="3600" height="60" fill="#3a2616"/><path d="M-1000 560H2600" stroke="#2a1a0c" stroke-width="5"/>
+<rect x="-1000" y="620" width="3600" height="1200" fill="#2e2016"/>
+<!-- the window, the frost, the glasshouse roof outside, and the outside thermometer -->
+<g id="window"><rect x="70" y="130" width="380" height="390" fill="#2a1a0c"/><rect x="86" y="146" width="348" height="358" fill="url(#nightG)"/>
+  <path d="M100 420q120 -110 240 -130q60 -6 94 10V504H100z" fill="#24343c" opacity=".9"/><g stroke="#4a6070" stroke-width="2" fill="none"><path d="M120 420q110 -96 220 -116M160 380v40M220 340v80M280 316v104M340 304v116M400 300v120"/></g>
+  <ellipse id="roofglow" cx="300" cy="350" rx="140" ry="60" fill="#ffd98a" opacity="0"/>
+  <circle cx="380" cy="190" r="18" fill="#e8eef2" opacity=".85"/><g stroke="#e6eef4" stroke-width="1.6" fill="none" opacity=".75"><path d="M90 160q30 20 34 60M96 190q14 -6 26 0M90 470q40 -20 70 -10M430 160q-30 30 -28 70M410 470q-20 -30 -10 -60"/></g>
+  <path d="M260 146v358M86 325H434" stroke="#2a1a0c" stroke-width="12"/><rect x="60" y="512" width="400" height="22" fill="#3a2616"/>
+  <g id="outtherm" class="hot" transform="translate(30 190)"><circle cx="340" cy="240" r="40" fill="#e8e8e2" stroke="#6a6a6a" stroke-width="4"/><path d="M340 240l-16 -26" stroke="#b5261c" stroke-width="3.5"/><circle cx="340" cy="240" r="4" fill="#222"/><text x="340" y="268" class="bc" font-size="12" fill="#333">°C</text></g></g>
+<!-- the plan on the wall -->
+<g id="planw" class="hot" transform="rotate(-1 760 280)"><rect x="512" y="104" width="496" height="300" fill="#e8eef0" stroke="#9aa8b0" stroke-width="3"/><g id="wallplan"></g>
+  <circle cx="520" cy="112" r="6" fill="#c4372b"/><circle cx="1000" cy="112" r="6" fill="#c4372b"/></g>
+<!-- the chart, the moves, the clock, the shelf -->
+<g id="chart" class="hot" transform="rotate(2 1100 230)"><rect x="1040" y="130" width="150" height="190" fill="#efe6cc" stroke="#6a4a2a" stroke-width="5"/><text x="1115" y="160" class="fr" font-size="17" fill="#3a2a10">&#176;F &#8594; &#176;C</text>
+  <g font-family="Special Elite,monospace" font-size="14" fill="#2a1a08"><text x="1070" y="190">32 · 0</text><text x="1070" y="212">41 · 5</text><text x="1070" y="234">50 · 10</text><text x="1070" y="256">59 · 15</text><text x="1070" y="278">68 · 20</text><text x="1070" y="300">77 · 25</text></g></g>
+<g id="moves" class="hot" transform="rotate(-3 1110 420)"><rect x="1040" y="350" width="150" height="130" fill="#fbf8ee"/><path d="M1052 376h120M1052 394h100M1052 412h126M1052 430h90M1052 448h110" stroke="#3a3a6a" stroke-width="2"/><text x="1115" y="368" class="se" font-size="12" fill="#8a2a1a">MOVED 9 OCT</text><circle cx="1115" cy="354" r="4" fill="#2a6a2a"/></g>
+<g id="clock"><circle cx="1290" cy="150" r="56" fill="#efe6cc" stroke="#5a3a1a" stroke-width="7"/><g id="ticks"></g>
+  <path d="M1290 150L1257 138" stroke="#1d1a10" stroke-width="6" stroke-linecap="round"/><path d="M1290 150L1290 104" stroke="#1d1a10" stroke-width="3.5" stroke-linecap="round" transform="rotate(240 1290 150)"/><circle cx="1290" cy="150" r="5" fill="#1d1a10"/></g>
+<g id="shelf"><rect x="1220" y="300" width="160" height="12" fill="#5a3a1a"/><rect x="1228" y="232" width="22" height="68" fill="#8a2a1a"/><rect x="1252" y="240" width="18" height="60" fill="#2a4a6a"/>
+  <g id="hdbook" class="hot"><rect x="1274" y="228" width="30" height="72" fill="#2f5a3a"/><text x="1289" y="270" class="bc" font-size="11" fill="#e6c26b" transform="rotate(-90 1289 266)">H.D.</text></g><rect x="1308" y="244" width="20" height="56" fill="#6a5a2a"/></g>
+<!-- the stove -->
+<g id="stove" class="hot"><rect x="1390" y="300" width="40" height="120" fill="#1a1a1a"/><rect x="1340" y="420" width="190" height="300" rx="10" fill="#1d1d1d" stroke="#3a3a3a" stroke-width="4"/>
+  <rect x="1370" y="500" width="130" height="110" rx="8" fill="#2a1408"/><g class="flame"><ellipse cx="1435" cy="580" rx="50" ry="26" fill="#ff8a2a"/><path d="M1410 590q10 -50 25 -60q-4 30 14 40q8 -30 18 -36q4 40 -10 56z" fill="#ffc45a"/></g>
+  <ellipse cx="1435" cy="560" rx="260" ry="200" fill="url(#fireG)" pointer-events="none"/></g>
+<!-- the desk -->
+<rect x="420" y="600" width="900" height="34" fill="#6a4426"/><rect x="440" y="634" width="860" height="300" fill="#4a2e18"/>
+<g id="phone" class="hot"><rect x="500" y="560" width="120" height="44" rx="8" fill="#1b1b1b"/><path d="M500 560q60 -40 120 0" stroke="#1b1b1b" stroke-width="22" fill="none"/><circle cx="560" cy="582" r="12" fill="#e8e0cc"/></g>
+<g id="book" class="hot"><path d="M690 606L860 594L1030 606L1030 640L860 630L690 640z" fill="#f6efdc" stroke="#5a2a14" stroke-width="4"/><path d="M860 594V630" stroke="#5a2a14" stroke-width="3"/>
+  <g stroke="#1d3a8a" stroke-width="2"><path d="M710 612l120 -8M712 622l110 -7M880 604l120 7M880 614l90 6"/></g><text x="860" y="660" class="bc" font-size="15" fill="#e6c26b" letter-spacing="3">FROST BOOK</text></g>
+<g id="lamp" class="hot"><rect x="1096" y="486" width="120" height="118" fill="transparent"/><ellipse id="lampglow" pointer-events="none" cx="1140" cy="560" rx="260" ry="160" fill="url(#lampG)"/><path d="M1130 600v-110l40 -40" stroke="#2a2a1a" stroke-width="8" fill="none"/><path id="lampshade" d="M1140 420l70 -10 20 60 -80 14z" fill="#2f6a3a"/><rect x="1100" y="590" width="70" height="14" rx="4" fill="#2a2a1a"/></g>
+<g id="radio" class="hot"><rect x="1220" y="520" width="64" height="84" rx="8" fill="#1d1f1c"/><rect x="1230" y="490" width="10" height="34" fill="#1d1f1c"/><rect x="1228" y="582" width="48" height="16" fill="#e8e2c8"/><text x="1252" y="595" class="bc" font-size="12" fill="#1d1f1c">BOSS</text></g>
+<!-- Tulp in her basket, on a heap of something -->
+<g id="basket" class="hot"><ellipse cx="1420" cy="800" rx="120" ry="40" fill="#8a6a3a"/><path d="M1300 800q120 70 240 0v-30q-120 50 -240 0z" fill="#6a4a22"/>
+  <g stroke="#f4f4f0" stroke-width="7" stroke-linecap="round"><path d="M1340 790l-14 -36M1370 784l-4 -40M1470 786l10 -38M1500 794l20 -30M1440 782l2 -42"/></g>
+  <path d="M1360 790q50 -60 120 -20q20 20 -10 30q-60 16 -110 -10z" fill="#d88a3a"/><circle cx="1470" cy="768" r="20" fill="#d88a3a"/><path d="M1458 752l4 -18 10 14zM1478 750l8 -16 6 18z" fill="#d88a3a"/><path d="M1464 770q6 4 12 0" stroke="#5a2a10" stroke-width="2" fill="none"/></g>
+<!-- your foot on a stool, on a bag of frozen peas -->
+<g id="foot" class="hot"><rect x="740" y="800" width="190" height="120" fill="#3a2614"/><path d="M700 1000L760 790h90l-20 210z" fill="#2a3a4a"/><path d="M760 790q40 -40 110 -10l10 30h-130z" fill="#3a3a3a"/><path d="M770 780q50 -30 100 0" stroke="#7ac0e0" stroke-width="18" fill="none" stroke-linecap="round"/></g>
+</g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigO)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">The volunteer is at the bench</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="gb.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, fb = null, lampOn = true;
+  (function draw() {
+    var s = '', i;
+    for (i = -1000; i < 2600; i += 64) s += '<path d="M' + i + ' -700V560"/>';
+    $('#paper').innerHTML = s; s = '';
+    for (i = 0; i < 12; i++) { var a = i * Math.PI / 6; s += '<path d="M' + (1290 + 44 * Math.sin(a)).toFixed(1) + ' ' + (150 - 44 * Math.cos(a)).toFixed(1) + 'L' + (1290 + 52 * Math.sin(a)).toFixed(1) + ' ' + (150 - 52 * Math.cos(a)).toFixed(1) + '" stroke="#1d1a10" stroke-width="' + (i % 3 ? 2 : 4) + '"/>'; }
+    $('#ticks').innerHTML = s;
+    $('#wallplan').innerHTML = OF.plan({}).replace('<svg class="plan"', '<svg x="516" y="108" width="488" height="292"');
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'garden-b', storyTitle: 'Wait for It', id: 'office', no: 'I', title: 'The Office',
+    go: 'Pick up the radio',
+    looks: { outtherm: 'the window thermometer', window: 'the window', planw: 'the wall plan', chart: 'the wall chart', moves: 'the pinned list', clock: 'the clock', hdbook: 'the green notebook', stove: 'the stove', phone: 'the telephone', book: 'the frost book', lamp: 'the desk lamp', radio: 'the radio', basket: 'the cat basket', foot: 'the footstool' },
+    intro: [
+      '<b class="two">This is a story for two. Your partner plays THE VOLUNTEER (part A) on another screen. Do not show each other your screens: talk. Everything one of you can see, the other one needs. You can also link your two screens: press the tag in the bottom left corner, and one of you makes a code.</b>',
+      'The Ostergaard Botanic Garden, on the coldest night of the year so far. You are the head gardener: thirty-one years here, and you have never once seen the night lantern flower. This afternoon its bud began to split.',
+      'Then the heating stopped, and you twisted your ankle on the boiler-house step. So the volunteer has gone into the glasshouse with a torch and the spare radio, and you are in the office with every record the garden has.'
+    ],
+    exit: {"next":"basket","w":{"b8a70a01":"12e6d160"}}, tags: {"out":["beb568fe"],"west":["42906433"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b1-told') || {}; nextFile = ER.flag('b1-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b1-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile && !busy);
+    ER.pips((told.plan ? 1 : 0) + (told.chart ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) OF.card([['Ask your partner', ['&ldquo;Have you found the right lamp? What can you see in the light?&rdquo;']], ['Tell your partner', ['&ldquo;Go to the bench under the climbing plant. Tell me when you&rsquo;re there.&rdquo;']]]);
+    else OF.card([['Ask your partner', ['&ldquo;Where are you exactly? What can you see?&rdquo;', '&ldquo;What does the thermometer by the door say? Is there a letter at the top?&rdquo;']], ['Tell your partner', ['&ldquo;The plant is in the &hellip;. In that house there are &hellip;.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The frost book is written. When the volunteer has found the right house, go on.']];
+    return ['frost', [
+      'Two jobs: help the volunteer to find the right house in the dark, and write tonight&rsquo;s line in the frost book on your desk. The list pinned on the wall says where the plant was moved to; the plan says what grows in each house.',
+      'The frost book needs the thermometer outside your window, and the one at the West Door, which only the volunteer can see. Ask for it, and ask what it says at the top. Mr Dahlberg&rsquo;s notebook, on the shelf, has something to say about the lamp board in there.',
+      'The old thermometers in the glasshouse are Fahrenheit; the frost book is always Centigrade (Celsius). The chart on the wall changes one into the other.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; paint(); ER.say('The frost book is written. The volunteer is on the way to the bench.'); return; }
+    if (told.intro) { busy = false; paint(); ER.say('The office: the plan, the chart, the frost book, the stove, and Tulp.'); return; }
+    OF.sfx.phone();
+    ER.narrate([
+      'Thursday, the nineteenth of November, twenty to ten at night. The office of the Ostergaard Botanic Garden: a desk, a stove, thirty-one years of your own handwriting, and a cat.',
+      'At ten past nine the pump of the boiler stopped, and with it the heating of the Great Glasshouse. You went out to the boiler house, slipped on the frosty step, and came back on one foot. Your ankle is now the size of a grapefruit, and resting on a bag of frozen peas.',
+      'The telephone. Dr Brouwer, the Director, from a conference abroad: &ldquo;The night lantern opens tonight. Find it, keep it above fifteen degrees, and record it. Nobody here has seen it open since 1994. Not even you.&rdquo; She is right. You came the year after.',
+      'The volunteer has gone in through the West Door with the torch and the spare radio. You have the plan, the records and the frost book. The radio clicks.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- papers ---------- */
+  function planDoc() {
+    ER.read({ html: '<h4>The plan, from above (north at the top)</h4>' + OF.plan({ lit: litZone }) + '<div class="cols">' + OF.LEGEND.replace(/<h4>.*?<\/h4>/, '') + '</div>', cls: 'planD',
+      clue: { id: 'plan1', title: 'The plan of the Great Glasshouse', kind: 'On the wall' }, done: function () { if (tell('plan')) paint(); } });
+  }
+  $('#planw').addEventListener('click', function () { if (!busy) planDoc(); });
+  $('#chart').addEventListener('click', function () { if (!busy) ER.read({ html: OF.CHART, cls: 'chart', clue: { id: 'chart', title: 'Fahrenheit into Centigrade', kind: 'On the wall' }, done: function () { if (tell('chart')) paint(); } }); });
+  var MOVES = '<h4>Moved, Friday 9 October</h4><p>From the Cloud Forest corner (roof being mended) to the WARM WING, bench W3, under the black pepper on pillar 7:</p><p>six pots, among them the night lantern (1961-0042).</p><p>Labels on. Pots numbered from the West Door end.</p><p class="hand">Tulp watched. R.</p>';
+  $('#moves').addEventListener('click', function () { if (!busy) ER.read({ html: MOVES, cls: 'rec', clue: { id: 'moves', title: 'Moved, 9 October', kind: 'On the wall' } }); });
+  var HD = '<h4>Mr Dahlberg&rsquo;s notebook</h4><p class="sub">Henning Dahlberg was head gardener here from 1971 to 2009. He left you this, and the stove.</p>' +
+    '<p><b>Old names</b>, for anybody reading the old books: the Stove is the Warm Wing. The Orangery is the Citrus Walk. The Water House is the Lily Pond House. The Cactus House is the Dry House. The Palm House is the Palm Dome. The Fernery is the Fern House.</p>' +
+    '<p class="hand">The lamp board inside the West Door: since the electricians rewired it in 1978, not ONE plate on it is right. Do not believe the plates. Switch on, and look.</p>' +
+    '<p class="hand">One lamp at a time. The fuse is older than you are.</p>';
+  $('#hdbook').addEventListener('click', function () { if (!busy) ER.read({ html: HD, cls: 'ledger', clue: { id: 'hd', title: 'Mr Dahlberg&rsquo;s notebook', kind: 'On the shelf' } }); });
+  $('#outtherm').addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (busy) return;
+    ER.wordAt(e.clientX, e.clientY, 'thermometer');
+    ER.say('The thermometer outside your window: a new one, in Celsius. The needle is two small marks below the zero. Below zero, the frost book writes a minus.');
+  });
+
+  /* ---------- the frost book ---------- */
+  function makeBook() {
+    var box = ER.el('div', 'bx frost'), i, outs = [], wests = [];
+    for (i = -10; i <= 10; i++) outs.push(String(i));
+    for (i = -5; i <= 60; i++) wests.push(String(i));
+    var co = OF.counter(outs, '0', { id: 'c-out' }), cw = OF.counter(wests, '15', { id: 'c-west' });
+    box.innerHTML = '<div class="fb-in"><h5>Frost Book</h5><p class="rule">If the heating fails: every half hour, write the time, the temperature OUTSIDE (the thermometer outside the office window) and the temperature at the WEST DOOR (on the first pillar inside the glasshouse). In degrees C. H.D. 1979</p>' +
+      '<p class="old">3 Feb 1996 &nbsp; 02.30 &nbsp; Outside &minus;7 &nbsp; West Door 9 &nbsp; (pump mended 04.10)</p>' +
+      '<p class="old">19 Nov 2026 &nbsp; 21.10 &nbsp; Heating stopped (pump). Outside &minus;1. &nbsp; West Door: &mdash;</p>' +
+      '<div class="now"><span>21.40 &nbsp; Outside</span><i id="s-out"></i><span>&nbsp; West Door</span><i id="s-west"></i><span>&deg;C</span></div></div>' +
+      '<div class="bx-foot"><p class="pmsg"></p><button type="button" class="btn" id="write">Write it in</button></div>';
+    box.querySelector('#s-out').appendChild(co.el); box.querySelector('#s-west').appendChild(cw.el);
+    function msg(t) { box.querySelector('.pmsg').innerHTML = ER.gloss(t); }
+    box.querySelector('#write').addEventListener('click', function () {
+      var cand = co.value() + '|' + cw.value(), file = ER.exit([cand], { wait: true });
+      if (!file) {
+        ER.sfx.no();
+        var s = '';
+        if (cw.value() === '50') s = 'Fifty degrees, in the frost book. At fifty degrees the bananas would be cooking. The volunteer read a number off an old thermometer: what kind of degrees is it? ';
+        else if (!ER.check('west', cw.value())) s = 'That is not what the West Door thermometer says. Ask the volunteer to read it again, letters and all, and say it back. ';
+        if (!ER.check('out', co.value())) s += 'And look again at the thermometer outside your own window: below zero is written with a minus.';
+        msg(s);
+        return;
+      }
+      nextFile = file; ER.flag('b1-file', file); OF.sfx.pen();
+      ER.addClue('chart', 'Fahrenheit into Centigrade', OF.CHART, 'chart', 'On the wall', true);      /* room IV needs it again */
+      ER.addClue('frost1', 'The frost book, 21.40', '<h4>Frost Book</h4><p>19 Nov 21.10 Heating stopped (pump). Outside &minus;1.</p><p>21.40 Outside &minus;2. West Door 10 &deg;C (50 &deg;F).</p>', 'rec', 'Your own writing', true);
+      msg('You write it in. Ten degrees at the door, and falling. The night lantern must not go below fifteen.');
+      setTimeout(function () {
+        ER.closeAll(); busy = true; paint();
+        ER.narrate([
+          'Ten degrees at the West Door. The door is the coldest place in the house, but the rest will follow it down, a degree at a time, all night.',
+          'On the radio, the crunch of gravel: the volunteer walking east. Then: &ldquo;There&rsquo;s a bench here, and pots, and no labels. Not one.&rdquo;',
+          'Labels. You look down at the basket by the stove, where Tulp is asleep on a heap of something white and plastic.'
+        ], function () { busy = false; paint(); });
+      }, 2200);
+    });
+    msg('Turn the numbers with the arrows. Only the volunteer can see the West Door.');
+    return { open: function () { ER.open('ov-lock', box); } };
+  }
+  $('#book').addEventListener('click', function () {
+    if (busy) return;
+    if (nextFile) { ER.say('Tonight&rsquo;s line is written. The next one is due at ten past ten.'); return; }
+    if (!fb) fb = makeBook(); fb.open();
+  });
+
+  /* ---------- live: the volunteer's lamps, and your desk lamp ---------- */
+  var litZone = null, NAMES = { fern: 'Fern House', warm: 'Warm Wing', dome: 'Palm Dome', dry: 'Dry House', citrus: 'Citrus Walk', pond: 'Lily Pond House' };
+  OF.hear('lamp', function (z) {
+    litZone = z === 'off' ? null : z;
+    ER.$$('#wallplan .pz').forEach(function (p) { p.classList.toggle('lit', p.getAttribute('data-z') === litZone); });
+    $('#roofglow').classList.toggle('on', !!litZone);
+    if (!busy) ER.say(litZone ? 'Out of the window, a glow comes up over part of the glasshouse roof. You know that roof: the light is in the ' + NAMES[litZone] + '. You mark it on the plan.' : 'The glow over the glasshouse roof goes out.');
+  });
+  $('#lamp').addEventListener('click', function () {
+    if (busy) return;
+    lampOn = !lampOn; ER.sfx.click();
+    $('#room').classList.toggle('dim', !lampOn);
+    OF.tell('desk', lampOn ? 'on' : 'off');
+    ER.say(lampOn ? 'The desk lamp goes back on. Much better.' : 'You switch off the desk lamp. From the glasshouse, the volunteer can see the office window go dark.');
+  });
+
+  /* ---------- other things ---------- */
+  OF.thing('#phone', 'telephone', 'The telephone. Dr Brouwer will ring again at midnight, she says, &ldquo;to hear that it has opened&rdquo;. No pressure.', isBusy);
+  OF.thing('#radio', 'radio', 'Your radio, with BOSS on a sticker. The volunteer has the spare.', isBusy);
+  OF.thing('#stove', 'stove', 'The office stove: the only warm thing in the garden tonight, apart from the cat.', isBusy);
+  OF.thing('#basket', null, function () { return nextFile ? 'Tulp is lying on a heap of something white and plastic. Plant labels? She opens one eye, and shuts it again.' : 'Tulp, the garden cat, asleep in her basket by the stove, on a heap of something white. She is not to be disturbed.'; }, isBusy);
+  OF.thing('#foot', null, 'Your ankle, on a stool, on a bag of frozen peas. It has views about stairs.', isBusy);
+  OF.thing('#clock', 'clock', 'The office clock: twenty to ten.', isBusy);
+  OF.thing('#window', 'window', 'The window: frost on the glass, and outside, the long roof of the glasshouse in the moonlight.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'door');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

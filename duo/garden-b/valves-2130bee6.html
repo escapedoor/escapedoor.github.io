@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Valve Board · Wait for It</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="gb.css">
+<style>
+  body{--bg:#1a1410;--accent:#ff9a6a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(24,18,14,.95);--tc-ink:#f2ebe0;--cap-bg:rgba(26,20,15,.93);--panel:#2a2018;--face-bg:#3a2e22;--q-ink:#ffc8a0;--fade:#080604;--hud-bg:rgba(26,20,15,.82)}
+  .tc-room{font-family:'Stardos Stencil',serif;letter-spacing:.04em}
+  .wheel .spin{transition:transform .5s}
+  .wheel.open .spin{transform:rotate(-200deg)}
+  .wheel .tag{fill:#c9c2b0}
+  .wheel.open .tag{fill:#ffd36a}
+  #needle{transition:transform 1.2s cubic-bezier(.3,1.6,.5,1)}
+  #letgo{left:auto;right:3vw;transform:none}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="bulbV" cx="50%" cy="10%" r="80%"><stop offset="0" stop-color="#ffe0a0" stop-opacity=".38"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigV" cx="50%" cy="45%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".64" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".82"/></radialGradient>
+</defs>
+<!-- the brick wall behind the office, where the old valves come up through the floor -->
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#4a2a1e"/>
+<g id="bricks" stroke="#2e1a12" stroke-width="3"></g>
+<rect x="-1000" y="780" width="3600" height="900" fill="#2a2420"/><path d="M-1000 780H2600" stroke="#1a1410" stroke-width="6"/>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#bulbV)" pointer-events="none"/>
+<path d="M800 -100v120" stroke="#222" stroke-width="3"/><circle cx="800" cy="34" r="16" fill="#ffe9b0"/>
+<!-- the five runs: pipes from the floor, each in its colour, with a FLOW wheel and a RETURN wheel -->
+<g id="runs"></g>
+<text x="240" y="300" class="bc" font-size="20" fill="#f2d8a0" letter-spacing="4">FLOW</text><text x="240" y="565" class="bc" font-size="20" fill="#f2d8a0" letter-spacing="4">RETURN</text>
+<!-- the pressure gauge -->
+<g id="gauge" class="hot"><circle cx="800" cy="140" r="70" fill="#1d1d1d"/><circle cx="800" cy="140" r="60" fill="#f2efe4"/><g id="gticks"></g>
+  <g id="needle" style="transform-origin:800px 140px"><path d="M800 146V92" stroke="#b5261c" stroke-width="4" stroke-linecap="round"/></g><circle cx="800" cy="140" r="6" fill="#1d1d1d"/><text x="800" y="182" class="bc" font-size="12" fill="#333">PRESSURE</text></g>
+<!-- the heating book on its shelf, and the old plan of the runs -->
+<rect x="1240" y="300" width="230" height="12" fill="#5a3a1a"/>
+<g id="hbook" class="hot"><rect x="1260" y="210" width="44" height="90" fill="#2a4a5a"/><text x="1282" y="262" class="bc" font-size="12" fill="#e6c26b" transform="rotate(-90 1282 256)">1891</text></g>
+<rect x="1310" y="222" width="30" height="78" fill="#7a2a1a"/><rect x="1344" y="232" width="24" height="68" fill="#4a5a2a"/>
+<g id="runplan" class="hot" transform="rotate(-2 1340 470)"><rect x="1230" y="370" width="240" height="190" fill="#e8eef0" stroke="#5a6a70" stroke-width="3"/><text x="1350" y="396" class="se" font-size="13" fill="#1d3a5a">THE RUNS · 1891</text>
+  <g fill="none" stroke-width="5"><path d="M1250 420h80" stroke="#3a6ab0"/><path d="M1250 446h120" stroke="#2a7a3a"/><path d="M1250 472h140l20 -10h40" stroke="#c4372b"/><path d="M1250 498h170" stroke="#d8b02a"/><path d="M1250 524h200" stroke="#f2f2ea"/></g></g>
+<!-- the stool, and your foot -->
+<g id="stool" class="hot"><rect x="1000" y="720" width="160" height="22" fill="#6a4426"/><rect x="1010" y="742" width="14" height="80" fill="#4a2e18"/><rect x="1136" y="742" width="14" height="80" fill="#4a2e18"/><path d="M1040 720q40 -30 90 -6" stroke="#7ac0e0" stroke-width="16" fill="none" stroke-linecap="round"/></g>
+<g id="mop" class="hot"><path d="M140 100L120 760" stroke="#8a6a3a" stroke-width="12"/><path d="M90 760q30 -30 60 0l10 60h-80z" fill="#c9c2b0"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigV)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="letgo">Let the water go round</button>
+<button type="button" class="gobtn" id="go">The red pipe is hot</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="gb.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, open = {}, trying = false;
+  var RUN = [null,
+    { col: '#3a6ab0', name: 'FERN HOUSE', house: 'the Fern House' },
+    { col: '#2a7a3a', name: 'WARM WING', house: 'the Warm Wing, under the benches' },
+    { col: '#c4372b', name: 'WARM WING · DOME · POND', house: 'the Warm Wing path, the Palm Dome and the Lily Pond' },
+    { col: '#d8b02a', name: 'DRY HOUSE', house: 'the Dry House' },
+    { col: '#f2f2ea', name: 'CITRUS · PROPAGATING', house: 'the Citrus Walk and the Propagating House' }];
+  (function draw() {
+    var s = '', r, i, y;
+    for (y = -700, i = 0; y < 780; y += 34, i++) s += '<path d="M-1000 ' + y + 'H2600"/>' + (function () { var t = '', x; for (x = -1000 + (i % 2) * 40; x < 2600; x += 80) t += '<path d="M' + x + ' ' + y + 'v34"/>'; return t; })();
+    $('#bricks').innerHTML = s; s = '';
+    for (r = 1; r <= 5; r++) {
+      var x = 300 + r * 140, c = RUN[r].col;
+      s += '<path d="M' + (x - 22) + ' 900V300" stroke="' + c + '" stroke-width="26"/><path d="M' + (x + 22) + ' 900V560" stroke="' + c + '" stroke-width="26" opacity=".8"/>';
+      s += '<path d="M' + (x - 22) + ' 300V230h60" stroke="' + c + '" stroke-width="26" fill="none"/>';
+      s += '<rect x="' + (x - 60) + '" y="640" width="120" height="58" fill="#efe6cc" stroke="#5a3a1a" stroke-width="3"/><text x="' + x + '" y="664" class="fr" font-size="22" fill="#2a1a08">' + r + '</text>' +
+        '<text x="' + x + '" y="686" class="bc" font-size="' + (RUN[r].name.length > 14 ? 10.5 : 13) + '" fill="#2a1a08">' + RUN[r].name + '</text>';
+      [['f', x - 22, 300], ['r', x + 22, 560]].forEach(function (w) {
+        s += '<g class="wheel hot" data-w="' + r + w[0] + '"><rect x="' + (w[1] - 46) + '" y="' + (w[2] - 46) + '" width="92" height="120" fill="transparent"/>' +
+          '<g class="spin" style="transform-origin:' + w[1] + 'px ' + w[2] + 'px"><circle cx="' + w[1] + '" cy="' + w[2] + '" r="36" fill="none" stroke="#8a2a1a" stroke-width="9"/>' +
+          '<path d="M' + (w[1] - 36) + ' ' + w[2] + 'H' + (w[1] + 36) + 'M' + w[1] + ' ' + (w[2] - 36) + 'V' + (w[2] + 36) + '" stroke="#8a2a1a" stroke-width="6"/><circle cx="' + w[1] + '" cy="' + (w[2] - 36) + '" r="6" fill="#d8b02a"/></g>' +
+          '<circle cx="' + w[1] + '" cy="' + w[2] + '" r="8" fill="#3a1a0a"/><rect class="tag" x="' + (w[1] - 26) + '" y="' + (w[2] + 44) + '" width="52" height="22" rx="3"/><text class="tagt" x="' + w[1] + '" y="' + (w[2] + 60) + '" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#2a1a08">SHUT</text></g>';
+      });
+    }
+    $('#runs').innerHTML = s; s = '';
+    for (i = 0; i <= 10; i++) { var a = (-120 + i * 24) * Math.PI / 180; s += '<path d="M' + (800 + 50 * Math.sin(a)).toFixed(1) + ' ' + (140 - 50 * Math.cos(a)).toFixed(1) + 'L' + (800 + 58 * Math.sin(a)).toFixed(1) + ' ' + (140 - 58 * Math.cos(a)).toFixed(1) + '" stroke="#333" stroke-width="' + (i % 5 ? 2 : 4) + '"/>'; }
+    $('#gticks').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'garden-b', storyTitle: 'Wait for It', id: 'valves', no: 'III', title: 'The Valve Board',
+    go: 'Open the heating book',
+    looks: { runs: 'the valve wheels', gauge: 'the pressure gauge', hbook: 'the blue book', runplan: 'the pipe plan', stool: 'the stool', mop: 'the mop' },
+    intro: [
+      'The labels went back like this, from the West Door end: 1 black pepper, 2 coleus, 3 cocoa, 4 coffee, 5 the night lantern, 6 the Norfolk Island pine. The drawing showed red leaves because it was made in April, when the night lantern&rsquo;s leaves were new; in winter they are dark green above and purple underneath, and they grow one at a time, heart-shaped, with toothed edges. The red leaves the volunteer saw were the cocoa&rsquo;s.',
+      'Now: heat. The boiler is hot; only its pump is dead. Behind the office, the five old runs of iron pipe from 1891 come up through the floor, each with two wheels. They were made before there were pumps.',
+      'You hop to the wall on one foot, holding the heating book.'
+    ],
+    exit: {"next":"plan","w":{"8527cd2c":"1db4f828"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b3-told') || {}; nextFile = ER.flag('b3-file') || null;
+  if (nextFile) open = { '3f': 1, '3r': 1 };
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b3-told', told); return true; }
+  function isBusy() { return busy; }
+  function openList() { return Object.keys(open).filter(function (k) { return open[k]; }).sort(); }
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile && !busy);
+    $('#letgo').classList.toggle('on', !nextFile && !busy);
+    ER.$$('.wheel').forEach(function (g) { var w = g.getAttribute('data-w'); g.classList.toggle('open', !!open[w]); g.querySelector('.tagt').textContent = open[w] ? 'OPEN' : 'SHUT'; });
+    ER.pips((told.book ? 1 : 0) + (told.plan ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) OF.card([['Ask your partner', ['&ldquo;Is the red pipe getting warm? What do the three thermometers by it say?&rdquo;']], ['Tell your partner', ['&ldquo;Run 3 is open: the red pipe. It goes to the Dome and the pond.&rdquo;']]]);
+    else OF.card([['Ask your partner', ['&ldquo;Can you see the pipes? What colour are they? Is anything wrong with them?&rdquo;']], ['Tell your partner', ['&ldquo;The book says air goes to &hellip; of a pipe. Open the air cock there.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['Run 3 is open, and the red pipe is hot. Go on.']];
+    return ['valves', [
+      'The volunteer can see the pipes in the Warm Wing; you have the wheels, the plan of the runs and the heating book from 1891, on the shelf. Read the book first.',
+      'Two runs go near bench W3. Ask the volunteer to describe each pipe by its colour, all along its length. And tell them what the book says about air.',
+      'Open both wheels of one run only, its flow and its return, and only a run whose pipe is sound.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; paint(); ER.say('Run 3 is open. The gauge is steady, and the red pipe is hot.'); return; }
+    if (told.intro) { busy = false; paint(); ER.say('Ten wheels, five runs, one book, and one foot.'); return; }
+    ER.narrate([
+      'Five pipes come up out of the floor, painted blue, green, red, yellow and white. Each has a wheel at the top, marked FLOW, and a wheel lower down, marked RETURN. All ten are shut, and have been for years.',
+      'Above them, the pressure gauge. Beside them, on the shelf, the heating book of 1891, with a pressed fern for a bookmark.',
+      'On the radio, the volunteer is kneeling on the gravel, looking under the bench. &ldquo;There are two pipes here,&rdquo; says the radio.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- papers ---------- */
+  var BOOK = '<h4>The Old Pipes. Wessel &amp; Kooi, 1891</h4>' +
+    '<p>The old iron pipes are still joined to the boiler, and they need no pump. Hot water is lighter than cold water, so it rises out of the top of the boiler into the FLOW pipe, goes round the houses giving up its heat, and comes back, cooler and heavier, along the RETURN pipe into the bottom of the boiler. This is called <b>gravity working</b>.</p>' +
+    '<p>Without a pump there is push enough for ONE run at a time. Open its FLOW wheel and its RETURN wheel: water cannot go round a run if either of them is shut.</p>' +
+    '<p><b>Air</b> is lighter than water. It rises to the highest point of a pipe, and there it stops the water. Open the air cock at the highest point with the air key, until water comes out. Then shut it.</p>' +
+    '<p>Each run is painted its own colour: 1 blue, 2 green, 3 red, 4 yellow, 5 white.</p>' +
+    '<p class="hand">Cast iron cracks if the water in it freezes. Look along a pipe before you fill it. H.D.</p>';
+  var PLAN = '<h4>The runs, 1891</h4><p><b>Run 1, blue</b>: the Fern House.</p><p><b>Run 2, green</b>: the Warm Wing, under the benches.</p>' +
+    '<p><b>Run 3, red</b>: under the path of the Warm Wing, up the three steps, along under the floor of the Palm Dome, and down the ramp to the Lily Pond House, where it goes twice round the Pond Corner.</p>' +
+    '<p><b>Run 4, yellow</b>: the Dry House.</p><p><b>Run 5, white</b>: the Citrus Walk and the Propagating House.</p>';
+  $('#hbook').addEventListener('click', function () { if (!busy) ER.read({ html: BOOK, cls: 'ledger', clue: { id: 'hbook', title: 'The heating book, 1891', kind: 'On the shelf' }, done: function () { if (tell('book')) paint(); } }); });
+  $('#runplan').addEventListener('click', function () { if (!busy) ER.read({ html: PLAN, cls: 'rec', clue: { id: 'runs', title: 'The runs, 1891', kind: 'On the wall' }, done: function () { if (tell('plan')) paint(); } }); });
+
+  /* ---------- the wheels ---------- */
+  ER.$$('.wheel').forEach(function (g) {
+    g.addEventListener('click', function () {
+      if (busy || trying) return;
+      if (nextFile) { ER.say('Leave Run 3 open. The red pipe needs it.'); return; }
+      var w = g.getAttribute('data-w');
+      open[w] = !open[w]; OF.sfx.wheel(); paint();
+      OF.tell('valves', openList().join('-') || 'none');
+    });
+  });
+  function needle(deg) { $('#needle').style.transform = 'rotate(' + deg + 'deg)'; }
+  needle(10);
+  $('#letgo').addEventListener('click', function () {
+    if (busy || trying || nextFile) return;
+    var list = openList(), runs = {}, r;
+    list.forEach(function (w) { runs[w.charAt(0)] = (runs[w.charAt(0)] || '') + w.charAt(1); });
+    var rs = Object.keys(runs), half = rs.filter(function (k) { return runs[k].length < 2; });
+    if (!list.length) { ER.sfx.no(); ER.say('Every wheel is shut. The hot water stays in the boiler, where it is no use to anybody.'); return; }
+    if (half.length) { ER.sfx.no(); r = half[0]; ER.say('Run ' + r + ' has its ' + (runs[r] === 'f' ? 'FLOW open and its RETURN shut' : 'RETURN open and its FLOW shut') + '. The book says water cannot go round a run with either wheel shut.'); return; }
+    if (rs.length > 1) { ER.sfx.no(); ER.say('Runs ' + rs.join(' and ') + ' at once. Without the pump there is push enough for one run at a time, says the book.'); return; }
+    var file = ER.exit([list.join('-')], { wait: true });
+    if (!file) {
+      ER.sfx.no(); r = rs[0];
+      if (r === '2') {
+        trying = true; needle(-40);
+        ER.say('You wait. The gauge needle shivers, and begins to sink, slowly, as if water were getting out of Run 2 somewhere. You turn both wheels shut again, fast. Has the volunteer seen that pipe all along its length?');
+        setTimeout(function () { open = {}; OF.sfx.wheel(); paint(); OF.tell('valves', 'none'); }, 1200);      /* shut again, as the caption says: the volunteer's pipe stops spitting */
+        setTimeout(function () { needle(10); trying = false; }, 3000);
+      } else ER.say('Run ' + r + ' heats ' + RUN[r].house + '. Does it go anywhere near bench W3? Look at the plan of the runs.');
+      return;
+    }
+    nextFile = file; ER.flag('b3-file', file); needle(40);
+    setTimeout(function () {
+      busy = true; paint();
+      ER.narrate([
+        'Run 3, flow and return. You hold your breath. The needle on the gauge swings up, wobbles, and settles: no leak. Somewhere under the floor, hot water begins, very slowly, to move by itself.',
+        'Gravity working. A hundred and thirty-five years old, and it works.',
+        'But the night lantern is still on bench W3, over the green pipe, which is cold and cracked and staying that way. The heat cannot come to the plant. So the plant will have to go to the heat.'
+      ], function () { busy = false; paint(); });
+    }, 1500);
+  });
+
+  /* ---------- live: the volunteer lets air out of a pipe ---------- */
+  OF.hear('cock', function () {
+    needle(-10); setTimeout(function () { needle(nextFile ? 40 : 10); }, 1400);
+    if (!busy) ER.say('The needle on the pressure gauge dips, and comes back. Somebody out there has let something out of a pipe.');
+  });
+
+  /* ---------- other things ---------- */
+  OF.thing('#gauge', 'gauge', function () { return nextFile ? 'The pressure gauge: steady, in the middle. The water is going round.' : 'The pressure gauge for the old pipes. The needle shows the water is there; whether it moves is another matter.'; }, isBusy);
+  OF.thing('#stool', null, 'A stool, for your foot. You have hopped further tonight than in the last ten years.', isBusy);
+  OF.thing('#mop', null, 'A mop. There is always a mop.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'pipes');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>
