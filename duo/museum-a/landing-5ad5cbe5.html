@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Landing · Nothing Is Missing</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="guard.css">
+<style>
+  body{--bg:#0e0606;--accent:#f08a6a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(16,7,7,.95);--tc-ink:#f8e8e2;--cap-bg:rgba(20,8,8,.93);--panel:#1e0e0c;--face-bg:#2e1614;--q-ink:#ffc0a8;--fade:#050202;--hud-bg:rgba(20,8,8,.82)}
+  .tc-room{font-family:'Fraunces',serif;font-style:italic;font-weight:600}
+  #under{animation:under 3.2s ease-in-out infinite}
+  @keyframes under{0%,100%{opacity:.35;transform:translateX(0)}40%{opacity:.9;transform:translateX(-14px)}70%{opacity:.6;transform:translateX(10px)}}
+  #pigeon{animation:pig 5s steps(5,end) infinite alternate}
+  @keyframes pig{from{transform:translateX(0)}to{transform:translateX(40px)}}
+  .lamp{fill:#2a2420}
+  body.locked .lamp{fill:#e8402a}
+  .bolt{transition:transform .5s}
+  body.bolted #w2 .bolt{transform:translateX(-16px)}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="runner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1414"/><stop offset="1" stop-color="#8a2420"/></linearGradient>
+  <linearGradient id="wallP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a2a"/><stop offset="1" stop-color="#3a2020"/></linearGradient>
+  <radialGradient id="vigL" cx="50%" cy="50%" r="76%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#2a1818"/>
+<g id="room"></g>
+<g id="prints"></g>
+<g id="things"></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigL)" pointer-events="none"/>
+<g id="lit"><rect id="under" x="80" y="0" width="0" height="0" fill="#ffe08a"/></g>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Wait for the police</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="guard.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null;
+
+  /* the landing, looking north from the top of the grand stairs: (side, d = 0 near .. 1 the Library door, h = 0 floor .. 1 ceiling) */
+  function W(side, d, h) {
+    var x = -260 + 680 * d, fy = 1080 - 500 * d, cy = -260 + 450 * d, y = fy + (cy - fy) * h;
+    return [side === 'L' ? x : 1600 - x, y];
+  }
+  function P(p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }
+  function quad(side, d1, d2, h1, h2) { return [W(side, d1, h1), W(side, d1, h2), W(side, d2, h2), W(side, d2, h1)].map(P).join(' '); }
+  var PANELS = { w1: ['L', 0.5, 0.555], w2: ['L', 0.84, 0.895], w3: ['R', 0.72, 0.775] };
+  (function draw() {
+    var s = '', i;
+    s += '<polygon points="-1000,-700 2600,-700 1180,190 420,190" fill="#2a1a18"/><polygon points="-1000,-700 420,190 420,580 -1000,1700" fill="url(#wallP)"/><polygon points="2600,-700 1180,190 1180,580 2600,1700" fill="url(#wallP)"/>';
+    s += '<rect x="420" y="190" width="760" height="390" fill="#3e2424"/><polygon points="-1000,1700 420,580 1180,580 2600,1700" fill="#3a2a22"/>';
+    s += '<polygon points="560,580 1040,580 1500,1100 100,1100" fill="url(#runner)"/><path d="M560 580L100 1100M1040 580L1500 1100" stroke="#c9a94e" stroke-width="3" opacity=".6"/>';
+    s += '<path d="M' + P(W('L', 0.3, 0.12)) + 'L' + P(W('L', 1, 0.12)) + 'M' + P(W('R', 0.3, 0.12)) + 'L' + P(W('R', 1, 0.12)) + '" stroke="#6a4a3a" stroke-width="5"/>';
+    /* the Library's glass door, straight ahead, with the long table and a pigeon behind it */
+    s += '<g id="lib" class="hot"><rect x="720" y="330" width="160" height="250" fill="#1a1820" stroke="#c9a94e" stroke-width="5"/><path d="M800 330v250" stroke="#c9a94e" stroke-width="3"/>' +
+      '<rect x="736" y="346" width="56" height="140" fill="#20283a"/><rect x="808" y="346" width="56" height="140" fill="#20283a"/><rect x="740" y="450" width="120" height="14" fill="#3a2a1a"/>' +
+      '<g id="pigeon"><path d="M760 446q6 -14 18 -10q10 -6 12 2q-4 4 -10 4q-4 8 -20 4z" fill="#8a8a96"/><circle cx="786" cy="436" r="1.5" fill="#f0b040"/></g>' +
+      '<path d="M840 350l16 -6v40l-16 4z" fill="#3a4a64" opacity=".8"/><text x="800" y="320" class="sv" font-size="13" letter-spacing="3" fill="#c9a94e">LIBRARY</text></g>';
+    /* the Map Room's double doors on the left, with a lock lamp; the Staff Kitchen and the Education Room on the right */
+    s += '<g id="map" class="hot"><polygon points="' + quad('L', 0.6, 0.78, 0, 0.5) + '" fill="#4a2a18" stroke="#1e0e06" stroke-width="3"/>';
+    var mm1 = W('L', 0.69, 0), mm2 = W('L', 0.69, 0.5); s += '<path d="M' + P(mm1) + 'L' + P(mm2) + '" stroke="#1e0e06" stroke-width="4"/>';
+    var hn = W('L', 0.66, 0.24), hn2 = W('L', 0.72, 0.24); s += '<circle cx="' + hn[0].toFixed(0) + '" cy="' + hn[1].toFixed(0) + '" r="6" fill="#c9a94e"/><circle cx="' + hn2[0].toFixed(0) + '" cy="' + hn2[1].toFixed(0) + '" r="5" fill="#c9a94e"/>';
+    var pl = W('L', 0.69, 0.56); s += '<rect x="' + (pl[0] - 34).toFixed(0) + '" y="' + (pl[1] - 9).toFixed(0) + '" width="68" height="18" fill="#c9a94e"/><text x="' + pl[0].toFixed(0) + '" y="' + (pl[1] + 5).toFixed(0) + '" class="sv" font-size="11" fill="#2a1a08" letter-spacing="1">MAP ROOM</text>';
+    var lp = W('L', 0.6, 0.55); s += '<circle class="lamp" cx="' + (lp[0] + 4).toFixed(0) + '" cy="' + lp[1].toFixed(0) + '" r="6" stroke="#111" stroke-width="2"/></g>';
+    s += '<g id="kit" class="hot"><polygon points="' + quad('R', 0.62, 0.7, 0, 0.45) + '" fill="#5a4a3a" stroke="#2a1e14" stroke-width="3"/>';
+    var kp = W('R', 0.66, 0.36); s += '<rect x="' + (kp[0] - 24).toFixed(0) + '" y="' + (kp[1] - 8).toFixed(0) + '" width="48" height="16" fill="#e8e2d0"/><text x="' + kp[0].toFixed(0) + '" y="' + (kp[1] + 4).toFixed(0) + '" class="sv" font-size="9" fill="#2a2a24">STAFF ONLY</text></g>';
+    s += '<g id="edu" class="hot"><polygon points="' + quad('R', 0.82, 0.9, 0, 0.45) + '" fill="#5a4a3a" stroke="#2a1e14" stroke-width="3"/></g>';
+    for (var k in PANELS) {
+      var p = PANELS[k], c = W(p[0], (p[1] + p[2]) / 2, 0.24), r = W(p[0], p[2] - 0.012, 0.24);
+      s += '<g id="' + k + '" class="panel hot"><polygon points="' + quad(p[0], p[1], p[2], 0.16, 0.31) + '" fill="#6a4228" stroke="#2a1608" stroke-width="3"/>' +
+        '<circle cx="' + c[0].toFixed(0) + '" cy="' + c[1].toFixed(0) + '" r="7" fill="none" stroke="#c9a94e" stroke-width="3"/>' +
+        '<rect class="bolt" x="' + (r[0] - 10).toFixed(0) + '" y="' + (r[1] - 18).toFixed(0) + '" width="16" height="5" fill="#9a9a9a"/></g>';
+    }
+    /* a bench and a bust on the right, near the far end */
+    var bu = W('R', 0.94, 0);
+    s += '<g id="bust" class="hot"><rect x="' + (bu[0] - 14).toFixed(0) + '" y="' + (bu[1] - 90).toFixed(0) + '" width="28" height="90" fill="#8a847a"/><path d="M' + (bu[0] - 22).toFixed(0) + ' ' + (bu[1] - 90).toFixed(0) + 'q22 -30 44 0z" fill="#d8d4ca"/><circle cx="' + bu[0].toFixed(0) + '" cy="' + (bu[1] - 120).toFixed(0) + '" r="16" fill="#e4e0d6"/></g>';
+    $('#room').innerHTML = s;
+    /* the light under the Map Room doors */
+    var u1 = W('L', 0.62, 0.005), u2 = W('L', 0.76, 0.005);
+    $('#under').setAttribute('x', u1[0].toFixed(0)); $('#under').setAttribute('y', (u2[1] - 2).toFixed(0)); $('#under').setAttribute('width', (u2[0] - u1[0]).toFixed(0)); $('#under').setAttribute('height', '5');
+    /* two lines of prints on the carpet, from the top of the stairs: damp zigzags to the Map Room, dusty stars to the Staff Kitchen */
+    var mp = W('L', 0.69, 0), kpt = W('R', 0.66, 0);
+    var Z = [[800, 900, 1], [640, 800, 0.9], [420, 760, 0.8], [mp[0] + 30, mp[1] + 6, 0.75]], St = [[860, 900, 1], [1060, 820, 0.9], [1280, 770, 0.8], [kpt[0] - 20, kpt[1] + 6, 0.75]];
+    s = GD.trail(Z, 'zig', true, 'tr') + GD.trail(St, 'star', false, 'tr');
+    s += '<path class="trail hot" data-look="some footprints" data-t="zig" d="M' + Z.map(function (q) { return q[0] + ' ' + q[1]; }).join('L') + '" stroke="#000" stroke-opacity="0" stroke-width="34" fill="none" pointer-events="stroke"/>';
+    s += '<path class="trail hot" data-look="some footprints" data-t="star" d="M' + St.map(function (q) { return q[0] + ' ' + q[1]; }).join('L') + '" stroke="#000" stroke-opacity="0" stroke-width="34" fill="none" pointer-events="stroke"/>';
+    $('#prints').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'museum-a', storyTitle: 'Nothing Is Missing', id: 'landing', no: 'V', title: 'The Landing',
+    go: 'Up the stairs, quietly',
+    looks: { map: 'the doors on the left', lib: 'the far glass door', kit: 'a door on the right', edu: 'a door on the right', w1: 'a wooden panel', w2: 'a wooden panel', w3: 'a wooden panel', bust: 'the marble bust' },
+    intro: [
+      'The hare in Case F was a copy, made back to front: as you face it, its ears are the wrong way round, as in the picture on the museum&rsquo;s postcard. The owl and the fox in the wrong cases were only the school&rsquo;s joke with the labels. Control rang the police: two officers, in about twenty-five minutes, coming in by the staff door and up the back stairs.',
+      'Then the alarm went off on the first floor: zone 7, movement, at 22:36 and again at 22:38, in two different rooms. The first floor, where nobody should be.',
+      'Control asks you to go up the grand stairs, quietly, and look. Only look. The police said one thing very clearly: do not open any door he might be behind.'
+    ],
+    exit: {"next":"steps","w":{"0ac90a55":"fc8f5332"}}, tags: {"room":["8a58d355"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a5-told') || {}; nextFile = ER.flag('a5-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a5-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    document.body.classList.toggle('bolted', !!nextFile);
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((told.room ? 1 : 0) + (told.panel ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) GD.card([['Tell your partner', ['&ldquo;Control, this is Patrol. The hatch is bolted. He&rsquo;s in the Map Room, and he can&rsquo;t get out. I&rsquo;m on the landing, by the stairs. Over.&rdquo;']]]);
+    else if (told.room) GD.card([['Tell your partner', ['&ldquo;He&rsquo;s in the Map Room. The light under the door is moving.&rdquo;']], ['Ask your partner', ['&ldquo;Is there another way out of the Map Room? Where exactly?&rdquo;', '&ldquo;Have you locked the doors?&rdquo;']]]);
+    else GD.card([['Tell your partner', ['&ldquo;Control, this is Patrol. I&rsquo;m at the top of the stairs. On my left there&rsquo;s &hellip;. Straight ahead there&rsquo;s &hellip;. Over.&rdquo;', '&ldquo;Something is moving in the &hellip;.&rdquo;']], ['Ask your partner', ['&ldquo;Which two rooms set off the alarm?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The hatch is bolted, and Control has the doors. Now you wait for the police, on the landing, where the camera can see you.']];
+    if (!told.room) return ['room', [
+      'Two rooms on this floor set off the alarm, Control says. Look at the doors and at the carpet before you do anything. Do not open any door.',
+      'You have seen these prints before, in the Sculpture Court. Which pattern came in through the garden door at 21:47, and which was the cleaner&rsquo;s? And what is moving behind the glass of the Library door?'
+    ]];
+    return ['hatch', [
+      'Control can lock the doors from the basement. But a room can have a way out that is not a door. Ask Control about the Map Room.',
+      'Control has an old plan of this floor, from 1931, from before the rooms had their new names. Ask exactly where the hatch is: between what and what?',
+      'There are three wooden panels with brass rings on this landing. Only one of them is beside the Map Room door, on the side nearer the Library.'
+    ]];
+  }
+  function begin() {
+    paint();
+    GD.torch({ x: 800, y: 560, r: 200, ink: '#040202' });
+    if (nextFile) { busy = false; ER.say('The landing. The hatch is bolted. Somewhere behind the Map Room doors, somebody is very quiet.'); return; }
+    if (told.intro) { busy = false; ER.say('The first-floor landing. Doors, and a moving light.'); return; }
+    ER.narrate([
+      'You go up the grand stairs on the edges of the steps, where they do not creak, and push the glass stair doors open with one finger.',
+      'The first-floor landing: a long red carpet, doors on both sides, and at the far end the glass door of the Library. The rain is louder up here.',
+      'You stand very still. Somewhere on this floor, something is moving. You keep your torch low, and you do not open anything.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the doors: where is he? ---------- */
+  var DOOR = {
+    map: ['On your left, in the middle', 'The Map Room', 'Tall double doors of dark wood, with a brass plate: MAP ROOM. They are shut. The light under the door is moving: a thin line of white light along the bottom of the doors, getting brighter, then dimmer, then sliding to one side, as if somebody in there were walking about with a phone in their hand. The damp zigzag prints on the carpet go right up to these doors, and stop.'],
+    lib: ['Straight ahead, at the far end', 'The Library', 'A glass door. Behind it, the Library: a long table, shelves of books, and a window at the back, open a crack, with the rain blowing in. On the table a grey pigeon is walking up and down, as if it owned the place. It stops, and looks at you through the glass with one orange eye. It is not wearing shoes of any kind.'],
+    kit: ['On your right', 'A door: STAFF ONLY', 'A plain door with a card on it: STAFF ONLY. Behind it, the staff kitchen. The small dusty prints with a star on the heel go to this door, and back. Under it, no light; behind it, nothing but the hum of a fridge.'],
+    edu: ['On your right, further along', 'A door', 'A plain door: the Education Room, where the school parties eat their sandwiches. No prints go to it. It is locked, and behind it everything is dark and silent.']
+  };
+  function door(k) {
+    if (busy) return;
+    if (nextFile) { ER.say(k === 'map' ? 'The Map Room doors. Locked now, from the basement. You stay where you are.' : 'You stay by the stairs, where Control can see you.'); return; }
+    var d = DOOR[k];
+    GD.look({ kicker: d[0], title: d[1], pic: doorPic(k), text: '<p>' + d[2] + '</p>',
+      acts: [{ id: 'here', label: 'He is in here', fn: function (api) { here(k, api); } }] });
+  }
+  function doorPic(k) {
+    var s = '<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="300" fill="#3e2424"/><rect y="250" width="300" height="50" fill="#8a2420"/>';
+    if (k === 'map') s += '<rect x="70" y="30" width="160" height="230" fill="#4a2a18" stroke="#1e0e06" stroke-width="5"/><path d="M150 30v230" stroke="#1e0e06" stroke-width="5"/><rect x="110" y="40" width="80" height="20" fill="#c9a94e"/><rect x="74" y="255" width="152" height="6" fill="#ffe08a"><animate attributeName="opacity" values=".3;1;.5;.3" dur="3s" repeatCount="indefinite"/></rect>';
+    else if (k === 'lib') s += '<rect x="60" y="30" width="180" height="230" fill="#1a1820" stroke="#c9a94e" stroke-width="5"/><rect x="74" y="44" width="152" height="150" fill="#20283a"/><rect x="74" y="160" width="152" height="14" fill="#3a2a1a"/><path d="M120 158q10 -26 34 -18q20 -10 24 4q-8 8 -20 8q-8 14 -38 6z" fill="#8a8a96"/><circle cx="168" cy="142" r="3" fill="#f0b040"/>';
+    else s += '<rect x="90" y="40" width="120" height="220" fill="#5a4a3a" stroke="#2a1e14" stroke-width="5"/><rect x="110" y="70" width="80" height="22" fill="#e8e2d0"/>';
+    return s + '</svg>';
+  }
+  function here(k, api) {
+    if (ER.check('room', k)) {
+      if (tell('room')) GD.sfx.radio();
+      paint();
+      api.msg('You step back from the Map Room doors, very quietly, until you are at the top of the stairs again. Then you tell Control, in a whisper. Control can lock the doors from the basement. But is a door the only way out of the Map Room?');
+      api.acts([]);
+      return;
+    }
+    ER.sfx.no();
+    api.msg(k === 'lib' ? 'Something is certainly moving in the Library. It has wings, and it is not interested in silver. The window is open a crack: that is how it got in.'
+      : k === 'kit' ? 'The prints that go to this door have a star on the heel: small, dry and dusty. You saw prints like them in the court. Whose were they?'
+      : 'Nothing goes to this door, and nothing comes from it.');
+  }
+  ER.$$('#map,#lib,#kit,#edu').forEach(function (n) { n.addEventListener('click', function () { door(n.id); }); });
+
+  /* ---------- the three panels ---------- */
+  var PAN = {
+    w1: ['On your left, between the Map Room doors and the stairs', 'A wooden panel in the wall, at the height of your waist, a little wider than your shoulders, with a brass ring to pull it by and a small bolt on this side.'],
+    w2: ['On your left, between the Map Room doors and the corner by the Library', 'A wooden panel in the wall, at the height of your waist, a little wider than your shoulders, with a brass ring to pull it by and a small bolt on this side.'],
+    w3: ['On your right, between the STAFF ONLY door and the far door', 'A wooden panel in the wall, at the height of your waist, a little wider than your shoulders, with a brass ring to pull it by and a small bolt on this side.']
+  };
+  function panel(k) {
+    if (busy) return;
+    if (nextFile) { ER.say(k === 'w2' ? 'The folio hatch, bolted on your side.' : 'A wooden panel with a brass ring.'); return; }
+    tell('panel'); paint();
+    GD.look({ kicker: PAN[k][0], title: 'A wooden panel', pic: '<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#3e2424"/><rect x="40" y="40" width="220" height="140" fill="#6a4228" stroke="#2a1608" stroke-width="6"/><circle cx="150" cy="110" r="16" fill="none" stroke="#c9a94e" stroke-width="6"/><rect x="214" y="60" width="34" height="10" fill="#9a9a9a"/><rect x="236" y="54" width="10" height="22" fill="#7a7a7a"/></svg>',
+      text: '<p>' + PAN[k][1] + '</p><p>You do not pull the ring. You do not know what is behind it.</p>',
+      acts: [{ id: 'bolt', label: 'Slide the bolt across', fn: function (api) { bolt(k, api); } }] });
+  }
+  function bolt(k, api) {
+    if (!told.room) { api.msg('First be sure which room he is in. Then think about what to bolt.'); return; }
+    var file = ER.exit(['map|' + k], { wait: true });
+    if (!file) {
+      ER.sfx.click();
+      api.msg('You slide the bolt across, very quietly. Control looks at the plan of 1931 again: that panel is not the one. ' + (k === 'w3' ? 'It is on the wrong side of the landing for the Map Room.' : 'It is on the Map Room wall, but on the wrong side of the doors.') + ' You slide the bolt back.');
+      return;
+    }
+    nextFile = file; ER.flag('a5-file', file); GD.tell('hatch', 'bolted'); GD.sfx.lock(); paint();
+    api.msg('You slide the bolt across. It goes home with a small, solid click. On the other side of the wall something stops moving, and the line of light under the doors goes still.');
+    api.acts([]);
+    setTimeout(function () {
+      ER.closeAll(); busy = true; paint();
+      ER.narrate([
+        'The folio hatch: for passing big maps out of the Map Room to readers on the landing, in 1931. Big enough for a map. Big enough, if you were desperate, for a man.',
+        'You go back to the top of the stairs, where camera 7 can see you, and you sit down on the top step, because your knees have decided that they would like to.',
+        'Below you, through the glass stair doors and the tall window, the street outside starts to flash blue.'
+      ], function () { busy = false; paint(); });
+    }, 2800);
+  }
+  ER.$$('.panel').forEach(function (n) { n.addEventListener('click', function () { panel(n.id); }); });
+  ER.$$('.trail').forEach(function (n) {
+    n.addEventListener('click', function () {
+      if (busy) return;
+      var z = n.getAttribute('data-t') === 'zig';
+      GD.look({ kicker: 'On the carpet', title: z ? 'Damp prints with zigzags' : 'Small dusty prints', pic: GD.sole(z ? 'zig' : 'star', z), lock: false,
+        text: z ? '<p>Footprints on the carpet, still damp: you can feel it with your fingers. Zigzag lines across the sole, from the toe to the heel. They come up the stairs and go to the Map Room doors.</p>'
+          : '<p>Small footprints, dry and dusty, with little round studs and a star on the heel. They go from the stairs to the STAFF ONLY door, and back.</p>' });
+    });
+  });
+
+  /* ---------- the partner's screen ---------- */
+  GD.hear('doors', 'Control: &ldquo;The Map Room doors are locked.&rdquo;', function (v, quiet) {
+    document.body.classList.add('locked');
+    if (!quiet) { ER.sfx.clunk(); setTimeout(ER.sfx.clunk, 500); ER.say('Click. Click. Two locks in the Map Room doors turn by themselves, and the little lamp beside the doors goes red. Control has locked them from the basement.'); }
+  });
+
+  GD.thing('#bust', null, 'A marble bust of a man with a large beard, on a pedestal: the museum&rsquo;s founder, who would not have approved of any of this.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'doors');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

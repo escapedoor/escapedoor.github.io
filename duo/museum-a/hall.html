@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Front Hall · Nothing Is Missing</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="guard.css">
+<style>
+  body{--bg:#07080d;--accent:#e9b65a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(8,9,14,.95);--tc-ink:#f3eee2;--cap-bg:rgba(10,11,18,.93);--panel:#15171f;--face-bg:#23262f;--q-ink:#ffd690;--fade:#030306;--hud-bg:rgba(10,11,18,.82)}
+  .tc-room{font-style:italic}
+  #chand .bulb{fill:#4a4436;transition:fill 1.4s}
+  body.lit #chand .bulb{fill:#fff1c4}
+  #chandGlow{opacity:0;transition:opacity 1.6s}
+  body.lit #chandGlow{opacity:1}
+  .rain{animation:rain .8s linear infinite}
+  @keyframes rain{from{transform:translateY(-40px)}to{transform:translateY(40px)}}
+  .plate:hover circle.face{stroke:#fff3c4;stroke-width:3}
+  .plate.touched circle.face{stroke:#7fe08a;stroke-width:3}
+  #reader .led{fill:#3a1010}
+  #reader.ok .led{fill:#5fe08a}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a2a"/><stop offset="1" stop-color="#55524c"/></linearGradient>
+  <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f4a42"/><stop offset="1" stop-color="#3a3731"/></linearGradient>
+  <linearGradient id="wallR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#4a463f"/><stop offset="1" stop-color="#37342f"/></linearGradient>
+  <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b5a3a"/><stop offset=".5" stop-color="#3d3222"/><stop offset="1" stop-color="#5a4a30"/></linearGradient>
+  <radialGradient id="chandG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigH" cx="50%" cy="50%" r="76%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#2a2724"/>
+<g id="walls"></g>
+<g id="floor"></g>
+<!-- the far wall: the tall window, the two flights of stairs, the landing, and the glass doors under it -->
+<g id="win" class="hot"><path d="M720 130h160v120q-80 -70 -160 0z" fill="#121a26" transform="translate(0 0)"/><rect x="720" y="150" width="160" height="150" fill="#101722"/><path d="M720 150q80 -80 160 0" fill="#101722"/>
+  <circle cx="840" cy="200" r="34" fill="#d98a3a" opacity=".3"/><path d="M800 150v150M720 225h160" stroke="#2b2a26" stroke-width="7"/><rect x="714" y="72" width="172" height="232" fill="none" stroke="#5a554b" stroke-width="10" rx="2"/>
+  <g class="rain" stroke="#7f95b0" stroke-width="2" opacity=".45"><path d="M735 100l-6 30M770 140l-6 30M805 110l-6 30M845 170l-6 30M865 120l-6 30M750 220l-6 30M790 250l-6 30M830 230l-6 30"/></g></g>
+<g id="stairs" class="hot"></g>
+<g id="court" class="hot"><rect x="742" y="420" width="116" height="140" fill="#0d1218"/><rect x="742" y="420" width="116" height="140" fill="none" stroke="#7d7462" stroke-width="5"/><path d="M800 420v140" stroke="#7d7462" stroke-width="4"/>
+  <path d="M752 432h38v116h-38zM810 432h38v116h-38z" fill="#16202c" stroke="#3a4250" stroke-width="2"/><rect x="742" y="396" width="116" height="20" fill="#2b2925"/><text x="800" y="411" class="sv" font-size="12" letter-spacing="2" fill="#c9b98e">SCULPTURE COURT</text></g>
+<g id="chand"><path d="M800 -60v150" stroke="#2a2620" stroke-width="3"/><ellipse cx="800" cy="100" rx="70" ry="16" fill="none" stroke="#5a5040" stroke-width="5"/>
+  <g class="bulbs"><circle class="bulb" cx="730" cy="96" r="7"/><circle class="bulb" cx="765" cy="112" r="7"/><circle class="bulb" cx="800" cy="116" r="7"/><circle class="bulb" cx="835" cy="112" r="7"/><circle class="bulb" cx="870" cy="96" r="7"/></g></g>
+<g id="horse" class="hot"></g>
+<g id="things"></g>
+<g id="plates"></g>
+<!-- the front desk, the radio card and the reader -->
+<g id="desk"><path d="M520 790h560l40 120H480z" fill="#3d2c1c"/><path d="M520 790h560" stroke="#6a4c2c" stroke-width="10"/><path d="M500 850h600" stroke="#2a1d12" stroke-width="3"/>
+  <g id="sign" class="hot"><rect x="580" y="752" width="150" height="38" fill="#eae3cf" stroke="#3a2e1e" stroke-width="2"/><text x="655" y="776" class="sv" font-size="15" letter-spacing="1" fill="#2a2418">THE MUSEUM IS CLOSED</text></g>
+  <g id="rcard" class="hot" transform="rotate(-6 960 800)"><rect x="900" y="770" width="120" height="70" fill="#f4f1e6"/><rect x="900" y="770" width="120" height="12" fill="#c9372c"/><path d="M912 796h90M912 808h70M912 820h84" stroke="#55504a" stroke-width="2.5"/></g>
+  <g id="reader" class="hot"><rect x="790" y="760" width="64" height="40" rx="8" fill="#16181e" stroke="#4a4e58" stroke-width="2"/><rect x="800" y="768" width="30" height="16" fill="#28323a"/><circle class="led" cx="842" cy="776" r="5"/></g></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigH)" pointer-events="none"/>
+<circle id="chandGlow" cx="800" cy="200" r="620" fill="url(#chandG)" pointer-events="none"/>
+<g id="lit"><g id="exitL"><rect x="250" y="160" width="70" height="26" fill="#1f8a4a"/><text x="285" y="179" class="sv" font-size="14" fill="#e8ffe8" letter-spacing="1">EXIT</text></g></g>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Under the stairs, to the Sculpture Court</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="guard.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, bells = 0;
+
+  /* ---------- the hall, drawn in perspective: a wall point is (side, d = 0 near .. 1 far, h = 0 floor .. 1 ceiling) ---------- */
+  function W(side, d, h) {
+    var x = -150 + 580 * d, fy = 1060 - 500 * d, cy = -260 + 380 * d, y = fy + (cy - fy) * h;
+    return [side === 'L' ? x : 1600 - x, y];
+  }
+  function quad(side, d1, d2, h1, h2) { return [W(side, d1, h1), W(side, d1, h2), W(side, d2, h2), W(side, d2, h1)].map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+  function pt(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+  /* the brass things that a patrol reader might be touched to: on the walls, on the plinth, on the stair post */
+  var PLATES = {
+    pl1: { side: 'L', d: 0.5, h: 0.19, look: 'coin' },
+    pl2: { side: 'L', d: 0.5, h: 0.065, look: 'key' },
+    pl3: { side: 'R', d: 0.5, h: 0.19, look: 'coin' },
+    pl4: { side: 'R', d: 0.5, h: 0.065, look: 'bell' }
+  };
+  (function draw() {
+    var s = '', i, d;
+    s += '<polygon points="-1000,-700 430,120 430,560 -1000,1660" fill="url(#wallL)"/><polygon points="2600,-700 1170,120 1170,560 2600,1660" fill="url(#wallR)"/>';
+    s += '<rect x="430" y="120" width="740" height="440" fill="#443f37"/><polygon points="-1000,-700 2600,-700 1170,120 430,120" fill="#24221f"/>';
+    for (d = 0.3; d < 1; d += 0.14) s += '<path d="M' + pt(W('L', d, 0.92)) + 'L' + pt(W('L', d, 0.02)) + 'M' + pt(W('R', d, 0.92)) + 'L' + pt(W('R', d, 0.02)) + '" stroke="#2c2924" stroke-width="' + (9 - 6 * d).toFixed(1) + '" opacity=".6"/>';
+    s += '<path d="M' + pt(W('L', 0, 0.34)) + 'L' + pt(W('L', 1, 0.34)) + 'M' + pt(W('R', 0, 0.34)) + 'L' + pt(W('R', 1, 0.34)) + '" stroke="#5c564b" stroke-width="5"/>';
+    /* the arches nearest the front: the shop (left, shutter down) and the Silver Room (right, iron gate) */
+    s += '<g id="shop" class="hot"><polygon points="' + quad('L', 0.24, 0.34, 0, 0.42) + '" fill="#1b1a19"/><polygon points="' + quad('L', 0.25, 0.33, 0, 0.34) + '" fill="#5d5f62"/>';
+    for (i = 0.03; i < 0.34; i += 0.035) s += '<path d="M' + pt(W('L', 0.25, i)) + 'L' + pt(W('L', 0.33, i)) + '" stroke="#45474a" stroke-width="3"/>';
+    s += '</g><g id="gate" class="hot"><polygon points="' + quad('R', 0.24, 0.34, 0, 0.42) + '" fill="#121214"/>';
+    for (i = 0.25; i < 0.34; i += 0.012) s += '<path d="M' + pt(W('R', i, 0)) + 'L' + pt(W('R', i, 0.36)) + '" stroke="#1d1d1f" stroke-width="5"/><path d="M' + pt(W('R', i, 0)) + 'L' + pt(W('R', i, 0.36)) + '" stroke="#55575c" stroke-width="2"/>';
+    s += '<path d="M' + pt(W('R', 0.25, 0.36)) + 'L' + pt(W('R', 0.33, 0.36)) + 'M' + pt(W('R', 0.25, 0.2)) + 'L' + pt(W('R', 0.33, 0.2)) + '" stroke="#55575c" stroke-width="4"/></g>';
+    /* the posters */
+    ['L', 'R'].forEach(function (sd) {
+      s += '<g class="poster hot" data-look="a poster" data-s="' + sd + '"><polygon points="' + quad(sd, 0.36, 0.45, 0.11, 0.29) + '" fill="#1e4f8a"/><polygon points="' + quad(sd, 0.37, 0.44, 0.14, 0.27) + '" fill="#2a63a6"/>';
+      var c = W(sd, 0.405, 0.2), k = sd === 'L' ? 1 : -1;
+      s += '<g transform="translate(' + pt(c) + ') scale(' + (k * 0.55) + ' 0.7)"><path d="M-30 10q10 -30 40 -26l14 -16 4 16q14 6 14 22q-20 10 -50 8q-20 10 -36 -4z" fill="#e8873a"/><path d="M-30 12q-30 6 -36 -10q16 4 30 -2" fill="#f2e2c8"/></g>';
+      var t = W(sd, 0.405, 0.135);
+      s += '<text x="' + t[0].toFixed(0) + '" y="' + t[1].toFixed(0) + '" class="sv" font-size="11" fill="#f4ecd8" letter-spacing="1">SMALL WONDERS</text></g>';
+    });
+    /* the two lifts */
+    s += '<g id="liftL" class="hot"><polygon points="' + quad('L', 0.56, 0.7, 0, 0.3) + '" fill="#6a6c70" stroke="#3a3b3e" stroke-width="3"/><path d="M' + pt(W('L', 0.63, 0)) + 'L' + pt(W('L', 0.63, 0.3)) + '" stroke="#3a3b3e" stroke-width="4"/>' +
+      '<polygon points="' + quad('L', 0.59, 0.67, 0.32, 0.35) + '" fill="#e2c94a"/></g>';
+    s += '<g id="liftR" class="hot"><polygon points="' + quad('R', 0.56, 0.7, 0, 0.3) + '" fill="#5a3e26" stroke="#c9a94e" stroke-width="3"/><path d="M' + pt(W('R', 0.63, 0)) + 'L' + pt(W('R', 0.63, 0.3)) + '" stroke="#c9a94e" stroke-width="3"/>' +
+      '<polygon points="' + quad('R', 0.6, 0.66, 0.32, 0.35) + '" fill="#2a2420" stroke="#c9a94e" stroke-width="1.5"/></g>';
+    /* under the left poster a bench; under the right one, a red fire extinguisher on the floor */
+    s += '<g id="bench" class="hot"><polygon points="' + quad('L', 0.37, 0.45, 0.045, 0.055) + '" fill="#5a3e22"/><path d="M' + pt(W('L', 0.38, 0)) + 'L' + pt(W('L', 0.38, 0.045)) + 'M' + pt(W('L', 0.44, 0)) + 'L' + pt(W('L', 0.44, 0.045)) + '" stroke="#3a2814" stroke-width="5"/></g>';
+    var e1 = W('R', 0.4, 0), e2 = W('R', 0.4, 0.075);
+    s += '<g id="ext" class="hot"><rect x="' + (e1[0] - 10).toFixed(0) + '" y="' + e2[1].toFixed(0) + '" width="20" height="' + (e1[1] - e2[1]).toFixed(0) + '" rx="6" fill="#c42a20"/><path d="M' + e1[0].toFixed(0) + ' ' + e2[1].toFixed(0) + 'v-10h12" stroke="#222" stroke-width="4" fill="none"/></g>';
+    /* the cameras: black domes high in the two far corners */
+    s += '<g class="dome hot" data-look="a camera" data-c="L"><ellipse cx="452" cy="150" rx="18" ry="12" fill="#0b0b0e" stroke="#555" stroke-width="2"/><circle cx="452" cy="152" r="3" fill="#333"/></g>';
+    s += '<g class="dome hot" data-look="a camera" data-c="R"><ellipse cx="1148" cy="150" rx="18" ry="12" fill="#0b0b0e" stroke="#555" stroke-width="2"/><circle cx="1148" cy="152" r="3" fill="#333"/></g>';
+    $('#walls').innerHTML = s;
+
+    s = '<polygon points="-1000,1660 430,560 1170,560 2600,1660" fill="url(#floorG)"/><g stroke="#1f1e1d" stroke-width="2" opacity=".7">';
+    for (i = 0; i <= 14; i++) { var xx = 430 + 740 * i / 14; s += '<path d="M' + xx.toFixed(0) + ' 560L' + (-1000 + 3600 * i / 14).toFixed(0) + ' 1660"/>'; }
+    [0.08, 0.2, 0.34, 0.5, 0.68, 0.9].forEach(function (t) { var y = 560 + 1100 * t * t; s += '<path d="M-1000 ' + y.toFixed(0) + 'H2600"/>'; });
+    $('#floor').innerHTML = s + '</g>';
+
+    /* two flights, one up each side of the far wall, meeting at a landing over the glass doors */
+    s = '<polygon points="430,560 600,560 720,330 610,330" fill="#5a5146"/><polygon points="1170,560 1000,560 880,330 990,330" fill="#5a5146"/>';
+    for (i = 0; i < 10; i++) { var t = i / 10, y1 = 560 - 230 * t; s += '<path d="M' + (430 + 180 * t).toFixed(0) + ' ' + y1.toFixed(0) + 'H' + (600 + 120 * t).toFixed(0) + 'M' + (1170 - 180 * t).toFixed(0) + ' ' + y1.toFixed(0) + 'H' + (1000 - 120 * t).toFixed(0) + '" stroke="#2f2a24" stroke-width="3"/>'; }
+    s += '<rect x="610" y="318" width="380" height="24" fill="#6a6052"/><rect x="610" y="342" width="380" height="54" fill="#3a352e"/>';
+    s += '<path d="M430 560L610 318M1170 560L990 318" stroke="#8a7a5a" stroke-width="7"/><path d="M610 300h380" stroke="#8a7a5a" stroke-width="6"/>';
+    s += '<g id="post" class="hot"><rect x="586" y="500" width="26" height="62" fill="#5a4630"/><circle cx="599" cy="496" r="15" fill="#6b5538"/></g>';
+    $('#stairs').innerHTML = s;
+
+    /* the Colverton Horse on its plinth, a little to the left of the middle, facing the stairs */
+    s = '<rect x="520" y="604" width="230" height="120" fill="#7a7468"/><rect x="510" y="592" width="250" height="16" fill="#8f897c"/><rect x="510" y="722" width="250" height="14" fill="#6a6458"/>' +
+      '<g fill="url(#bronze)"><path d="M552 478q-34 18 -30 92q12 -34 34 -62z"/><path d="M566 500l-8 92h14l10 -86zM592 504l2 88h14l2 -84z"/><path d="M652 506l-2 86h14l6 -84z"/>' +
+      '<path d="M684 500q22 24 38 38q2 16 -10 22l-6 -10q2 -6 -4 -10l-30 -26z"/><ellipse cx="622" cy="484" rx="80" ry="36"/>' +
+      '<path d="M668 470q14 -52 44 -86l24 12q-10 44 -36 92z"/><path d="M708 388q20 -18 40 -6l22 38q-2 12 -16 10l-34 -20z"/><path d="M714 386l2 -20 10 16zM726 382l6 -18 6 18z"/></g>' +
+      '<path d="M672 466q10 -50 40 -84" stroke="#2a2216" stroke-width="5" fill="none"/>';
+    $('#horse').innerHTML = s;
+
+    s = '';
+    for (var k in PLATES) {
+      var P = PLATES[k], c = W(P.side, P.d, P.h), r = 11 - 5 * P.d;
+      s += '<g class="plate hot" data-look="a brass plate" data-p="' + k + '"><circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="24" fill="#000" fill-opacity="0"/>' +
+        '<circle class="face" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + (P.look === 'bell' ? '#b8963e' : '#a8893a') + '" stroke="#5a4a1e" stroke-width="2"/>' +
+        (P.look === 'key' ? '<path d="M' + c[0].toFixed(1) + ' ' + (c[1] - 3).toFixed(1) + 'v6" stroke="#2a2208" stroke-width="2.5"/>' : P.look === 'bell' ? '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="' + (r * 0.5).toFixed(1) + '" fill="#e2c46a"/>' : '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="1.8" fill="#1a1508"/>') + '</g>';
+    }
+    s += '<g class="plate hot" data-look="a brass plate" data-p="pl5"><rect x="590" y="640" width="90" height="40" fill="#000" fill-opacity="0"/><rect x="600" y="648" width="70" height="24" fill="#a8893a" stroke="#5a4a1e" stroke-width="2"/><path d="M608 656h54M608 664h40" stroke="#5a4a1e" stroke-width="2"/></g>';
+    s += '<g class="plate hot" data-look="a brass plate" data-p="pl6"><rect x="584" y="520" width="30" height="30" fill="#000" fill-opacity="0"/><ellipse cx="599" cy="532" rx="9" ry="6" fill="#a8893a" stroke="#5a4a1e" stroke-width="1.5"/></g>';
+    $('#plates').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'museum-a', storyTitle: 'Nothing Is Missing', id: 'hall', no: 'I', title: 'The Front Hall',
+    go: 'Switch on the torch',
+    looks: { win: 'the tall window', stairs: 'the staircase', court: 'the glass doors', horse: 'the bronze horse', sign: 'the desk sign', rcard: 'the radio card', reader: 'the patrol reader', shop: 'the shop shutter', gate: 'the iron gate', liftL: 'the left-hand lift', liftR: 'the right-hand lift', bench: 'a thing under a poster', ext: 'a thing under a poster', exitL: 'the exit sign' },
+    intro: [
+      '<b class="two">This is a story for two. Your partner plays CONTROL (part B) on another screen. Do not show each other your screens: talk. You can link your two screens with the tag in the bottom left corner: then what one of you does can be seen on the other screen.</b>',
+      'Colverton City Museum, Castle Street. Thursday the twelfth of November, a minute past ten at night. The doors closed at five. The cleaner went home at half past eight, and the evening guard at twenty to ten. The building is dark, and tonight it is yours.',
+      'It is your first night as a night guard: two weeks of training, a torch, a radio, and a patrol reader, a little black box that you touch to a brass patrol point in every gallery, so that Control knows you have been there.',
+      'Control is a room in the basement, under your feet, with nine camera screens, the plans, the alarm panel and the night officer: your partner. You have never met. At 21:47, while the building was empty, an alarm went off somewhere, and stopped. Nobody knows why yet.'
+    ],
+    exit: {"next":"court","w":{"d89f2b20":"8c610a8e"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a1-told') || {}; nextFile = ER.flag('a1-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a1-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((told.plate ? 1 : 0) + (told.under ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) GD.card([['Tell your partner', ['&ldquo;Control, this is Patrol. Point 1 is done. I&rsquo;m going under the stairs to the Sculpture Court. Over.&rdquo;']], ['Ask your partner', ['&ldquo;Can you see me on the camera now?&rdquo;']]]);
+    else if (told.plate) GD.card([['Tell your partner', ['&ldquo;I&rsquo;m at a brass plate on the &hellip; wall. On my left there&rsquo;s &hellip;, and on my right there&rsquo;s &hellip;.&rdquo;', '&ldquo;Under the poster, on the floor, there&rsquo;s &hellip;.&rdquo;']], ['Ask your partner', ['&ldquo;Is this Point 1? Which camera can see me?&rdquo;']]]);
+    else GD.card([['Tell your partner', ['&ldquo;Control, this is Patrol. I&rsquo;m at the front desk, with my back to the front doors. In front of me I can see &hellip;. Over.&rdquo;']], ['Ask your partner', ['&ldquo;Where is Point 1? Is it on my left or on my right?&rdquo;', '&ldquo;Can you put the lights on, please?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['Point 1 is done. The way to the Sculpture Court is through the glass doors under the stairs.']];
+    return ['point', [
+      'Control has the patrol sheet, which says where every patrol point is, and the plan of the building. You have the view. Tell Control what you can see from the desk, and ask where Point 1 is.',
+      'The plan is drawn with north at the top, and the front doors are on the south side. You are standing with your back to the front doors. Work out with Control which wall is the east wall: the one on your left, or the one on your right?',
+      'The two side walls look almost the same: a lift, a poster, brass plates. Only one of them is the east wall. And on that wall there are two brass things, one above the other: only one of them is at the height the patrol sheet says.'
+    ]];
+  }
+  function begin() {
+    paint();
+    GD.torch({ x: 800, y: 560, r: 230 });
+    if (nextFile) { busy = false; ER.say('Point 1 is done. The glass doors under the stairs lead to the Sculpture Court.'); return; }
+    if (told.intro) { busy = false; ER.say('The Front Hall. A bronze horse, a staircase, two lifts, and the dark.'); return; }
+    ER.narrate([
+      'You stand behind the front desk with your back to the front doors. Ahead of you, the Front Hall goes up into the dark: a bronze horse, a wide staircase at the far end, and a lift on each side wall.',
+      'Your torch makes a small, bright, round room wherever you point it. Everything outside it is the museum at night: marble, echoes, and a great many eyes made of glass.',
+      'The radio on your shoulder clicks. Control is there, in the basement, waiting for you to speak first.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the brass plates ---------- */
+  var PLATE_PIC = {
+    coin: '<circle cx="100" cy="100" r="40" fill="#b8963e" stroke="#5a4a1e" stroke-width="5"/><circle cx="100" cy="100" r="31" fill="none" stroke="#8a6f2a" stroke-width="2"/><circle cx="100" cy="100" r="4" fill="#1a1508"/>',
+    key: '<circle cx="100" cy="100" r="40" fill="#b8963e" stroke="#5a4a1e" stroke-width="5"/><circle cx="100" cy="92" r="7" fill="#1a1508"/><path d="M96 96h8l3 22h-14z" fill="#1a1508"/>',
+    bell: '<circle cx="100" cy="100" r="40" fill="#b8963e" stroke="#5a4a1e" stroke-width="5"/><circle cx="100" cy="100" r="22" fill="#e8cc72" stroke="#8a6f2a" stroke-width="3"/><ellipse cx="94" cy="93" rx="8" ry="5" fill="#fff6c8" opacity=".6"/>',
+    plaque: '<rect x="20" y="70" width="160" height="62" fill="#b8963e" stroke="#5a4a1e" stroke-width="5"/><text x="100" y="94" font-family="Fraunces,serif" font-weight="700" font-size="13" fill="#3a2e10" text-anchor="middle">THE COLVERTON HORSE</text><text x="100" y="112" font-family="Fraunces,serif" font-size="11" fill="#3a2e10" text-anchor="middle">CAST 1888 · GIVEN BY THE PEOPLE</text><text x="100" y="125" font-family="Fraunces,serif" font-size="11" fill="#3a2e10" text-anchor="middle">OF THE TOWN</text>',
+    oval: '<ellipse cx="100" cy="100" rx="70" ry="40" fill="#b8963e" stroke="#5a4a1e" stroke-width="5"/><text x="100" y="96" font-family="Fraunces,serif" font-weight="700" font-size="12" fill="#3a2e10" text-anchor="middle">PLEASE DO NOT SIT</text><text x="100" y="112" font-family="Fraunces,serif" font-weight="700" font-size="12" fill="#3a2e10" text-anchor="middle">ON THE STAIRS</text>'
+  };
+  function platePic(kind, wall) {
+    return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="' + (wall || '#4a463f') + '"/>' + PLATE_PIC[kind] + '</svg>';
+  }
+  var PL = {
+    pl1: { kind: 'coin', where: 'On the wall on your left, between the lift and the poster', title: 'A round brass plate',
+      text: 'A small round brass plate, about the size of a coin, with a tiny black dot in the middle. It is fixed to the wall at the height of your shoulder, between the grey doors of a lift and a blue poster. Under the poster there is a wooden bench.' },
+    pl2: { kind: 'key', where: 'On the wall on your left, low down, under the other plate', title: 'A brass plate with a keyhole',
+      text: 'A round brass plate at the height of your knee, with a keyhole in it. There is no key.' },
+    pl3: { kind: 'coin', where: 'On the wall on your right, between the lift and the poster', title: 'A round brass plate',
+      text: 'A small round brass plate, about the size of a coin, with a tiny black dot in the middle. It is fixed to the wall at the height of your shoulder, between the wooden doors of a lift and a blue poster. Under the poster, on the floor, there is a red fire extinguisher.' },
+    pl4: { kind: 'bell', where: 'On the wall on your right, low down, under the other plate', title: 'A brass button',
+      text: 'A round brass button at the height of your knee, slightly raised, and worn shiny in the middle, as if a great many thumbs had pressed it.' },
+    pl5: { kind: 'plaque', where: 'On the front of the horse&rsquo;s plinth', title: 'A brass plaque', wall: '#7a7468',
+      text: 'A rectangular brass plaque on the stone plinth: THE COLVERTON HORSE. CAST 1888. GIVEN BY THE PEOPLE OF THE TOWN.' },
+    pl6: { kind: 'oval', where: 'On the post at the bottom of the left-hand stairs', title: 'An oval brass plate', wall: '#5a4630',
+      text: 'An oval brass plate on the stair post: PLEASE DO NOT SIT ON THE STAIRS.' }
+  };
+  function plate(k) {
+    if (busy) return;
+    if (nextFile) { ER.say('Point 1 is done. On to the Sculpture Court.'); return; }
+    var p = PL[k];
+    tell('plate'); paint();
+    GD.look({
+      kicker: p.where, title: p.title, pic: platePic(p.kind, p.wall), text: '<p>' + p.text + '</p>',
+      acts: [{ id: 'touch', label: k === 'pl4' ? 'Press it' : 'Touch the reader to it', fn: function (api) { touch(k, api); } }]
+    });
+  }
+  function touch(k, api) {
+    if (k === 'pl4') {
+      bells++; GD.tell('bell', bells);
+      ER.sfx.bell(); setTimeout(ER.sfx.bell, 500);
+      api.msg('It goes in with a click, and somewhere under your feet a bell starts ringing, loud enough to wake a museum. It is the old bell for the porter. In the basement, Control has just jumped out of a chair.');
+      return;
+    }
+    if (k === 'pl2' || k === 'pl5' || k === 'pl6') { GD.sfx.beep(false); api.msg('The reader stays silent. Whatever this is, it is not a patrol point.'); return; }
+    var file = ER.exit([k], { wait: true, quiet: true });
+    if (!file) {
+      GD.sfx.beep(false);
+      api.msg('The reader beeps once and shows: <b>POINT 9 &middot; MORNING ROUND</b>. It is a patrol point, but not one of tonight&rsquo;s. Control has the patrol sheet for tonight: ask again where Point 1 is.');
+      return;
+    }
+    GD.sfx.beep(true); GD.tell('p1', 1);
+    nextFile = file; ER.flag('a1-file', file);
+    $('#reader').classList.add('ok');
+    ER.$$('.plate[data-p="pl3"]').forEach(function (n) { n.classList.add('touched'); });
+    api.msg('Beep-beep. The reader shows: <b>POINT 1 &middot; 22.06</b>. In the basement, the same time has just appeared on Control&rsquo;s patrol list.');
+    api.acts([]);
+    setTimeout(function () {
+      ER.closeAll(); busy = true; paint();
+      ER.narrate([
+        'Point 1. One down. Control knows exactly where you are, and, if the camera is the right one, can see you standing there with your torch, looking pleased with yourself.',
+        'The 21:47 alarm is the next thing. The patrol sheet says that the next point is in the Sculpture Court, through the glass doors under the stairs, where the garden door is.'
+      ], function () { busy = false; tell('under'); paint(); });
+    }, 2600);
+  }
+  ER.$$('.plate').forEach(function (n) { n.addEventListener('click', function () { plate(n.getAttribute('data-p')); }); });
+
+  /* ---------- the partner's screen ---------- */
+  GD.hear('hall', 'Control: &ldquo;The hall lights are on.&rdquo;', function (v, quiet) {
+    GD.lights(true);
+    if (!quiet) { GD.sfx.lightsOn(); ER.say('Click, click, click: the chandelier and the wall lamps come on, one after another. Control has switched on the hall lights from the basement. The horse looks a great deal less mysterious.'); }
+  });
+
+  /* ---------- other things ---------- */
+  GD.thing('#horse', 'plinth', 'The Colverton Horse: bronze, bigger than a real horse, with one front hoof raised. It stands sideways on a stone plinth, with its head towards the right-hand stairs, as if it, too, were waiting to go up.', isBusy);
+  GD.thing('#stairs', 'landing', 'The grand staircase: two flights, one up each side of the far wall, meeting at a landing in the middle. From there the stairs go on up to the first floor. The first floor is for later.', isBusy);
+  GD.thing('#court', null, function () { return nextFile ? 'Glass doors under the landing, with SCULPTURE COURT painted over them. That is where you are going.' : 'Glass doors under the landing, with SCULPTURE COURT painted over them. Point 1 first: the round starts here.'; }, isBusy);
+  GD.thing('#win', null, 'A tall window over the landing. Rain on the glass, and the orange glow of a street lamp in Castle Street.', isBusy);
+  GD.thing('#liftL', 'lift', 'A lift with big grey metal doors and a yellow sign over them: GOODS LIFT. It is for boxes, not for people.', isBusy);
+  GD.thing('#liftR', 'lift', 'A lift with wooden doors and brass edges. Over them, a small black sign: LIFT. This one is for people.', isBusy);
+  GD.thing('.poster', 'poster', 'A blue poster: SMALL WONDERS, SILVER ANIMALS OF THE 1700s, IN THE SILVER ROOM. The picture is a silver fox. There is the same poster on both side walls.', isBusy);
+  GD.thing('#bench', 'bench', 'A wooden bench against the wall, under the poster, for visitors with tired feet.', isBusy);
+  GD.thing('#ext', 'fire extinguisher', 'A red fire extinguisher, standing on the floor under the poster.', isBusy);
+  GD.thing('#shop', null, 'The museum shop, behind its metal shutter: postcards, pencils, tea towels, and a shelf of silver animals that are not really silver.', isBusy);
+  GD.thing('#gate', null, 'An iron gate across an arch, locked: the way from the hall into the Silver Room. At night it stays locked, and the Silver Room is reached through the Clock Gallery.', isBusy);
+  GD.thing('.dome', 'camera', 'A camera: a black glass dome, high in the corner. Somewhere under your feet, Control is looking at a picture from it, though you cannot tell which way it is pointing.', isBusy);
+  GD.thing('#sign', null, 'THE MUSEUM IS CLOSED, says the sign on the desk. It has never been more right.', isBusy);
+  GD.thing('#reader', 'patrol reader', function () { return nextFile ? 'Your patrol reader. On its little screen: POINT 1 · 22.06.' : 'Your patrol reader. Touch it to a patrol point, and it beeps and keeps the time. It does not know where the points are. Nor, yet, do you.'; }, isBusy);
+  $('#rcard').addEventListener('click', function () { if (!busy) GD.radioCard(); });
+  GD.thing('#exitL', null, 'A green EXIT sign, glowing over the far left corner. Exit signs never go out.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'cameras');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

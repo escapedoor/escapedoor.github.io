@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Silver Room · Nothing Is Missing</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="guard.css">
+<style>
+  body{--bg:#05071a;--accent:#b9c8ff;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(6,8,26,.95);--tc-ink:#eef0ff;--cap-bg:rgba(8,10,30,.93);--panel:#10142c;--face-bg:#1a2040;--q-ink:#c9d4ff;--fade:#020208;--hud-bg:rgba(8,10,30,.82)}
+  .tc-room{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.08em}
+  .case .glass{fill:#9fb4ff;fill-opacity:.08;stroke:#c9d4ff;stroke-opacity:.5;transition:fill-opacity 1.4s}
+  body.cases .case .glass{fill:#fff8e0;fill-opacity:.32}
+  .case .glow{opacity:0;transition:opacity 1.4s}
+  body.cases .case .glow{opacity:1}
+  #dark{transition:fill-opacity 1.4s}
+  body.cases #dark{fill-opacity:.55}
+  .case.open .slide{transform:translateX(10px)}
+  .case:hover .glass{stroke-opacity:1}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="caseG" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff4cc" stop-opacity=".55"/><stop offset="1" stop-color="#fff4cc" stop-opacity="0"/></radialGradient>
+  <linearGradient id="silv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".5" stop-color="#b9c0ca"/><stop offset="1" stop-color="#7d858f"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#d8b04a"/><stop offset="1" stop-color="#8a6a20"/></linearGradient>
+  <radialGradient id="vigV" cx="50%" cy="50%" r="76%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#0c1030"/>
+<g id="room"></g>
+<g id="cases"></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigV)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Back through the Clock Gallery</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="guard.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null;
+
+  /* ---------- the six animals, drawn in a 300 x 260 box ---------- */
+  var S = 'fill="url(#silv)" stroke="#5a626c" stroke-width="2.5"', G = 'fill="url(#gold)" stroke="#7a5a18" stroke-width="2.5"';
+  function hare(copy) {
+    var up = '<path d="M0 0q-6 -50 4 -96q14 -6 16 6q2 44 -6 90z" ' + G + '/>', bent = '<path d="M0 0q2 -40 30 -60q22 -8 30 4q-6 14 -26 22q-18 10 -24 34z" ' + G + '/>';
+    return '<ellipse cx="150" cy="232" rx="96" ry="20" ' + S + '/><g stroke="#5a626c" stroke-width="2" fill="none">' + [70, 100, 130, 170, 200, 230].map(function (x) { return '<path d="M' + x + ' 236q8 -8 16 0q-8 6 -16 0z"/>'; }).join('') + '</g>' +
+      '<text x="150" y="246" font-family="Fraunces,serif" font-weight="700" font-size="11" text-anchor="middle" fill="#3a3f46">D A 1702</text>' +
+      '<path d="M110 228q-20 -70 10 -110q30 -24 60 0q30 40 10 110z" ' + S + '/><circle cx="150" cy="100" r="34" ' + S + '/>' +
+      '<g transform="translate(136 76)">' + (copy ? bent : up) + '</g>' +
+      '<g transform="translate(164 76) scale(-1 1)">' + (copy ? up : bent) + '</g>' +
+      '<circle cx="138" cy="100" r="5" fill="#b0202a"/><circle cx="162" cy="100" r="5" fill="#b0202a"/><path d="M146 116q4 4 8 0" stroke="#5a626c" stroke-width="2" fill="none"/>' +
+      '<path d="M134 150q16 -10 32 0q-2 22 -16 26q-14 -4 -16 -26z" ' + S + '/>';
+  }
+  var ANIMAL = {
+    owl: '<path d="M50 228h200" stroke="#6a4a2a" stroke-width="12" stroke-linecap="round"/><ellipse cx="80" cy="218" rx="16" ry="7" fill="#8a9a6a"/><ellipse cx="220" cy="218" rx="16" ry="7" fill="#8a9a6a"/><ellipse cx="250" cy="226" rx="14" ry="6" fill="#8a9a6a"/>' +
+      '<ellipse cx="150" cy="160" rx="56" ry="66" ' + S + '/><g stroke="#6a727c" stroke-width="1.5" fill="none">' + [0, 1, 2, 3].map(function (r) { return [0, 1, 2, 3].map(function (c) { return '<path d="M' + (118 + c * 18 + (r % 2) * 9) + ' ' + (150 + r * 16) + 'q6 6 12 0"/>'; }).join(''); }).join('') + '</g>' +
+      '<circle cx="168" cy="96" r="40" ' + S + '/><path d="M140 64l6 -22 12 18zM184 60l12 -18 4 22z" ' + S + '/><circle cx="154" cy="92" r="10" fill="#f2c52a" stroke="#5a626c"/><circle cx="184" cy="92" r="10" fill="#f2c52a" stroke="#5a626c"/><circle cx="157" cy="92" r="3" fill="#222"/><circle cx="187" cy="92" r="3" fill="#222"/><path d="M168 104l6 10 6 -10z" fill="#7d858f"/>',
+    fox: '<ellipse cx="160" cy="196" rx="100" ry="36" ' + S + '/><path d="M250 196q40 30 -10 44q-80 12 -150 0q40 -4 100 -10q50 -8 60 -34z" ' + S + '/>' +
+      '<path d="M60 186q-10 -40 30 -50q30 0 36 30q-6 26 -36 30q-24 0 -30 -10z" ' + S + '/><path d="M70 142l6 -34 18 28zM104 136l12 -30 8 34z" ' + S + '/><circle cx="84" cy="166" r="4.5" fill="#111"/><circle cx="106" cy="164" r="4.5" fill="#111"/><path d="M60 182l-12 4" stroke="#5a626c" stroke-width="3"/>',
+    swan: '<ellipse cx="150" cy="228" rx="120" ry="22" fill="#3a6ab0" stroke="#1e3e70" stroke-width="2.5"/><path d="M80 214q20 -60 100 -50q60 10 80 50z" ' + S + '/>' +
+      '<path d="M120 190q-40 -40 -10 -80q30 -40 0 -70q-16 -12 -30 4" stroke="#7d858f" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M120 190q-40 -40 -10 -80q30 -40 0 -70q-16 -12 -30 4" stroke="#e6eaf0" stroke-width="12" fill="none" stroke-linecap="round"/>' +
+      '<path d="M80 46l-26 10 24 4z" fill="#d8dce2" stroke="#5a626c" stroke-width="2"/><path d="M54 56l4 -3 2 5z" fill="#3a6ab0"/><circle cx="88" cy="42" r="3" fill="#222"/>',
+    hedgehog: '<path d="M60 230q0 -110 110 -110q90 0 90 110z" ' + S + '/><g stroke="#5a626c" stroke-width="2">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (i) { var a = (200 + i * 11) * Math.PI / 180; return '<path d="M' + (165 + 70 * Math.cos(a)).toFixed(0) + ' ' + (220 + 70 * Math.sin(a)).toFixed(0) + 'l' + (14 * Math.cos(a)).toFixed(0) + ' ' + (14 * Math.sin(a)).toFixed(0) + '"/>'; }).join('') + '</g>' +
+      '<path d="M66 220q-20 -4 -26 6q10 10 30 6z" ' + S + '/><circle cx="40" cy="225" r="5" fill="#222"/><path d="M84 230v10M100 230v10" stroke="#5a626c" stroke-width="6" stroke-linecap="round"/>',
+    cockerel: '<path d="M140 240v-50M162 196l14 18 10 -4" stroke="#8a6a20" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="146" cy="160" rx="54" ry="40" ' + G + '/>' +
+      [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<path d="M190 150q' + (30 + i * 6) + ' ' + (-60 + i * 12) + ' ' + (50 + i * 4) + ' ' + (-10 + i * 16) + '" stroke="#b8902e" stroke-width="7" fill="none" stroke-linecap="round"/>'; }).join('') +
+      '<path d="M100 140q-10 -50 20 -66q20 -4 26 20q4 30 -10 50z" ' + G + '/><path d="M110 70q4 -16 12 -6q6 -12 12 0q8 -8 8 8z" ' + G + '/><path d="M100 96l-18 6 18 6z" ' + G + '/><circle cx="116" cy="92" r="4" fill="#3a2a08"/>',
+    hare: hare(true)
+  };
+  function animalSvg(kind, w) { return '<svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg"' + (w ? ' width="' + w + '"' : '') + '>' + ANIMAL[kind] + '</svg>'; }
+
+  /* ---------- the room seen from its north door: cases A, B, C on the right, D, E, F on the left ---------- */
+  var CASES = {
+    A: { kind: 'owl', label: 'FOX', at: [1290, 800], s: 0.8 }, B: { kind: 'fox', label: 'OWL', at: [1100, 690], s: 0.64 }, C: { kind: 'swan', label: 'SWAN', at: [985, 626], s: 0.5 },
+    D: { kind: 'hedgehog', label: 'HEDGEHOG', at: [310, 800], s: 0.8 }, E: { kind: 'cockerel', label: 'COCKEREL', at: [500, 690], s: 0.64 }, F: { kind: 'hare', label: 'THE AYLIFFE HARE', at: [615, 626], s: 0.5 }
+  };
+  (function draw() {
+    var s = '';
+    s += '<polygon points="-1000,-700 2600,-700 1130,220 470,220" fill="#141a44"/><polygon points="-1000,-700 470,220 470,580 -1000,1700" fill="#1a2156"/><polygon points="2600,-700 1130,220 1130,580 2600,1700" fill="#161d4e"/>';
+    s += '<rect x="470" y="220" width="660" height="360" fill="#1d2560"/><polygon points="-1000,1700 470,580 1130,580 2600,1700" fill="#2a2a3a"/>';
+    s += '<g stroke="#20203a" stroke-width="2" opacity=".6">' + [0.1, 0.25, 0.45, 0.7].map(function (t) { var y = 580 + 1120 * t * t; return '<path d="M-1000 ' + y.toFixed(0) + 'H2600"/>'; }).join('') + '</g>';
+    s += '<g id="tapestry" class="hot"><rect x="640" y="250" width="320" height="200" fill="#3a2a5a" stroke="#c9a94e" stroke-width="4"/><path d="M660 430q60 -120 140 -60q80 -60 140 60" stroke="#c9a94e" stroke-width="3" fill="none"/><circle cx="800" cy="320" r="30" fill="none" stroke="#c9a94e" stroke-width="3"/></g>';
+    s += '<g id="chair" class="hot"><rect x="770" y="500" width="60" height="10" fill="#5a3e22"/><rect x="770" y="456" width="10" height="54" fill="#5a3e22"/><path d="M774 510v40M826 510v40" stroke="#3a2814" stroke-width="6"/></g>';
+    s += '<g id="gate" class="hot"><polygon points="1180,460 1250,470 1250,640 1180,600" fill="#0a0a12"/><g stroke="#55575c" stroke-width="3">' + [0, 1, 2, 3, 4].map(function (i) { return '<path d="M' + (1186 + i * 14) + ' ' + (462 + i * 2) + 'v' + (140 + i * 8) + '"/>'; }).join('') + '</g></g>';
+    $('#room').innerHTML = s;
+    s = '';
+    ['C', 'F', 'B', 'E', 'A', 'D'].forEach(function (k) {
+      var c = CASES[k], x = c.at[0], y = c.at[1], sc = c.s, pw = 190 * sc, ph = 200 * sc, gh = 170 * sc;
+      s += '<g class="case hot" data-look="the case marked ' + k + '" data-c="' + k + '">' +
+        '<circle class="glow" cx="' + x + '" cy="' + (y - ph - gh / 2) + '" r="' + (150 * sc).toFixed(0) + '" fill="url(#caseG)"/>' +
+        '<rect x="' + (x - pw / 2) + '" y="' + (y - ph) + '" width="' + pw + '" height="' + ph + '" fill="#2c2a40" stroke="#14132a" stroke-width="2"/>' +
+        '<text x="' + x + '" y="' + (y - ph + 40 * sc) + '" class="sv" font-size="' + (30 * sc).toFixed(0) + '" fill="#8a8aa8">' + k + '</text>' +
+        '<rect x="' + (x - 50 * sc) + '" y="' + (y - ph + 70 * sc) + '" width="' + (100 * sc) + '" height="' + (40 * sc) + '" fill="#efe9d8"/>' +
+        '<text x="' + x + '" y="' + (y - ph + 96 * sc) + '" class="sv" font-size="' + (Math.min(16, 160 / c.label.length) * sc).toFixed(1) + '" fill="#1d2130">' + c.label + '</text>' +
+        animalSvg(c.kind).replace('<svg ', '<svg x="' + (x - 80 * sc).toFixed(0) + '" y="' + (y - ph - gh + 20 * sc).toFixed(0) + '" width="' + (160 * sc).toFixed(0) + '" height="' + (140 * sc).toFixed(0) + '" ') +
+        '<rect class="glass" x="' + (x - pw / 2) + '" y="' + (y - ph - gh) + '" width="' + pw + '" height="' + gh + '" stroke-width="2"/>' +
+        (k === 'F' ? '<rect class="slide" x="' + (x - pw / 2) + '" y="' + (y - ph - gh) + '" width="' + (pw * 0.5) + '" height="' + gh + '" fill="none" stroke="#e8eeff" stroke-opacity=".25"/>' : '') + '</g>';
+    });
+    $('#cases').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'museum-a', storyTitle: 'Nothing Is Missing', id: 'silver', no: 'IV', title: 'The Silver Room',
+    go: 'Open the glass door',
+    looks: { tapestry: 'the tapestry', chair: 'the chair', gate: 'the iron gate' },
+    intro: [
+      'Cameras 5 and 6 had been showing old pictures: ten minutes of Thursday afternoon, played again and again. Control saw a lit, empty gallery with an umbrella on the bench; you saw a dark one with nothing on the bench, and the station clock at nineteen minutes past ten. Under the grey tape in the corner was the movement sensor. When you took the tape off, the lights came on.',
+      'The zigzag prints were going towards the Silver Room. At 21:57, Control says, its detector saw somebody move in there.',
+      'Six glass cases. Six silver animals from the 1700s, for the exhibition SMALL WONDERS. Each case has a label card, ten centimetres wide, printed for the exhibition.'
+    ],
+    exit: {"next":"landing","w":{"ff76c2f2":"90f834d0"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a4-told') || {}; nextFile = ER.flag('a4-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a4-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.$$('.case[data-c="F"]').forEach(function (n) { n.classList.toggle('open', !!told.glass); });
+    ER.pips(Math.min(2, Object.keys(told).filter(function (k) { return /^c[A-F]$/.test(k); }).length > 3 ? 2 : Object.keys(told).filter(function (k) { return /^c[A-F]$/.test(k); }).length ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) GD.card([['Tell your partner', ['&ldquo;Control, this is Patrol. The hare in Case F is a copy. The real one has gone. Over.&rdquo;']], ['Ask your partner', ['&ldquo;Who could have done it? What do I do now?&rdquo;']]]);
+    else GD.card([['Tell your partner', ['&ldquo;In Case &hellip; there&rsquo;s a &hellip;. It&rsquo;s about as big as &hellip;. It&rsquo;s standing / sitting / lying &hellip;. Its eyes are &hellip;.&rdquo;', '&ldquo;As I face it, the &hellip; on my left is &hellip;.&rdquo;']], ['Ask your partner', ['&ldquo;What does the Register say about the animal in Case &hellip;?&rdquo;', '&ldquo;Can you put the case lights on?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The hare in Case F is a copy. Control is ringing the police.']];
+    return ['copy', [
+      'Control has the museum&rsquo;s Register, with a description of every animal in this room. Go to each case and describe the animal exactly: what it is made of, how big it is (the label card is ten centimetres wide), what it is doing, what colour its eyes are, what is on its base.',
+      'Two labels are on the wrong cases: school children swapped them this afternoon. A wrong label is not a wrong animal. Go by the animal and by the letter on the case.',
+      'Say left and right as you face the animal: the Register does the same. On one animal, one detail is the other way round from the Register.'
+    ]];
+  }
+  function begin() {
+    paint();
+    GD.torch({ x: 800, y: 520, r: 230, ink: '#02020a' });
+    if (nextFile) { busy = false; ER.say('The hare in Case F is a copy.'); return; }
+    if (told.intro) { busy = false; ER.say('The Silver Room. Six cases, six silver animals.'); return; }
+    ER.narrate([
+      'The Silver Room is small and dark blue, like the inside of a jewellery box. Six glass cases stand on pedestals, three on your right and three on your left, each with a letter on its pedestal and a label card on its front.',
+      'Your torch goes from case to case and the silver flashes back at you: an owl, a fox, a swan, a hedgehog, a cockerel, a hare. All six of them are here. Nothing is missing.',
+      'And yet somebody came here at 21:57, in zigzag shoes, with the camera showing an empty room.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the cases ---------- */
+  var SEE = {
+    A: 'The label on the front says FOX. But there is no fox in this case: there is an owl. A silver owl, a little shorter than the label card is wide, standing on a short branch with three leaves. Its eyes are two round yellow stones. Its head is turned, so that as you face it, the owl is looking to your right. Rows of tiny feathers are cut into its breast.',
+    B: 'The label says OWL. Inside: a silver fox, lying down, a little shorter than one and a half label cards, with its tail curled round its front paws and its ears up. Its eyes are two small shiny black stones.',
+    C: 'The label says SWAN. A silver swan on a base of blue glass, like water, a little longer than the label card. Its neck makes the shape of an S. At the very end of its beak there is a tiny chip, as if somebody once dropped it.',
+    D: 'The label says HEDGEHOG. A silver hedgehog, shorter than the label card, rolled half into a ball. Only its nose and its two front paws are showing. Every spine is cut into the silver, one by one.',
+    E: 'The label says COCKEREL. A cockerel, gold-coloured all over, about one and a half label cards tall. It is standing on one leg, with the other leg raised, and it has a tail of seven long feathers.',
+    F: 'The label says THE AYLIFFE HARE, 1702. A silver hare sitting up on an oval base, a little taller than the label card is wide, with its front paws held up together. Its ears are gold-coloured. Its eyes are two small red stones. Oak leaves are cut round the edge of the base, and on the front of the base: D A 1702. As you face it, the ear on your LEFT bends forward over its eye, and the ear on your RIGHT stands straight up.'
+  };
+  function where(k) { return { A: 'On your right, nearest to you', B: 'On your right, in the middle', C: 'On your right, furthest from you', D: 'On your left, nearest to you', E: 'On your left, in the middle', F: 'On your left, furthest from you' }[k]; }
+  function look(k) {
+    if (busy) return;
+    if (nextFile) { ER.say(k === 'F' ? 'The copy in Case F. Leave it exactly where it is: the police will want to see it.' : 'Everything else in the room is what the Register says it is.'); return; }
+    tell('c' + k); paint();
+    ER.addClue('cases', 'The six cases', '<h4>The Silver Room: the six cases</h4><p>The label cards are ten centimetres wide.</p>' + ['A', 'B', 'C', 'D', 'E', 'F'].map(function (q) { return '<p><b>Case ' + q + '</b> (' + where(q).toLowerCase() + '). ' + SEE[q] + '</p>'; }).join(''), 'seen', 'What you saw');
+    var c = CASES[k];
+    GD.look({
+      kicker: where(k) + ' · Case ' + k, title: 'Case ' + k, pic: '<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="300" fill="#1d2560"/><rect x="20" y="20" width="260" height="260" fill="#fff8e0" opacity=".1"/>' + ANIMAL[c.kind].replace(/^/, '<g transform="translate(0 20)">') + '</g></svg>',
+      text: '<p>' + SEE[k] + '</p>',
+      acts: [{ id: 'glass', label: 'Try the glass', fn: function (api) { glass(k, api); } }, { id: 'report', label: 'Report it: not as the Register says', fn: function (api) { report(k, api); } }]
+    });
+  }
+  function glass(k, api) {
+    if (k !== 'F') { ER.sfx.click(); api.msg('The glass does not move. The case is locked, as every case in this room should be.'); return; }
+    ER.sfx.glass();
+    if (tell('glass')) GD.tell('caseF', 'open');
+    paint();
+    api.msg('The front glass of Case F slides an inch to the side. It is not locked. Somebody has opened this case, and did not lock it again. In the basement, a light on Control&rsquo;s case board has just woken up.');
+  }
+  function report(k, api) {
+    var file = ER.exit([k], { wait: true });
+    if (!file) {
+      ER.sfx.no();
+      api.msg(k === 'A' || k === 'B' ? 'You radio it in. Control checks every detail you gave against the Register, and the animal is exactly right. Only the label is wrong, and Control has a note about labels.'
+        : 'You radio it in. Control checks every detail you gave against the Register, one by one. Everything matches. Whatever is wrong in this room, it is not this one.');
+      return;
+    }
+    nextFile = file; ER.flag('a4-file', file);
+    api.msg('You radio it in. There is a silence on the radio. Then Control reads the Register to you again, slowly. The ears are the wrong way round. The hare in Case F is not the Ayliffe Hare. It is a copy, made back to front.');
+    api.acts([]);
+    setTimeout(function () {
+      ER.closeAll(); busy = true; paint();
+      ER.narrate([
+        'A copy. Silver-coloured, the right size, the right red eyes, the right letters on its base, and its ears the wrong way round, like a face in a mirror.',
+        'Nothing is missing. That was the whole idea: nothing would ever look missing. The real hare could be on the other side of the country before anybody noticed that the ears had changed sides.',
+        'On the radio, Control is ringing the police on the other line. You stand very still in the dark blue room, and listen to the building. Somewhere above you, a floorboard creaks.'
+      ], function () { busy = false; paint(); });
+    }, 3200);
+  }
+  ER.$$('.case').forEach(function (n) { n.addEventListener('click', function () { look(n.getAttribute('data-c')); }); });
+
+  /* ---------- the partner's screen ---------- */
+  GD.hear('cases', 'Control: &ldquo;The case lights are on.&rdquo;', function (v, quiet) {
+    document.body.classList.add('cases');
+    if (!quiet) { GD.sfx.lightsOn(); ER.say('One by one the six cases light up from inside, warm and golden. Control has switched on the case lights. The silver animals look very pleased with themselves.'); }
+  });
+
+  /* ---------- other things ---------- */
+  GD.thing('#tapestry', null, 'A tapestry on the far wall: a river, a bridge, and a sun with a face. It has nothing to do with silver, and has been here since 1931 because nobody could think where else to put it.', isBusy);
+  GD.thing('#chair', null, 'An attendant&rsquo;s chair by the far wall, for the person who sits here in the day and says &ldquo;Please do not touch the glass&rdquo;. It is empty. Nothing is hanging on it.', isBusy);
+  GD.thing('#gate', null, 'The iron gate on the right, at the far end: the way into the Front Hall. It is locked, from both sides.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'register');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

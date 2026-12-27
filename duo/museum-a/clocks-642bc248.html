@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Clock Gallery · Nothing Is Missing</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="guard.css">
+<style>
+  body{--bg:#0d0905;--accent:#e8a64a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(16,11,6,.95);--tc-ink:#f6ecd8;--cap-bg:rgba(18,12,6,.93);--panel:#1c140c;--face-bg:#2a1e12;--q-ink:#ffd59a;--fade:#050302;--hud-bg:rgba(18,12,6,.82)}
+  .tc-room{font-family:'Special Elite',monospace;font-weight:400;letter-spacing:.04em}
+  #pend{animation:swing 2s ease-in-out infinite alternate;transform-origin:1312px 470px}
+  @keyframes swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+  #sec{animation:sec 60s steps(60,end) infinite;transform-origin:800px 300px}
+  @keyframes sec{to{transform:rotate(360deg)}}
+  .rain{animation:rain .7s linear infinite}
+  @keyframes rain{from{transform:translateY(-30px)}to{transform:translateY(30px)}}
+  #camled{fill:#2a1010}
+  body.watched #camled{fill:#ff3a2a}
+  #warm{opacity:0;transition:opacity 1.6s}
+  body.lit #warm{opacity:1}
+  .dev:hover{filter:brightness(1.4)}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="woodW" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#4a3420"/><stop offset="1" stop-color="#2e2014"/></linearGradient>
+  <linearGradient id="plaster" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a5c48"/><stop offset="1" stop-color="#4a4034"/></linearGradient>
+  <linearGradient id="carpet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1414"/><stop offset="1" stop-color="#6a2622"/></linearGradient>
+  <radialGradient id="warmG" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#ffd890" stop-opacity=".25"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigK" cx="50%" cy="50%" r="76%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#2a2018"/>
+<g id="room"></g>
+<g id="clocks"></g>
+<g id="devs"></g>
+<rect id="warm" x="-1000" y="-700" width="3600" height="2400" fill="url(#warmG)" pointer-events="none"/>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigK)" pointer-events="none"/>
+<g id="lit"><circle id="camled" cx="1226" cy="104" r="4"/></g>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Through the glass door, into the Silver Room</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="guard.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null;
+
+  /* a long gallery seen from its north end: (side, d = 0 near .. 1 the far wall, h = 0 floor .. 1 ceiling); the windows are on the left */
+  function W(side, d, h) {
+    var x = -200 + 760 * d, fy = 1060 - 500 * d, cy = -240 + 470 * d, y = fy + (cy - fy) * h;
+    return [side === 'L' ? x : 1600 - x, y];
+  }
+  function P(p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }
+  function quad(side, d1, d2, h1, h2) { return [W(side, d1, h1), W(side, d1, h2), W(side, d2, h2), W(side, d2, h1)].map(P).join(' '); }
+  /* the things on the ceiling and the walls, four of them under covers */
+  var DEV = {
+    d1: { at: [540, 120], kind: 'cap' }, d2: { at: [1040, 168], kind: 'cap' }, d3: { at: [574, 236], kind: 'shield' }, d5: { at: [800, 132], kind: 'grille' },
+    d6: { at: [690, 196], kind: 'flower' }, d7: { at: null, kind: 'bag' }, d4: { at: [1226, 96], kind: 'dome' }
+  };
+  (function draw() {
+    var s = '', d, i;
+    s += '<polygon points="-1000,-700 2600,-700 1040,230 560,230" fill="#3a3024"/>';
+    for (d = 0.15; d < 1; d += 0.12) { var a = W('L', d, 1), b = W('R', d, 1); s += '<path d="M' + P(a) + 'L' + P(b) + '" stroke="#2a2218" stroke-width="' + (8 - 6 * d).toFixed(1) + '"/>'; }
+    s += '<polygon points="-1000,-700 560,230 560,560 -1000,1700" fill="url(#plaster)"/><polygon points="2600,-700 1040,230 1040,560 2600,1700" fill="url(#woodW)"/>';
+    s += '<rect x="560" y="230" width="480" height="330" fill="#4e4234"/>';
+    s += '<polygon points="-1000,1700 560,560 1040,560 2600,1700" fill="url(#carpet)"/><g stroke="#2a0e0c" stroke-width="2" opacity=".5">';
+    [0.1, 0.24, 0.42, 0.66].forEach(function (t) { var y = 560 + 1140 * t * t; s += '<path d="M-1000 ' + y.toFixed(0) + 'H2600"/>'; });
+    s += '</g>';
+    /* three tall windows on the left, with the lane's street lamp outside */
+    [[0.3, 0.42], [0.52, 0.63], [0.73, 0.82]].forEach(function (w, k) {
+      s += '<g class="win hot" data-look="a window"><polygon points="' + quad('L', w[0], w[1], 0.22, 0.78) + '" fill="#141c26"/><polygon points="' + quad('L', w[0], w[1], 0.22, 0.78) + '" fill="#d98a3a" opacity="' + (0.08 + k * 0.03) + '"/>';
+      var m1 = W('L', (w[0] + w[1]) / 2, 0.22), m2 = W('L', (w[0] + w[1]) / 2, 0.78);
+      s += '<path d="M' + P(m1) + 'L' + P(m2) + '" stroke="#3a3024" stroke-width="' + (9 - 5 * w[0]).toFixed(1) + '"/>';
+      s += '<g class="rain" stroke="#9fb6cc" stroke-width="1.5" opacity=".35"><path d="M' + P(W('L', w[0] + 0.02, 0.7)) + 'l-3 22M' + P(W('L', w[0] + 0.06, 0.5)) + 'l-3 22M' + P(W('L', w[1] - 0.02, 0.6)) + 'l-3 22"/></g></g>';
+      var f1 = W('L', w[0] + 0.04, 0), f2 = W('L', w[1] + 0.12, 0);
+      s += '<polygon points="' + P(f1) + ' ' + P(f2) + ' ' + (f2[0] + 260).toFixed(0) + ',' + f2[1].toFixed(0) + ' ' + (f1[0] + 360).toFixed(0) + ',' + f1[1].toFixed(0) + '" fill="#d98a3a" opacity=".06" pointer-events="none"/>';
+    });
+    /* the far wall: the station clock over the glass door to the Silver Room */
+    s += '<g id="door" class="hot"><rect x="742" y="392" width="116" height="168" fill="#0a0c14" stroke="#8a7a5a" stroke-width="5"/><path d="M800 392v168" stroke="#8a7a5a" stroke-width="3"/>' +
+      '<rect x="760" y="470" width="20" height="16" fill="#1a2030"/><rect x="820" y="474" width="18" height="14" fill="#1a2030"/><text x="800" y="384" class="sv" font-size="11" letter-spacing="2" fill="#c9b98e">SILVER ROOM</text></g>';
+    s += '<g id="station" class="hot"><circle cx="800" cy="300" r="62" fill="#f4f0e4" stroke="#1b1b1b" stroke-width="8"/>';
+    for (i = 0; i < 12; i++) { var an = i * 30 * Math.PI / 180; s += '<path d="M' + (800 + 48 * Math.sin(an)).toFixed(1) + ' ' + (300 - 48 * Math.cos(an)).toFixed(1) + 'L' + (800 + 56 * Math.sin(an)).toFixed(1) + ' ' + (300 - 56 * Math.cos(an)).toFixed(1) + '" stroke="#1b1b1b" stroke-width="' + (i % 3 ? 3 : 6) + '"/>'; }
+    /* nineteen minutes past ten */
+    s += '<g transform="rotate(' + ((10 + 19 / 60) * 30).toFixed(1) + ' 800 300)"><path d="M800 306V264" stroke="#1b1b1b" stroke-width="7" stroke-linecap="round"/></g><g transform="rotate(114 800 300)"><path d="M800 308V248" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/></g>' +
+      '<g id="sec"><path d="M800 312V250" stroke="#c4372b" stroke-width="2"/></g><circle cx="800" cy="300" r="5" fill="#1b1b1b"/></g>';
+    /* the bench in the middle, empty */
+    s += '<g id="bench" class="hot"><polygon points="690,690 910,690 930,716 670,716" fill="#5a3e22"/><rect x="680" y="716" width="240" height="12" fill="#3a2814"/><path d="M690 728v40M910 728v40" stroke="#2a1d10" stroke-width="10"/></g>';
+    $('#room').innerHTML = s;
+
+    /* the clocks on the right-hand wall: a shelf of small ones, and three long-case clocks standing on the floor */
+    s = '<g id="shelf" class="hot">';
+    for (d = 0.36; d < 0.95; d += 0.085) {
+      var c = W('R', d, 0.5), r = 22 - 16 * d;
+      s += '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#e8dcc0" stroke="#5a3e22" stroke-width="3"/><path d="M' + c[0].toFixed(1) + ' ' + c[1].toFixed(1) + 'l' + (r * 0.5 * Math.sin(d * 40)).toFixed(1) + ' ' + (-r * 0.6 * Math.cos(d * 40)).toFixed(1) + 'M' + c[0].toFixed(1) + ' ' + c[1].toFixed(1) + 'l' + (r * 0.7 * Math.cos(d * 23)).toFixed(1) + ' ' + (r * 0.4 * Math.sin(d * 23)).toFixed(1) + '" stroke="#2a1d10" stroke-width="2"/>';
+    }
+    var s1 = W('R', 0.34, 0.42), s2 = W('R', 0.96, 0.42);
+    s += '<path d="M' + P(s1) + 'L' + P(s2) + '" stroke="#5a3e22" stroke-width="8"/></g>';
+    [[0.3, 'L1'], [0.52, 'L2'], [0.74, 'L3']].forEach(function (lc) {
+      var b1 = W('R', lc[0], 0), b2 = W('R', lc[0] + 0.07, 0), t1 = W('R', lc[0], 0.36), t2 = W('R', lc[0] + 0.07, 0.36);
+      s += '<g class="lcase hot" data-look="a tall clock"><polygon points="' + P(b1) + ' ' + P(t1) + ' ' + P(t2) + ' ' + P(b2) + '" fill="#3a2414" stroke="#1a0e06" stroke-width="3"/>';
+      var fc = W('R', lc[0] + 0.035, 0.3), fr = 26 - 18 * lc[0];
+      s += '<circle cx="' + fc[0].toFixed(1) + '" cy="' + fc[1].toFixed(1) + '" r="' + fr.toFixed(1) + '" fill="#efe2c4" stroke="#c9a94e" stroke-width="3"/></g>';
+    });
+    s += '<g id="pend" pointer-events="none"><path d="M1312 470v150" stroke="#c9a94e" stroke-width="3"/><circle cx="1312" cy="626" r="14" fill="#c9a94e"/></g>';
+    $('#clocks').innerHTML = s;
+
+    s = '';
+    var th = W('R', 0.46, 0.18); DEV.d7.at = [th[0], th[1]];
+    for (var k in DEV) {
+      var v = DEV[k], x = v.at[0], y = v.at[1];
+      s += '<g class="dev hot" data-look="' + (k === 'd7' ? 'a thing on the wall' : 'a thing high up') + '" data-d="' + k + '"><circle cx="' + x + '" cy="' + y + '" r="30" fill="#000" fill-opacity="0"/>';
+      if (v.kind === 'cap') s += '<ellipse cx="' + x + '" cy="' + y + '" rx="22" ry="8" fill="#e8e6e0"/><ellipse cx="' + x + '" cy="' + (y + 4) + '" rx="18" ry="9" fill="#f6f6f2" opacity=".85" stroke="#b9b6ac" stroke-width="1.5"/>';
+      else if (v.kind === 'shield') s += '<path d="M' + (x - 14) + ' ' + (y - 14) + 'h28l-4 22q-10 8 -20 0z" fill="#e8e6e0" stroke="#9a978e" stroke-width="1.5"/><rect x="' + (x - 13) + '" y="' + (y - 7) + '" width="26" height="9" fill="#8a8c90"/>';
+      else if (v.kind === 'grille') s += '<rect x="' + (x - 22) + '" y="' + (y - 8) + '" width="44" height="16" fill="#e0ddd4" stroke="#9a978e" stroke-width="1.5"/><path d="M' + (x - 16) + ' ' + y + 'h32" stroke="#7a786f" stroke-width="2" stroke-dasharray="2 3"/>';
+      else if (v.kind === 'flower') s += '<circle cx="' + x + '" cy="' + y + '" r="7" fill="#c9a94e"/><path d="M' + (x - 9) + ' ' + (y + 3) + 'h18" stroke="#8a7230" stroke-width="2"/>';
+      else if (v.kind === 'bag') s += '<rect x="' + (x - 12) + '" y="' + (y - 14) + '" width="24" height="28" fill="#d8d4c8"/><circle cx="' + x + '" cy="' + (y + 2) + '" r="7" fill="#6a6458"/><path d="M' + (x - 16) + ' ' + (y - 18) + 'h32v36h-32z" fill="#e8f0f4" opacity=".45" stroke="#c9d4da"/>';
+      else s += '<ellipse cx="' + x + '" cy="' + y + '" rx="17" ry="11" fill="#0b0b0e" stroke="#555" stroke-width="2"/>';
+      s += '</g>';
+    }
+    $('#devs').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'museum-a', storyTitle: 'Nothing Is Missing', id: 'clocks', no: 'III', title: 'The Clock Gallery',
+    go: 'Step into the gallery',
+    looks: { door: 'the glass door', station: 'the big clock', bench: 'the bench', shelf: 'the shelf of clocks' },
+    intro: [
+      'In the Sculpture Court four lines of footprints crossed the floor. The dry ones were older than the rain, which started at half past nine: small prints with a star on the heel going into the café (the cleaner&rsquo;s), and zigzags going OUT of the garden door. The wet prints with bars and a round heel were the evening guard&rsquo;s boots, on his last round to the lion. The wet zigzags came IN from the garden door, after the rain, and went into the Clock Gallery.',
+      'You locked the garden door. Control has set the alarm on every door that is shut, and on the empty first floor.',
+      'The Clock Gallery is long and narrow, with windows down one side. At night, the Night Instructions say, its lights come on by themselves as soon as anybody walks in.'
+    ],
+    exit: {"next":"silver","w":{"0600dd73":"bc4b711a"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a3-told') || {}; nextFile = ER.flag('a3-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a3-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile);
+    GD.lights(!!nextFile);
+    ER.pips((told.dev ? 1 : 0) + (told.clock ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) GD.card([['Tell your partner', ['&ldquo;Control, this is Patrol. The lights are on now. Something had been stuck over the sensor. Can you see me on camera 5? I&rsquo;m waving. Over.&rdquo;']]]);
+    else GD.card([['Tell your partner', ['&ldquo;Control, this is Patrol. I&rsquo;m in the Clock Gallery. It&rsquo;s dark: the lights haven&rsquo;t come on.&rdquo;', '&ldquo;The big clock over the door says &hellip;. The bench is &hellip;.&rdquo;']], ['Ask your partner', ['&ldquo;What does a movement sensor look like?&rdquo;', '&ldquo;What can you see on camera 5?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The lights are on. Through the glass door at the far end is the Silver Room.']];
+    return ['sensor', [
+      'The lights in here should have come on by themselves when you walked in. They did not. Tell Control, and ask what makes them come on. Control will also want to know what YOU can see: the big clock, the bench, the glass door. Control&rsquo;s camera may not agree.',
+      'Control has the engineer&rsquo;s page about the things on the ceilings, with what each one looks like. Describe the covered things to Control, one by one: the shape, the colour, what is on the front, what is covering it.',
+      'Last week the decorators put covers on some of the things on the ceiling. Somebody else covered one more. Look for the one that matches what Control reads you: wider at the top than at the bottom, with a dark window like sunglasses.'
+    ]];
+  }
+  function begin() {
+    paint();
+    GD.torch({ x: 800, y: 520, r: 210, ink: '#040302' });
+    if (nextFile) { busy = false; ER.say('The Clock Gallery, with its lights on at last.'); return; }
+    if (told.intro) { busy = false; ER.say('The Clock Gallery. Dark, and ticking.'); return; }
+    ER.narrate([
+      'You step into the Clock Gallery, and nothing happens. The lights do not come on. You wave your arms, which feels silly. Nothing.',
+      'In the dark, everything is ticking: a shelf of small clocks, three tall long-case clocks, and a big station clock over the glass door at the far end, every one of them a little out of step with the others.',
+      'On the carpet the zigzag prints fade away to nothing. Wherever the person in the zigzag shoes went, the carpet is not saying.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the things on the ceiling ---------- */
+  var LOOK = {
+    d1: ['On the ceiling, on the left, near you', 'A white plastic cap',
+      'Something round and flat on the ceiling, about as big as a saucer, with slots all round its edge. It is covered with a white plastic cap, and on the cap a printed label: DECORATORS. DO NOT REMOVE.'],
+    d2: ['On the ceiling, on the right, further along', 'A white plastic cap',
+      'Something round and flat, about as big as a saucer, with slots round its edge, under a white plastic cap with a printed label: DECORATORS. DO NOT REMOVE.'],
+    d3: ['High in the far left corner, near the windows', 'Something with grey tape on it',
+      'A small white plastic box fixed high up in the corner, about as big as your hand. It is shaped like a shield: wide and flat at the top, narrower at the bottom. Across its front somebody has stuck a strip of grey tape, very neatly. Whatever the front looks like, it cannot see out.'],
+    d5: ['In the middle of the ceiling', 'A square grille',
+      'A flat square thing in the ceiling, with a grille of tiny holes. Nobody has covered it.'],
+    d6: ['On the ceiling, ahead of you', 'A little brass flower',
+      'A small brass thing pointing down from the ceiling, like a flower with its petals open. Nobody has covered it.'],
+    d7: ['On the right-hand wall, low down', 'Something in a plastic bag',
+      'A small box on the wall, about the height of your waist, with a round dial on it. The decorators have put a clear plastic bag over it and taped the bag round the edges.'],
+    d4: ['High on the right-hand wall', 'A black glass dome',
+      'A black glass dome, the size of half a melon: a camera. It is pointing down the gallery. It is not covered, and there is a tiny lamp beside it that is not lit.']
+  };
+  function devPic(k) {
+    var v = DEV[k], s = '<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#3a3024"/><rect y="0" width="300" height="40" fill="#4a4034"/>';
+    if (v.kind === 'cap') s += '<ellipse cx="150" cy="70" rx="90" ry="26" fill="#e8e6e0"/><path d="M70 74q80 70 160 0" fill="#f6f6f2" opacity=".85" stroke="#b9b6ac" stroke-width="3"/><g stroke="#9a978e" stroke-width="4">' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<path d="M' + (80 + i * 23) + ' 76v8"/>'; }).join('') + '</g><rect x="102" y="96" width="96" height="22" fill="#fff"/><text x="150" y="112" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="12" text-anchor="middle" fill="#c4372b">DECORATORS</text>';
+    else if (v.kind === 'shield') s += '<path d="M90 50h120l-14 90q-46 34 -92 0z" fill="#ecebe6" stroke="#9a978e" stroke-width="4"/><rect x="92" y="76" width="116" height="34" fill="#8a8c90"/><path d="M92 82h116M92 104h116" stroke="#76787c" stroke-width="2"/>';
+    else if (v.kind === 'grille') s += '<rect x="70" y="50" width="160" height="120" fill="#e0ddd4" stroke="#9a978e" stroke-width="4"/><g fill="#7a786f">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return [0, 1, 2, 3, 4, 5].map(function (j) { return '<circle cx="' + (88 + i * 18) + '" cy="' + (66 + j * 18) + '" r="3"/>'; }).join(''); }).join('') + '</g>';
+    else if (v.kind === 'flower') s += '<path d="M150 40v40" stroke="#8a7230" stroke-width="10"/><circle cx="150" cy="96" r="18" fill="#c9a94e"/><path d="M100 120q50 -30 100 0" stroke="#c9a94e" stroke-width="8" fill="none"/>';
+    else if (v.kind === 'bag') s += '<rect x="100" y="60" width="100" height="120" rx="8" fill="#d8d4c8" stroke="#8a867c" stroke-width="4"/><circle cx="150" cy="118" r="30" fill="#6a6458"/><path d="M150 118l16 -16" stroke="#e8e4d8" stroke-width="5"/><path d="M84 46h132v150h-132z" fill="#e8f0f4" opacity=".4" stroke="#c9d4da" stroke-width="3"/>';
+    else s += '<path d="M80 50h140q0 90 -70 90t-70 -90z" fill="#0b0b0e" stroke="#555" stroke-width="5"/><circle cx="150" cy="96" r="10" fill="#222"/><circle cx="236" cy="56" r="6" fill="' + (document.body.classList.contains('watched') ? '#ff3a2a' : '#2a1010') + '"/>';
+    return s + '</svg>';
+  }
+  function dev(k) {
+    if (busy) return;
+    if (nextFile) { ER.say(k === 'd3' ? 'The sensor in the corner, with its window clear again. Its little red light blinks as you move.' : 'Everything on the ceiling is as the decorators left it.'); return; }
+    var L = LOOK[k], covered = ['d1', 'd2', 'd3', 'd7'].indexOf(k) >= 0;
+    tell('dev'); paint();
+    ER.addClue('ceiling', 'The covered things in the Clock Gallery', '<h4>The Clock Gallery: what is on the ceiling and the walls</h4>' + Object.keys(LOOK).map(function (q) { return '<p><b>' + LOOK[q][1] + '</b> (' + LOOK[q][0].toLowerCase() + '). ' + LOOK[q][2] + '</p>'; }).join(''), 'seen', 'What you saw');
+    GD.look({
+      kicker: L[0], title: L[1], pic: devPic(k), text: '<p>' + L[2] + '</p>',
+      acts: covered ? [{ id: 'uncover', label: 'Fetch the ladder and take the cover off', fn: function (api) { uncover(k, api); } }] : []
+    });
+  }
+  function uncover(k, api) {
+    GD.sfx.step();
+    var file = ER.exit([k], { wait: true, quiet: true });
+    if (!file) {
+      ER.sfx.no();
+      api.msg(k === 'd7' ? 'You climb down again with the bag in your hand. Underneath it is a small box with a dial, saying 19 degrees. The lights do not come on. You put the bag back, and tape it as well as you can.'
+        : 'You climb the ladder and lift the decorators&rsquo; cap. Underneath it, something round and flat with slots round its edge. Nothing happens, except that you feel the eyes of the decorators on the back of your neck. You put the cap back.');
+      return;
+    }
+    nextFile = file; ER.flag('a3-file', file);
+    GD.sfx.tape(); GD.tell('sensor', 1);
+    setTimeout(function () { GD.sfx.lightsOn(); paint(); }, 700);
+    api.msg('You climb the ladder and peel the tape off. Underneath it there is a smooth dark window, like a pair of sunglasses, and behind it a tiny red light, which blinks at you. Then, all down the gallery, the lights come on.');
+    api.acts([]);
+    setTimeout(function () {
+      ER.closeAll(); busy = true; paint();
+      ER.narrate([
+        'Light. Brass, polished wood, a red carpet, and forty clocks all telling slightly different times, as if they could not agree on one.',
+        'The decorators covered the smoke detectors. Somebody else, very neatly, covered the movement sensor: so that the lights would not come on, and so that nobody walking past the windows in the lane would see a light in the Clock Gallery at night.',
+        'At the far end the glass door to the Silver Room is still dark. The zigzag prints were going that way.'
+      ], function () { busy = false; paint(); });
+    }, 3000);
+  }
+  ER.$$('.dev').forEach(function (n) { n.addEventListener('click', function () { dev(n.getAttribute('data-d')); }); });
+
+  /* ---------- the partner's screen ---------- */
+  GD.hear('cam5', 'Control: &ldquo;Camera 5 is live again.&rdquo;', function (v, quiet) {
+    document.body.classList.add('watched');
+    if (!quiet) { ER.sfx.click(); ER.say('High on the right-hand wall the camera whirrs, and a tiny red lamp comes on beside it. Control has put it back to live. Somebody is watching you now: your partner.'); }
+  });
+
+  /* ---------- other things ---------- */
+  GD.thing('#station', 'station clock', function () { tell('clock'); paint(); return 'A big station clock over the glass door, with a red second hand going round. It says nineteen minutes past ten, and it is the only clock in the gallery that is right.'; }, isBusy);
+  GD.thing('#door', null, function () { return nextFile ? 'The glass door to the Silver Room. Beyond it, the Silver Room is dark.' : 'A glass door at the far end, with SILVER ROOM painted over it. Through the glass, the Silver Room is dark: no lights at all, only the shapes of glass cases.'; }, isBusy);
+  GD.thing('#bench', 'bench', 'A long wooden bench in the middle of the gallery, for sitting and listening to the ticking. It is empty: no coats, no bags, nothing left behind.', isBusy);
+  GD.thing('#shelf', null, 'A long shelf of small clocks, on the right-hand wall: brass ones, china ones, one shaped like a church. They are all ticking, and they all disagree.', isBusy);
+  GD.thing('.lcase', 'long-case clock', 'A long-case clock, as tall as a door. In the glass in its front, a brass pendulum is swinging, slowly, from side to side.', isBusy);
+  GD.thing('.win', null, 'A tall window. Outside, the rain is running down the glass, and a street lamp in the lane is shining on wet stones.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'recorder');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

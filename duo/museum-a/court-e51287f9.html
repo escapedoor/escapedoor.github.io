@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Sculpture Court · Nothing Is Missing</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="guard.css">
+<style>
+  body{--bg:#060a10;--accent:#8fc4ef;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(6,10,16,.95);--tc-ink:#e8f0f8;--cap-bg:rgba(8,12,20,.93);--panel:#121822;--face-bg:#1c2430;--q-ink:#bfe0ff;--fade:#020406;--hud-bg:rgba(8,12,20,.82)}
+  .tc-room{font-family:'Fraunces',serif;font-weight:400;letter-spacing:.02em}
+  .rain{animation:rain .6s linear infinite}
+  .rain.b{animation-duration:.75s;animation-delay:.2s}
+  @keyframes rain{from{transform:translateY(-70px)}to{transform:translateY(70px)}}
+  .drop{animation:drop 1.3s linear infinite}
+  .drop.b{animation-delay:.65s}
+  @keyframes drop{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(560px);opacity:.2}}
+  #pad .led{fill:#d8403a}
+  body.armed #pad .led{fill:#5fe08a}
+  #pad .scr{fill:#3a1a18}
+  body.armed #pad .scr{fill:#123a20}
+  #tape{transition:opacity .6s}
+  body.locked #tape{opacity:0}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="roofG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a3c"/><stop offset="1" stop-color="#2d4058"/></linearGradient>
+  <linearGradient id="flagG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f44"/><stop offset="1" stop-color="#5e646a"/></linearGradient>
+  <linearGradient id="marble" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0eee8"/><stop offset="1" stop-color="#bdbab2"/></linearGradient>
+  <radialGradient id="vigS" cx="50%" cy="55%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#1b2128"/>
+<g id="room"></g>
+<g id="prints"></g>
+<g id="statues"></g>
+<g id="hits"></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigS)" pointer-events="none"/>
+<g id="lit"><g id="exitF"><rect x="488" y="350" width="104" height="26" fill="#1f8a4a"/><text x="540" y="369" class="sv" font-size="14" fill="#e8ffe8" letter-spacing="1">FIRE EXIT</text></g>
+  <g id="padled"></g></g>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Through the doorway on the right</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="guard.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null;
+
+  /* the court: (side, d = 0 near .. 1 far, h = 0 floor .. 1 the top of the walls, where the glass roof starts) */
+  function W(side, d, h) {
+    var x = -260 + 640 * d, fy = 1080 - 520 * d, cy = -300 + 510 * d, y = fy + (cy - fy) * h;
+    return [side === 'L' ? x : 1600 - x, y];
+  }
+  function quad(side, d1, d2, h1, h2) { return [W(side, d1, h1), W(side, d1, h2), W(side, d2, h2), W(side, d2, h1)].map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+  /* the four lines of footprints: where they run across the floor, [x, y, size] */
+  var TRAILS = {
+    zw: { kind: 'zig', wet: true, pts: [[800, 572, 0.5], [1000, 636, 0.62], [1250, 708, 0.78], [1470, 772, 0.9]] },
+    zd: { kind: 'zig', wet: false, pts: [[150, 772, 0.9], [360, 702, 0.78], [600, 622, 0.62], [790, 574, 0.5]] },
+    lw: { kind: 'bars', wet: true, pts: [[860, 960, 1.15], [960, 800, 0.95], [1050, 692, 0.8], [1100, 700, 0.8], [1010, 820, 0.95], [930, 960, 1.15]] },
+    sd: { kind: 'star', wet: false, pts: [[700, 960, 1.1], [610, 830, 0.95], [420, 792, 0.9], [170, 776, 0.88]] }
+  };
+  (function draw() {
+    var s = '', i, d;
+    s += '<polygon points="-1000,-700 2600,-700 1220,210 380,210" fill="url(#roofG)"/>';
+    for (i = 0; i <= 12; i++) { var bx = 380 + 840 * i / 12; s += '<path d="M' + bx.toFixed(0) + ' 210L' + (-1000 + 3600 * i / 12).toFixed(0) + ' -700" stroke="#0e161f" stroke-width="5"/>'; }
+    [0.25, 0.5, 0.75].forEach(function (t) { var y = 210 - 910 * t; s += '<path d="M' + (380 - 1380 * t).toFixed(0) + ' ' + y.toFixed(0) + 'H' + (1220 + 1380 * t).toFixed(0) + '" stroke="#0e161f" stroke-width="6"/>'; });
+    s += '<g id="roof" class="hot"><polygon points="900,40 1060,40 1080,110 920,110" fill="#3d5878" stroke="#0e161f" stroke-width="5"/><polygon points="900,40 1060,40 1050,14 910,14" fill="#5f7fa4" opacity=".8"/><path d="M1000 110v-20" stroke="#0e161f" stroke-width="4"/></g>';
+    s += '<g class="rain" stroke="#a9c3dd" stroke-width="2" opacity=".35"><path d="M120 -120l-14 50M300 -60l-14 50M480 -140l-14 50M660 -40l-14 50M840 -120l-14 50M1020 -70l-14 50M1200 -150l-14 50M1380 -60l-14 50M1500 -120l-14 50M220 60l-12 40M560 80l-12 40M760 40l-12 40M1140 70l-12 40M1340 40l-12 40"/></g>';
+    s += '<g class="rain b" stroke="#a9c3dd" stroke-width="1.6" opacity=".25"><path d="M60 -20l-14 50M400 -100l-14 50M700 0l-14 50M940 -30l-14 50M1260 -10l-14 50M1460 -90l-14 50M330 120l-12 40M1080 150l-12 40"/></g>';
+    s += '<polygon points="-1000,-700 380,210 380,560 -1000,1700" fill="#3b4148"/><polygon points="2600,-700 1220,210 1220,560 2600,1700" fill="#363c43"/>';
+    s += '<rect x="380" y="210" width="840" height="350" fill="#30363d"/>';
+    for (d = 0.2; d < 1; d += 0.16) s += '<path d="M' + W('L', d, 0.99).map(function (v) { return v.toFixed(0); }).join(' ') + 'L' + W('L', d, 0).map(function (v) { return v.toFixed(0); }).join(' ') + 'M' + W('R', d, 0.99).map(function (v) { return v.toFixed(0); }).join(' ') + 'L' + W('R', d, 0).map(function (v) { return v.toFixed(0); }).join(' ') + '" stroke="#2a2f35" stroke-width="' + (10 - 7 * d).toFixed(1) + '"/>';
+    s += '<polygon points="-1000,1700 380,560 1220,560 2600,1700" fill="url(#flagG)"/><g stroke="#2b3035" stroke-width="2" opacity=".75">';
+    for (i = 0; i <= 10; i++) { var fx = 380 + 840 * i / 10; s += '<path d="M' + fx.toFixed(0) + ' 560L' + (-1000 + 3600 * i / 10).toFixed(0) + ' 1700"/>'; }
+    [0.07, 0.17, 0.3, 0.47, 0.68].forEach(function (t) { var y = 560 + 1140 * t * t; s += '<path d="M-1000 ' + y.toFixed(0) + 'H2600"/>'; });
+    s += '</g>';
+    /* the garden door, the keypad, the fire door */
+    s += '<g id="garden" class="hot"><rect x="726" y="320" width="148" height="240" fill="#e6e4dc"/><rect x="738" y="332" width="58" height="222" fill="#0b141a"/><rect x="804" y="332" width="58" height="222" fill="#0b141a"/>' +
+      '<path d="M760 554q10 -90 -6 -150q30 -10 40 30q14 -40 30 -20q-12 60 10 140z" fill="#14231c"/><g class="rain b" stroke="#a9c3dd" stroke-width="1.5" opacity=".5"><path d="M750 350l-4 20M790 380l-4 20M820 340l-4 20M850 400l-4 20M770 450l-4 20M830 480l-4 20"/></g>' +
+      '<path d="M800 332v222" stroke="#c9c6bc" stroke-width="5"/><rect x="788" y="440" width="9" height="18" fill="#a8a49a"/><rect id="tape" x="784" y="446" width="22" height="8" fill="#8a8c90"/></g>';
+    s += '<g id="pad" class="hot"><rect x="896" y="410" width="34" height="48" rx="3" fill="#d9d6cc" stroke="#55534c" stroke-width="2"/><rect class="scr" x="901" y="415" width="24" height="10"/>' +
+      '<g fill="#7a786f"><circle cx="905" cy="433" r="2.4"/><circle cx="913" cy="433" r="2.4"/><circle cx="921" cy="433" r="2.4"/><circle cx="905" cy="442" r="2.4"/><circle cx="913" cy="442" r="2.4"/><circle cx="921" cy="442" r="2.4"/><circle cx="913" cy="451" r="2.4"/></g></g>';
+    s += '<g id="fire" class="hot"><rect x="490" y="382" width="100" height="178" fill="#5a6a72" stroke="#2a3238" stroke-width="4"/><rect x="498" y="470" width="84" height="8" fill="#c9cdd0"/></g>';
+    /* the café door on the left, the doorway to the Clock Gallery on the right */
+    s += '<g id="cafe" class="hot"><polygon points="' + quad('L', 0.56, 0.7, 0, 0.36) + '" fill="#4a3424" stroke="#2a1d12" stroke-width="3"/>';
+    var c = W('L', 0.63, 0.31); s += '<text x="' + c[0].toFixed(0) + '" y="' + c[1].toFixed(0) + '" class="sv" font-size="18" fill="#e9d9b8" letter-spacing="2">CAFÉ</text></g>';
+    s += '<g id="doorE" class="hot"><polygon points="' + quad('R', 0.52, 0.66, 0, 0.42) + '" fill="#0a0d10"/><polygon points="' + quad('R', 0.52, 0.66, 0.42, 0.47) + '" fill="#4a5058"/>';
+    var e = W('R', 0.59, 0.445); s += '<text x="' + e[0].toFixed(0) + '" y="' + (e[1] + 5).toFixed(0) + '" class="sv" font-size="13" fill="#d8dde2" letter-spacing="2">CLOCKS</text></g>';
+    s += '<g fill="#a9c3dd"><circle class="drop" cx="1000" cy="120" r="4"/><circle class="drop b" cx="1004" cy="120" r="3"/></g>';
+    s += '<g id="puddle" class="hot"><ellipse cx="1004" cy="686" rx="70" ry="14" fill="#7d9ab6" opacity=".45"/><ellipse cx="1004" cy="686" rx="40" ry="8" fill="none" stroke="#b9d3ea" stroke-width="2" opacity=".6"/></g>';
+    $('#room').innerHTML = s;
+
+    s = ''; var h = '';
+    for (var k in TRAILS) {
+      var t = TRAILS[k];
+      s += GD.trail(t.pts, t.kind, t.wet, 'tr');
+      h += '<path class="trail hot" data-look="some footprints" data-t="' + k + '" d="M' + t.pts.map(function (q) { return q[0] + ' ' + q[1]; }).join('L') + '" stroke="#000" stroke-opacity="0" stroke-width="46" fill="none" pointer-events="stroke"/>';
+    }
+    $('#prints').innerHTML = s; $('#hits').innerHTML = h;
+
+    /* the statues: a woman with a water jar, a girl reading on a bench, and the lion with the patrol point on its plinth */
+    s = '<g id="jar" class="hot"><rect x="430" y="600" width="110" height="40" fill="#8a877f"/><path d="M462 600q-10 -120 10 -190q-14 -26 4 -40q20 -6 26 14q8 22 -6 30q20 60 14 186z" fill="url(#marble)"/><path d="M500 430q34 -4 40 -30q2 -26 -20 -28q-26 4 -24 30z" fill="url(#marble)"/></g>';
+    s += '<g id="girl" class="hot"><rect x="606" y="586" width="120" height="16" fill="#8a877f"/><path d="M620 586v-36h96v36" fill="none" stroke="#8a877f" stroke-width="10"/><path d="M640 552q-4 -60 26 -70q30 8 26 70z" fill="url(#marble)"/><circle cx="666" cy="470" r="15" fill="url(#marble)"/><path d="M646 520l40 -6 0 20 -40 6z" fill="#d8d4ca"/></g>';
+    s += '<g id="lion" class="hot"><rect x="1000" y="624" width="190" height="48" fill="#8a877f"/><rect x="994" y="616" width="202" height="10" fill="#9a978f"/><path d="M1060 616q-4 -36 30 -44q52 -8 86 12q12 14 4 32z" fill="url(#marble)"/>' +
+      '<path d="M1176 604q24 -12 24 12" stroke="#d6d3cb" stroke-width="6" fill="none"/><circle cx="1042" cy="580" r="34" fill="#c9c6be"/><circle cx="1038" cy="586" r="20" fill="url(#marble)"/><circle cx="1031" cy="582" r="2.5" fill="#6a665e"/><circle cx="1045" cy="582" r="2.5" fill="#6a665e"/>' +
+      '<path d="M1006 614h56" stroke="#e4e2dc" stroke-width="11" stroke-linecap="round"/></g>';
+    $('#statues').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'museum-a', storyTitle: 'Nothing Is Missing', id: 'court', no: 'II', title: 'The Sculpture Court',
+    go: 'Go through the glass doors',
+    looks: { garden: 'the garden door', pad: 'the keypad', fire: 'the fire door', exitF: 'the fire exit sign', roof: 'the glass roof', puddle: 'the floor of the court', cafe: 'the café door', doorE: 'the dark doorway', jar: 'a statue', girl: 'a statue', lion: 'the stone lion' },
+    intro: [
+      'Point 1 was on the east wall of the Front Hall. With your back to the front doors, east was on your right: the round brass plate at shoulder height, between the wooden lift and the poster with the red fire extinguisher under it. (The plate on the left wall was Point 9, from the morning round.) Control found you on camera 1, which looks across the hall from high in the far left corner.',
+      'Control has read the printer on the alarm panel. The 21:47 alarm was zone 3: the garden door, at the far end of the Sculpture Court. Thirty-five seconds later somebody stopped it with a code.',
+      'So now you are going to look at the garden door yourself.'
+    ],
+    exit: {"next":"clocks","w":{"5217709b":"e69ba8ca"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a2-told') || {}; nextFile = ER.flag('a2-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a2-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    document.body.classList.toggle('locked', !!told.locked);
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((told.locked ? 1 : 0) + (told.prints ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) GD.card([['Tell your partner', ['&ldquo;Control, this is Patrol. The wet zigzag prints go through the doorway on my right, into the Clock Gallery. I&rsquo;m following them. Over.&rdquo;']]]);
+    else if (told.locked) GD.card([['Tell your partner', ['&ldquo;There are four lines of footprints. One of them has &hellip; on the sole. It&rsquo;s wet / dry. It goes from &hellip; to &hellip;.&rdquo;']], ['Ask your partner', ['&ldquo;What time did it start raining?&rdquo;', '&ldquo;What do the guards&rsquo; boots look like underneath?&rdquo;']]]);
+    else GD.card([['Tell your partner', ['&ldquo;Control, this is Patrol. I&rsquo;m in the Sculpture Court. The garden door is &hellip;. The fire door is &hellip;. Over.&rdquo;']], ['Ask your partner', ['&ldquo;What do you need to know about the doors and the roof?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The wet zigzag prints went into the Clock Gallery, through the doorway on your right.']];
+    if (!told.locked) return ['door', [
+      'The 21:47 alarm was the garden door, at the far end of the court. Go and look at it closely. Push it.',
+      'Something is holding the latch back so that the door does not lock. Take it off, then lock the door with your key. Tell Control what you found, and what the fire door and the roof are like: Control has to set the alarm again, and needs to know which doors and windows are shut.'
+    ]];
+    return ['prints', [
+      'Four lines of footprints cross the floor. Look at each of them closely, and tell Control what the sole looks like, whether it is wet or dry, and where the prints come from and go to.',
+      'Control knows what time it started raining tonight, and what the guards&rsquo; boots look like underneath. Prints that are still wet were made after the rain started, by somebody coming in from outside.',
+      'Two lines are wet. One of them was made by a guard&rsquo;s boots (bars across, a round heel) on the evening round. The other one came in from the garden. Follow that one.'
+    ]];
+  }
+  function begin() {
+    paint();
+    GD.torch({ x: 800, y: 600, r: 220, ink: '#02050a' });
+    if (nextFile) { busy = false; ER.say('The garden door is locked. The wet zigzag prints lead to the Clock Gallery.'); return; }
+    if (told.intro) { busy = false; ER.say('The Sculpture Court. Rain on the glass roof, statues, and footprints.'); return; }
+    ER.narrate([
+      'The Sculpture Court has a glass roof, and tonight the rain is drumming on it like fingers on a table. Under it, white statues stand about in the dark like guests who have been waiting a long time for a party to begin.',
+      'Far ahead, at the end of the court, is the garden door: two tall glass doors, with the rain running down them.',
+      'Your torch finds something on the stone floor: marks. Footprints. More than one kind.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the garden door ---------- */
+  var DOORPIC = '<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="300" fill="#2c3238"/><rect x="60" y="20" width="180" height="280" fill="#e6e4dc"/><rect x="72" y="32" width="72" height="268" fill="#0b141a"/><rect x="156" y="32" width="72" height="268" fill="#0b141a"/>' +
+    '<path d="M150 32v268" stroke="#c9c6bc" stroke-width="6"/><rect x="134" y="150" width="14" height="34" fill="#a8a49a"/><path d="M146 160h8v12h-8z" fill="#55534c"/>';
+  function doorPic() { return DOORPIC + (told.locked ? '' : '<rect x="126" y="156" width="40" height="18" fill="#8a8c90" transform="rotate(-6 146 165)"/><path d="M126 160h40" stroke="#6a6c70" stroke-width="1"/>') + '</svg>'; }
+  function garden() {
+    if (busy) return;
+    if (told.locked) { ER.say('The garden door is locked now, with your key. The tape is in your pocket.'); return; }
+    GD.look({
+      kicker: 'At the far end of the court', title: 'The garden door', pic: doorPic(),
+      text: '<p>Two tall glass doors to the garden, painted white, with the rain running down the glass. They are shut. But when you push the right-hand one, it swings open an inch, and cold air comes in.</p><p>Somebody has stuck a strip of grey tape across the latch, so that it cannot click into place. The door looks shut. It is not.</p>',
+      acts: [{ id: 'peel', label: 'Peel off the tape', fn: function (api) {
+        GD.sfx.tape(); api.pic(DOORPIC + '</svg>');
+        api.msg('The tape comes off with a long, unhappy noise. Now the latch clicks when the door closes.');
+        api.acts([{ id: 'lockit', label: 'Lock it with your key', fn: function (api2) {
+          GD.sfx.lock(); tell('locked'); paint(); GD.tell('garden', 'locked');
+          api2.msg('You turn your key twice. The garden door is locked. In the basement, the light for zone 3 on Control&rsquo;s panel has just changed.');
+          api2.acts([]);
+          ER.addWord('latch', 'the small metal bar that holds a door shut when you close it');
+        } }]);
+      } }]
+    });
+  }
+  $('#garden').addEventListener('click', garden);
+
+  /* ---------- the footprints ---------- */
+  var TELL = {
+    zw: { title: 'Wet footprints with zigzags', from: 'They begin at the garden door, inside, and go across the court to the doorway on your right, the dark one with CLOCKS over it.',
+      look: 'A long line of footprints, wet and shining in the torch. The soles have zigzag lines across them, like the teeth of a saw, from the toe to the heel. They are bigger than your own feet.' },
+    zd: { title: 'Dry footprints with zigzags', from: 'They begin at the café door, on your left, and go across the court to the garden door, where they stop.',
+      look: 'A line of footprints, dry and pale, as if somebody had walked through dust or plaster first. The soles have zigzag lines across them, from the toe to the heel.' },
+    lw: { title: 'Wet footprints with bars', from: 'They come from the glass doors behind you, go to the lion&rsquo;s plinth on your right, and come back to the glass doors again.',
+      look: 'Footprints, still wet. The soles have straight bars across them, and there is a round mark at the heel.' },
+    sd: { title: 'Small dry footprints', from: 'They come from the glass doors behind you and go to the café door, on your left, and in.',
+      look: 'Small footprints, dry and dusty. There are little round studs on the sole, and a star on the heel.' }
+  };
+  function prints(k) {
+    if (busy) return;
+    if (nextFile) { ER.say('You are following the wet zigzags. They go through the doorway on your right.'); return; }
+    var t = TELL[k], tr = TRAILS[k];
+    tell('prints'); paint();
+    GD.look({
+      kicker: 'On the floor of the court', title: t.title, pic: GD.sole(tr.kind, tr.wet), text: '<p>' + t.look + '</p><p>' + t.from + '</p>',
+      acts: [{ id: 'follow', label: 'Follow these', fn: function (api) { follow(k, api); } }]
+    });
+    ER.addWord('footprint', 'the mark that a shoe or a foot leaves on the ground');
+    ER.addClue('prints', 'The footprints in the court', '<h4>The footprints in the Sculpture Court</h4>' + Object.keys(TELL).map(function (q) { return '<p><b>' + TELL[q].title + '.</b> ' + TELL[q].look + ' ' + TELL[q].from + '</p>'; }).join(''), 'seen', 'What you saw');
+  }
+  function follow(k, api) {
+    if (!told.locked) { api.msg('The garden door first: it is not locked, and anybody could walk in behind you. Lock it, then follow.'); return; }
+    var file = ER.exit([k], { wait: true });
+    if (!file) {
+      ER.sfx.no();
+      api.msg({
+        zd: 'You follow them from the café door to the garden door, where they stop. Somebody walked OUT of the garden door this way. When? The prints are dry. Ask Control.',
+        lw: 'You follow them to the lion, round its plinth and back to the glass doors. Somebody came in, stopped at the lion&rsquo;s plinth, and went back to the hall. Who walks to the lion and back?',
+        sd: 'You follow them into the café: tables with their chairs upside down on them, a smell of soap, and nothing else. Whoever made these was cleaning, not creeping.'
+      }[k]);
+      return;
+    }
+    nextFile = file; ER.flag('a2-file', file);
+    api.msg('You follow them across the court. Wet, all the way, and getting a little fainter: from the garden door to the dark doorway with CLOCKS over it.');
+    api.acts([]);
+    setTimeout(function () {
+      ER.closeAll(); busy = true; paint();
+      ER.narrate([
+        'Somebody came in from the rain through the garden door, after half past nine: the prints are still wet. Somebody who knew the code to stop the alarm, and who walked straight across the court as if they knew the way.',
+        'The prints go into the Clock Gallery. You stand at the doorway and point your torch into the dark. Nothing moves. Clocks tick.'
+      ], function () { busy = false; paint(); });
+    }, 2600);
+  }
+  ER.$$('.trail').forEach(function (n) { n.addEventListener('click', function () { prints(n.getAttribute('data-t')); }); });
+
+  /* ---------- the partner's screen ---------- */
+  GD.hear('armed', 'Control: &ldquo;The zones are set.&rdquo;', function (v, quiet) {
+    document.body.classList.add('armed');
+    if (!quiet) { GD.sfx.beep(true); ER.say('The keypad by the garden door beeps twice, and its little light turns from red to green. Control has set the alarm again, from the basement.'); }
+  });
+  GD.hear('courtlit', 'Control: &ldquo;The court lights are on.&rdquo;', function (v, quiet) {
+    GD.lights(true);
+    if (!quiet) { GD.sfx.lightsOn(); ER.say('The lamps along the walls of the court come on. The statues are suddenly white, and the footprints are suddenly very clear.'); }
+  });
+
+  /* ---------- other things ---------- */
+  GD.thing('#pad', 'keypad', function () { return document.body.classList.contains('armed') ? 'The keypad by the garden door: ZONE 3 · SET, and a green light.' : 'A small keypad by the garden door, with a red light and a tiny screen: ZONE 3 · ISOLATED. Thirty-five seconds after the alarm went off at 21:47, somebody typed a code into it.'; }, isBusy);
+  GD.thing('#fire', 'fire door', 'The fire door, at the far end on the left, under the green FIRE EXIT sign. It is shut, and its push bar is down: nobody has opened it.', isBusy);
+  GD.thing('#exitF', null, 'FIRE EXIT, in green, over the fire door. It glows all night.', isBusy);
+  GD.thing('#roof', 'roof light', 'One pane of the glass roof is propped open a crack, high above you, on the right. The rain is coming in through it and dripping onto the floor.', isBusy);
+  GD.thing('#puddle', 'puddle', 'A puddle on the floor under the open roof light. It is getting bigger, one drip at a time.', isBusy);
+  GD.thing('#cafe', null, 'The café door, on your left, with CAFÉ painted on it in cream letters.', isBusy);
+  GD.thing('#doorE', null, function () { return nextFile ? 'The doorway to the Clock Gallery. The wet prints go in.' : 'A dark doorway on your right, with CLOCKS over it. Beyond it, very faintly, something is ticking. Several things are ticking.'; }, isBusy);
+  GD.thing('#jar', 'statue', 'A marble woman carrying a water jar on her shoulder. She has been carrying it for a hundred and forty years and has not spilt a drop.', isBusy);
+  GD.thing('#girl', null, 'A marble girl on a marble bench, reading a marble book. She has been on the same page since 1902.', isBusy);
+  GD.thing('#lion', 'plinth', 'A stone lion, lying down on a long plinth, with its chin on its paws. On the far side of the plinth, the side that faces the garden door, there is a small round brass plate, like the one you touched in the hall.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'alarms');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>
