@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bench W3 · Wait for It</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="gh.css">
+<style>
+  body{--bg:#0d140c;--accent:#ffd97a;--font-display:'Cinzel',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(14,20,10,.95);--tc-ink:#f2efdc;--cap-bg:rgba(16,22,12,.93);--panel:#1a2412;--face-bg:#26321a;--q-ink:#ffe6a8;--fade:#050803;--hud-bg:rgba(16,22,12,.82)}
+  .tc-room{font-family:'Fraunces',serif;font-style:italic}
+  .pot.picked .rim{stroke:#fff3c4;stroke-width:5}
+  #tulp{opacity:0;transition:opacity 1s}
+  #tulp.on{opacity:1}
+  #wrapped{opacity:0;transition:opacity 1s}
+  #wrapped.on{opacity:1}
+  .sway{animation:sway 6s ease-in-out infinite alternate;transform-origin:50% 0}
+  @keyframes sway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+  #lampg{animation:lampg 7s steps(3,end) infinite alternate}
+  @keyframes lampg{from{opacity:.85}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="lampB" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="outB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1422"/><stop offset="1" stop-color="#14202a"/></linearGradient>
+  <radialGradient id="vigB" cx="50%" cy="44%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".64" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".82"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#0e160c"/>
+<!-- the glass wall behind the bench, and the night outside it -->
+<rect x="-1000" y="-700" width="3600" height="1280" fill="url(#outB)"/>
+<g stroke="#2e3a30" stroke-width="8" id="bars"></g>
+<g stroke="#dfeef7" stroke-width="1.5" fill="none" opacity=".5"><path d="M40 120q30 30 26 80M300 60q-20 40 0 80M980 100q30 20 30 70M1300 80q-30 30 -20 80M1520 140q20 40 0 90"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#lampB)" id="lampg" pointer-events="none"/>
+<!-- banana leaves overhead -->
+<g class="sway" fill="#3f7a2e" opacity=".95"><path d="M-60 40q300 -60 520 60q-240 10 -520 -20z"/><path d="M380 -20q240 40 360 160q-220 -40 -360 -120z"/><path d="M1680 30q-320 -40 -520 80q240 0 520 -40z"/><path d="M1220 -30q-200 60 -280 170q180 -60 280 -150z"/></g>
+<g stroke="#2a5a1e" stroke-width="3" fill="none" opacity=".8"><path d="M-60 40q300 -20 520 60M380 -20q200 60 360 160M1680 30q-300 0 -520 80M1220 -30q-160 70 -280 170"/></g>
+<!-- pillar 7 and the black pepper climbing it -->
+<g id="pillar7" class="hot"><rect x="1500" y="-100" width="44" height="1000" fill="#2a3530"/><rect x="1500" y="-100" width="10" height="1000" fill="#3a4842"/>
+  <text x="1522" y="520" class="cz" font-size="20" fill="#e6c26b">7</text><g id="vine"></g></g>
+<!-- the bench and the six pots -->
+<rect x="90" y="580" width="1400" height="26" fill="#7a5a34"/><rect x="90" y="606" width="1400" height="10" fill="#4a3420"/>
+<g fill="#4a3420"><rect x="120" y="616" width="20" height="200"/><rect x="760" y="616" width="20" height="200"/><rect x="1440" y="616" width="20" height="200"/></g>
+<text x="180" y="603" class="bc" font-size="15" fill="#2a1a0a" letter-spacing="2">W3</text>
+<g id="pots"></g>
+<g id="wrapped" pointer-events="none"></g>
+<!-- the fleece, on its nail -->
+<g id="fleece" class="hot"><path d="M40 360l10 -14" stroke="#555" stroke-width="4"/><rect x="10" y="360" width="70" height="170" rx="30" fill="#eef0ea"/><path d="M20 400h50M18 440h54M20 480h50" stroke="#c9ccc4" stroke-width="3"/></g>
+<!-- Tulp, who arrives when the head gardener has turned her out of her basket -->
+<g id="tulp" pointer-events="none"><path d="M1380 580q-6 -46 50 -50q56 4 50 50z" fill="#d88a3a"/><circle cx="1470" cy="526" r="22" fill="#d88a3a"/><path d="M1456 510l4 -20 11 15zM1477 507l8 -18 7 20z" fill="#d88a3a"/>
+  <circle cx="1463" cy="524" r="3" fill="#2a1a0a"/><circle cx="1478" cy="524" r="3" fill="#2a1a0a"/><path d="M1380 570q-40 -10 -50 -40" stroke="#d88a3a" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+<!-- the floor, and the iron grating down the middle of the path -->
+<rect x="-1000" y="816" width="3600" height="900" fill="#3a3a30"/>
+<g id="grating"><rect x="600" y="840" width="900" height="44" fill="#151812"/><g stroke="#3a3f36" stroke-width="5" id="gbars"></g></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigB)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Down to the pipes</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="gh.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, picked = 0;
+
+  /* ---------- leaves, drawn: base shapes pointing up from where the stalk joins ---------- */
+  var SH = {
+    heart: 'M0 -4C-12 10 -50 4 -50 -36C-50 -70 -18 -90 0 -116C18 -90 50 -70 50 -36C50 4 12 10 0 -4z',
+    egg: 'M0 0C-40 -6 -44 -60 0 -100C44 -60 40 -6 0 0z',
+    oval: 'M0 0C-30 -10 -34 -70 0 -116C34 -70 30 -10 0 0z',
+    long: 'M0 0C-24 -14 -26 -110 0 -150C26 -110 24 -14 0 0z'
+  }, OUT = {};
+  function outline(shape, teeth) {
+    var key = shape + (teeth ? '+' : '');
+    if (OUT[key]) return OUT[key];
+    if (!teeth) return (OUT[key] = SH[shape]);
+    var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+    svg.setAttribute('width', '1'); svg.setAttribute('height', '1'); svg.style.position = 'absolute'; svg.style.left = '-10px';
+    p.setAttribute('d', SH[shape]); svg.appendChild(p); document.body.appendChild(svg);
+    var L = p.getTotalLength(), n = 52, pts = [], i;
+    for (i = 0; i < n; i++) {
+      var s = L * i / n, a = p.getPointAtLength(s), b = p.getPointAtLength(Math.min(L, s + 0.6)), dx = b.x - a.x, dy = b.y - a.y, m = Math.sqrt(dx * dx + dy * dy) || 1;
+      var o = (i > 2 && i < n - 2 && Math.abs(i - n / 2) > 2 && i % 2) ? 6 : 0;
+      pts.push((a.x + dy / m * o).toFixed(1) + ' ' + (a.y - dx / m * o).toFixed(1));
+    }
+    document.body.removeChild(svg);
+    return (OUT[key] = 'M' + pts.join('L') + 'z');
+  }
+  /* the six plants, in their pots from the West Door end. What the volunteer can see, never what they are called. */
+  var PL = [
+    null,
+    { arr: 'alt', shape: 'heart', teeth: false, fill: '#2e6a2a', vein: '#9ad08a', under: '#9cc48e', stem: '#4a6a2a', cane: true, h: 300, nodes: 6,
+      text: 'A climbing plant, tied to a cane with green string. Its leaves are shiny and dark green, wide and rounded where the stalk joins them, and pointed at the tip. The edges are smooth all the way round. Up the stem the leaves come one at a time: one on this side, then a little higher, one on that side.',
+      flip: 'Underneath, the leaf is a paler green, and smooth.', feel: 'The stem is round, with a little swollen joint wherever a leaf comes out.' },
+    { arr: 'opp', shape: 'egg', teeth: true, fill: '#6a1f4a', vein: '#c4e86a', edge: '#b4d84a', under: '#8a2a4a', stem: '#5a2a3a', h: 230, nodes: 3, square: true,
+      text: 'A soft, bushy plant, bright even in lamplight. The leaves are purple and dark red in the middle, with a lime-green edge. Each leaf is shaped like an egg with a point, and its edges have little teeth all the way round. The leaves grow in pairs: two at the same height, facing each other across the stem.',
+      flip: 'Underneath, the leaf is purple-red.', feel: 'The stem is square: four flat sides and four corners. You turn it in your fingers to be sure. Square.' },
+    { arr: 'alt', shape: 'long', teeth: false, fill: '#244a1e', vein: '#6a9a5a', under: '#8fb07a', stem: '#5a4026', h: 360, nodes: 5, red: true, pod: true,
+      text: 'A small tree in a big pot. Its older leaves are long and narrow, a stretched oval, dark green and leathery, with smooth edges, and they grow one at a time up the stem, first on one side, then on the other. At the very top, new leaves hang straight down, soft as cloth, and they are red: a bright, pinky red. Lower down, straight out of the trunk, hangs one green bud, or perhaps a fruit, the size of a hen&rsquo;s egg, shut tight, with lines down its sides.',
+      flip: 'Underneath, the old leaves are pale green. The red ones are red on both sides.', feel: 'The stem is round, brown and woody.' },
+    { arr: 'opp', shape: 'oval', teeth: false, fill: '#1e5a26', vein: '#7ac08a', under: '#8ab494', stem: '#5a4a2a', h: 300, nodes: 4, buds: true, gloss: true,
+      text: 'A small bushy tree with very shiny dark green leaves. They are oval, with smooth, slightly wavy edges, and they grow in pairs: two at the same height, facing each other. Where each pair joins the stem there is a little cluster of small white buds.',
+      flip: 'Underneath, the leaf is pale and dull, not shiny at all.', feel: 'The stem is round, smooth and woody.' },
+    { arr: 'alt', shape: 'heart', teeth: true, fill: '#1d4a22', vein: '#4a7a3a', under: '#4a1d4a', stem: '#3a4a26', h: 300, nodes: 5, bud: true, hairy: true,
+      text: 'A shrub about as high as your waist, in a heavy pot. Its leaves are dark green and a little hairy, wide and rounded at the stalk end, with a point at the tip, and the edges are cut into small sharp teeth, like a saw. They come up the stem one at a time, first on one side, then on the other. Under the top leaves hangs one green bud, or perhaps a fruit, the size of a hen&rsquo;s egg, shut tight in five green flaps.',
+      flip: 'Underneath, the leaf is a deep purple, the colour of a plum.', feel: 'The stem is round, and soft with tiny hairs.' },
+    { arr: 'needle', fill: '#2f6a3a', stem: '#5a4026', h: 280,
+      text: 'A little tree like a Christmas tree, with flat layers of branches, one above the other. Its leaves are tiny, stiff, thin and pointed, like green needles, all the way round every branch. No flowers, no buds.',
+      flip: 'There is no top and bottom to a needle: they are the same green all the way round.', feel: 'The stem is round, and a little sticky.' }
+  ];
+  function leaf(pl, x, y, ang, k, under, red) {
+    var f = red ? '#c8384a' : under ? pl.under : pl.fill;
+    var s = '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ') scale(' + k.toFixed(3) + ')">';
+    s += '<path d="' + outline(pl.shape, pl.teeth) + '" fill="' + f + '" stroke="' + (red ? '#8a1a2a' : pl.edge && !under ? pl.edge : 'rgba(0,0,0,.35)') + '" stroke-width="' + (pl.edge && !under ? 5 : 2) + '"/>';
+    s += '<path d="M0 -2V' + (pl.shape === 'long' ? -140 : pl.shape === 'egg' ? -92 : -108) + '" stroke="' + (red ? '#f08a9a' : under ? 'rgba(255,255,255,.35)' : pl.vein) + '" stroke-width="2.5"/>';
+    if (pl.gloss && !under && !red) s += '<path d="M-14 -30q4 -40 10 -60" stroke="#e8fff0" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/>';
+    if (pl.hairy && !under) s += '<g fill="#9ab88a" opacity=".55"><circle cx="-20" cy="-40" r="1.6"/><circle cx="18" cy="-50" r="1.6"/><circle cx="-8" cy="-70" r="1.6"/><circle cx="24" cy="-28" r="1.6"/><circle cx="-30" cy="-22" r="1.6"/><circle cx="6" cy="-86" r="1.6"/></g>';
+    return s + '</g>';
+  }
+  /* a plant: the stem from (0,0) upwards, h high, leaves at its nodes */
+  function plant(n, k, under) {
+    var pl = PL[n], s = '', i, y, side, H = pl.h;
+    if (pl.arr === 'needle') {
+      s += '<path d="M0 0V' + (-H) + '" stroke="' + pl.stem + '" stroke-width="7"/>';
+      for (i = 0; i < 5; i++) {
+        var yy = -40 - i * (H - 50) / 5, w = 120 - i * 20, j;
+        s += '<path d="M' + (-w) + ' ' + (yy + 10) + 'Q0 ' + (yy - 14) + ' ' + w + ' ' + (yy + 10) + '" stroke="' + pl.stem + '" stroke-width="4" fill="none"/>';
+        for (j = -w + 6; j < w; j += 9) s += '<path d="M' + j + ' ' + (yy + 6 - (w - Math.abs(j)) * 0.12).toFixed(1) + 'l-4 -9M' + j + ' ' + (yy + 6 - (w - Math.abs(j)) * 0.12).toFixed(1) + 'l4 -9M' + j + ' ' + (yy + 6 - (w - Math.abs(j)) * 0.12).toFixed(1) + 'l-3 8M' + j + ' ' + (yy + 6 - (w - Math.abs(j)) * 0.12).toFixed(1) + 'l3 8" stroke="' + pl.fill + '" stroke-width="3"/>';
+      }
+      s += '<path d="M-10 ' + (-H) + 'l10 -24 10 24" stroke="' + pl.fill + '" stroke-width="5" fill="none"/>';
+      return '<g transform="scale(' + k + ')">' + s + '</g>';
+    }
+    if (pl.cane) s += '<path d="M14 0V' + (-H - 20) + '" stroke="#b89a5a" stroke-width="5"/><path d="M14 ' + (-H * 0.3) + 'l-14 4M14 ' + (-H * 0.65) + 'l-14 4" stroke="#6aa04a" stroke-width="3"/>';
+    s += '<path d="M0 0V' + (-H) + '" stroke="' + pl.stem + '" stroke-width="' + (pl.square ? 9 : 7) + '"/>';
+    if (pl.square) s += '<path d="M0 0V' + (-H) + '" stroke="#8a4a5a" stroke-width="2"/>';
+    for (i = 0; i < pl.nodes; i++) {
+      y = -H * (i + 0.7) / (pl.nodes + 0.2); side = i % 2 ? 1 : -1;
+      var kk = (pl.shape === 'long' ? 0.8 : 0.85) * (1 - i * 0.05);
+      if (pl.red && i >= pl.nodes - 2) {                       /* the new leaves at the top of the little tree hang down, red */
+        s += leaf(pl, side * 6, y, side * 168, kk * 0.8, under, true);
+        continue;
+      }
+      if (pl.arr === 'alt') {
+        s += '<path d="M0 ' + y.toFixed(1) + 'l' + (side * 14) + ' -8" stroke="' + pl.stem + '" stroke-width="4"/>';
+        s += leaf(pl, side * 14, y - 8, side * 58, kk, under);
+      } else {
+        s += '<path d="M-12 ' + (y - 6).toFixed(1) + 'L12 ' + (y - 6).toFixed(1) + '" stroke="' + pl.stem + '" stroke-width="4"/>';
+        s += leaf(pl, -12, y - 6, -62, kk, under) + leaf(pl, 12, y - 6, 62, kk, under);
+        if (pl.buds) s += '<g fill="#f6f4ea"><circle cx="-5" cy="' + (y - 2) + '" r="5"/><circle cx="5" cy="' + (y - 1) + '" r="5"/><circle cx="0" cy="' + (y + 6) + '" r="5"/><circle cx="-9" cy="' + (y + 6) + '" r="4"/><circle cx="9" cy="' + (y + 6) + '" r="4"/></g>';
+      }
+    }
+    if (pl.bud) {                                              /* the one big bud, hanging under the top leaves */
+      var by = -H * (pl.nodes - 0.6) / (pl.nodes + 0.2);
+      s += '<path d="M0 ' + by.toFixed(0) + 'q-30 10 -34 50" stroke="' + pl.stem + '" stroke-width="4" fill="none"/>' +
+        '<g transform="translate(-34 ' + (by + 78).toFixed(0) + ')"><ellipse rx="19" ry="30" fill="#4a8a3a"/><path d="M0 -30v60M-12 -24q-6 24 0 52M12 -24q6 24 0 52M-18 -10q-2 16 4 32M18 -10q2 16 -4 32" stroke="#2a5a22" stroke-width="2.5" fill="none"/>' + '</g>';
+    }
+    if (pl.pod) {                                              /* a young pod, straight out of the trunk: from here it could be a bud too */
+      s += '<path d="M0 -96q24 2 27 14" stroke="' + pl.stem + '" stroke-width="5" fill="none"/>' +
+        '<g transform="translate(28 -54)"><ellipse rx="18" ry="30" fill="#4a8a3a"/><path d="M0 -30v60M-10 -24q-7 24 0 48M10 -24q7 24 0 48" stroke="#2a5a22" stroke-width="2.5" fill="none"/></g>';
+    }
+    return '<g transform="scale(' + k + ')">' + s + '</g>';
+  }
+  function pic(n, under) {
+    return '<svg viewBox="0 0 380 430" xmlns="http://www.w3.org/2000/svg"><rect width="380" height="430" fill="#141e10"/><ellipse cx="190" cy="120" rx="220" ry="160" fill="#ffe2a0" opacity=".12"/>' +
+      '<path d="M120 430l14 -70h112l14 70z" fill="#b8643a"/><rect x="128" y="352" width="124" height="16" fill="#c97a4a" class="rim"/>' +
+      '<g transform="translate(190 356)">' + plant(n, 1.05, under) + '</g></svg>';
+  }
+  var XS = [0, 230, 460, 690, 920, 1150, 1380];
+  (function draw() {
+    var s = '', i;
+    for (i = -1000; i < 2600; i += 160) s += '<path d="M' + i + ' -700V580"/>';
+    s += '<path d="M-1000 140H2600M-1000 360H2600"/>';
+    $('#bars').innerHTML = s; s = '';
+    for (i = 610; i < 1500; i += 22) s += '<path d="M' + i + ' 842V882"/>';
+    $('#gbars').innerHTML = s; s = '';
+    for (i = 1; i <= 6; i++) {
+      var x = XS[i];
+      s += '<g class="pot hot" data-p="' + i + '" data-look="the ' + ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'][i] + ' pot"><rect x="' + (x - 110) + '" y="160" width="220" height="420" fill="transparent"/>' +
+        '<g transform="translate(' + x + ' 520)">' + plant(i, i === 3 ? 0.95 : 0.85, false) + '</g>' +
+        '<path d="M' + (x - 58) + ' 580l10 -62h96l10 62z" fill="#b8643a"/><rect class="rim" x="' + (x - 54) + '" y="510" width="108" height="14" fill="#c97a4a"/>' +
+        '<text x="' + x + '" y="566" class="bc" font-size="18" fill="#6a2a12">' + i + '</text></g>';
+    }
+    $('#pots').innerHTML = s;
+    s = '';
+    for (i = 0; i < 9; i++) { var y = 860 - i * 100; s += '<path d="M1522 ' + y + 'q-30 -25 0 -50t0 -50" stroke="#3a6a26" stroke-width="7" fill="none"/>' + '<g transform="translate(' + (i % 2 ? 1548 : 1496) + ' ' + (y - 40) + ') rotate(' + (i % 2 ? 60 : -60) + ') scale(.35)"><path d="' + SH.heart + '" fill="#2e6a2a"/></g>'; }
+    $('#vine').innerHTML = s;
+    /* the wrap of fleece, shown over the night lantern when it is chosen */
+    $('#wrapped').innerHTML = '<path d="M' + (XS[5] - 70) + ' 520q-10 -150 70 -230q80 80 70 230z" fill="#f2f4ee" opacity=".82"/><path d="M' + (XS[5] - 50) + ' 470q50 -20 100 0M' + (XS[5] - 56) + ' 420q56 -20 112 0" stroke="#c9ccc4" stroke-width="3" fill="none"/>';
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'garden-a', storyTitle: 'Wait for It', id: 'bench', no: 'II', title: 'Bench W3',
+    go: 'Look at the pots',
+    looks: { fleece: 'the roll of fleece', pillar7: 'the pillar', grating: 'the grating' },
+    intro: [
+      'The lamp for the Warm Wing was switch number 4, although its plate says THE CACTUS HOUSE. Since the lamp board was rewired in 1978, not one plate on it has been right, so the only way was to switch on, look, and say what lit up: big paddle leaves, half way along the house. The head gardener&rsquo;s list said the night lantern was moved in October to the Warm Wing, to bench W3, under the black pepper.',
+      'Now you are at the bench. Six pots stand on it, numbered from the West Door end. In October every one of them had a label. Tonight not one of them has.',
+      'One of the six is the night lantern. The other five would very much like a coat as well.'
+    ],
+    exit: {"next":"pipes","w":{"165334ca":"e800fbbb"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a2-told') || {}; nextFile = ER.flag('a2-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a2-told', told); return true; }
+  function isBusy() { return busy; }
+  function seen() { var c = 0, i; for (i = 1; i <= 6; i++) if (told['p' + i]) c++; return c; }
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile && !busy);
+    $('#wrapped').classList.toggle('on', !!nextFile);
+    if (nextFile) $('#tulp').classList.add('on');
+    ER.$$('.pot').forEach(function (g) { g.classList.toggle('picked', +g.getAttribute('data-p') === picked); });
+    ER.pips((seen() >= 6 ? 1 : 0) + (told.flip ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) GH.card([['Tell your partner', ['&ldquo;It&rsquo;s pot number &hellip;, the one with &hellip;. It&rsquo;s wrapped up.&rdquo;']], ['Ask your partner', ['&ldquo;It&rsquo;s still cold in here. What do we do now?&rdquo;']]]);
+    else GH.card([['Tell your partner', ['&ldquo;Pot number 1, at the West Door end, has &hellip; leaves. They are &hellip;, and the edges are &hellip;.&rdquo;', 'Say how the leaves grow: in pairs, or one at a time?']], ['Ask your partner', ['&ldquo;What does the night lantern look like? Which pot is which?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The night lantern is wrapped in fleece. Go on down to the pipes.']];
+    return ['pot', [
+      'Your partner has the records of the six plants on this bench, and an old drawing of the night lantern. Describe every pot to them, from the West Door end, leaves first.',
+      'For each plant say: the shape of the leaves, their edges (smooth, or with teeth), how they grow on the stem (in pairs, or one at a time), and the colour underneath. Turn a leaf over, and feel the stem.',
+      'The drawing in the office was made in spring. Leaves can change colour between spring and winter, so if the colours do not match, trust the shape, the edges and the way the leaves grow.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; paint(); ER.say('The night lantern is wrapped in fleece, with only its bud showing. Tulp is guarding it, or sleeping on it.'); return; }
+    if (told.intro) { busy = false; paint(); ER.say('Bench W3: six pots, no labels.'); return; }
+    ER.narrate([
+      'The bench is old and wide, with a brass W3 screwed to its edge. Above it, the black pepper climbs pillar 7 all the way to the roof. Six pots stand in a row.',
+      'There is not a label anywhere: not in the pots, not on the bench, not on the gravel. On the gravel there are only small round footprints, about the size of a cat&rsquo;s.',
+      'It is colder here than it was ten minutes ago. You can see your breath in the lamplight.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the pots ---------- */
+  var WHERE = [null, 'the first pot, at the West Door end', 'the second pot', 'the third pot', 'the fourth pot', 'the fifth pot', 'the sixth pot, at the pillar end'];
+  function pot(n) {
+    if (busy) return;
+    if (nextFile) { ER.say(n === 5 ? 'Wrapped up to its bud in fleece.' : 'One of the other five. It will have to manage.'); return; }
+    picked = n; paint(); tell('p' + n);
+    GH.tell('torch', n);
+    var look = GH.look({
+      kicker: 'Pot ' + n + ': ' + WHERE[n], title: 'In the torch beam', pic: pic(n, false), text: '<p>' + PL[n].text + '</p>',
+      acts: [
+        { id: 'flip', label: 'Turn a leaf over', fn: function (api) { api.pic(pic(n, true)); api.msg(PL[n].flip); if (tell('flip')) paint(); } },
+        { id: 'feel', label: 'Feel the stem', fn: function (api) { api.msg(PL[n].feel); } },
+        { id: 'wrap', label: 'Wrap this one in fleece', cls: 'cnt', fn: function (api) { wrap(n, api); } }
+      ],
+      onClose: function () { picked = 0; paint(); }
+    });
+    paint();
+  }
+  function wrap(n, api) {
+    var file = ER.exit(['p' + n], { wait: true });
+    if (!file) {
+      ER.sfx.no(); GH.sfx.rustle();
+      api.msg('You shake out the fleece over pot ' + n + ', and stop. Is it really the one? Check with the head gardener, one thing at a time: the shape of the leaves, the edges, how they grow on the stem, and the colour underneath.');
+      return;
+    }
+    nextFile = file; ER.flag('a2-file', file); GH.sfx.rustle();
+    api.msg('You wrap the fleece round the pot and the plant, up to the bud, and tuck it in like a scarf. As you turn the pot, you see the other side of the bud: down it runs a thin slit of white. It has begun.');
+    ER.addClue('lantern', 'The night lantern, in the torch beam', '<h4>Pot 5, bench W3</h4><p>' + PL[5].text + ' On the side that faced the glass there is a thin slit of white.</p><p>' + PL[5].flip + '</p>', 'note', 'What you saw', true);
+    setTimeout(function () {
+      ER.closeAll(); busy = true; paint();
+      ER.narrate([
+        'The fleece is white and thin, like a cloud you could fold. It keeps off a little of the cold: a degree or two. It will not keep off a whole night of it.',
+        'You put your hand under the bench, where the heating pipes run. Cold. Under the grating in the path, another pipe: cold as well. One is painted green, the other red.',
+        'On the radio, the head gardener is turning pages, fast.'
+      ], function () { busy = false; paint(); });
+    }, 2200);
+  }
+  ER.$$('.pot').forEach(function (g) { g.addEventListener('click', function () { pot(+g.getAttribute('data-p')); }); });
+
+  /* ---------- live: Tulp, turned out of her basket in the office ---------- */
+  GH.hear('tulp', function () { $('#tulp').classList.add('on'); ER.say('Something soft drops onto the end of the bench: Tulp, the garden cat, who has come in through the cat flap from the office. She looks deeply offended about something.'); });
+
+  /* ---------- other things ---------- */
+  GH.thing('#fleece', 'fleece', 'A roll of garden fleece on a nail: thin white cloth for keeping the frost off plants.', isBusy);
+  GH.thing('#pillar7', 'pillar', 'Pillar 7, with the black pepper climbing it right up to the roof. Its leaves are heart-shaped and shiny.', isBusy);
+  GH.thing('#grating', 'grating', 'An iron grating in the path. Under it, in the dark, an old pipe painted red. You touch it: cold.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'basket');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

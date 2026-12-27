@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Night Lantern · Wait for It</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="gh.css">
+<style>
+  body{--bg:#060c14;--accent:#f6f2d8;--font-display:'Cinzel',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(6,12,20,.95);--tc-ink:#f2f0e4;--cap-bg:rgba(8,14,22,.93);--panel:#121c26;--face-bg:#1c2a36;--q-ink:#f6f2d8;--fade:#020406;--hud-bg:rgba(8,14,22,.82)}
+  .tc-room{font-family:'Homemade Apple',cursive;font-weight:400;font-size:clamp(28px,3.8vw,50px)}
+  #torch{transition:opacity 1.2s}
+  body.dark #torch{opacity:0}
+  #moon{opacity:.5;transition:opacity 2s}
+  body.dark #moon{opacity:1}
+  #bud{transition:opacity 4s 1s}
+  .sep{transform:scale(.25);transition:transform 4s}
+  .pet{transform:scale(.08);transition:transform 7s 2.2s}
+  #flower.open #bud{opacity:0}
+  #flower.open .sep{transform:scale(1)}
+  #flower.open .pet{transform:scale(1)}
+  #glow{opacity:0;transition:opacity 5s 4s}
+  #flower.open #glow{opacity:1}
+  #hg{opacity:0;transition:opacity 1.5s}
+  body.met #hg{opacity:1}
+  #hgsit{display:none}
+  body.sat #hgsit{display:inline}
+  body.sat #hgstand{display:none}
+  #flash{opacity:0;pointer-events:none}
+  #flash.on{animation:flash .9s ease-out}
+  @keyframes flash{0%{opacity:.85}100%{opacity:0}}
+  .acts2{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);z-index:35;display:none;gap:10px}
+  .acts2.on{display:flex}
+  .acts2 .btn{background:rgba(8,14,22,.88)}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="nightL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1830"/><stop offset="1" stop-color="#101e2a"/></linearGradient>
+  <radialGradient id="moonL" cx="70%" cy="0%" r="90%"><stop offset="0" stop-color="#cfe0f2" stop-opacity=".28"/><stop offset="1" stop-color="#cfe0f2" stop-opacity="0"/></radialGradient>
+  <radialGradient id="torchL" cx="50%" cy="55%" r="45%"><stop offset="0" stop-color="#fff1c8" stop-opacity=".3"/><stop offset="1" stop-color="#fff1c8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowL" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe8" stop-opacity=".5"/><stop offset="1" stop-color="#fffbe8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigL" cx="50%" cy="46%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".64" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".88"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#nightL)"/>
+<circle cx="1260" cy="110" r="40" fill="#eef2f6"/>
+<g stroke="#26364a" stroke-width="6" fill="none"><path d="M-1000 70H2600M-1000 300H2600"/><path d="M-200 -100V640M200 -100V640M600 -100V640M1000 -100V640M1400 -100V640M1800 -100V640"/></g>
+<g stroke="#e4eef6" stroke-width="1.6" fill="none" opacity=".55"><path d="M210 90q30 30 20 90M220 130q20 -6 30 6M610 80q-20 40 0 90M1010 100q30 30 20 80M1410 90q-30 30 -20 90"/></g>
+<rect id="moon" x="-1000" y="-700" width="3600" height="2400" fill="url(#moonL)" pointer-events="none"/>
+<!-- the pond, and the coiled red pipe -->
+<path d="M-1000 640H2600V1700H-1000z" fill="#2e2e28"/><path d="M820 650H2600V900H820z" fill="#0e2638"/><g fill="#2a5a2a"><ellipse cx="1000" cy="676" rx="90" ry="12"/><ellipse cx="1300" cy="700" rx="110" ry="14"/><ellipse cx="1500" cy="668" rx="70" ry="9"/></g>
+<path d="M880 660q60 -6 120 0t120 0" stroke="#9ac0dc" stroke-width="2" fill="none" opacity=".5"/>
+<g stroke="#9a2a1e" stroke-width="20" fill="none"><path d="M-1000 610H420Q480 610 480 570V530Q480 490 420 490H60"/><path d="M-1000 636H440"/></g>
+<!-- the trolley, and on it the night lantern -->
+<g id="plant"><path d="M560 900l50 -170h300l50 170z" fill="#4a5a5a"/><path d="M640 740l12 -70h196l12 70z" fill="#b8643a"/><path d="M660 670q-10 -50 40 -60h120q50 10 40 60z" fill="#eef0ea" opacity=".9"/>
+  <path d="M750 620V380" stroke="#3a4a26" stroke-width="7"/>
+  <g id="lleaves"></g>
+  <path d="M750 400q-60 -10 -60 -80" stroke="#3a4a26" stroke-width="5" fill="none"/>
+  <g id="flower"><circle id="glow" cx="690" cy="300" r="150" fill="url(#glowL)"/><g id="petals"></g><g id="bud"><ellipse cx="690" cy="300" rx="26" ry="30" fill="#4a8a3a"/><path d="M690 270v60M676 274q-8 26 0 52M704 274q8 26 0 52" stroke="#2a5a22" stroke-width="2.5" fill="none"/><path d="M697 278q4 22 0 44" stroke="#fffdf2" stroke-width="4" fill="none"/></g></g></g>
+<!-- the head gardener, who has come all the way round on a crutch -->
+<g id="hg"><g id="hgstand"><path d="M1180 640l-6 -170q0 -40 40 -46h20q40 6 40 46l-6 170z" fill="#2a2e30"/><circle cx="1224" cy="390" r="30" fill="#3a3a36"/><path d="M1290 470l40 180" stroke="#8a8a80" stroke-width="9"/></g>
+  <g id="hgsit"><rect x="1150" y="560" width="140" height="14" fill="#5a4a2a"/><path d="M1160 574l-20 70M1280 574l20 70" stroke="#5a4a2a" stroke-width="7"/><path d="M1170 560l-4 -110q0 -36 40 -40h20q40 4 40 40l-4 110z" fill="#2a2e30"/><circle cx="1216" cy="380" r="30" fill="#3a3a36"/></g>
+  <g id="tulp5"><path d="M1340 640q-6 -40 44 -44q50 4 44 44z" fill="#d88a3a"/><circle cx="1420" cy="592" r="18" fill="#d88a3a"/><path d="M1408 578l4 -16 9 13zM1426 575l7 -14 6 16z" fill="#d88a3a"/></g></g>
+<rect id="torch" x="-1000" y="-700" width="3600" height="2400" fill="url(#torchL)" pointer-events="none"/>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigL)" pointer-events="none"/>
+<rect id="flash" x="-1000" y="-700" width="3600" height="2400" fill="#ffffff"/>
+</svg>
+</div>
+<div class="acts2" id="acts2"><button type="button" class="btn" id="b-dark">Switch off your torch</button></div>
+<div class="done" id="done">
+  <h3><small>Wait for It · the volunteer&rsquo;s part</small>It opened.</h3>
+  <p id="d-time"></p><p id="d-hints"></p><p id="d-words"></p>
+  <p>Your partner&rsquo;s screen shows the same night, from a folding chair by the pond.</p>
+  <h4>What you now know</h4>
+  <ul id="d-know"></ul>
+  <div class="row"><button type="button" class="btn" id="b-task">Write the flowering record</button><button type="button" class="btn" id="b-book">Notebook</button><button type="button" class="btn" id="b-lobby">Back to the stories</button></div>
+  <small>Wait for It &middot; <button type="button" id="b-reset">play this part again from the start</button></small>
+</div>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="gh.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, opened = false;
+  var KNOW = [
+    'A leaf can be described by its shape (oval, heart-shaped, needle-like), its edge (smooth or toothed), and the way the leaves grow on the stem: opposite (in pairs) or alternate (one at a time, first on one side, then on the other).',
+    'A flower bud is wrapped in sepals, which are usually green. When the flower opens they fold back, and the petals open.',
+    'Many plants have red or bronze new leaves that turn green later, so a drawing made in spring may not look like the same plant in winter.',
+    'A scientific name has two parts, the genus and the species, as in <i>Theobroma cacao</i>. The genus has a capital letter, the species does not, and both are written in italics.',
+    'Plants make their food from light, so they need light to grow. Plants from hot places need warmth too: in the cold they stop growing, and their buds and flowers can die.',
+    'Fahrenheit and Celsius: 32 &deg;F is 0 &deg;C, and 59 &deg;F is 15 &deg;C. To change &deg;F into &deg;C, take away 32, multiply by 5 and divide by 9.',
+    'Hot water is lighter than cold water, so in big old pipes it can go round by itself, with no pump; and air, which is lighter still, collects at the highest point of a pipe.'
+  ];
+  (function draw() {
+    var s = '', i;
+    for (i = 0; i < 5; i++) s += '<g transform="translate(690 300) rotate(' + (i * 72 + 36) + ')"><g class="sep" style="transform-origin:0px 0px"><path d="M0 0l-10 -70 10 -16 10 16z" fill="#6a9a3a"/></g></g>';
+    for (i = 0; i < 5; i++) s += '<g transform="translate(690 300) rotate(' + (i * 72) + ')"><g class="pet" style="transform-origin:0px 0px"><path d="M0 0C-40 -26 -38 -104 0 -122C38 -104 40 -26 0 0z" fill="#fffdf4" stroke="#c8c0a8" stroke-width="2"/></g></g>';
+    s += '<circle cx="690" cy="300" r="14" fill="#f2d86a"/>';
+    $('#petals').innerHTML = s;
+    $('#lleaves').innerHTML = GH.leaves([[750, 566, -62, 1], [750, 506, 62, 0.95], [750, 446, -62, 0.85]]);
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'garden-a', storyTitle: 'Wait for It', id: 'lantern', no: 'V', title: 'The Night Lantern',
+    go: 'Wait',
+    looks: { plant: 'the wrapped plant', hg: 'the head gardener' },
+    intro: [
+      'The night lantern went to the Pond Corner. Of the three thermometers on the red pipe, the one there said 63 &deg;F, which is just over 17 &deg;C; the other two were below 59 &deg;F, which is 15 &deg;C, the night lantern&rsquo;s limit. You took it the long way round: left into the Citrus Walk, because a trolley cannot climb the three steps and the Grotto Path is narrower than the trolley; straight across the Dome; and left round the pond, because the footbridge is closed. Then you put the brake on a pace from the pipe: not touching it, not against the glass.',
+      'Twenty-five to twelve. The red pipe ticks. The bud has been opening, very slowly, for half an hour.'
+    ],
+    exit: {"last":true,"rooms":5,"stars":3}, tags: {},
+    hints: function () { return ER.flag('a5-done') ? null : ['end', ['Nothing to solve here. Switch off your torch, and watch.']]; },
+    onBegin: begin
+  });
+
+  function acts(on) { $('#acts2').classList.toggle('on', !!on); }
+  function begin() {
+    if (ER.flag('a5-done')) { busy = false; document.body.classList.add('met', 'dark', 'sat'); $('#flower').classList.add('open'); opened = true; finish(true); return; }
+    GH.card([['Tell your partner', ['&ldquo;I can see you coming. Mind the wet stones by the pond.&rdquo;']]]);
+    ER.narrate([
+      'The coiled pipe ticks, and the warmth comes up round you like a blanket. Out beyond the glass the frost has drawn ferns all over the panes. The thermometer on the corner pillar has crept up to sixty-five.',
+      'A torch comes wobbling along the far side of the pond: the head gardener, on a crutch, with a folding chair under one arm and a camera round the neck, and Tulp walking in front, as if she had planned the whole evening.',
+      'You have talked to this person for two hours, and this is the first time you have really looked at each other. Neither of you says anything clever.'
+    ], function () {
+      document.body.classList.add('met');
+      GH.card([['Tell your partner', ['&ldquo;Shall we switch off the torches?&rdquo;']], ['Ask your partner', ['&ldquo;Is this what it did in 1994?&rdquo;']]]);
+      busy = false; acts(true);
+      ER.say('The bud has a long slit of white down its side now. It is twenty to twelve. You look at each other, and at your torches.');
+    });
+  }
+  function open(fromPartner) {
+    if (opened) return;
+    opened = true; acts(false); busy = true;
+    document.body.classList.add('dark');
+    if (!fromPartner) GH.tell('dark', 1);
+    setTimeout(function () { $('#flower').classList.add('open'); }, 600);
+    ER.narrate([
+      fromPartner ? 'The head gardener&rsquo;s torch goes out, and you switch yours off too. Now there is only the moon, coming down through the frosty glass.' : 'You switch off your torch, and the head gardener does the same. Now there is only the moon, coming down through the frosty glass.',
+      'The five green sepals fold back, one by one. Then the white petals begin to move, so slowly that you can only see it if you look away and back again: one, then another, then all five, until the flower is wider than your hand.',
+      'A smell fills the corner: lemons, and honey, and something you have no word for. The head gardener does not say anything at all for a long time. Then: &ldquo;Thirty-one years.&rdquo;',
+      'At midnight, far away in the office, the telephone rings. Nobody goes to answer it.'
+    ], function () { busy = false; ER.flag('a5-done', 1); finish(false); });
+  }
+  $('#b-dark').addEventListener('click', function () { if (!busy) open(false); });
+
+  /* ---------- live: what the head gardener does at the other end of the corner ---------- */
+  GH.hear('watch', function () { if (document.body.classList.contains('met')) { document.body.classList.add('sat'); open(true); } });
+  GH.hear('photo', function () { var f = $('#flash'); f.classList.remove('on'); void f.getBoundingClientRect(); f.classList.add('on'); ER.say('A flash: the head gardener has taken a photograph. The first one of the night lantern in flower, ever.'); });
+
+  function finish(quick) {
+    var st = ER.state(), mins = GH.mins(), hn = ER.hintsUsed();
+    $('#d-time').textContent = 'From the West Door to the Pond Corner: ' + mins + (mins === 1 ? ' minute.' : ' minutes.');
+    $('#d-hints').textContent = hn ? 'Hints asked for: ' + hn + '.' : 'Hints asked for: none at all.';
+    $('#d-words').textContent = 'In your notebook: ' + st.clues.length + ' things and ' + Object.keys(st.words).length + ' words.';
+    $('#d-know').innerHTML = KNOW.map(function (k) { return '<li>' + ER.gloss(k) + '</li>'; }).join('');
+    $('#done').classList.add('on');
+    document.body.classList.add('sat');
+    GH.card([['Ask your partner', ['&ldquo;What was it like in the office, with all the records?&rdquo;', '&ldquo;Who should see it next time, in thirty years?&rdquo;']]]);
+    if (quick) ER.say('The Pond Corner. The night lantern is open, white in the moonlight.');
+    else { try { if (ER.track && ER.music()) ER.track.play(['duet', { root: 53, bpm: 78, scale: [0, 2, 4, 5, 7, 9, 11], drop: ['mel'], level: 1.0, beds: [['night', 0.3]] }]); } catch (e) {} }
+  }
+  GH.thing('#plant', null, function () { return busy ? null : opened ? 'The night lantern, open: five white petals, wider than your hand, and the five green sepals folded back underneath. It will be closed again by the morning.' : 'The bud, with its long slit of white. Any minute now.'; }, function () { return busy; });
+  GH.thing('#hg', null, function () { return busy ? null : 'Your partner, the head gardener: the voice on the radio, with a face at last, and a crutch, and a cat.'; }, function () { return busy; });
+  $('#b-book').addEventListener('click', ER.notebook);
+  $('#b-lobby').addEventListener('click', function () { ER.leave('../index.html'); });
+  $('#b-reset').addEventListener('click', function () {
+    var b = $('#b-reset');
+    if (b.getAttribute('data-sure')) { ER.resetStory(); location.href = '../index.html'; return; }
+    b.setAttribute('data-sure', '1'); b.textContent = 'this empties your notebook. click again to do it';
+  });
+  $('#b-task').addEventListener('click', function () {
+    var saved = ER.flag('task') || {}, box = ER.el('div', 'rp');
+    box.innerHTML = '<h4>For the records of the Ostergaard Botanic Garden</h4><h3>The flowering record</h3>' +
+      '<p>The garden keeps a record of every flowering. The next person to read this one may be reading it in thirty years&rsquo; time. Describe the night lantern in flower so exactly that they could draw it without seeing it.</p>' +
+      '<p><b>A</b> Write 60 to 90 words: where it was, when it opened, the leaves, the sepals and the petals, the colours, the size, the smell. Use at least five of these: heart-shaped, toothed, alternate, sepal, petal, wider than, a pace from, beside, underneath.<br><b>B</b> Or, with your partner: write a letter to the people who will see it next time. You write one sentence, your partner writes the next, until you have ten.</p>' +
+      '<textarea id="r1"></textarea><div class="count"></div><label for="r2">Written by</label><input type="text" id="r2" maxlength="60">' +
+      '<div class="foot"><span>Nobody marks this. It is saved in this browser as you write.</span><button type="button" class="btn" id="r-print">Print</button><button type="button" class="btn" id="r-done">Done</button></div>';
+    ER.glossIn(box, '.rp > p');
+    box.querySelector('#r1').value = saved.r1 || ''; box.querySelector('#r2').value = saved.r2 || '';
+    function keep() {
+      var o = { r1: box.querySelector('#r1').value, r2: box.querySelector('#r2').value }, n = (o.r1.match(/[A-Za-z’']+/g) || []).length;
+      box.querySelector('.count').textContent = n + (n === 1 ? ' word' : ' words');
+      ER.flag('task', o);
+    }
+    box.addEventListener('input', keep);
+    box.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    box.querySelector('#r-print').addEventListener('click', function () { keep(); window.print(); });
+    box.querySelector('#r-done').addEventListener('click', ER.close);
+    ER.open('ov-report', box); keep();
+  });
+})();
+</script>
+</body>
+</html>

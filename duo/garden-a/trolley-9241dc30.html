@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Long Way Round · Wait for It</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="gh.css">
+<style>
+  body{--bg:#081014;--accent:#b8e0ff;--font-display:'Cinzel',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(8,14,18,.95);--tc-ink:#eaf2f6;--cap-bg:rgba(10,16,20,.93);--panel:#121c22;--face-bg:#1c2a32;--q-ink:#cfe8ff;--fade:#030507;--hud-bg:rgba(10,16,20,.82)}
+  .tc-room{font-family:'Fraunces',serif;font-style:italic}
+  .way .arrow{opacity:.55;transition:opacity .2s}
+  .way:hover .arrow{opacity:1}
+  #view{transition:opacity .45s}
+  #view.fade{opacity:0}
+  #view.idle .arrow{display:none}
+  #view.idle .way{pointer-events:none}
+  .acts2{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);z-index:35;display:none;gap:10px}
+  .acts2.on{display:flex}
+  .acts2 .btn{background:rgba(8,14,18,.88)}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="nightT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07111c"/><stop offset="1" stop-color="#0f1c22"/></linearGradient>
+  <radialGradient id="torchT" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#fff3d0" stop-opacity=".2"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigT" cx="50%" cy="46%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".64" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#nightT)"/>
+<g id="view"></g>
+<ellipse cx="800" cy="560" rx="560" ry="300" fill="url(#torchT)" pointer-events="none"/>
+<!-- the trolley in front of you, with the night lantern on it in its fleece -->
+<g id="trolley" class="hot" transform="translate(800 900) scale(.62) translate(-800 -900)"><path d="M560 900l60 -150h360l60 150z" fill="#4a5a5a" stroke="#2a3434" stroke-width="5"/><path d="M590 760h420" stroke="#8a9a9a" stroke-width="10"/>
+  <path d="M700 790l10 -60h180l10 60z" fill="#b8643a"/><path d="M712 734q-6 -170 88 -230q94 60 88 230z" fill="#eef0ea" opacity=".92"/><path d="M730 690q70 -24 140 0M736 640q64 -22 128 0" stroke="#c9ccc4" stroke-width="3" fill="none"/>
+  <ellipse cx="800" cy="520" rx="13" ry="20" fill="#4a8a3a"/><path d="M804 508q3 12 0 24" stroke="#fffdf2" stroke-width="3" fill="none"/>
+  <path d="M600 880h400" stroke="#2a2a2a" stroke-width="22" stroke-linecap="round"/></g>
+<g id="tape" class="hot"><circle cx="1170" cy="830" r="44" fill="#d8b02a" stroke="#6a5210" stroke-width="5"/><circle cx="1170" cy="830" r="12" fill="#6a5210"/><path d="M1210 820h90" stroke="#f2e6b0" stroke-width="14"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigT)" pointer-events="none"/>
+</svg>
+</div>
+<div class="acts2" id="acts2"></div>
+<button type="button" class="gobtn" id="start">Start pushing</button>
+<button type="button" class="gobtn" id="go">Stay with the night lantern</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="gh.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, at = 'bench', path = [], ventShut = false, moving = false;
+
+  /* ---------- what you see at each place where the path divides (always facing the way you are pushing) ---------- */
+  function opening(x, w, h, inner, narrow) {
+    var y = 640 - h;
+    return '<path d="M' + (x - w / 2) + ' 640V' + (y + w * 0.4) + 'Q' + (x - w / 2) + ' ' + y + ' ' + x + ' ' + y + 'Q' + (x + w / 2) + ' ' + y + ' ' + (x + w / 2) + ' ' + (y + w * 0.4) + 'V640z" fill="#0c161a" stroke="#3a4a50" stroke-width="' + (narrow ? 4 : 10) + '"/>' + inner;
+  }
+  function arrow(dir, x) {
+    var d = dir === 'l' ? 'M' + (x + 50) + ' 700h-90l30 -26M' + (x - 40) + ' 700l30 26' : dir === 'r' ? 'M' + (x - 50) + ' 700h90l-30 -26M' + (x + 40) + ' 700l-30 26' : 'M' + x + ' 640v-90l-26 30M' + x + ' 550l26 30';
+    return '<path class="arrow" d="' + d + '" stroke="#f2f6f8" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function way(dir, x, w, h, inner, narrow) {
+    return '<g class="way hot" data-way="' + dir + '" data-look="the ' + (dir === 'l' ? 'left' : dir === 'r' ? 'right' : 'middle') + ' opening"><rect x="' + (x - w / 2 - 20) + '" y="' + (640 - h - 20) + '" width="' + (w + 40) + '" height="' + (h + 140) + '" fill="transparent"/>' + opening(x, w, h, inner, narrow) + arrow(dir, x) + '</g>';
+  }
+  var VENT = function () { return '<g transform="translate(800 40)"><path d="M-160 0Q0 -90 160 0" stroke="#3a4a50" stroke-width="8" fill="none"/><rect x="-60" y="-50" width="120" height="' + (ventShut ? 8 : 8) + '" fill="#5a6a70" transform="rotate(' + (ventShut ? 0 : -24) + ' -60 -50)"/>' + (ventShut ? '' : '<path d="M-30 -10q10 30 -6 60M10 -6q12 30 -4 60" stroke="#cfe2ea" stroke-width="3" fill="none" opacity=".6"/>') + '</g>'; };
+  var VIEWS = {
+    j1: function () {
+      return '<path d="M-1000 640H2600V1700H-1000z" fill="#3a382e"/><path d="M-1000 120H2600" stroke="#2a3a42" stroke-width="6"/>' +
+        '<g fill="#2f5a2a"><path d="M-200 300q300 -60 500 80q-260 -30 -500 -20z"/><path d="M1800 280q-300 -40 -460 90q240 -40 460 -30z"/></g>' +
+        way('l', 290, 230, 330, '<g fill="#2f6a3a"><circle cx="260" cy="420" r="50"/><circle cx="330" cy="400" r="44"/></g><g fill="#f2c93a"><circle cx="246" cy="410" r="6"/><circle cx="280" cy="436" r="6"/><circle cx="326" cy="390" r="6"/><circle cx="344" cy="420" r="6"/></g><path d="M200 640L290 520 380 640z" fill="#4a463a"/>') +
+        way('s', 800, 300, 400, '<g fill="#2f5a2a"><path d="M760 360q-60 -10 -90 30q50 -14 90 -20zM840 350q60 -6 90 30q-50 -12 -90 -22z"/></g><path d="M790 640V360M812 640V350" stroke="#5a4a2e" stroke-width="12"/>' +
+          '<g fill="#6a6250"><rect x="652" y="610" width="296" height="30"/><rect x="672" y="580" width="256" height="30" fill="#7a7260"/><rect x="692" y="550" width="216" height="30" fill="#8a8270"/></g>') +
+        way('r', 1310, 120, 300, '<path d="M1252 640L1270 380 1350 380 1368 640z" fill="#1a2420"/><g fill="#2f6a3a"><path d="M1252 450q30 -10 40 20zM1368 420q-30 -6 -40 24zM1256 540q30 -4 34 26zM1366 520q-30 -2 -34 28z"/></g><g fill="#4a4a44"><path d="M1230 640l20 -300 20 300zM1390 640l-20 -300 -20 300z"/></g>', true);
+    },
+    j2: function () {
+      return '<path d="M-1000 640H2600V1700H-1000z" fill="#4a4636"/><path d="M-400 640Q800 -700 2000 640" stroke="#2a3a42" stroke-width="8" fill="none"/>' + VENT() +
+        way('l', 260, 220, 300, '<g fill="#5a8a5a"><path d="M220 640v-90q0 -10 10 -10t10 10v90zM270 640v-60q0 -8 8 -8t8 8v60zM300 640l-14 -30 20 10z"/></g><ellipse cx="260" cy="560" rx="80" ry="40" fill="#e8f0d0" opacity=".08"/>') +
+        way('s', 800, 340, 420, '<path d="M760 640V300M850 640V290" stroke="#5a4a2e" stroke-width="16"/><g fill="#2f5a2a"><path d="M760 300q-90 -20 -130 40q70 -26 130 -30zM760 300q60 -60 120 -40q-70 10 -120 40zM850 290q90 0 120 50q-60 -30 -120 -40z"/></g><path d="M700 560h200" stroke="#6aa0b8" stroke-width="6" opacity=".5"/>') +
+        way('r', 1340, 240, 300, '<g fill="#6a6250"><rect x="1240" y="610" width="200" height="30"/><rect x="1240" y="580" width="200" height="30" fill="#5a5444" transform="translate(0 60) scale(1 .5)"/></g><path d="M1240 640L1440 640 1400 560 1280 560z" fill="#2a2a24"/><g fill="#2f5a2a"><path d="M1300 520q60 -60 120 -20q-60 0 -120 20z"/></g>');
+    },
+    j3: function () {
+      return '<path d="M-1000 640H2600V1700H-1000z" fill="#3a3a30"/><path d="M-1000 140H2600" stroke="#2a3a42" stroke-width="6"/>' + VENT() +
+        '<path d="M380 560Q800 520 1220 560L1240 640H360z" fill="#123040"/><g fill="#2f6a2e"><ellipse cx="520" cy="590" rx="60" ry="9"/><ellipse cx="1080" cy="600" rx="70" ry="10"/><ellipse cx="900" cy="575" rx="40" ry="6"/></g>' +
+        way('l', 230, 220, 300, '<path d="M160 640L230 470 300 640z" fill="#4a463a"/><path d="M160 640L230 470" stroke="#6aa0b8" stroke-width="5"/>') +
+        way('s', 800, 260, 320, '<path d="M690 640L760 400H840L910 640z" fill="#6a4a2a"/><g stroke="#3a2a14" stroke-width="4"><path d="M700 610H900M716 560H884M730 510H870M744 460H856"/></g><path d="M690 520Q800 500 910 520" stroke="#d8c49a" stroke-width="5" fill="none"/>' +
+          '<rect x="730" y="470" width="140" height="56" fill="#f2efe2" stroke="#8a1d14" stroke-width="3"/><text x="800" y="494" class="bc" font-size="17" fill="#8a1d14">BRIDGE CLOSED</text><text x="800" y="516" class="bc" font-size="15" fill="#8a1d14">LOOSE BOARDS</text>') +
+        way('r', 1360, 120, 300, '<path d="M1302 640L1320 380 1400 380 1418 640z" fill="#1a2420"/><g fill="#4a4a44"><path d="M1280 640l20 -300 20 300zM1440 640l-20 -300 -20 300z"/></g><g fill="#2f6a3a"><path d="M1306 460q30 -10 40 20zM1414 430q-30 -6 -40 24z"/></g>', true);
+    },
+    pc: function () {
+      return '<path d="M-1000 640H2600V1700H-1000z" fill="#3a3a30"/><path d="M-1000 100H2600" stroke="#2a3a42" stroke-width="6"/><g stroke="#2a3a42" stroke-width="3"><path d="M200 100V640M500 100V640M1100 100V640M1400 100V640"/></g>' +
+        '<path d="M-1000 260H2600" stroke="#dfeef7" stroke-width="1.5" opacity=".4"/><path d="M820 640H2600V900H820z" fill="#123040"/><g fill="#2f6a2e"><ellipse cx="1000" cy="660" rx="80" ry="12"/><ellipse cx="1260" cy="680" rx="90" ry="12"/></g>' +
+        '<g stroke="#9a2a1e" stroke-width="20" fill="none"><path d="M-1000 600H500Q560 600 560 560V520Q560 480 500 480H120"/><path d="M-1000 630H520"/></g>' +
+        '<g stroke="#e8eef0" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"><path d="M300 560q-10 -20 0 -40t0 -40"/><path d="M440 560q10 -20 0 -40t0 -40"/></g>' +
+        '<g class="therm"><rect x="608" y="300" width="30" height="110" rx="7" fill="#b8913f"/><rect x="614" y="308" width="18" height="94" rx="4" fill="#efe4c4"/><path d="M623 316v76" stroke="#b5261c" stroke-width="2.5"/></g>' +
+        '<text x="300" y="460" class="bc" font-size="20" fill="#f2d8a0">the coiled pipe</text><text x="800" y="560" class="bc" font-size="20" fill="#f2d8a0">by the pond</text><text x="1500" y="420" class="bc" font-size="20" fill="#f2d8a0">the glass corner</text>';
+    },
+    ph: function () {
+      return '<path d="M-1000 640H2600V1700H-1000z" fill="#2a2a24"/><g fill="#4a3a26"><rect x="100" y="480" width="560" height="20"/><rect x="940" y="480" width="560" height="20"/></g>' +
+        '<g fill="#3a5a2e">' + (function () { var s = '', i; for (i = 0; i < 12; i++) s += '<rect x="' + (120 + i * 44 + (i > 5 ? 380 : 0)) + '" y="460" width="30" height="20"/><path d="M' + (135 + i * 44 + (i > 5 ? 380 : 0)) + ' 460v-18" stroke="#3a5a2e" stroke-width="3"/>'; return s; })() + '</g>' +
+        '<path d="M-1000 600H2600" stroke="#e8e8e0" stroke-width="16"/><g class="therm"><rect x="1100" y="260" width="30" height="110" rx="7" fill="#b8913f"/><rect x="1106" y="268" width="18" height="94" rx="4" fill="#efe4c4"/></g>';
+    }
+  };
+  var NOW = { j1: 'At the end of the Warm Wing, facing east', j2: 'At the north door of the Palm Dome, facing south', j3: 'At the south door of the Palm Dome, facing south', pc: 'The Pond Corner', ph: 'The Propagating House' };
+  function render() {
+    var v = VIEWS[at] ? VIEWS[at]() : VIEWS.j1();
+    $('#view').innerHTML = v; $('#view').classList.toggle('idle', at === 'bench');
+    ER.$$('.way').forEach(function (g) { g.addEventListener('click', function () { push(g.getAttribute('data-way')); }); });
+    paint();
+  }
+
+  ER.init({
+    theme: 'duo', story: 'garden-a', storyTitle: 'Wait for It', id: 'trolley', no: 'IV', title: 'The Long Way Round',
+    go: 'Load the trolley',
+    looks: { trolley: 'the trolley', tape: 'the tape measure' },
+    intro: [
+      'The air in the red pipe was let out at the top of the three steps in the Palm Dome, because air is lighter than water and rises to the highest point of a pipe, and that is the highest point of the red pipe. Then the head gardener opened Run 3, the red pipe, flow and return; not Run 2, the green pipe under the bench, because that one is cracked.',
+      'So the red pipe is hot, and the green one is cold, and the night lantern is standing over the green one. It is a quarter to eleven. The plant must go to the heat.',
+      'There is a garden trolley by the bench, and a tape measure in your pocket. Somewhere along the red pipe is the right place. The head gardener has the plan.'
+    ],
+    exit: {"next":"lantern","w":{"2530b578":"e4e87326"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a4-told') || {}; nextFile = ER.flag('a4-file') || null;
+  if (nextFile) at = 'pc';
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a4-told', told); return true; }
+  function isBusy() { return busy || moving; }
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile && !busy);
+    $('#start').classList.toggle('on', !nextFile && !busy && at === 'bench');
+    var a = $('#acts2'), list = [];
+    if (!nextFile && !busy && !moving && at === 'pc') list = [['sp-p', 'Brake on: against the coiled pipe', 'p'], ['sp-a', 'Brake on: a pace from the pipe, by the pond', 'a'], ['sp-g', 'Brake on: in the glass corner', 'g'], ['back', 'Go back to the Warm Wing', '']];
+    else if (!nextFile && !busy && !moving && at === 'ph') list = [['sp-x', 'Put the brake on here', 'x'], ['back', 'Go back to the Warm Wing', '']];
+    a.innerHTML = ''; a.classList.toggle('on', !!list.length);
+    list.forEach(function (b) { var e = ER.el('button', 'btn', b[1]); e.type = 'button'; e.id = b[0]; e.addEventListener('click', function () { if (b[2]) brake(b[2]); else back(); }); a.appendChild(e); });
+    ER.pips((told.tape ? 1 : 0) + (path.length || nextFile ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) GH.card([['Tell your partner', ['&ldquo;It&rsquo;s at the Pond Corner, a pace from the pipe. The fleece is warm.&rdquo;']], ['Ask your partner', ['&ldquo;Are you coming? It&rsquo;s nearly time.&rdquo;']]]);
+    else if (at === 'bench') GH.card([['Tell your partner', ['&ldquo;The trolley is &hellip; wide. I measured it.&rdquo;', 'The three thermometers in your notebook: read them all.']], ['Ask your partner', ['&ldquo;Where am I taking it? Which way?&rdquo;']]]);
+    else if (at === 'pc' || at === 'ph') GH.card([['Tell your partner', ['&ldquo;I&rsquo;m in a place with &hellip;. Is this it?&rdquo;']], ['Ask your partner', ['&ldquo;Where exactly do I put it?&rdquo;']]]);
+    else GH.card([['Tell your partner', ['&ldquo;On my left there&rsquo;s &hellip;, straight ahead &hellip;, and on my right &hellip;.&rdquo;']], ['Ask your partner', ['&ldquo;Which way: left, right, or straight on?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The night lantern is in the right place. Stay with it.']];
+    return ['push', [
+      'The head gardener has the plan of every path, and decides where the night lantern goes tonight. You have the trolley, the tape measure, and the three thermometers in your notebook. Tell them all three.',
+      'Wherever the path divides, say what you can see on your left, straight ahead and on your right, and ask which way. The plan has north at the top; only you know which way you are facing.',
+      'At the end, ask exactly where to put the brake on. The head gardener has a note about that.'
+    ]];
+  }
+  function begin() {
+    render();
+    if (nextFile) { busy = false; paint(); ER.say('The Pond Corner. The night lantern is warm, a pace from the pipe.'); return; }
+    if (told.intro) { busy = false; paint(); ER.say(at === 'bench' ? 'The trolley is loaded. Which way?' : NOW[at] + '.'); return; }
+    ER.narrate([
+      'You lift the night lantern, pot, fleece and all, onto the garden trolley. It is heavy: thirty kilos of pot, soil and plant, and one bud.',
+      'The trolley has four small wheels, a long handle, and one opinion, which is straight on.',
+      'Behind you, the green pipe drips into its bucket. Ahead of you, somewhere, the red pipe is warming up.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the tape measure ---------- */
+  function tapeSvg() {                 /* the trolley is 33 inches wide, 2 ft 9 in: drawn, never written */
+    var s = '<svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg"><rect width="380" height="300" fill="#0c1418"/><rect x="30" y="40" width="300" height="200" fill="#4a5a5a" stroke="#2a3434" stroke-width="6"/>' +
+      '<rect x="20" y="120" width="350" height="44" fill="#f2e6b0" stroke="#8a7a3a" stroke-width="2"/>', i, x;
+    for (i = 0; i <= 38; i++) {
+      x = 30 + i * (300 / 33);
+      if (x > 368) break;
+      s += '<path d="M' + x.toFixed(1) + ' 120v' + (i % 12 === 0 ? 26 : i % 3 === 0 ? 16 : 9) + '" stroke="#1d1d1d" stroke-width="' + (i % 12 === 0 ? 3 : 1.5) + '"/>';
+      if (i % 12 === 0 && i) s += '<text x="' + x.toFixed(1) + '" y="160" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="14" fill="#8a1d14" text-anchor="middle">' + (i / 12) + ' FT</text>';
+      else if (i % 3 === 0 && i) s += '<text x="' + x.toFixed(1) + '" y="160" font-family="Barlow Condensed,sans-serif" font-size="11" fill="#1d1d1d" text-anchor="middle">' + (i % 12) + '</text>';
+    }
+    s += '<path d="M330 30v86M330 168v102" stroke="#ffe08a" stroke-width="3" stroke-dasharray="6 5"/><path d="M30 30v86M30 168v102" stroke="#ffe08a" stroke-width="3" stroke-dasharray="6 5"/><text x="190" y="270" font-family="Barlow Condensed,sans-serif" font-size="15" fill="#cfe2ea" text-anchor="middle">the trolley, from above, at its widest</text></svg>';
+    return s;
+  }
+  $('#tape').addEventListener('click', function () {
+    if (busy) return;
+    GH.look({ kicker: 'From the potting shed', title: 'A cloth tape measure', pic: tapeSvg(), lock: false,
+      text: '<p>An old cloth tape measure, marked in feet and inches: twelve inches make a foot. You hold it across the trolley at its widest point, wheel to wheel.</p>',
+      onClose: function () { if (tell('tape')) paint(); } });
+    ER.addClue('tape', 'The trolley, measured', '<h4>The trolley, measured with the tape</h4><div class="row">' + tapeSvg() + '</div>', 'note', 'What you saw', true);
+  });
+
+  /* ---------- pushing ---------- */
+  var GOES = {
+    bench: {},
+    j1: { l: ['j2', 'Left, through a wide door into the Citrus Walk: a broad path under lemon and orange trees, which climbs a long, gentle ramp. It is the long way round. At the top of the ramp, a door into the Palm Dome.'],
+      s: [null, 'The front wheels hit the bottom step with a clang. Three stone steps up into the Dome. The trolley does not do steps, and with thirty kilos on it, nor do you.'],
+      r: [null, 'A gap between two walls of wet rock and ferns: the Grotto Path. You push. Two metres in, the trolley sticks fast between the stones. It is wider than the path. You pull it out backwards.'] },
+    j2: { l: ['ph', 'Left, through an arch into the Dry House: cacti, sand, and cold. Through it, and through another door at the end, into the Propagating House: benches of seedlings in the dark. No warmth here at all.'],
+      s: ['j3', null],
+      r: [null, 'Right: you are at the top of the three steps, looking down into the Warm Wing, where you started. The trolley could not come up these steps, and it is not going down them either. You turn round.'] },
+    j3: { l: ['pc', 'Left, along the east side of the pond, round its far end, and along the south side under the low glass roof, to the corner. The red pipe, which came down the ramp under your feet, goes twice round the corner here, ticking.'],
+      s: [null, 'A wooden footbridge across the pond, straight to the far corner. A rope is tied across it, and a sign: BRIDGE CLOSED. LOOSE BOARDS. You do not argue with signs over water.'],
+      r: [null, 'A narrow path between wet rocks, along the west side of the pond: no wider than the Grotto Path. The trolley&rsquo;s wheels scrape the rock on both sides. It will not go.'] }
+  };
+  function crossDome() { return ventShut ? 'Straight across the Palm Dome, between the great trunks of the palms. The air under the roof is still now. Then the south door, a short ramp down, and at the bottom of it, water.' : 'Straight across the Palm Dome, between the great trunks of the palms. Half way across, a cold draught falls on you from somewhere high above: a roof vent is open, a hand&rsquo;s width, and nobody can reach it from down here. Then the south door, a short ramp down, and at the bottom of it, water.'; }
+  function push(dir) {
+    if (isBusy() || nextFile) return;
+    var g = (GOES[at] || {})[dir];
+    if (!g) return;
+    GH.sfx.squeak(); GH.tell('push', (ER.flag('a4-n') || 0) + 1); ER.flag('a4-n', (ER.flag('a4-n') || 0) + 1);
+    if (!g[0]) { ER.sfx.no(); ER.say(g[1]); return; }
+    moving = true; $('#view').classList.add('fade');
+    path.push(dir); at = g[0];
+    setTimeout(function () { render(); $('#view').classList.remove('fade'); }, 450);
+    setTimeout(function () { moving = false; ER.say(g[1] || crossDome()); paint(); }, 700);
+  }
+  function back() {
+    if (isBusy()) return;
+    moving = true; $('#view').classList.add('fade'); path = []; at = 'j1';
+    setTimeout(function () { render(); $('#view').classList.remove('fade'); moving = false; ER.say('You push the trolley all the way back to the end of the Warm Wing. Your arms have opinions about it.'); paint(); }, 600);
+  }
+  var SPOT = {
+    p: 'You push the trolley right up against the coiled pipe. The fleece is warm at once; then you smell something like toast. The lowest leaves are touching hot iron. You pull it back. Ask exactly where it should go.',
+    g: 'You push it into the corner, against the glass. On the other side of the glass is the frost, and the leaves nearest to it are as cold as a spoon. You pull it back. Ask exactly where it should go.',
+    x: 'You put the brake on. The thermometer on the wall here is far down; the white pipe along the wall is as cold as the rest of the house. This is not a place to spend a night. Ask the head gardener.'
+  };
+  function brake(spot) {
+    if (isBusy()) return;
+    var cand = path.join('-') + '-' + spot, file = ER.exit([cand], { wait: true });
+    if (!file) { ER.sfx.no(); ER.say(SPOT[spot] || 'Not here.'); return; }
+    nextFile = file; ER.flag('a4-file', file); busy = true; paint();
+    ER.narrate([
+      'You put the brake on: a pace from the coiled pipe, beside the pond, away from the glass. The warmth comes up round the fleece like a bath.',
+      'The thermometer on the corner pillar has already crept up a little. Your hands stop hurting.',
+      'In the torch beam, the bud has changed. The slit of white is wider, and the five green sepals are leaning back, one by one, like people taking their coats off. It is eleven o&rsquo;clock.'
+    ], function () { busy = false; paint(); });
+  }
+  $('#start').addEventListener('click', function () {
+    if (busy || at !== 'bench') return;
+    moving = true; $('#view').classList.add('fade'); at = 'j1';
+    setTimeout(function () { render(); $('#view').classList.remove('fade'); moving = false; ER.say('You push the trolley along the Warm Wing path to its east end, where the path divides three ways.'); paint(); }, 500);
+  });
+
+  /* ---------- live: the dome vent, shut from the office ---------- */
+  GH.hear('vent', function (v) {
+    ventShut = v === 'shut';
+    if (at === 'j2' || at === 'j3') render();
+    ER.say(ventShut ? 'High above, with a long groan of old iron, a roof vent in the Dome closes. The cold draught stops.' : 'Somewhere high up in the Dome, a vent creaks open again.');
+  });
+
+  /* ---------- other things ---------- */
+  GH.thing('#trolley', 'trolley', function () { return 'The trolley, with the night lantern on it in its fleece. The bud is still closed, but only just.'; }, function () { return busy; });
+  if (window.Link) Link.follow($('#go'), 'plan');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>
