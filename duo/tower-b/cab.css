@@ -1,0 +1,150 @@
+/* Home Before Dark, part B (the tower) - what the six rooms share: lettering, the card that says what to ask or tell
+   first, the close look and the strip editor, the papers on the desk, the counters, and a skin for the notebook and
+   the hints (the tower's strip board). Each room sets its own palette on <body>. */
+
+.tc-theme{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.34em;padding-left:.34em}
+.tc-room{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:-.02em;font-size:clamp(32px,4.4vw,60px)}
+.tc-text{font-family:'EB Garamond',Georgia,serif;font-size:clamp(18px,1.5vw,22px);line-height:1.5}
+.tc-text p{margin:0 0 12px}
+.tc-text .two{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(17px,1.4vw,20px);letter-spacing:.04em;line-height:1.35;
+  border:1px solid var(--accent);padding:10px 14px 9px;color:var(--accent)}
+.cap{font-family:'EB Garamond',Georgia,serif;font-size:clamp(18.5px,1.5vw,22.5px);line-height:1.46}
+.cap .rx{font-family:'Space Mono',monospace;font-weight:700;font-size:.78em;letter-spacing:.06em;color:var(--accent);margin-right:.4em}
+.chip,.hbtn,.ov-x{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.14em}
+.btn{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.14em}
+.tk-name{font-family:'Fraunces',serif;font-weight:700}
+.tk-role{font-family:'Barlow Condensed',sans-serif;font-weight:600}
+.hot{cursor:pointer}
+.hot:hover{filter:brightness(1.22)}
+.sv{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-anchor:middle}
+.sm{font-family:'Space Mono',monospace;font-weight:700;text-anchor:middle}
+
+.gobtn{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);z-index:35;display:none;padding:13px 30px 11px;border:1px solid var(--accent,#7fe0b0);
+  color:var(--accent,#7fe0b0);background:var(--hud-bg,rgba(8,14,12,.88));font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:.24em;
+  text-transform:uppercase;border-radius:3px}
+.gobtn.on{display:block}
+.gobtn:hover{background:var(--accent,#7fe0b0);color:#081009}
+.sidebtn{position:fixed;right:18px;bottom:16px;z-index:33;display:none;padding:9px 14px 8px;border:1px dashed var(--accent,#7fe0b0);border-radius:3px;
+  background:var(--hud-bg,rgba(8,14,12,.88));color:var(--accent,#7fe0b0);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em}
+.sidebtn.on{display:block}
+.sidebtn:hover{border-style:solid}
+
+/* ---- the card: what to say first ---- */
+.pcard{position:fixed;left:14px;top:58px;z-index:31;width:300px;padding:10px 14px 9px;background:rgba(238,244,240,.96);color:#14241e;
+  border-left:6px solid var(--accent,#7fe0b0);border-radius:2px;box-shadow:0 12px 30px rgba(0,0,0,.45);cursor:pointer;transition:opacity .3s}
+.pcard h6{margin:0 0 3px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#1f6b52}
+.pcard p{margin:0 0 7px;font-family:'Kalam',cursive;font-size:17px;line-height:1.22}
+.pcard p:last-child{margin-bottom:0}
+.pcard.min p{display:none}
+.pcard.min h6{margin:0}
+.pcard.min h6+h6{display:none}
+.pcard .fold{position:absolute;right:8px;top:6px;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.12em;color:#1f6b52;opacity:.7}
+.pcard.ping{animation:pc .8s ease-out}
+@keyframes pc{30%{transform:translateX(8px)}}
+
+/* ---- a close look, and the strip editor ---- */
+.lk{width:min(900px,94vw);display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);background:#111a17;color:#e4eee9;
+  box-shadow:0 26px 70px rgba(0,0,0,.7);border:1px solid rgba(127,224,176,.22)}
+.lk-pic{background:#070c0a;display:grid;place-items:center;min-height:280px;padding:8px}
+.lk-pic svg{display:block;width:100%;height:auto}
+.lk-body{padding:20px 24px 16px;display:flex;flex-direction:column}
+.lk-body h5{margin:0 0 8px;font-family:'Fraunces',serif;font-weight:700;font-size:25px;line-height:1.1;color:#f3fbf7}
+.lk-body h5 small{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent,#7fe0b0);margin-bottom:4px}
+.lk-text{font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.4;flex:1}
+.lk-text p{margin:0 0 9px}
+.lk-msg{margin:6px 0 10px;min-height:24px;font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.35;color:#ffe2a8}
+.lk-acts{display:flex;flex-wrap:wrap;gap:8px}
+.lk-acts .btn{background:rgba(0,0,0,.3)}
+.ctr{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.25);border-radius:3px;background:#050806;vertical-align:middle}
+.ctr button{width:34px;height:40px;border:0;background:transparent;color:#7fe0b0;font:700 16px/1 'Barlow Condensed',sans-serif;cursor:pointer}
+.ctr button:hover{background:rgba(127,224,176,.14)}
+.ctr b{min-width:2.6em;padding:0 4px;text-align:center;font:700 24px/40px 'Space Mono',monospace;color:#bff7d8}
+.ctr.wide b{min-width:9.6em;font-size:17px}
+.knobs{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin:4px 0 10px}
+.knobs label{font-family:'Barlow Condensed',sans-serif;font-weight:600;color:#cfe0d8;text-transform:uppercase;font-size:14px;letter-spacing:.14em}
+
+/* the flight strip: a strip of card in a plastic holder */
+.strip{width:min(760px,94vw);background:#f3eedb;color:#18221d;border-left:22px solid var(--strip,#e2b23a);box-shadow:0 26px 70px rgba(0,0,0,.6);padding:16px 24px 14px}
+.strip h5{margin:0 0 4px;font-family:'Space Mono',monospace;font-weight:700;font-size:22px;letter-spacing:.02em}
+.strip h5 small{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#7a5410;margin-bottom:2px}
+.strip p{margin:0 0 8px;font-family:'EB Garamond',Georgia,serif;font-size:18.5px;line-height:1.35}
+.strip .knobs label{color:#3c4a43}
+.strip .ctr{background:#1b2420}
+.strip .lk-msg{color:#9b3a1c}
+.strip .btn{--accent:#1f6b52}
+.strip .btn:hover:not([disabled]){color:#f3eedb}
+.strip .opt{display:inline-block;margin:0 6px 6px 0;padding:6px 12px 5px;border:1px solid #6a7a70;border-radius:2px;background:#fff;color:#18221d;font:600 16px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.06em;cursor:pointer}
+.strip .opt.on{background:#18221d;color:#f3eedb;border-color:#18221d}
+
+/* ---- paper on the desk ---- */
+.doc.paper{width:min(640px,92vw);background:#fbfaf4;color:#1b2420;font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.42;padding:20px 28px 16px;border-top:10px solid var(--accent,#7fe0b0)}
+.doc.paper h4{margin:0 0 8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#1f6b52}
+.doc.paper p{margin:0 0 8px}
+.doc.paper table{border-collapse:collapse;font-family:'Space Mono',monospace;font-size:14px;line-height:1.45;margin:4px 0 10px;width:100%}
+.doc.paper td,.doc.paper th{padding:3px 8px 3px 0;text-align:left;vertical-align:top;border-bottom:1px solid #d9d6c8}
+.doc.paper th{font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#4c5a53}
+.doc.paper .hand{font-family:'Kalam',cursive;font-size:19px;color:#1a3f7a}
+.doc.paper .w:hover{color:#9b3a1c}
+.doc.paper svg{display:block;width:100%;height:auto;margin:6px 0 10px}
+.doc.print{width:min(600px,92vw);background:#f4f1e6 repeating-linear-gradient(transparent 0 23px,rgba(40,120,90,.10) 23px 24px);color:#1e1e1e;font-family:'Space Mono',monospace;font-size:14.5px;line-height:24px;padding:16px 24px;border-left:16px dotted #d6d2c4;border-right:16px dotted #d6d2c4}
+.doc.print h4{margin:0 0 6px;font-family:'Space Mono',monospace;font-weight:700;font-size:15px;letter-spacing:.06em}
+.doc.print p{margin:0 0 6px}
+.doc.print table{border-collapse:collapse;margin:2px 0 8px}
+.doc.print td,.doc.print th{padding:0 12px 0 0;text-align:left;font-weight:400}
+.doc.print th{font-weight:700}
+
+/* ---- the notebook and the hints: the strip board ---- */
+.nb{background:#18221d linear-gradient(120deg,#1d2a24,#111a17);border-color:#2f4a3e;box-shadow:0 30px 90px rgba(0,0,0,.75),inset 0 0 0 5px #e2b23a}
+.nb-tabs{border-bottom-color:#2f4a3e}
+.nb-tabs button{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;color:#bcd6ca}
+.nb-tabs button.on{background:#f3eedb;color:#18221d;border-color:#2f4a3e}
+.nb-list{border-right-color:#2f4a3e}
+.nb-list button{color:#e4eee9}
+.nb-list button small{font-family:'Barlow Condensed',sans-serif;font-weight:600}
+.nb-list button.on{background:#f3eedb;color:#18221d}
+.nb-view{background:#0c1310}
+.nb-words{background:#f3eedb}
+.nb-words b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px}
+.wtip b,.wtag b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px}
+.wtip,.wtag{background:#f3eedb;box-shadow:0 10px 26px rgba(0,0,0,.55),inset 5px 0 0 #e2b23a}
+.hintbox{background:#f3eedb;border-top-color:#1f6b52}
+.hintbox h6{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:#1f6b52}
+.toast{font-family:'Barlow Condensed',sans-serif;font-weight:600}
+
+/* ---- the card at the end, and the last task ---- */
+.done{position:fixed;right:2.2vw;top:62px;z-index:34;width:min(440px,94vw);max-height:calc(100vh - 140px);overflow:auto;padding:18px 24px 16px;display:none;background:#f3eedb;color:#18221d;
+  border-top:10px solid #1f6b52;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.done.on{display:block}
+.done h3{margin:0 0 6px;font-family:'Fraunces',serif;font-weight:700;font-size:27px;line-height:1.05}
+.done h3 small{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#1f6b52;margin-bottom:3px}
+.done p{margin:0 0 4px;font-family:'Space Mono',monospace;font-size:13px;line-height:1.45}
+.done h4{margin:10px 0 4px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#1f6b52}
+.done ul{margin:0;padding-left:18px;font-family:'EB Garamond',Georgia,serif;font-size:15px;line-height:1.24}
+.done li{margin:0 0 2px}
+.done .row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.done .btn{--accent:#1f6b52;font-size:14px;padding:9px 13px 7px}
+.done .btn:hover:not([disabled]){color:#f3eedb}
+.done small{display:block;margin-top:10px;font-family:'Space Mono',monospace;font-size:11.5px;opacity:.8;line-height:1.5}
+.done small button{text-decoration:underline;font:inherit}
+.rp{width:min(760px,94vw);max-height:84vh;overflow:auto;background:#f6f4ec;color:#18221d;padding:22px 34px 18px;box-shadow:0 26px 70px rgba(0,0,0,.5);
+  -webkit-user-select:text;user-select:text;border-top:14px solid #1f6b52}
+.rp h4{margin:0 0 3px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:#1f6b52}
+.rp h3{margin:0 0 8px;font-family:'Fraunces',serif;font-weight:700;font-size:28px;line-height:1.1}
+.rp p,.rp label{display:block;font-family:'EB Garamond',serif;font-size:18px;line-height:1.4;margin:0 0 7px}
+.rp textarea,.rp input[type=text]{width:100%;font-family:'Kalam',cursive;font-size:21px;line-height:30px;color:#18221d;
+  background:#fffef8 repeating-linear-gradient(transparent 0 29px,rgba(31,107,82,.28) 29px 30px);border:1px solid #9aa9a4;padding:0 12px;border-radius:0;resize:vertical;
+  -webkit-user-select:text;user-select:text}
+.rp textarea{min-height:184px}
+.rp input[type=text]{height:32px}
+.rp .count{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;text-align:right;margin-top:3px}
+.rp .foot{display:flex;gap:10px;align-items:center;margin-top:10px}
+.rp .foot span{flex:1;font-family:'Space Mono',monospace;font-size:12px;opacity:.75}
+.rp .btn{--accent:#1f6b52}.rp .btn:hover:not([disabled]){color:#f6f4ec}
+@media print{
+  body{overflow:visible;background:#fff}
+  body>*:not(.ov){display:none!important}
+  .ov{position:static!important;display:block!important;background:#fff!important;padding:0!important;overflow:visible!important}
+  .ov-bar,.rp .foot{display:none!important}
+  .rp{box-shadow:none;max-height:none;width:auto;overflow:visible}
+}
+@media (max-height:820px){.lk-pic{min-height:220px}.lk-text{font-size:17.5px}.strip p{font-size:17px}.doc.paper{font-size:17.5px}}

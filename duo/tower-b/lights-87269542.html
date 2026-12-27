@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Lights Panel · Home Before Dark</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="cab.css">
+<style>
+  body{--bg:#0e1424;--accent:#9fffbf;--font-display:'Space Mono',monospace;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(12,16,30,.95);--tc-ink:#eaf0fb;--cap-bg:rgba(10,14,26,.93);--panel:#141a2c;--face-bg:#202a40;--q-ink:#cfffdc;--fade:#04060b;--hud-bg:rgba(10,14,26,.86)}
+  .lt,.th{display:none}
+  body.Lshort .lt.short,body.Llong .lt.long,body.Tne .th.ne,body.Tsw .th.sw,body.Te .th.e,body.Tw .th.w{display:inline}
+  .sw{transition:transform .2s}
+  body.Lshort .s-short,body.Llong .s-long,body.Tne .s-ne,body.Tsw .s-sw,body.Te .s-e,body.Tw .s-w{transform:translateY(26px);fill:#9fffbf}
+  #truck{transition:transform 4s ease-in-out}
+  body.moved #truck{transform:translate(170px,24px)}
+  #ll{opacity:0;transition:transform 6s linear,opacity 1s}
+  body.final #ll{opacity:1;transform:translate(-120px,40px)}
+  body.landed #ll{transform:translate(-560px,180px);opacity:.9;transition:transform 5s ease-out}
+  #beam{display:none}
+  body.cleared #beam{display:inline}
+  .hl{animation:hl 1.6s ease-in-out infinite alternate}
+  @keyframes hl{from{opacity:.6}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1630"/><stop offset=".8" stop-color="#2c3a5e"/><stop offset="1" stop-color="#4a5470"/></linearGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff8e0" stop-opacity=".9"/><stop offset="1" stop-color="#fff8e0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="76%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#dusk)"/>
+<rect x="-1000" y="290" width="3600" height="400" fill="#141a1c"/>
+<!-- the field, nearly black: the short runway from near left (SW) to far right (NE); the long one runs behind the tower, only its west end shows -->
+<path d="M420 600L90 452" stroke="#262c2e" stroke-width="16"/><path d="M160 520L1240 300" stroke="#262c2e" stroke-width="12"/>
+<g class="lt long" fill="#fff6dc"><circle cx="105" cy="447" r="3.2"/><circle cx="165" cy="474" r="3.2"/><circle cx="225" cy="501" r="3.2"/><circle cx="285" cy="528" r="3.2"/><circle cx="345" cy="555" r="3.2"/><circle cx="95" cy="467" r="3.4"/><circle cx="145" cy="490" r="3.4"/><circle cx="195" cy="512" r="3.4"/><circle cx="245" cy="534" r="3.4"/><circle cx="295" cy="557" r="3.4"/></g>
+<g class="lt short" fill="#fff6dc"><circle cx="170" cy="510" r="3.5"/><circle cx="350" cy="473" r="3.3"/><circle cx="530" cy="436" r="3"/><circle cx="710" cy="399" r="2.8"/><circle cx="890" cy="362" r="2.6"/><circle cx="1070" cy="325" r="2.4"/><circle cx="1224" cy="294" r="2.2"/>
+  <circle cx="186" cy="530" r="3.5"/><circle cx="366" cy="493" r="3.3"/><circle cx="546" cy="456" r="3"/><circle cx="726" cy="419" r="2.8"/><circle cx="906" cy="382" r="2.6"/><circle cx="1086" cy="345" r="2.4"/><circle cx="1250" cy="312" r="2.2"/></g>
+<g class="th ne" fill="#5dff8a"><path d="M1216 290L1258 316" stroke="#5dff8a" stroke-width="6"/></g>
+<g class="th sw" fill="#5dff8a"><path d="M158 504L196 536" stroke="#5dff8a" stroke-width="7"/></g>
+<g class="th e"></g><g class="th w"><path d="M82 464L98 440" stroke="#5dff8a" stroke-width="7"/></g>
+<!-- Fire One, parked where it should not be -->
+<g id="truck" class="hot"><rect x="226" y="480" width="70" height="30" rx="4" fill="#a02a22"/><rect x="276" y="470" width="20" height="16" fill="#c43a30"/><circle class="hl" cx="300" cy="500" r="9" fill="url(#glow)"/><circle class="hl" cx="300" cy="490" r="5" fill="#fff6dc"/><rect x="246" y="466" width="18" height="6" fill="#3a8aff"/></g>
+<!-- a landing light in the rain -->
+<g id="ll"><circle cx="1360" cy="250" r="34" fill="url(#glow)"/><circle cx="1360" cy="250" r="5" fill="#fff"/></g>
+<path id="beam" d="M1490 120L1360 248L1372 254Z" fill="#5dff8a" opacity=".35"/>
+<!-- the window frames -->
+<g stroke="#0a0d16" stroke-width="16"><path d="M-1000 30H2600M-1000 560H2600M200 -700V560M700 -700V560M1200 -700V560"/></g>
+<!-- the console: the lights panel, the signal lamp, the papers -->
+<path d="M-1000 560H2600V1700H-1000Z" fill="#1a2030"/><path d="M-1000 560H2600" stroke="#2c3550" stroke-width="10"/>
+<g id="lpanel" class="hot"><rect x="560" y="590" width="480" height="210" rx="10" fill="#2a2f3a" stroke="#0a0d16" stroke-width="4"/><text x="800" y="620" class="sv" font-size="16" fill="#d8dce6" letter-spacing="4">AIRFIELD LIGHTING</text>
+  <g fill="#0e1118"><rect x="590" y="640" width="60" height="90" rx="6"/><rect x="670" y="640" width="60" height="90" rx="6"/><rect x="790" y="640" width="50" height="90" rx="6"/><rect x="850" y="640" width="50" height="90" rx="6"/><rect x="910" y="640" width="50" height="90" rx="6"/><rect x="970" y="640" width="50" height="90" rx="6"/></g>
+  <g fill="#c8ccd6"><rect class="sw s-long" x="612" y="652" width="16" height="40" rx="5"/><rect class="sw s-short" x="692" y="652" width="16" height="40" rx="5"/><rect class="sw s-ne" x="807" y="652" width="16" height="40" rx="5"/><rect class="sw s-sw" x="867" y="652" width="16" height="40" rx="5"/><rect class="sw s-e" x="927" y="652" width="16" height="40" rx="5"/><rect class="sw s-w" x="987" y="652" width="16" height="40" rx="5"/></g>
+  <g font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="13" fill="#d8dce6" text-anchor="middle"><text x="620" y="752">EDGE</text><text x="620" y="768">LONG</text><text x="700" y="752">EDGE</text><text x="700" y="768">SHORT</text><text x="905" y="752">THRESHOLD · GREEN</text><text x="815" y="768">NE</text><text x="875" y="768">SW</text><text x="935" y="768">E</text><text x="995" y="768">W</text></g></g>
+<g id="lcard" class="hot" transform="rotate(-4 440 660)"><rect x="330" y="600" width="210" height="130" fill="#fbfaf4"/><rect x="330" y="600" width="210" height="18" fill="#2a8a62"/><path d="M346 642h176M346 662h150M346 682h170M346 702h120" stroke="#5a6a62" stroke-width="2.5"/></g>
+<g id="fdata" class="hot" transform="rotate(3 1180 690)"><rect x="1080" y="610" width="200" height="150" fill="#fbfaf4"/><rect x="1080" y="610" width="200" height="18" fill="#7fb0e2"/><path d="M1096 652h168M1096 674h140M1096 696h160M1096 718h120" stroke="#5a6a62" stroke-width="2.5"/></g>
+<g id="slamp" class="hot"><path d="M1440 560V420" stroke="#2a2f3a" stroke-width="12"/><rect x="1400" y="330" width="120" height="70" rx="12" fill="#3a404c" transform="rotate(-20 1460 365)"/><circle cx="1408" cy="392" r="22" fill="#9fffbf" opacity=".35"/><rect x="1380" y="560" width="120" height="16" fill="#2a2f3a"/></g>
+<g id="gremlin" class="hot"><ellipse cx="1360" cy="790" rx="46" ry="14" fill="#5f6266"/><circle cx="1312" cy="778" r="15" fill="#5f6266"/><path d="M1304 766l3 -11 6 9M1316 764l6 -10 2 11" fill="#5f6266"/><path d="M1404 790q26 -4 30 -22" stroke="#5f6266" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Watch the landing</button>
+<button type="button" class="sidebtn" id="side">The pilot reports: final</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="tower.js"></script>
+<script>
+(function () {
+  var $ = ER.$, B = document.body, busy = true, told = {}, nextFile = null;
+
+  ER.init({
+    theme: 'duo', story: 'tower-b', storyTitle: 'Home Before Dark', id: 'lights', no: 'V', title: 'The Lights Panel',
+    go: 'Look out',
+    intro: [
+      'The wind pointer had stuck at 270. The pilot saw the windsock&rsquo;s thin end pointing at the big hangar, which is at 050 on the ring round the windsock. The sock points where the wind GOES; a wind is named by where it COMES FROM: so the wind was from 230, at fourteen knots. Runway 21 points to 210, only 20 degrees off it: runway in use two one.',
+      'Seven minutes past four, and nearly dark. Golf Hotel Golf is coming to join the circuit. The runway lights are off, and Fire One is parked somewhere it should not be.'
+    ],
+    looks: TW.looks({ truck: 'the fire truck', lpanel: 'the lights panel', lcard: 'the lights card', fdata: 'the airfield data', slamp: 'the signal lamp' }),
+    exit: {"next":"stairs","w":{"a8e34e07":"ba66eb92"}}, tags: {"edge":["a705b767"],"thr":["498b76da"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b5-told') || {}; nextFile = ER.flag('b5-file') || null;
+  var lights = ER.flag('b5-lights') || '';
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b5-told', told); return true; }
+  function isBusy() { return busy; }
+  function show() {
+    ['Lshort', 'Llong', 'Tne', 'Tsw', 'Te', 'Tw'].forEach(function (c) { B.classList.remove(c); });
+    var p = lights.split('-');
+    if (p[0] === 'short' || p[0] === 'both') B.classList.add('Lshort');
+    if (p[0] === 'long' || p[0] === 'both') B.classList.add('Llong');
+    if (p[1]) B.classList.add('T' + p[1]);
+    B.classList.toggle('moved', !!told.moved); B.classList.toggle('final', !!told.final); B.classList.toggle('cleared', !!nextFile);
+  }
+  show();
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile);
+    $('#side').classList.toggle('on', !!lights && !told.final && !nextFile && !busy && !TW.linked());
+    ER.pips((lights ? 1 : 0) + (told.moved ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) TW.card([['Ask your partner', ['&ldquo;Golf Hotel Golf, are you down?&rdquo;']]]);
+    else if (told.final) TW.card([['Tell your partner', ['&ldquo;Golf Hotel Golf, cleared to land, runway two one, wind two three zero, one four knots.&rdquo;', 'And show a steady green from the signal lamp.']]]);
+    else TW.card([['Tell your partner', ['&ldquo;Golf Hotel Golf, join &hellip;-hand downwind for runway two one. Airfield elevation &hellip; feet. Report final.&rdquo;']], ['Ask your partner', ['&ldquo;Can you see the runway lights? Which runway are they on, and where is the green?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['Watch the landing light come down.']];
+    return ['lights', [
+      'The pilot needs two things from you for the circuit: which way its corners turn for runway 21, and the airfield&rsquo;s elevation. Both are on the airfield data sheet.',
+      'Then the lights panel. Read the card taped beside it. Edge lights on the runway in use only; green threshold lights only at the end where landing planes ARRIVE. A plane landing on 21 flies towards 210, south-west. So which end does it come in over?',
+      'Before you clear the plane to land, get Fire One off the runway (click the truck), and wait until the pilot reports final. Then the signal lamp: a steady green.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('Cleared to land. The light in the rain is on its way down.'); return; }
+    if (told.intro) { busy = false; ER.say('The lights panel, the signal lamp, and Fire One out on the runway.'); return; }
+    ER.narrate([
+      'Dusk comes early under rain. The field below the tower has gone from grey to blue to nearly black.',
+      'Out on the short runway, near its south-west end, two headlights: Fire One, the airfield&rsquo;s fire truck, and in it Hughie Fenton, who likes a good view.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the panel: the pilot's screen sees the lights ---------- */
+  $('#lpanel').addEventListener('click', function () {
+    if (busy) return;
+    if (nextFile) { ER.say('The lights are on. Leave them.'); return; }
+    TW.form({ kicker: 'Airfield lighting', title: 'Runway lights', colour: '#9fffbf',
+      text: '<p>Which white edge lights, and which green threshold? Whatever you switch on, the pilot will see.</p>',
+      rows: [{ id: 'edge', label: 'Edge lights', opts: [['long', 'long runway (09/27)'], ['short', 'short runway (03/21)'], ['both', 'both'], ['off', 'none']] },
+        { id: 'thr', label: 'Green threshold', opts: [['ne', 'NE end'], ['sw', 'SW end'], ['e', 'E end'], ['w', 'W end']] }],
+      acts: [{ id: 'switch', label: 'Switch on', fn: function (a) {
+        var e = a.val('edge'), t = a.val('thr');
+        if (!e || !t) { a.msg('Choose the edge lights and one green threshold.'); return; }
+        lights = e + '-' + t; ER.flag('b5-lights', lights); show(); ER.sfx.clunk(); TW.tell('lights', lights); paint();
+        a.msg('CLUNK, CLUNK. ' + (e === 'off' ? 'No edge lights. ' : 'White lights come on along ' + (e === 'both' ? 'both runways' : 'the ' + e + ' runway') + '. ') + 'A green bar comes on at the ' + { ne: 'north-east', sw: 'south-west', e: 'east', w: 'west' }[t] + ' end. You can change them until the pilot lands.');
+      } }] });
+  });
+
+  /* ---------- Fire One ---------- */
+  $('#truck').addEventListener('click', function () {
+    if (busy) return;
+    if (told.moved) { ER.say('Fire One, parked beside the runway now, where it belongs.'); return; }
+    TW.look({ kicker: 'On the short runway', title: 'Fire One', lock: false,
+      pic: '<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#141a1c"/><rect x="60" y="80" width="170" height="70" rx="8" fill="#a02a22"/><rect x="180" y="60" width="50" height="40" fill="#c43a30"/><circle cx="100" cy="155" r="16" fill="#111"/><circle cx="200" cy="155" r="16" fill="#111"/><rect x="110" y="66" width="44" height="12" fill="#3a8aff"/><circle cx="236" cy="120" r="10" fill="#fff6dc"/></svg>',
+      text: '<p>The airfield&rsquo;s fire truck, parked on the short runway near its south-west end. Hughie Fenton likes to see the whole runway when a plane lands. Today he can see it very well, because he is on it.</p>',
+      acts: [{ id: 'vacate', label: 'Fire One, leave the runway', fn: function (a) {
+        tell('moved'); show(); paint();
+        a.msg('&ldquo;Fire One, leaving the runway. I was only watching the football. On my phone. In the truck. Leaving now.&rdquo; The headlights swing off the runway onto the grass beside it.');
+      } }] });
+  });
+
+  /* ---------- the pilot reports final ---------- */
+  function final() { if (tell('final')) { show(); paint(); ER.say('There, out beyond the far end of the short runway: a small white light in the rain, coming down the slope. Golf Hotel Golf, on final.'); } }
+  TW.count('final', final);
+  $('#side').addEventListener('click', final);
+
+  /* ---------- the signal lamp: the lock ---------- */
+  $('#slamp').addEventListener('click', function () {
+    if (busy) return;
+    if (nextFile) { ER.say('A steady green, and the light in the rain coming down to it.'); return; }
+    TW.look({ kicker: 'At the window', title: 'The signal lamp', lock: true,
+      pic: '<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#0e1424"/><rect x="60" y="70" width="170" height="70" rx="14" fill="#3a404c"/><circle cx="230" cy="105" r="30" fill="#5dff8a" opacity=".5"/><path d="M120 140v50" stroke="#2a2f3a" stroke-width="12"/></svg>',
+      text: '<p>A heavy lamp on a stand, with a trigger and a choice of colours. Pointed at a plane, a steady green means: cleared to land. Say it on the radio too.</p>',
+      acts: [{ id: 'clear', label: 'Show a steady green', fn: function (a) {
+        if (!lights) { a.msg('The runway is dark. Switch on the lights first.'); return; }
+        if (!told.moved) { a.msg('Not with Fire One on the runway. Hughie first.'); return; }
+        if (!told.final) { a.msg('Not yet: you clear a plane to land when it reports final. Ask the pilot where they are.'); return; }
+        var p = lights.split('-'), file = ER.exit([lights], { wait: true });
+        if (!file) {
+          ER.sfx.no();
+          if (!ER.check('edge', p[0])) a.msg('You lift the lamp and look down the runway, and stop. The white lights are on the wrong runway, or on both. Which runway is in use?');
+          else a.msg(p[1] === 'sw' ? 'You stop with your finger on the trigger. The green is at the SOUTH-WEST end: but a plane landing on 21 flies TOWARDS the south-west. It would arrive over the dark end and land towards the green. Which end does it come in over?' : 'The green threshold should be at an end of the runway in use, the end where the plane arrives.');
+          return;
+        }
+        nextFile = file; ER.flag('b5-file', file); B.classList.add('cleared'); TW.tell('cleared', 1); paint();
+        a.msg('Steady green.');
+        setTimeout(function () {
+          ER.closeAll(); busy = true;
+          ER.narrate([
+            'You lift the signal lamp, point it down the line of green lights at the small white light in the rain, and press the trigger: a steady green. &ldquo;Golf Hotel Golf, cleared to land, runway two one, wind two three zero, one four knots.&rdquo;',
+            'The light in the rain comes down the slope, lower and lower, between the white lights, over the green ones &hellip; and touches. It runs along the runway, slower and slower. 16.13. Exactly the time on the strip.'
+          ], function () { B.classList.add('landed'); busy = false; paint(); });
+        }, 1600);
+      } }] });
+  });
+
+  /* ---------- things ---------- */
+  $('#lcard').addEventListener('click', function () { if (!busy) TW.paper('lightcard'); });
+  $('#fdata').addEventListener('click', function () { if (!busy) TW.paper('field'); });
+  TW.thing('#gremlin', 'cat', 'Gremlin, NOT on the lights panel, for once. He is on your coat.', isBusy);
+  setInterval(paint, 1500);
+  if (window.Link) Link.follow($('#go'), 'circuit');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

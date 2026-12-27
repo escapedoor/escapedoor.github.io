@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Runway in Use · Home Before Dark</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="cab.css">
+<style>
+  body{--bg:#1a2026;--accent:#9fd8ff;--font-display:'Space Mono',monospace;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(20,26,32,.95);--tc-ink:#eef4fa;--cap-bg:rgba(18,24,30,.93);--panel:#1e262e;--face-bg:#2a343e;--q-ink:#d0ecff;--fade:#07090c;--hud-bg:rgba(18,24,30,.86)}
+  #spd{animation:spd 3.4s ease-in-out infinite alternate;transform-origin:520px 700px}
+  @keyframes spd{0%{transform:rotate(-14deg)}40%{transform:rotate(6deg)}70%{transform:rotate(-4deg)}100%{transform:rotate(12deg)}}
+  #flash{opacity:0}
+  body.bcn #flash{animation:fl 2s steps(1,end) infinite}
+  @keyframes fl{0%{opacity:.5;fill:#9fffbf}25%{opacity:0}50%{opacity:.5;fill:#ffffff}75%{opacity:0}}
+  body.bcn #bsw .lever{transform:rotate(40deg)}
+  #bsw .lever{transition:transform .3s;transform-origin:800px 700px}
+  .streak{animation:st 1.3s linear infinite}.streak.b{animation-delay:.45s}.streak.c{animation-delay:.9s}
+  @keyframes st{from{transform:translate(0,-40px);opacity:0}30%{opacity:.55}to{transform:translate(-10px,160px);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3442"/><stop offset="1" stop-color="#5e6670"/></linearGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="76%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#dusk)"/>
+<!-- the airfield through the glass, looking north-west: grey on grey. The short runway is beyond the windsock; the long one runs behind the tower, and only its west end shows, on the left -->
+<rect x="-1000" y="300" width="3600" height="400" fill="#3a423e"/>
+<path d="M420 600L130 470" stroke="#55605a" stroke-width="14"/><path d="M200 520L1100 320" stroke="#55605a" stroke-width="10"/>
+<g id="smudge" class="hot" transform="translate(0 46)"><ellipse cx="760" cy="388" rx="30" ry="12" fill="#5a625e"/><path d="M760 400v-24" stroke="#4a524e" stroke-width="3"/><path d="M760 378l-24 3v4l24 -2z" fill="#7a6a5a" opacity=".6"/></g>
+<rect id="flash" x="-1000" y="300" width="3600" height="400" fill="#9fffbf"/>
+<g stroke="#cfdbe6" stroke-width="2" opacity=".5"><path class="streak" d="M100 80v26M520 40v26M940 100v26M1360 60v26"/><path class="streak b" d="M300 60v26M720 90v26M1140 50v26M1500 80v26"/><path class="streak c" d="M60 120v26M860 30v26M1240 110v26"/></g>
+<!-- the tower's window frames -->
+<g stroke="#0f1418" stroke-width="16"><path d="M-1000 40H2600M-1000 560H2600M120 -700V560M560 -700V560M1040 -700V560M1480 -700V560"/></g>
+<!-- the console -->
+<path d="M-1000 560H2600V1700H-1000Z" fill="#232b33"/><path d="M-1000 560H2600" stroke="#3a4652" stroke-width="10"/>
+<g id="wdial" class="hot"><rect x="380" y="590" width="280" height="230" rx="12" fill="#151b20" stroke="#3a4652" stroke-width="3"/>
+  <circle cx="520" cy="700" r="90" fill="#eef1ea"/><g id="rose"></g>
+  <path d="M520 700L436 700" stroke="#c4372b" stroke-width="7" stroke-linecap="round"/><path d="M436 700l14 -9v18z" fill="#c4372b"/>
+  <g id="spd"><path d="M520 712V636" stroke="#1d2a35" stroke-width="4" stroke-linecap="round"/></g><circle cx="520" cy="700" r="7" fill="#1d2a35"/>
+  <rect x="598" y="600" width="58" height="50" fill="#fff6a8" transform="rotate(8 627 625)"/><path d="M604 614h44M604 626h38M604 638h44" stroke="#3a4a7a" stroke-width="2" transform="rotate(8 627 625)"/></g>
+<g id="bsw" class="hot"><rect x="740" y="620" width="120" height="160" rx="10" fill="#151b20" stroke="#3a4652" stroke-width="3"/><text x="800" y="648" class="sv" font-size="15" fill="#cfdbe6" letter-spacing="3">BEACON</text>
+  <rect x="770" y="670" width="60" height="70" rx="6" fill="#0a0d10"/><g class="lever"><rect x="792" y="660" width="16" height="44" rx="6" fill="#c4372b"/></g><circle cx="800" cy="760" r="7" id="bled" fill="#3a4a3e"/></g>
+<g id="rboard" class="hot"><rect x="930" y="600" width="250" height="180" rx="8" fill="#0d1115" stroke="#3a4652" stroke-width="3"/><text x="1055" y="632" class="sv" font-size="15" fill="#cfdbe6" letter-spacing="3">RUNWAY IN USE</text>
+  <rect x="975" y="648" width="70" height="100" rx="4" fill="#f2efe6"/><rect x="1065" y="648" width="70" height="100" rx="4" fill="#f2efe6"/><path d="M975 698h70M1065 698h70" stroke="#0d1115" stroke-width="2"/>
+  <text id="rd1" x="1010" y="730" font-family="Space Mono,monospace" font-weight="700" font-size="72" fill="#0d1115" text-anchor="middle">2</text><text id="rd2" x="1100" y="730" font-family="Space Mono,monospace" font-weight="700" font-size="72" fill="#0d1115" text-anchor="middle">7</text></g>
+<g id="plan" class="hot" transform="rotate(-3 1340 700)"><rect x="1230" y="610" width="230" height="170" fill="#eef1ea"/><path d="M1240 720h210" stroke="#77807a" stroke-width="10"/><path d="M1270 770L1330 640" stroke="#77807a" stroke-width="7"/><circle cx="1350" cy="680" r="24" fill="none" stroke="#1b2420" stroke-dasharray="2 3"/><circle cx="1350" cy="680" r="5" fill="#e86a2a"/></g>
+<g id="rcard" class="hot" transform="rotate(4 200 690)"><rect x="90" y="610" width="230" height="150" fill="#fbfaf4"/><rect x="90" y="610" width="230" height="20" fill="#2a8a62"/><path d="M108 656h190M108 678h170M108 700h196M108 722h140" stroke="#5a6a62" stroke-width="2.5"/></g>
+<g id="gremlin" class="hot"><ellipse cx="560" cy="584" rx="50" ry="14" fill="#5f6266"/><circle cx="612" cy="572" r="15" fill="#5f6266"/><path d="M604 560l3 -11 6 9M616 558l6 -10 2 11" fill="#5f6266"/><path d="M510 584q-24 -6 -26 -24" stroke="#5f6266" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Switch on the lights</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="tower.js"></script>
+<script>
+(function () {
+  var $ = ER.$, B = document.body, busy = true, told = {}, nextFile = null;
+  (function () {
+    var s = '', a;
+    for (a = 0; a < 360; a += 10) { var r = a * Math.PI / 180, r1 = a % 30 ? 80 : 72; s += '<path d="M' + (520 + r1 * Math.sin(r)).toFixed(1) + ' ' + (700 - r1 * Math.cos(r)).toFixed(1) + 'L' + (520 + 88 * Math.sin(r)).toFixed(1) + ' ' + (700 - 88 * Math.cos(r)).toFixed(1) + '" stroke="#1d2a35" stroke-width="' + (a % 30 ? 1.2 : 2.5) + '"/>'; }
+    [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function (d) { var r = d[1] * Math.PI / 180; s += '<text x="' + (520 + 58 * Math.sin(r)).toFixed(1) + '" y="' + (707 - 58 * Math.cos(r)).toFixed(1) + '" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" fill="#1d2a35" text-anchor="middle">' + d[0] + '</text>'; });
+    $('#rose').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'tower-b', storyTitle: 'Home Before Dark', id: 'wind', no: 'IV', title: 'Runway in Use',
+    go: 'Look out of the window',
+    intro: [
+      'The pilot found Hedley on Barley Hall&rsquo;s frequency and passed your message on: hold over the windmill, which he could see, at one thousand five hundred feet: 500 feet below Golf Hotel Golf, well above Windmill Hill, and out of the cloud. Hedley read it back as two thousand five hundred, on the old QNH, 1018. It was caught: &ldquo;Negative, I say again &hellip;&rdquo; Now he is circling the windmill, where he should be.',
+      'Four minutes past four, and getting dark. Golf Hotel Golf is two miles out, and you need to give it a runway.'
+    ],
+    looks: TW.looks({ smudge: 'the field outside', wdial: 'the wind dial', bsw: 'the beacon switch', rboard: 'the runway board', plan: 'the airfield plan', rcard: 'the runway card' }),
+    exit: {"next":"lights","w":{"2e45d22e":"7e154a88"}}, tags: {"dir":["048b8f58"],"rwy":["b7dfd0cc"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b4-told') || {}; nextFile = ER.flag('b4-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b4-told', told); return true; }
+  function isBusy() { return busy; }
+  if (told.beacon) { B.classList.add('bcn'); $('#bled').setAttribute('fill', '#5fe08a'); }
+  if (nextFile) { $('#rd2').textContent = '1'; }
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((told.beacon ? 1 : 0) + (told.tried ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) TW.card([['Tell your partner', ['&ldquo;Golf Hotel Golf, runway in use &hellip;, wind &hellip; degrees, &hellip; knots.&rdquo;']], ['Ask your partner', ['&ldquo;Read back, please. Is the crosswind inside your limits?&rdquo;']]]);
+    else if (told.beacon) TW.card([['Ask your partner', ['&ldquo;Golf Hotel Golf, can you see the windsock? What does its thin end point at?&rdquo;']], ['Tell your partner', ['&ldquo;My wind pointer seems to be stuck. You are my windsock now.&rdquo;']]]);
+    else TW.card([['Ask your partner', ['&ldquo;Golf Hotel Golf, do you have the airfield in sight?&rdquo;']], ['Tell your partner', ['&ldquo;The beacon is on. Look for a flashing green and white light.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['Give the pilot the runway and the wind, and ask for a read-back.']];
+    return ['rwy', [
+      'You need the wind before you can choose a runway. Watch the wind dial: what does the speed needle do, and what does the direction pointer do? Switch on the beacon so that the pilot can find the field, then ask about the windsock.',
+      'A windsock&rsquo;s thin end points where the wind is going TO. Find what it points at on the airfield plan, read its direction on the ring round the windsock, and turn it round: the wind comes FROM the opposite side.',
+      'If the thin end pointed at something at 040 on the ring, the wind would come FROM 220. Do the same with what the pilot sees. Then read the card on choosing a runway: which runway points most nearly into that wind?'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('RUNWAY IN USE: 21.'); return; }
+    if (told.intro) { busy = false; ER.say('The wind dial, the beacon switch, and the runway board.'); return; }
+    ER.narrate([
+      'From up here you can see the whole airfield, on a clear day. This is not a clear day. The runways are grey on grey, and the windsock, 900 metres away in the middle of the field, is a smudge.',
+      'On the console, the wind dial: the speed needle swings about between twelve and sixteen knots. The direction pointer does not swing at all.',
+      'On the board, in Mrs Garbett&rsquo;s numbers from this morning: RUNWAY IN USE 27.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the beacon: the pilot's screen sees it ---------- */
+  $('#bsw').addEventListener('click', function () {
+    if (busy) return;
+    if (told.beacon) { ER.say('The beacon is on. Green, white, green, on top of the tower.'); return; }
+    tell('beacon'); B.classList.add('bcn'); $('#bled').setAttribute('fill', '#5fe08a'); ER.sfx.clunk(); TW.tell('beacon', 1); paint();
+    ER.say('CLUNK. Above your head, on the roof, the beacon starts to turn: green, white, green, white. Its light sweeps over the wet field. Tell the pilot to look for it.');
+  });
+
+  /* ---------- the runway board: the lock ---------- */
+  $('#rboard').addEventListener('click', function () {
+    if (busy) return;
+    if (nextFile) { ER.say('Runway in use: 21.'); return; }
+    TW.form({ kicker: 'The board', title: 'Runway in use', colour: '#9fd8ff',
+      text: '<p>Where the wind is coming FROM, and the runway that goes with it.</p>',
+      rows: [{ id: 'dir', label: 'Wind from', vals: TW.range(0, 350, 10, 3), start: '270' },
+        { id: 'rwy', label: 'Runway', opts: [['03', '03'], ['09', '09'], ['21', '21'], ['27', '27']] }],
+      acts: [{ id: 'setrwy', label: 'Put it on the board', fn: function (a) {
+        var d = a.val('dir'), r = a.val('rwy');
+        tell('tried'); paint();
+        if (!r) { a.msg('Choose a runway.'); return; }
+        var file = ER.exit([d + '|' + r], { wait: true });
+        if (!file) {
+          ER.sfx.no();
+          if (!ER.check('dir', d)) a.msg(d === '270' ? 'That is what the pointer says. But it has said 270 for hours, whatever the speed did. Ask the pilot what the windsock is doing.' : d === '050' ? 'The windsock&rsquo;s thin end points where the wind is GOING. A wind is named by where it comes FROM.' : d === '220' || d === '240' ? 'Nearly. Lay a ruler on the plan from the windsock through the middle of the thing the pilot named, and read the ring again: the short marks are ten degrees each.' : 'Ask the pilot exactly what the windsock&rsquo;s thin end points at, and find that on the airfield plan.');
+          else a.msg('Which runway points most nearly INTO a wind from ' + d + '? A runway&rsquo;s number is its direction in tens of degrees.');
+          return;
+        }
+        nextFile = file; ER.flag('b4-file', file); $('#rd2').textContent = '1'; ER.sfx.click(); paint();
+        a.msg('You flip the second number. RUNWAY IN USE: 21.');
+        setTimeout(function () {
+          ER.closeAll(); busy = true;
+          ER.narrate([
+            '&ldquo;Golf Hotel Golf, runway in use two one, wind two three zero degrees, one four knots.&rdquo; The read-back comes, and then something extra: the crosswind is about five knots, inside the pilot&rsquo;s limit.',
+            'So the pointer was wrong, and the windsock was right, and the pilot and the dial only seemed to disagree about everything: a windsock points where the wind GOES, and a wind is named by where it COMES FROM.',
+            'Gremlin sits down on the wind dial, as if to say that he never trusted it either.'
+          ], function () { busy = false; paint(); });
+        }, 2000);
+      } }] });
+  });
+
+  /* ---------- things ---------- */
+  $('#wdial').addEventListener('click', function () {
+    if (busy) return;
+    TW.look({ kicker: 'On the console', title: 'The wind dial', lock: false,
+      pic: '<svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="#eef1ea"/><path d="M110 110L26 110" stroke="#c4372b" stroke-width="7" stroke-linecap="round"/><path d="M110 110V30" stroke="#1d2a35" stroke-width="4" stroke-linecap="round"/><text x="110" y="34" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" fill="#1d2a35" text-anchor="middle">N</text><text x="196" y="117" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" fill="#1d2a35" text-anchor="middle">E</text><text x="110" y="200" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" fill="#1d2a35" text-anchor="middle">S</text><text x="24" y="100" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" fill="#1d2a35" text-anchor="middle">W</text></svg>',
+      text: '<p>Two pointers. The black one is the speed, from the cups on the mast: it swings about between twelve and sixteen knots, and settles round fourteen. The red one is the direction the wind comes FROM, from the vane: it says west, 270, and it has not moved by a hair since you sat down.</p><p>A sticky note, in Mrs Garbett&rsquo;s writing: &ldquo;Pointer sticks in heavy rain. If in doubt, trust the windsock. E.G.&rdquo;</p>' });
+  });
+  $('#plan').addEventListener('click', function () { if (!busy) TW.paper('plan'); });
+  $('#rcard').addEventListener('click', function () { if (!busy) TW.paper('runway'); });
+  TW.thing('#smudge', 'windsock', 'Out in the middle of the field, 900 metres away, the windsock: in this rain and this light, a grey smudge. You cannot tell which way it points. The pilot, coming in from above, can.', isBusy);
+  TW.thing('#gremlin', 'cat', 'Gremlin, on the console, watching the speed needle swing, with his tail swinging the other way.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'field');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

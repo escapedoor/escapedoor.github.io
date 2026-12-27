@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Weather Printer · Home Before Dark</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="cab.css">
+<style>
+  body{--bg:#c9cfca;--accent:#2a8a62;--font-display:'Space Mono',monospace;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(30,36,34,.95);--tc-ink:#eef3f0;--cap-bg:rgba(24,30,28,.93);--panel:#1d2522;--face-bg:#2a3430;--q-ink:#bff7d8;--fade:#0a0d0c;--hud-bg:rgba(24,30,28,.86)}
+  #tube{animation:tube 3s steps(1,end) infinite}
+  @keyframes tube{97%{opacity:1}98%{opacity:.6}}
+  #paper{animation:feed 8s ease-in-out infinite}
+  @keyframes feed{0%,80%{transform:translateY(0)}90%{transform:translateY(6px)}100%{transform:translateY(6px)}}
+  #label{transition:fill .5s}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ebe6"/><stop offset="1" stop-color="#c4cbc5"/></linearGradient>
+  <radialGradient id="vig" cx="50%" cy="45%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#wallG)"/>
+<!-- a fluorescent tube that flickers -->
+<g id="tube"><rect x="500" y="-30" width="600" height="22" rx="6" fill="#fbfff8"/><rect x="300" y="-8" width="1000" height="60" fill="#ffffff" opacity=".25"/></g>
+<rect x="-1000" y="600" width="3600" height="1100" fill="#7d8a84"/><path d="M-1000 600H2600" stroke="#5f6b66" stroke-width="10"/>
+<!-- the whiteboard: this morning's weather -->
+<g id="board" class="hot"><rect x="820" y="90" width="520" height="300" fill="#fbfcfb" stroke="#8a948f" stroke-width="10"/>
+  <text x="850" y="140" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="22" fill="#a02a2a" letter-spacing="2">SUNDAY · 11.55 · E.G.</text>
+  <g font-family="Kalam,cursive" font-size="34" fill="#1d3a7a"><text x="850" y="190">RUNWAY 27</text><text x="850" y="236">WIND 260 / 8</text><text x="850" y="282">QNH 1018</text><text x="850" y="328">CLOUD 3500 · LOVELY</text></g>
+  <path d="M1110 186q60 -20 120 4" stroke="#1d3a7a" stroke-width="3" fill="none"/><circle cx="1260" cy="330" r="16" fill="none" stroke="#1d3a7a" stroke-width="3"/><path d="M1252 326h4M1264 326h4M1252 336q8 6 16 0" stroke="#1d3a7a" stroke-width="3" fill="none"/></g>
+<!-- the chart, pinned up -->
+<g id="chart" class="hot" transform="rotate(-2 520 250)"><rect x="380" y="120" width="300" height="230" fill="#f2efe2"/><g fill="none" stroke="#b39a6a" stroke-width="2"><ellipse cx="540" cy="240" rx="90" ry="50"/><ellipse cx="540" cy="238" rx="50" ry="26"/></g><path d="M540 242l6 -30 6 30z" fill="none" stroke="#222" stroke-width="2"/><circle cx="546" cy="210" r="3" fill="#c4372b"/><path d="M400 130L670 340" stroke="#555" stroke-width="2" stroke-dasharray="6 6"/><circle cx="388" cy="128" r="6" fill="#c4372b"/></g>
+<!-- the weather printer, with Gremlin on it, and its paper -->
+<g id="printer" class="hot"><rect x="120" y="460" width="300" height="140" rx="10" fill="#d9d6cc" stroke="#8d8a80" stroke-width="4"/><rect x="150" y="470" width="240" height="14" rx="4" fill="#5a5850"/>
+  <g id="paper"><path d="M160 476V420Q160 380 200 380H360Q380 380 380 400V476" fill="#f7f4ea" stroke="#c9c4b4"/><path d="M180 404h170M180 420h150M180 436h170M180 452h120" stroke="#3a3a3a" stroke-width="2.5"/></g>
+  <path d="M170 600q-10 60 30 110q40 40 140 40" stroke="#f7f4ea" stroke-width="40" fill="none" opacity=".9"/></g>
+<g id="gremlin" class="hot"><ellipse cx="300" cy="452" rx="48" ry="16" fill="#5f6266"/><circle cx="350" cy="440" r="15" fill="#5f6266"/><path d="M342 428l3 -11 6 9M354 426l6 -10 2 11" fill="#5f6266"/><path d="M252 452q-30 4 -40 -18" stroke="#5f6266" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M344 442q3 3 6 0M354 442q3 3 6 0" stroke="#1a1410" stroke-width="2" fill="none"/></g>
+<!-- the little radar screen by the window -->
+<g id="rep" class="hot"><rect x="1380" y="420" width="190" height="170" rx="10" fill="#1c2622"/><circle cx="1475" cy="505" r="70" fill="#062012"/><circle cx="1475" cy="505" r="40" fill="none" stroke="#2f7a55" stroke-dasharray="3 5"/>
+  <rect x="1452" y="482" width="8" height="8" fill="#c9ffe0"/><text id="label" x="1466" y="478" font-family="Space Mono,monospace" font-size="13" fill="#fff2a8">EFHG</text><text id="alt" x="1466" y="508" font-family="Space Mono,monospace" font-size="13" fill="#fff2a8">A017</text></g>
+<!-- the desk: rule card and the strip -->
+<g id="rules" class="hot" transform="rotate(3 640 700)"><rect x="520" y="640" width="250" height="150" fill="#fbfaf4"/><rect x="520" y="640" width="250" height="20" fill="#2a8a62"/><path d="M538 686h200M538 708h180M538 730h210M538 752h150" stroke="#5a6a62" stroke-width="2.5"/></g>
+<g id="wstrip" class="hot"><rect x="860" y="660" width="420" height="56" fill="#f3eedb"/><rect x="860" y="660" width="20" height="56" fill="#e2b23a"/><text x="896" y="697" font-family="Space Mono,monospace" font-weight="700" font-size="22" fill="#18221d">G-EFHG</text><text x="1266" y="697" font-family="Space Mono,monospace" font-size="15" fill="#18221d" text-anchor="end">QNH ____ ALT ____</text></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Answer the telephone</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="tower.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null;
+
+  ER.init({
+    theme: 'duo', story: 'tower-b', storyTitle: 'Home Before Dark', id: 'weather', no: 'II', title: 'The Weather Printer',
+    go: 'Look at the label',
+    intro: [
+      'The pilot gave you three things only a pilot could see: a lake with an island on the LEFT, a motorway right UNDER the plane, and a power station AHEAD and to the right. Only one blip had all three: the one flying east, with the lake north of it, on its left. &ldquo;Squawk ident&rdquo;, and it bloomed. The line from it to Fellstead crossed the ring at 160: &ldquo;Turn right heading one six zero.&rdquo;',
+      'Two minutes to four. Now that Golf Hotel Golf is tagged, the radar shows its height as well. Something about that number bothers you.'
+    ],
+    looks: TW.looks({ board: 'the whiteboard', chart: 'the chart', printer: 'the weather printer', rep: 'the small radar', rules: 'the rule card', wstrip: 'the flight strip', tube: 'the ceiling light' }),
+    exit: {"next":"farm","w":{"aa4c0045":"5791e141"}}, tags: {"qnh":["0dd07356"],"alt":["1648720a"],"gap":["1d7034de"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b2-told') || {}; nextFile = ER.flag('b2-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b2-told', told); return true; }
+  function isBusy() { return busy; }
+  if (told.level) $('#alt').textContent = 'A020';
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((told.read ? 1 : 0) + (told.tried ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) TW.card([['Ask your partner', ['&ldquo;Read back, please. What does your altimeter say now?&rdquo;']], ['Tell your partner', ['&ldquo;There is a microlight out there that cannot hear me. Can you help?&rdquo;']]]);
+    else TW.card([['Ask your partner', ['&ldquo;Golf Hotel Golf, what does your altimeter say? What pressure is set in its window?&rdquo;', '&ldquo;Can you see the mast? Where is the bottom of the cloud?&rdquo;']], ['Tell your partner', ['&ldquo;Golf Hotel Golf, QNH &hellip;. Climb to altitude &hellip; feet.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['Wait for the read-back. Then the telephone.']];
+    return ['wx', [
+      'Ask the pilot what the altimeter says, and what pressure is set in its little window. Then look at the label on the small radar screen. Do they agree?',
+      'The whiteboard is from this morning. Which line of the weather printout is the newest? The pressure has been falling all afternoon. If the pilot still has the old pressure set, the altimeter reads too high: the plane is lower than the pilot thinks.',
+      'For the altitude: the mast on the chart is 1450 feet above the sea, and the rule card says 500 feet above it. The cloud base on the printout is above the AIRFIELD, which is 300 feet above the sea. Only one height on the strip is above the one and below the other.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('The whiteboard says 1008 now, in your writing.'); return; }
+    if (told.intro) { busy = false; ER.say('The printer, the whiteboard, the chart, and the little radar screen with its label.'); return; }
+    ER.narrate([
+      'Behind you, the weather printer chatters and pushes out another inch of paper. Gremlin has moved on to it: it is warm too.',
+      'On the little radar screen by the window, the label beside Golf Hotel Golf reads EFHG, A017. Ahead of it, on its way home, is Hagg Hill, with its mast.',
+      'And on the whiteboard, in Mrs Garbett&rsquo;s neat capitals, this morning&rsquo;s weather is still up: everything bright and easy, with a smiley face.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the strip: the lock ---------- */
+  $('#wstrip').addEventListener('click', function () {
+    if (busy) return;
+    if (nextFile) { ER.say('QNH 1008, altitude 2000 feet. Written on the strip.'); return; }
+    TW.form({ kicker: 'Strip · G-EFHG', title: 'Pressure and height', colour: '#e2b23a',
+      text: '<p>What will you give the pilot? The QNH to set, and an altitude to fly at. And before you do, think about where the plane really is.</p>',
+      rows: [{ id: 'qnh', label: 'QNH (hPa)', vals: TW.range(995, 1030, 1), start: '1013' },
+        { id: 'alt', label: 'Altitude (feet)', opts: [['1500', '1500'], ['2000', '2000'], ['2500', '2500'], ['3000', '3000']] },
+        { id: 'gap', label: 'The plane is', opts: [['lower', 'LOWER than its altimeter says'], ['higher', 'HIGHER than it says'], ['same', 'where it says']] }],
+      acts: [{ id: 'givewx', label: 'Give it to the pilot', fn: function (a) {
+        var q = a.val('qnh'), al = a.val('alt'), g = a.val('gap');
+        tell('tried'); paint();
+        if (!al || !g) { a.msg('Choose an altitude, and say where the plane really is.'); return; }
+        var file = ER.exit([q + '|' + al + '|' + g], { wait: true }), m = [];
+        if (!file) {
+          ER.sfx.no();
+          if (!ER.check('qnh', q)) m.push(q === '1018' ? 'QNH 1018 is this morning&rsquo;s, from the whiteboard. Pressure changes with the weather: which report is the newest?' : 'Check the printout: which report is the newest, and what is its QNH?');
+          if (!ER.check('alt', al)) m.push(al === '1500' ? 'Look at the chart: the mast is the highest thing on the way, and the rule card says how far above it a student must be.' : 'Where is the bottom of the cloud, in feet above the SEA? The printout gives it above the airfield.');
+          if (!ER.check('gap', g)) m.push('Compare what the pilot says the altimeter shows with what the radar label shows.');
+          a.msg(m.join(' '));
+          return;
+        }
+        nextFile = file; ER.flag('b2-file', file); paint();
+        a.msg('QNH 1008, altitude 2000. You write them on the strip.');
+        setTimeout(function () {
+          ER.closeAll(); busy = true;
+          ER.narrate([
+            '&ldquo;Golf Hotel Golf, QNH one zero zero eight. Climb to altitude two thousand feet.&rdquo; You wait for the read-back, and you get it, every digit.',
+            'You rub out the whiteboard and write the new pressure in: 1008. Mrs Garbett&rsquo;s lovely morning is over. You leave the smiley face.'
+          ], function () { busy = false; paint(); });
+        }, 2000);
+      } }] });
+  });
+
+  /* ---------- the other screen: the pilot climbs ---------- */
+  TW.count('level', function () {
+    if (told.level) return;
+    tell('level');
+    var n = 17, t = setInterval(function () { n++; $('#alt').textContent = 'A0' + n; if (n >= 20) { clearInterval(t); TW.sfx.sweep(); ER.say('On the little radar screen, the label ticks over: A018, A019, A020. Golf Hotel Golf is where it ought to be, well above the mast.'); } }, 900);
+  });
+
+  /* ---------- things ---------- */
+  function read(k) { if (busy) return; tell('read'); paint(); TW.paper(k); }
+  $('#printer').addEventListener('click', function () { read('weather'); });
+  $('#chart').addEventListener('click', function () { read('chart'); });
+  $('#rules').addEventListener('click', function () { read('rules'); });
+  TW.thing('#board', 'whiteboard', function () { return nextFile ? 'Your writing now: QNH 1008. And Mrs Garbett&rsquo;s smiley face.' : 'Mrs Garbett&rsquo;s whiteboard, written at five to twelve: RUNWAY 27, WIND 260/8, QNH 1018, CLOUD 3500, LOVELY, and a smiley face. It was lovely, at five to twelve.'; }, isBusy);
+  TW.thing('#rep', 'radar', function () { return told.level ? 'EFHG, A020: two thousand feet above the sea. Where it ought to be.' : 'The little radar screen by the window. Beside Golf Hotel Golf: EFHG, A017. The radar works out the height for itself, from the transponder: seventeen hundred feet above the sea.'; }, isBusy);
+  TW.thing('#gremlin', 'cat', 'Gremlin, on the warm printer, with a long tongue of weather reports hanging out under his chin.', isBusy);
+  TW.thing('#tube', null, 'A fluorescent tube that flickers. It has flickered since 2019, Mrs Garbett says, and the form to report it is in a drawer somewhere.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'cloud');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

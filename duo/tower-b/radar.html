@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Five Blips · Home Before Dark</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="cab.css">
+<style>
+  body{--bg:#06110d;--accent:#7fe0b0;--font-display:'Space Mono',monospace;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(5,14,11,.95);--tc-ink:#e2f4ea;--cap-bg:rgba(6,16,12,.93);--panel:#0d1c16;--face-bg:#14281f;--q-ink:#bff7d8;--fade:#020705;--hud-bg:rgba(6,16,12,.84)}
+  #sweep{animation:sweep 4s linear infinite;transform-origin:760px 450px}
+  @keyframes sweep{to{transform:rotate(360deg)}}
+  .blip{cursor:pointer}
+  .blip .ring{opacity:0}
+  .blip.sel .ring{opacity:1}
+  .blip:hover .dot{fill:#fff}
+  .bloom{animation:bloom 1s ease-out 4;transform-box:fill-box;transform-origin:center}
+  @keyframes bloom{0%{transform:scale(1);opacity:1}100%{transform:scale(5.5);opacity:0}}
+  #gremlin .tail{animation:tail 5s ease-in-out infinite alternate;transform-origin:842px 98px}
+  @keyframes tail{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+  .drop{animation:drop 1.6s linear infinite}
+  .drop.b{animation-delay:.6s}.drop.c{animation-delay:1.1s}
+  @keyframes drop{from{transform:translateY(-20px);opacity:0}30%{opacity:.7}to{transform:translateY(70px);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="scopeG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0c2a1c"/><stop offset="1" stop-color="#03110a"/></radialGradient>
+  <linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fe0b0" stop-opacity="0"/><stop offset="1" stop-color="#7fe0b0" stop-opacity=".22"/></linearGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#14211c"/>
+<!-- the window high up, grey with rain -->
+<rect x="-1000" y="-700" width="3600" height="790" fill="#56636a"/>
+<g stroke="#2a3439" stroke-width="10"><path d="M-1000 90H2600M200 -700V90M600 -700V90M1000 -700V90M1400 -700V90"/></g>
+<g stroke="#c8d4da" stroke-width="2" opacity=".5"><path class="drop" d="M120 0v14M480 -10v14M900 4v14M1300 -6v14"/><path class="drop b" d="M300 -4v14M700 6v14M1120 -2v14M1500 2v14"/><path class="drop c" d="M60 10v14M820 -8v14M1220 8v14"/></g>
+<rect x="-1000" y="90" width="3600" height="30" fill="#0e1714"/>
+<!-- the desk -->
+<rect x="-1000" y="560" width="3600" height="1200" fill="#22302a"/><path d="M-1000 560H2600" stroke="#33463d" stroke-width="8"/>
+<!-- the radar -->
+<rect x="390" y="80" width="740" height="760" rx="36" fill="#1c2622" stroke="#0b100e" stroke-width="6"/>
+<circle cx="760" cy="450" r="352" fill="#0b100e"/>
+<circle cx="760" cy="450" r="334" fill="url(#scopeG)"/>
+<g id="map"></g>
+<g id="sweep" pointer-events="none"><path d="M760 450L760 116A334 334 0 0 1 1003 221Z" fill="url(#sweepG)"/><path d="M760 450L760 116" stroke="#9ff5c8" stroke-width="2" opacity=".5"/></g>
+<g id="tool"></g>
+<g id="blips"></g>
+<!-- Gremlin, asleep on the warm top of the radar -->
+<g id="gremlin" class="hot"><path class="tail" d="M842 96q40 -6 52 -30" stroke="#5f6266" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="800" cy="82" rx="54" ry="20" fill="#5f6266"/><circle cx="752" cy="74" r="17" fill="#5f6266"/><path d="M742 62l4 -12 6 10M758 60l6 -11 3 12" fill="#5f6266"/><path d="M744 76q4 3 8 0M756 76q4 3 8 0" stroke="#1a1410" stroke-width="2" fill="none"/></g>
+<!-- papers -->
+<g id="handover" class="hot" transform="rotate(5 1110 170)"><rect x="1046" y="128" width="150" height="110" fill="#fff6a8"/><path d="M1060 156h110M1060 176h96M1060 196h116M1060 216h80" stroke="#3a4a7a" stroke-width="2.5"/><rect x="1090" y="120" width="50" height="14" fill="#d9d4c0" opacity=".7"/></g>
+<g id="lost" class="hot" transform="rotate(-4 250 450)"><rect x="120" y="360" width="250" height="180" fill="#e9eee8"/><rect x="120" y="360" width="250" height="26" fill="#1f6b52"/><text x="245" y="379" class="sv" font-size="15" fill="#e9eee8" letter-spacing="2">HANDBOOK · p. 41</text><path d="M138 410h200M138 432h180M138 454h210M138 476h170M138 498h190M138 520h140" stroke="#5a6a62" stroke-width="2.5"/></g>
+<g id="legend" class="hot" transform="rotate(3 250 680)"><rect x="110" y="600" width="270" height="160" fill="#0c1a14" stroke="#7fe0b0" stroke-width="2"/><g stroke="#7fe0b0" fill="none" stroke-width="2"><ellipse cx="150" cy="640" rx="22" ry="10"/><path d="M200 630l50 16M200 636l50 16"/><circle cx="296" cy="640" r="6"/><circle cx="310" cy="640" r="6"/><circle cx="324" cy="640" r="6"/><path d="M150 690l10 18h-20z"/><path d="M300 690v30M292 720h16"/></g><text x="245" y="748" class="sv" font-size="15" fill="#bff7d8" letter-spacing="2">MAP ON THE SCREEN</text></g>
+<g id="board"><rect x="1170" y="250" width="340" height="300" fill="#2e3a34" stroke="#0e1512" stroke-width="5"/>
+  <g id="strip" class="hot"><rect x="1186" y="270" width="308" height="44" fill="#f3eedb"/><rect x="1186" y="270" width="16" height="44" fill="#e2b23a"/><text x="1214" y="299" font-family="Space Mono,monospace" font-weight="700" font-size="20" fill="#18221d">G-EFHG</text><text x="1480" y="299" font-family="Space Mono,monospace" font-size="15" fill="#18221d" text-anchor="end">due 16.13</text></g>
+  <g opacity=".55"><rect x="1186" y="326" width="308" height="44" fill="#d6d2c2"/><rect x="1186" y="382" width="308" height="44" fill="#d6d2c2"/><rect x="1186" y="438" width="308" height="44" fill="#d6d2c2"/><text x="1214" y="355" font-family="Space Mono,monospace" font-size="16" fill="#444">G-HGEF · down 11.40</text><text x="1214" y="411" font-family="Space Mono,monospace" font-size="16" fill="#444">G-FHHE · down 12.25</text><text x="1214" y="467" font-family="Space Mono,monospace" font-size="16" fill="#444">G-EGGF · down 14.10</text></g></g>
+<g id="phone"><rect x="1240" y="640" width="160" height="80" rx="14" fill="#1a1d1b"/><path d="M1250 640q70 -40 140 0" stroke="#1a1d1b" stroke-width="22" fill="none" stroke-linecap="round"/></g>
+<g id="mug"><rect x="1430" y="650" width="56" height="66" rx="6" fill="#d8d2c0"/><path d="M1486 664q24 0 20 26q-4 14 -20 12" stroke="#d8d2c0" stroke-width="8" fill="none"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">To the weather printer</button>
+<button type="button" class="sidebtn" id="side">The pilot says: IDENT pressed</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="tower.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, waiting = null, idd = null, S = 16.5, C = [760, 450];
+  function xy(e, n) { return [C[0] + S * e, C[1] - S * n]; }
+  function along(p, deg, d) { var a = deg * Math.PI / 180; return [p[0] + d * Math.sin(a), p[1] - d * Math.cos(a)]; }
+  function f1(v) { return v.toFixed(1); }
+
+  /* ---------- the map on the screen (positions in nautical miles east and north of Fellstead) ---------- */
+  (function () {
+    var s = '<g stroke="#2f7a55" stroke-width="1.3" fill="none" opacity=".9">', r;
+    for (r = 5; r <= 20; r += 5) s += '<circle cx="760" cy="450" r="' + (r * S) + '" stroke-dasharray="' + (r === 20 ? '0' : '3 6') + '"/>';
+    s += '</g><g fill="#3f9a6c" font-family="Space Mono,monospace" font-size="11"><text x="768" y="' + (450 - 5 * S - 3) + '">5</text><text x="768" y="' + (450 - 10 * S - 3) + '">10</text><text x="768" y="' + (450 - 15 * S - 3) + '">15</text></g>';
+    s += '<text x="760" y="134" fill="#7fe0b0" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="16" text-anchor="middle">N</text>';
+    var g = '<g stroke="#5fc590" fill="none" stroke-width="2" opacity=".85">';
+    var L1 = xy(-4.10, 13.78), L2 = xy(9, -8), PS = xy(-1.04, 8.71), M = xy(-2.39, 6.58), CW = xy(11, -3), W = xy(-3.6, 5.5), V = xy(2.5, -2);
+    g += '<ellipse cx="' + f1(L1[0]) + '" cy="' + f1(L1[1]) + '" rx="' + (1.4 * S) + '" ry="' + (0.6 * S) + '"/><path d="M' + f1(L1[0] - 6) + ' ' + f1(L1[1] - 3) + 'h10v6h-10z" fill="#5fc590"/>';
+    g += '<ellipse cx="' + f1(L2[0]) + '" cy="' + f1(L2[1]) + '" rx="' + (1.2 * S) + '" ry="' + (0.5 * S) + '"/>';
+    var m1 = xy(-15.1, -7.77), m2 = xy(0.4, 19.07);
+    g += '<path d="M' + f1(m1[0] - 3) + ' ' + f1(m1[1]) + 'L' + f1(m2[0] - 3) + ' ' + f1(m2[1]) + 'M' + f1(m1[0] + 3) + ' ' + f1(m1[1]) + 'L' + f1(m2[0] + 3) + ' ' + f1(m2[1]) + '"/>';
+    var r1 = xy(6, -14), r2 = xy(16, 2);
+    g += '<path d="M' + f1(r1[0]) + ' ' + f1(r1[1]) + 'L' + f1(r2[0]) + ' ' + f1(r2[1]) + '"/>';
+    g += '<circle cx="' + f1(PS[0] - 9) + '" cy="' + f1(PS[1]) + '" r="5"/><circle cx="' + f1(PS[0] + 2) + '" cy="' + f1(PS[1]) + '" r="5"/><circle cx="' + f1(PS[0] + 13) + '" cy="' + f1(PS[1]) + '" r="5"/>';
+    g += '<path d="M' + f1(CW[0]) + ' ' + f1(CW[1] - 10) + 'v20M' + f1(CW[0] - 6) + ' ' + f1(CW[1] + 10) + 'h12"/>';
+    g += '<ellipse cx="' + f1(M[0] + 4) + '" cy="' + f1(M[1] + 2) + '" rx="' + (1.6 * S) + '" ry="' + (1.0 * S) + '" stroke-dasharray="2 4"/><path d="M' + f1(M[0]) + ' ' + f1(M[1] - 7) + 'l7 12h-14z"/>';
+    g += '<g transform="translate(' + f1(W[0]) + ' ' + f1(W[1]) + ')"><circle r="5"/><path d="M-5 0h10M0 -5v10"/></g>';
+    g += '<path d="M' + f1(V[0] - 10) + ' ' + f1(V[1] - 6) + 'h20v12h-20z" stroke-dasharray="2 3"/>';
+    g += '<path d="M752 450h16M760 442v16" stroke-width="4"/><path d="M754 456l12 -12" stroke-width="3"/></g>';
+    $('#map').innerHTML = s + g;
+  })();
+
+  /* ---------- the five blips ---------- */
+  var BL = {
+    b1: { e: -4.10, n: 11.28, h: 100, step: 0.6 },
+    b2: { e: -2.0, n: 14.92, h: 280, step: 0.6 },
+    b3: { e: -1.9, n: 11.6, h: 90, step: 0.6 },
+    b4: { e: -3.1, n: 13.01, h: 200, step: 0.6 },
+    b5: { e: 12, n: 13, h: 250, step: 1.9 }
+  };
+  var bent = null;
+  function drawBlips() {
+    var s = '', k;
+    for (k in BL) {
+      var b = BL[k], p = xy(b.e, b.n), i, q, label = (k === idd ? 'EFHG' : '7000');
+      s += '<g class="blip' + (k === idd ? ' sel' : '') + '" data-b="' + k + '">';
+      for (i = 3; i >= 1; i--) { q = along(p, b.h + 180, b.step * S * i); s += '<circle cx="' + f1(q[0]) + '" cy="' + f1(q[1]) + '" r="' + (4 - i * 0.6).toFixed(1) + '" fill="#7fe0b0" opacity="' + (0.75 - i * 0.18).toFixed(2) + '"/>'; }
+      if (k === 'b1' && bent) { q = along(p, 130, 0.45 * S); p = along(q, bent, 0.55 * S); s += '<circle cx="' + f1(q[0]) + '" cy="' + f1(q[1]) + '" r="3.4" fill="#7fe0b0" opacity=".7"/>'; }
+      s += '<circle class="ring" cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="13" fill="none" stroke="#fff2a8" stroke-width="2"/>';
+      s += '<circle class="hitz" cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="22" fill="#000" opacity="0"/>';
+      s += '<rect class="dot" x="' + f1(p[0] - 5) + '" y="' + f1(p[1] - 5) + '" width="10" height="10" fill="#c9ffe0"/>';
+      s += '<text x="' + f1(p[0] + 12) + '" y="' + f1(p[1] - 10) + '" font-family="Space Mono,monospace" font-size="14" fill="' + (k === idd ? '#fff2a8' : '#9ff5c8') + '">' + label + '</text>';
+      if (k === idd) s += '<text x="' + f1(p[0] + 12) + '" y="' + f1(p[1] + 22) + '" font-family="Space Mono,monospace" font-size="13" fill="#fff2a8">A017</text>';
+      s += '</g>';
+    }
+    $('#blips').innerHTML = s;
+    ER.$$('.blip').forEach(function (n) { n.addEventListener('click', function () { blip(n.getAttribute('data-b')); }); });
+  }
+  function bloom(k) {
+    var b = BL[k], p = xy(b.e, b.n);
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', f1(p[0])); c.setAttribute('cy', f1(p[1])); c.setAttribute('r', '5'); c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#fff2a8'); c.setAttribute('stroke-width', '4'); c.setAttribute('class', 'bloom');
+    $('#blips').appendChild(c);
+    setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 4200);
+  }
+  /* the line to Fellstead, and a ring of degrees round the tagged blip */
+  function drawTool() {
+    if (!idd) { $('#tool').innerHTML = ''; return; }
+    var b = BL[idd], p = xy(b.e, b.n), s = '<g stroke="#fff2a8" fill="none"><circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="78" stroke-width="1.5" opacity=".7"/>', a;
+    for (a = 0; a < 360; a += 10) { var q1 = along(p, a, a % 30 ? 72 : 66), q2 = along(p, a, 78); s += '<path d="M' + f1(q1[0]) + ' ' + f1(q1[1]) + 'L' + f1(q2[0]) + ' ' + f1(q2[1]) + '" stroke-width="' + (a % 30 ? 1.2 : 2.4) + '"/>'; }
+    s += '</g><g fill="#fff2a8" font-family="Space Mono,monospace" font-size="12" text-anchor="middle">';
+    for (a = 0; a < 360; a += 30) { var t = along(p, a, 92); s += '<text x="' + f1(t[0]) + '" y="' + f1(t[1] + 4) + '">' + ('00' + a).slice(-3) + '</text>'; }
+    s += '</g><path d="M' + f1(p[0]) + ' ' + f1(p[1]) + 'L760 450" stroke="#fff2a8" stroke-width="2" stroke-dasharray="6 5"/>';
+    $('#tool').innerHTML = s;
+  }
+
+  ER.init({
+    theme: 'duo', story: 'tower-b', storyTitle: 'Home Before Dark', id: 'radar', no: 'I', title: 'Five Blips',
+    go: 'Answer the radio',
+    intro: [
+      '<b class="two">This is a story for two. Your partner plays THE PILOT (part A) on another screen. Do not show each other your screens: talk. You can link your two screens with the tag in the bottom left corner.</b>',
+      'Sunday 1 November, eight minutes to four in the afternoon, at Fellstead Airfield. It is your first Sunday alone in the control tower. Mrs Garbett went home at three, the airfield closes at five, and the rain, which was supposed to arrive at six, arrived at half past two.',
+      'One plane of yours is still out: Golf Echo Foxtrot Hotel Golf, a student pilot on a first long flight alone, due back at 16.13. A moment ago the radio crackled, and a young voice said that it was not quite sure where it was.',
+      'On your radar there are five dots, and every one of them could be anybody.'
+    ],
+    looks: TW.looks({ blips: 'a blip on the radar', handover: 'the yellow note', lost: 'the handbook page', legend: 'the map key', strip: 'the flight strip', phone: 'the telephone', mug: 'the mug of tea' }),
+    exit: {"next":"weather","w":{"0f1cb081":"e5b2fc13"}}, tags: {"blip":["82880796"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b1-told') || {}; nextFile = ER.flag('b1-file') || null; idd = ER.flag('b1-id') || null; bent = ER.flag('b1-bent') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b1-told', told); return true; }
+  function isBusy() { return busy; }
+  drawBlips(); drawTool();
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile);
+    $('#side').classList.toggle('on', !!waiting && !FL_linked());
+    ER.pips((told.asked ? 1 : 0) + (idd ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) TW.card([['Ask your partner', ['&ldquo;Golf Hotel Golf, what does your compass say now?&rdquo;']], ['Tell your partner', ['&ldquo;Steady on one six zero. Report when you can see a hill with a mast.&rdquo;']]]);
+    else if (idd) TW.card([['Tell your partner', ['&ldquo;Golf Hotel Golf, identified, &hellip; miles north-north-west of Fellstead. Turn right heading &hellip;&rdquo;']], ['Ask your partner', ['&ldquo;Read back, please.&rdquo;']]]);
+    else TW.card([['Ask your partner', ['&ldquo;Golf Echo Foxtrot Hotel Golf, Fellstead Tower. What can you see below you, and on each side?&rdquo;', '&ldquo;What is your heading on the compass?&rdquo;']], ['Tell your partner', ['When you think you have found the blip: &ldquo;Squawk ident.&rdquo;']]]);
+  }
+  function FL_linked() { return TW.linked(); }
+  function hints() {
+    if (nextFile) return ['go', ['Watch the blip. When the pilot turns, its tail will bend round.']];
+    if (!idd) return ['find', [
+      'Your partner is the pilot. Ask what they can see: on the left, on the right, right underneath, and ahead. And the heading on the compass. Then look for a blip with those things round it.',
+      'North is at the top of your screen, but the pilot&rsquo;s left and right turn with the plane. The dots behind a blip show where it came from. For a plane flying east, north is on its LEFT. Read the handbook page by the radar, and the card with the map symbols.',
+      'The lake with the island must be on the pilot&rsquo;s left, the motorway right under the plane, and the power station (three rings) ahead and to the right. Only one blip has all three. Click it, and ask the pilot to squawk ident.'
+    ]];
+    return ['hdg', [
+      'There is a line now from the blip you tagged to Fellstead, in the middle of the screen. Click the blip to read it.',
+      'Read where the line crosses the ring of degrees round the blip. 000 is at the top, 090 on the right, 180 at the bottom.',
+      'The line points between 150 and 180. Count the small marks: each one is ten degrees.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('Golf Hotel Golf is tagged, and on the way home on one six zero.'); return; }
+    if (told.intro) { busy = false; ER.say('Five dots on the radar, and one of them is yours.'); return; }
+    ER.narrate([
+      'The radar screen glows green in the dim room: rings every five miles, the faint lines of the map, and five small dots, each with a short tail of fading dots behind it, and the same code beside it: 7000.',
+      'Gremlin, the tower cat, is asleep on top of the radar, where it is warm. He opens one eye at the crackle of the radio, and closes it again.',
+      'The pilot is waiting. You press the button on your microphone. Say who they are, then who you are, and ask what they can see.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- a blip: tag it, ask for ident ---------- */
+  var api = null;
+  function blip(k) {
+    if (busy) return;
+    if (nextFile) { ER.say(k === idd ? 'Golf Hotel Golf, on the way home.' : 'Somebody else, minding their own business in the rain.'); return; }
+    if (idd && k === idd) { heading(); return; }
+    if (idd) { ER.say('Not that one: you have already tagged Golf Hotel Golf.'); return; }
+    ER.$$('.blip').forEach(function (n) { n.classList.toggle('sel', n.getAttribute('data-b') === k); });
+    api = TW.look({ kicker: 'On the radar', title: 'This blip?', lock: true,
+      pic: '<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#03110a"/><rect x="145" y="95" width="10" height="10" fill="#c9ffe0"/><text x="166" y="88" font-family="Space Mono,monospace" font-size="16" fill="#9ff5c8">7000</text><circle cx="150" cy="100" r="16" fill="none" stroke="#fff2a8" stroke-width="2"/></svg>',
+      text: '<p>A small plane, showing 7000 like all the others. You cannot tell from the dot who it is. If you think it is Golf Hotel Golf, ask the pilot to squawk ident, and watch it.</p>',
+      acts: [{ id: 'askident', label: 'Say: squawk ident', fn: function () { ask(k); } }],
+      onClose: function () { api = null; if (!waiting) ER.$$('.blip').forEach(function (n) { n.classList.toggle('sel', n.getAttribute('data-b') === idd); }); } });
+  }
+  function ask(k) {
+    waiting = k; tell('asked'); paint();
+    ER.close();
+    ER.say('&ldquo;Golf Echo Foxtrot Hotel Golf, squawk ident.&rdquo; Now watch the blip you chose.');
+  }
+  function identPressed() {
+    if (!waiting) return;
+    var k = waiting; waiting = null; paint();
+    if (ER.check('blip', k)) {
+      idd = k; ER.flag('b1-id', k); drawBlips(); bloom(k); drawTool(); TW.sfx.sweep();
+      setTimeout(function () { ER.say('The blip blooms into a bright ring, once, twice, three times. Its label changes: EFHG, A017. That is Golf Hotel Golf. Now give a heading to steer.'); paint(); }, 600);
+    } else {
+      ER.sfx.no();
+      ER.$$('.blip').forEach(function (n) { n.classList.remove('sel'); });
+      ER.say('You watch the blip you chose through three sweeps. It sails on, unchanged: whoever that is, they did not press IDENT. Ask the pilot again what is on each side, and look at which way each blip is flying.');
+    }
+  }
+  TW.count('ident', function () { identPressed(); });
+  $('#side').addEventListener('click', function () { identPressed(); });
+
+  /* ---------- the heading to steer: the lock ---------- */
+  function heading() {
+    var f = TW.form({ kicker: 'Strip · G-EFHG', title: 'Heading to steer', colour: '#e2b23a',
+      text: '<p>The dashed line runs from Golf Hotel Golf to Fellstead. Read its direction on the ring of degrees round the blip, and give it to the pilot as a heading. (No need to allow for the wind: you will be watching the dot all the way in.)</p>',
+      rows: [{ id: 'hdg', label: 'Heading', vals: TW.range(0, 350, 10, 3), start: '090' }],
+      acts: [{ id: 'give', label: 'Give the heading', fn: function (a) {
+        var h = a.val('hdg'), file = ER.exit([idd + '-' + h], { wait: true });
+        if (!file) {
+          ER.sfx.no();
+          var n = parseInt(h, 10);
+          a.msg(n < 90 || n > 270 ? 'That would send the plane away from Fellstead, not towards it. Where does the line go: up the screen or down it?' : 'You hold a ruler along the line. Not quite: read again where it crosses the ring, mark by mark.');
+          return;
+        }
+        nextFile = file; ER.flag('b1-file', file); paint();
+        a.msg('One six zero. You write it on the strip.');
+        setTimeout(function () {
+          ER.closeAll(); busy = true;
+          ER.narrate([
+            '&ldquo;Golf Hotel Golf, identified, twelve miles north-north-west of Fellstead. Turn right heading one six zero.&rdquo; You hear it read back, and your shoulders come down from round your ears.',
+            'Now there is nothing to do but watch the dot. Gremlin, who has woken up, watches it too.'
+          ], function () { busy = false; paint(); });
+        }, 1800);
+      } }] });
+  }
+
+  /* ---------- the other screen: the pilot turns ---------- */
+  function turned(ok) {
+    bent = ok ? 160 : 175; ER.flag('b1-bent', bent); drawBlips();
+    if (!idd) return;
+    TW.sfx.sweep();
+    ER.say(ok ? 'On the radar, the tail of Golf Hotel Golf bends round to the right, and the dot settles on the dashed line to Fellstead.' : 'On the radar, the tail of Golf Hotel Golf bends round to the right, but the dot settles on a line a little to the WEST of yours: the plane is steering further round than you asked. Ask what the compass says.');
+  }
+  TW.count('turnok', function () { turned(true); });
+  TW.count('turnoff', function () { turned(false); });
+
+  /* ---------- things ---------- */
+  $('#strip').addEventListener('click', function () { if (!busy) TW.paper('strip'); });
+  $('#handover').addEventListener('click', function () { if (!busy) TW.paper('handover'); });
+  $('#lost').addEventListener('click', function () { if (!busy) TW.paper('lost'); });
+  $('#legend').addEventListener('click', function () { if (!busy) TW.paper('legend'); });
+  TW.thing('#gremlin', 'cat', function () { return idd ? 'Gremlin has his chin on the edge of the screen, an inch from Golf Hotel Golf. He seems to approve.' : 'Gremlin, the tower cat: grey, heavy, and asleep on the warm top of the radar. Mrs Garbett says he has more hours in the tower than she has.'; }, isBusy);
+  TW.thing('#phone', null, 'The telephone. It is quiet, for now.', isBusy);
+  TW.thing('#mug', null, 'Your tea. It went cold at twenty to four.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'rain');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>
