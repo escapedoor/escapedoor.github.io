@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Stage Door · On Cue</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="th.css">
+<style>
+  body{--bg:#0a0c14;--accent:#ffd27a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(10,12,20,.95);--tc-ink:#f4f0e6;--cap-bg:rgba(12,14,22,.93);--panel:#141824;--face-bg:#1c2230;--q-ink:#ffe0a8;--fade:#03040a;--hud-bg:rgba(12,14,22,.84)}
+  #boxv,#doorv{transition:opacity 1.4s}
+  #doorv{opacity:0;pointer-events:none}
+  body.door #boxv{opacity:0;pointer-events:none}
+  body.door #doorv{opacity:1;pointer-events:auto}
+  #hallDark{transition:opacity 2s}
+  body.house #hallDark{opacity:0}
+  .rain{animation:rn .6s linear infinite}
+  @keyframes rn{from{transform:translate(0,-40px)}to{transform:translate(-10px,40px)}}
+  #lampglow{animation:lg 3s steps(3,end) infinite alternate}
+  @keyframes lg{from{opacity:.75}to{opacity:1}}
+  .up circle{transition:transform 1.2s}
+  body.up .up circle{transform:translateY(-16px)}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#c9884a"/></linearGradient>
+  <radialGradient id="lampL" cx="50%" cy="20%" r="60%"><stop offset="0" stop-color="#ffd890" stop-opacity=".55"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#0a0c14"/>
+<!-- the box, one last time: the window over the hall at the curtain call -->
+<g id="boxv">
+  <rect x="-1000" y="-700" width="3600" height="2400" fill="#1e1a20"/>
+  <g id="win" class="hot"><rect x="200" y="50" width="1200" height="480" fill="url(#hall)"/>
+    <rect x="580" y="90" width="440" height="220" fill="#120a0c"/><rect x="600" y="104" width="400" height="196" fill="#ffd9a0"/><path d="M760 300v-60q20 -14 40 0v60zM840 300v-56q20 -12 40 0v56z" fill="#5a2a4a"/><circle cx="780" cy="226" r="14" fill="#e2b896"/><circle cx="860" cy="230" r="14" fill="#e2b896"/>
+    <g class="up" fill="#3a241a"></g>
+    <rect id="hallDark" x="200" y="50" width="1200" height="480" fill="#0a0406" opacity=".7"/>
+    <rect x="200" y="50" width="1200" height="480" fill="none" stroke="#3a2e30" stroke-width="18"/></g>
+  <rect x="-1000" y="600" width="3600" height="1200" fill="#2a1e16"/><path d="M-1000 600H2600" stroke="#4a3626" stroke-width="12"/>
+  <g id="hl" class="hot"><rect x="700" y="640" width="200" height="90" rx="10" fill="#2a2a32" stroke="#5a5a66" stroke-width="3"/><circle cx="740" cy="685" r="16" fill="#ffd27a"/><text x="820" y="680" class="sv" font-size="17" fill="#e8e8f0">HOUSE</text><text x="820" y="702" class="sv" font-size="17" fill="#e8e8f0">LIGHTS</text></g>
+</g>
+<!-- later: the stage door, in the rain -->
+<g id="doorv">
+  <rect x="-1000" y="-700" width="3600" height="2400" fill="#141826"/>
+  <g fill="#2a2420" stroke="#1c1814" stroke-width="3"></g>
+  <g stroke="#1e1a24" stroke-width="4" opacity=".8"><path d="M-1000 100H2600M-1000 180H2600M-1000 260H2600M-1000 340H2600M-1000 420H2600M-1000 500H2600M-1000 580H2600M-1000 660H2600"/></g>
+  <rect x="-1000" y="740" width="3600" height="1000" fill="#0e1018"/><ellipse cx="760" cy="800" rx="260" ry="26" fill="#2a3450" opacity=".7"/>
+  <g id="sdoor" class="hot"><rect x="620" y="300" width="260" height="440" fill="#2a4a3a" stroke="#14261c" stroke-width="10"/><rect x="640" y="240" width="220" height="44" fill="#f3ecdc"/><text x="750" y="270" class="sv" font-size="26" fill="#1c2a24" letter-spacing="3">STAGE DOOR</text><circle cx="850" cy="530" r="10" fill="#c9a24a"/></g>
+  <path d="M750 140v60" stroke="#2a2a2a" stroke-width="5"/><path d="M720 200h60l-10 24h-40z" fill="#3a3a3a"/><circle id="lampglow" cx="750" cy="236" r="200" fill="url(#lampL)"/>
+  <g id="poster" class="hot"><rect x="960" y="300" width="230" height="320" fill="#f2e6c8"/><rect x="960" y="300" width="230" height="60" fill="#8e1622"/><text x="1075" y="340" class="sv" font-size="24" fill="#fbeee2" letter-spacing="2">MIND THE DOOR</text>
+    <rect x="990" y="380" width="170" height="150" fill="#2e4a6a"/><rect x="1050" y="420" width="50" height="110" fill="#8a5a34"/><circle cx="1110" cy="410" r="18" fill="#f2f0dc"/><text x="1075" y="560" class="sv" font-size="15" fill="#2a1418">A COMEDY BY LOWENA POLGLAZE</text><text x="1075" y="590" class="sv" font-size="15" fill="#8a2a34">OPENING NIGHT · THURSDAY 12 NOVEMBER</text></g>
+  <!-- Emrys, under an umbrella, and the understudy coming out with flowers -->
+  <g id="emrys" class="hot"><path d="M280 760q0 -190 80 -210q80 20 80 210z" fill="#3a2a22"/><circle cx="360" cy="520" r="40" fill="#d9a882"/><path d="M322 512q2 -46 38 -48q40 2 40 48z" fill="#1a1414"/><path d="M326 532q6 42 34 46q28 -4 34 -46q-10 20 -34 20q-24 0 -34 -20z" fill="#2a2222"/><path d="M300 580q60 28 120 0l6 20q-66 30 -132 0z" fill="#c23a4a"/>
+    <path d="M240 450q120 -110 240 0z" fill="#1c2a44"/><path d="M360 450v120" stroke="#1a1a1a" stroke-width="5"/><rect x="420" y="600" width="70" height="50" fill="#fff7a8" transform="rotate(-8 455 625)"/></g>
+  <g id="actor" class="hot"><path d="M680 740q0 -170 70 -186q70 16 70 186z" fill="#3a2a3a"/><circle cx="750" cy="520" r="36" fill="#c99a78"/><path d="M716 512q2 -42 34 -44q36 2 34 44q-6 -22 -34 -24q-28 2 -34 24z" fill="#2a1810"/><circle cx="820" cy="600" r="16" fill="#e04a6a"/><circle cx="836" cy="618" r="13" fill="#f2c84a"/></g>
+  <g class="rain" stroke="#8a9ac0" stroke-width="2" opacity=".5"><path d="M100 0l-10 40M260 80l-10 40M420 20l-10 40M580 120l-10 40M900 60l-10 40M1060 140l-10 40M1220 40l-10 40M1380 100l-10 40M180 300l-10 40M520 380l-10 40M980 260l-10 40M1300 360l-10 40M1460 220l-10 40"/></g>
+</g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<div class="done" id="done">
+  <h3><small>On Cue &middot; the stage manager&rsquo;s part</small>Tabs in. Show down.</h3>
+  <p id="d-time"></p><p id="d-hints"></p><p id="d-words"></p>
+  <p>Your partner&rsquo;s screen shows the same ending, from the stage.</p>
+  <div class="row"><button type="button" class="btn" id="b-know">What you now know</button><button type="button" class="btn" id="b-task">Write the show report</button><button type="button" class="btn" id="b-book">Notebook</button><button type="button" class="btn" id="b-lobby">Back to the stories</button></div>
+  <small>On Cue &middot; <button type="button" id="b-reset">play this part again from the start</button></small>
+</div>
+<button type="button" class="act" id="house">House lights, go</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="th.js"></script>
+<script src="box.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, up = false, bowed = false;
+  var KNOW = '<h4>What you now know</h4><ul>' +
+    '<li>Stage left and stage right are the actor&rsquo;s left and right, when the actor faces the audience. A plan drawn from the seats is the other way round: stage left is on its right.</li>' +
+    '<li>Upstage is the back of the stage, away from the audience; downstage is the front. (On old stages, the floor really did slope up towards the back.)</li>' +
+    '<li>A stage manager calls cues: &ldquo;standby&rdquo; means get ready, &ldquo;go&rdquo; means now. LX is a lighting cue, SQ a sound cue. A cue light tells an actor in the wings: red, wait; green, go.</li>' +
+    '<li>Timing words say exactly when: as soon as (at once), just before, just after, after, while (at the same time).</li>' +
+    '<li>Quoting gives the exact words: She said, &ldquo;You told me on Thursday &hellip;&rdquo; Reported speech moves them back a step: She said that I had told her on Thursday that &hellip;</li>' +
+    '<li>Spike marks show where the furniture goes; glow tape shows the way in a blackout; a ghost light burns on an empty stage.</li>' +
+    '<li>A door that opens away from you hides its hinges: you see them only from the side it opens towards.</li></ul>' +
+    '<p>Now explain to a friend, in English, how a person on a stage and a person with a plan can mean opposite things by &ldquo;left&rdquo;, and how they can make sure they understand each other.</p>';
+  var TASK = '<h4>For the theatre&rsquo;s records</h4><h3>The show report</h3>' +
+    '<p>After every show, the stage manager writes a show report: the times the curtain went up and down, and everything that went wrong, and what was done about it.</p>' +
+    '<p><b>A</b> Write tonight&rsquo;s show report in 60 to 100 words. Give the times (up, interval, down) and at least four things that went wrong, with what you did. Use as soon as, just before, after and while at least once each.<br><b>B</b> Or, with your partner: write it together. You write the times and the cues; your partner writes what happened on the stage.</p>';
+  (function () {
+    var s = '', r, i, k;
+    for (r = 0; r < 5; r++) for (i = 0; i < 20; i++) { k = (i * 7 + r * 3) % 9; if (k < 1) continue; s += '<circle cx="' + (230 + i * 60 + (r % 2) * 28) + '" cy="' + (370 + r * 34) + '" r="' + (12 + r * 2) + '"/>'; }
+    $('.up').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'theatre-b', storyTitle: 'On Cue', id: 'curtain', no: 'VI', title: 'The Stage Door',
+    go: 'Curtain call',
+    intro: [
+      'Eluned had whispered to the understudy: say your last line first, then open the door. So the sea, which goes just after the last line, came first; then the moonlight, as soon as the door opened; then the fade, and the tabs. The understudy asked where the hinges were: on your plan, on the upstage edge of the door. So they lifted the handle and pushed the top corner away from the hinges, and the door swung open on the moon.',
+      'Half past nine. Tabs in. The end of the play.'
+    ],
+    looks: { win: 'the window', hl: 'the house lights', sdoor: 'the stage door', poster: 'the poster', emrys: 'Emrys', actor: 'the understudy', 'b-know': 'the list at the end', 'b-task': 'the show report', 'b-book': 'the notebook' },
+    exit: {"last":true,"rooms":6,"stars":4}, tags: {},
+    hints: function () { return ER.flag('b6-done') ? null : ['end', ['Nothing to solve here. Bring the house lights up for the curtain call, and listen to the end of the story.']]; },
+    onBegin: begin
+  });
+
+  function isBusy() { return busy; }
+  function begin() {
+    if (ER.flag('b6-done')) { busy = false; document.body.classList.add('house', 'up', 'door'); finish(true); return; }
+    ER.narrate([
+      'The tabs go out again for the curtain call. Huw brings the stage lights up full, and the noise from the hall comes through the glass of the box like weather.',
+      'Eluned and the understudy walk downstage, hand in hand, and bow. Then Eluned steps back and gives the understudy a little push, so that they stand at the front of the stage alone.',
+      'The house lights are yours to call.'
+    ], function () { busy = false; $('#house').classList.add('on'); TH.card([['Tell your partner', ['&ldquo;House lights coming up. Take your bow. Take two.&rdquo;']]]); });
+  }
+  TH.hear('a6bow', function () { bowed = true; document.body.classList.add('up'); ER.say('On the monitor, the understudy bows, alone, and the whole hall stands up.'); });
+  $('#house').addEventListener('click', function () {
+    if (busy || up) return;
+    up = true; busy = true; $('#house').classList.remove('on');
+    TH.tell('b6house'); document.body.classList.add('house', 'up'); TH.sfx.applause(); setTimeout(TH.sfx.applause, 2400);
+    ER.narrate([
+      '&ldquo;House lights, go.&rdquo; The hall turns gold. Everybody is standing. In the middle of the front row, the woman in the purple hat writes one word on the cover of her notebook, and underlines it.',
+      'Beside you, Emrys stands up, opens his mouth, and out of it, against all medical advice, comes one enormous croak: &ldquo;BRAVO!&rdquo; The whole hall hears it, and laughs, and claps him too. Then he sits down, holding his throat, looking delighted with himself.',
+      'Later, in the rain, you go down the stairs from the box and round to the stage door with Emrys and his umbrella. The understudy comes out with an armful of flowers from the garage, and stops.',
+      'You have talked in each other&rsquo;s ears for two hours, and now you meet properly for the first time. (The kettle does not count.) &ldquo;So you&rsquo;re the voice,&rdquo; says the understudy. &ldquo;So you&rsquo;re the Doctor,&rdquo; you say.',
+      'Emrys holds up his notepad between you: TOMORROW: SAME AGAIN. STILL NO VOICE. HA. Under it, smaller: SHOW REPORT, PLEASE. I WANT TO READ ABOUT THE HONEY.'
+    ], function () { busy = false; document.body.classList.add('door'); ER.flag('b6-done', 1); finish(false); });
+  });
+  function finish(quick) {
+    TH.ending({ timeLine: 'From the box to the stage door:', know: KNOW, task: TASK });
+    TH.card([['Ask your partner', ['&ldquo;What was it like on the stage, when the door stuck?&rdquo;', '&ldquo;Which moment was the worst for you? And the best?&rdquo;']]]);
+    if (quick) ER.say('The stage door, in the rain. Everybody has gone home but the three of you.');
+    else { try { if (ER.track && ER.music()) ER.track.play(['duet', { root: 55, bpm: 80, scale: [0, 2, 4, 5, 7, 9, 11], drop: ['ost', 'mel'], level: 1.0, beds: [['rain', 0.3]] }]); } catch (e) {} }
+  }
+  TH.thing('#emrys', null, function () { return busy ? null : 'Emrys, under his umbrella, writes: I WILL BE BACK NEXT THURSDAY. UNTIL THEN, THE DOCTOR IS YOURS. (NOTHING SENSIBLE EVER HAPPENS ON A TUESDAY.)'; }, isBusy);
+  TH.thing('#actor', null, function () { return busy ? null : 'The understudy, your partner, with flowers and wet hair. Ask them something: they have been on the stage all night, and you have only seen them on a small grey monitor.'; }, isBusy);
+  TH.thing('#poster', null, function () { return busy ? null : 'The poster: MIND THE DOOR, a comedy by Lowena Polglaze. Opening night, Thursday 12 November. Somebody has already stuck a strip of paper across the corner: SOLD OUT.'; }, isBusy);
+  TH.thing('#sdoor', null, function () { return busy ? null : 'The stage door. It opens outwards, onto the street, and it does not stick. Kerensa checked.'; }, isBusy);
+})();
+</script>
+</body>
+</html>

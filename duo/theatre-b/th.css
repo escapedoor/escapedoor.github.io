@@ -1,0 +1,148 @@
+/* On Cue - what both parts share: lettering, the card that tells a shy player what to say first, the close look, the
+   "your partner says" buttons, the papers (an actor's script, the prompt script, Emrys's notepad, the plans), the notebook
+   and the ending. The same file is in theatre-a and theatre-b: change both. Each room sets its own palette on <body>. */
+
+.tc-theme{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.34em;padding-left:.34em}
+.tc-room{font-family:'Fraunces',serif;font-weight:800;letter-spacing:-.01em;font-size:clamp(34px,4.8vw,64px)}
+.tc-text{font-family:'EB Garamond',Georgia,serif;font-size:clamp(18px,1.45vw,21.5px);line-height:1.48}
+.tc-text p{margin:0 0 11px}
+.tc-text .two{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(16.5px,1.3vw,19.5px);letter-spacing:.03em;line-height:1.35;
+  border:1px solid var(--accent);padding:10px 14px 9px;color:var(--accent)}
+.cap{font-family:'EB Garamond',Georgia,serif;font-size:clamp(18.5px,1.5vw,22.5px);line-height:1.46}
+.chip,.hbtn,.ov-x{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.14em}
+.btn{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.14em}
+.tk-name{font-family:'Fraunces',serif;font-weight:700}
+.tk-role{font-family:'Barlow Condensed',sans-serif;font-weight:600}
+.hot{cursor:pointer}
+.hot:hover{filter:brightness(1.22)}
+.sv{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-anchor:middle}
+.st{font-family:'Stardos Stencil',serif;font-weight:700;text-anchor:middle}
+.sm{font-family:'Space Mono',monospace;font-weight:700;text-anchor:middle}
+.sk{font-family:'Kalam',cursive;font-weight:700;text-anchor:middle}
+
+.gobtn{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);z-index:35;display:none;padding:13px 30px 11px;border:1px solid var(--accent);
+  color:var(--accent);background:var(--hud-bg,rgba(10,6,8,.88));font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:.24em;
+  text-transform:uppercase;border-radius:3px;white-space:nowrap}
+.gobtn.on{display:block}
+.gobtn:hover{background:var(--accent);color:#120a0c}
+.act{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);z-index:34;display:none;padding:12px 26px 10px;border:1px dashed var(--accent);
+  color:var(--accent);background:var(--hud-bg,rgba(10,6,8,.88));font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:.2em;
+  text-transform:uppercase;border-radius:3px;white-space:nowrap}
+.act.on{display:block}
+.act:hover{background:var(--accent);color:#120a0c}
+
+/* ---- the card: what to say first ---- */
+.pcard{position:fixed;left:14px;top:58px;z-index:31;width:292px;padding:10px 14px 9px;background:rgba(252,246,236,.95);color:#2a1418;
+  border-left:6px solid var(--accent);border-radius:2px;box-shadow:0 12px 30px rgba(0,0,0,.45);cursor:pointer;transition:opacity .3s}
+.pcard h6{margin:0 0 3px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#8a2a34}
+.pcard p{margin:0 0 7px;font-family:'Kalam',cursive;font-size:16.5px;line-height:1.22}
+.pcard p:last-child{margin-bottom:0}
+.pcard.min p{display:none}
+.pcard.min h6{margin:0}
+.pcard.min h6+h6{display:none}
+.pcard .fold{position:absolute;right:8px;top:6px;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.12em;color:#8a2a34;opacity:.7}
+.pcard.ping{animation:pc .8s ease-out}
+@keyframes pc{30%{transform:translateX(8px)}}
+
+/* ---- what the partner does on the other screen, for two screens that are not linked ---- */
+.pstack{position:fixed;right:14px;bottom:14px;z-index:33;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:min(380px,46vw)}
+.pbtn{padding:9px 14px 8px;border:1px dashed var(--accent);border-radius:3px;background:var(--hud-bg,rgba(10,6,8,.86));color:var(--accent);
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-align:right;line-height:1.2}
+.pbtn:before{content:'\25B6\00a0';font-size:11px;opacity:.7}
+.pbtn:hover{background:var(--accent);color:#120a0c}
+
+/* ---- a close look at one thing ---- */
+.pn{width:min(900px,94vw);display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);background:var(--panel,#1c1014);color:#f3e9e2;
+  box-shadow:0 26px 70px rgba(0,0,0,.7);border:1px solid rgba(255,220,200,.22)}
+.pn-pic{background:#0b0608;display:grid;place-items:center;min-height:300px}
+.pn-pic svg{display:block;width:100%;height:auto}
+.pn-body{padding:20px 24px 16px;display:flex;flex-direction:column}
+.pn-body h5{margin:0 0 8px;font-family:'Fraunces',serif;font-weight:700;font-size:25px;line-height:1.1;color:#fff6ee}
+.pn-body h5 small{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.pn-text{font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.42;flex:1}
+.pn-text p{margin:0 0 9px}
+.pn-msg{margin:6px 0 10px;min-height:24px;font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.35;color:#ffd9a8}
+.pn-acts{display:flex;flex-wrap:wrap;gap:8px}
+.pn-acts .btn{background:rgba(0,0,0,.3)}
+.pn.wide{width:min(1180px,96vw);grid-template-columns:minmax(0,1fr)}
+.pn.wide .pn-pic{min-height:0}
+.pn.wide .pn-body{padding-top:12px}
+
+/* ---- papers ---- */
+.doc.script{width:min(620px,92vw);background:#fbf7ec;color:#1d1a16;font-family:'Special Elite','Courier New',monospace;font-size:17px;line-height:1.5;
+  padding:26px 34px 24px;border-left:16px solid #8a2a34;transform:rotate(-.4deg)}
+.doc.script h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:#8a2a34;margin-bottom:10px}
+.doc.script .sd{font-style:italic;color:#5a5048}
+.doc.script .who{font-weight:bold;letter-spacing:.06em}
+.doc.script .pencil{font-family:'Caveat',cursive;font-size:22px;color:#4a4a58}
+.doc.prompt{width:min(660px,92vw);background:#fffdf6;color:#1b1b20;font-family:'Special Elite','Courier New',monospace;font-size:17px;line-height:1.5;
+  padding:24px 32px 22px;border-top:14px solid #23324a}
+.doc.prompt h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:#23324a}
+.doc.prompt .cue{display:block;margin:4px 0;padding:3px 8px;border-left:4px solid #c23a2a;background:rgba(194,58,42,.07);font-family:'Space Mono',monospace;font-size:14.5px}
+.doc.prompt .pencil{font-family:'Caveat',cursive;font-size:22px;color:#4a4a58}
+.doc.pad{width:min(600px,92vw);background:#fff7a8 repeating-linear-gradient(#fff7a8 0 33px,#d9cf7a 33px 34px);color:#14213d;font-family:'Kalam',cursive;
+  font-weight:700;font-size:20px;line-height:34px;text-transform:uppercase;padding:34px 34px 30px;transform:rotate(.6deg);border-top:22px solid #3a3a3a}
+.doc.pad p{margin:0 0 6px}
+.doc.pad h4{font-size:15px;letter-spacing:.2em;margin:0 0 4px;line-height:34px;color:#8a2a34}
+.doc.plan{width:min(820px,94vw);background:#eef3f6;color:#18324a;font-family:'Barlow Condensed',sans-serif;font-size:18px;line-height:1.35;padding:18px 24px 16px;
+  border:1px solid #9fb5c6}
+.doc.plan h4{font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.doc.plan svg{display:block;width:100%;height:auto;margin:6px 0}
+.doc.know{width:min(640px,92vw);background:#fff8ec;color:#2a1418;font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.45;padding:24px 32px;border-top:12px solid #8a2a34}
+.doc.know h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#8a2a34}
+.doc.know li{margin:0 0 8px}
+.doc .w:hover{color:#8a2a34}
+.doc .sd{font-style:italic;color:#5a5048}
+
+/* ---- the notebook and the hints: a stage manager's clipboard ---- */
+.nb{background:#22141a linear-gradient(120deg,#2c1a21,#170c10);border-color:#5a2e38;box-shadow:0 30px 90px rgba(0,0,0,.75),inset 0 0 0 5px #c9a24a}
+.nb-tabs{border-bottom-color:#5a2e38}
+.nb-tabs button{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;color:#e6c9cf}
+.nb-tabs button.on{background:#fbf3e8;color:#2a1418;border-color:#5a2e38}
+.nb-list{border-right-color:#5a2e38}
+.nb-list button{color:#f6e9e2}
+.nb-list button small{font-family:'Barlow Condensed',sans-serif;font-weight:600}
+.nb-list button.on{background:#fbf3e8;color:#2a1418}
+.nb-view{background:#140a0d}
+.nb-words{background:#fbf3e8}
+.nb-words b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px}
+.wtip b,.wtag b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px}
+.wtip,.wtag{background:#fbf3e8;box-shadow:0 10px 26px rgba(0,0,0,.55),inset 5px 0 0 #8a2a34}
+.hintbox{background:#fbf3e8;border-top-color:#8a2a34}
+.hintbox h6{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:#8a2a34}
+.toast{font-family:'Barlow Condensed',sans-serif;font-weight:600}
+
+/* ---- the card at the end, and the last task ---- */
+.done{position:fixed;right:2.2vw;top:62px;z-index:34;width:min(430px,94vw);padding:18px 24px 16px;display:none;background:#fbf3e8;color:#2a1418;
+  border-top:10px solid #8a2a34;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.done.on{display:block}
+.done h3{margin:0 0 4px;font-family:'Fraunces',serif;font-style:italic;font-weight:700;font-size:28px;line-height:1.05}
+.done h3 small{display:block;font-family:'Barlow Condensed',sans-serif;font-style:normal;font-weight:600;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8a2a34;margin-bottom:3px}
+.done p{margin:0 0 4px;font-family:'Space Mono',monospace;font-size:13.5px;line-height:1.45}
+.done .row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.done .btn{--accent:#8a2a34;font-size:14px;padding:9px 13px 7px}
+.done .btn:hover:not([disabled]){color:#fbf3e8}
+.done small{display:block;margin-top:10px;font-family:'Space Mono',monospace;font-size:11.5px;opacity:.8;line-height:1.5}
+.done small button{text-decoration:underline;font:inherit}
+.rp{width:min(760px,94vw);max-height:84vh;overflow:auto;background:#fbf6ee;color:#2a1418;padding:22px 34px 18px;box-shadow:0 26px 70px rgba(0,0,0,.5);
+  -webkit-user-select:text;user-select:text;border-top:14px solid #8a2a34}
+.rp h4{margin:0 0 3px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:#8a2a34}
+.rp h3{margin:0 0 8px;font-family:'Fraunces',serif;font-weight:700;font-size:28px;line-height:1.1}
+.rp p,.rp label{display:block;font-family:'EB Garamond',serif;font-size:18px;line-height:1.4;margin:0 0 7px}
+.rp textarea,.rp input[type=text]{width:100%;font-family:'Kalam',cursive;font-size:21px;line-height:30px;color:#2a1418;
+  background:#fffef8 repeating-linear-gradient(transparent 0 29px,rgba(138,42,52,.24) 29px 30px);border:1px solid #b9a4a0;padding:0 12px;border-radius:0;resize:vertical;
+  -webkit-user-select:text;user-select:text}
+.rp textarea{min-height:184px}
+.rp input[type=text]{height:32px}
+.rp .count{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;text-align:right;margin-top:3px}
+.rp .foot{display:flex;gap:10px;align-items:center;margin-top:10px}
+.rp .foot span{flex:1;font-family:'Space Mono',monospace;font-size:12px;opacity:.75}
+.rp .btn{--accent:#8a2a34}.rp .btn:hover:not([disabled]){color:#fbf6ee}
+@media print{
+  body{overflow:visible;background:#fff}
+  body>*:not(.ov){display:none!important}
+  .ov{position:static!important;display:block!important;background:#fff!important;padding:0!important;overflow:visible!important}
+  .ov-bar,.rp .foot{display:none!important}
+  .rp{box-shadow:none;max-height:none;width:auto;overflow:visible}
+}
+@media (max-height:760px){.pn-pic{min-height:240px}.pn-text{font-size:18px}}

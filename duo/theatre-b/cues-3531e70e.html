@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Cue Cards · On Cue</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="th.css">
+<style>
+  body{--bg:#0e0c12;--accent:#f0b84a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(16,12,18,.95);--tc-ink:#f6eee4;--cap-bg:rgba(16,12,18,.93);--panel:#1c1418;--face-bg:#2a1e22;--q-ink:#ffd98f;--fade:#050406;--hud-bg:rgba(16,12,18,.84)}
+  #clLed{fill:#5a1010}
+  body.green #clLed{fill:#4aff6a}
+  #honey{opacity:0;transition:opacity 1s}
+  body.sticky #honey{opacity:1}
+  #monDoor.wob{animation:wob .18s linear 6}
+  @keyframes wob{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+  #stageLx{transition:opacity .6s}
+  body.lamp #lampGlow{opacity:1}
+  #lampGlow{opacity:0;transition:opacity .6s}
+  #bolt{opacity:0}
+  body.bolt #bolt{animation:bl 1.1s steps(5,end)}
+  @keyframes bl{0%{opacity:1}30%{opacity:.2}50%{opacity:.9}100%{opacity:0}}
+  #readyLed{fill:#2a2a2a}
+  body.ready #readyLed{fill:#ffb03a}
+  .cb{width:min(1000px,96vw);background:#2a2018;color:#f6eee4;padding:16px 20px 14px;box-shadow:0 26px 70px rgba(0,0,0,.7);border-top:12px solid #5a4a3a}
+  .cb h4{margin:0 0 6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#f0b84a}
+  .cb p{margin:0 0 6px;font-family:'EB Garamond',serif;font-size:18px;line-height:1.3}
+  .cb .board{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cb .slots{display:flex;flex-direction:column;gap:6px;background:#efe6cf;padding:10px;border-radius:4px}
+  .cb .slot{display:flex;align-items:center;gap:8px;min-height:62px;border:2px dashed #b9a98a;border-radius:3px;padding:3px}
+  .cb .slot:before{content:attr(data-n);flex:none;width:26px;height:26px;border-radius:50%;background:#5a4a3a;color:#efe6cf;display:grid;place-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:700}
+  .cb .tray{display:flex;flex-direction:column;gap:6px;min-height:200px;padding:10px;background:#3a2c20;border-radius:4px}
+  .cc{position:relative;flex:1;display:flex;flex-direction:column;gap:2px;padding:6px 10px 6px 34px;background:#fbf4dc;color:#1d1a16;border-radius:2px;cursor:grab;box-shadow:0 2px 6px rgba(0,0,0,.35);
+    font-family:'Special Elite','Courier New',monospace;font-size:15px;line-height:1.25;-webkit-user-select:none;user-select:none}
+  .cc b{font-family:'Barlow Condensed',sans-serif;font-size:16px;letter-spacing:.08em;color:#8a2a34}
+  .cc:before{content:'';position:absolute;left:6px;top:8px;width:22px;height:22px;border-radius:40% 60% 50% 45%;background:rgba(214,150,40,.75)}
+  .cc.held{outline:3px solid #f0b84a}
+  .cc.fly{position:fixed;z-index:80;pointer-events:none}
+  .cb .msg{min-height:24px;color:#ffd98f;font-family:'EB Garamond',serif;font-size:18px}
+  .cb .row{display:flex;gap:10px;align-items:center;margin-top:8px}
+  .runbox{width:min(560px,94vw);background:#1c1c22;color:#eee;padding:16px 20px;border-top:10px solid #2a8a4a;font-family:'Barlow Condensed',sans-serif}
+  .runbox h4{margin:0 0 6px;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#7fe0a0}
+  .runbox ol{margin:6px 0 10px;padding-left:22px;font-size:18px;letter-spacing:.04em}
+  .runbox li.done{color:#7fe0a0;text-decoration:line-through}
+  .runbox li.now{color:#ffe08a}
+  .runbox .big{display:block;margin:6px auto;width:120px;height:120px;border-radius:50%;background:#2a8a4a;border:6px solid #1a4a2a;color:#eaffea;font-size:30px;font-weight:700;letter-spacing:.1em}
+  .runbox .big:disabled{opacity:.4}
+  .runbox p{font-family:'EB Garamond',serif;font-size:18px;min-height:48px;margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="setw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b86a5a"/><stop offset="1" stop-color="#7a3a34"/></linearGradient>
+  <radialGradient id="lg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#141218"/>
+<!-- the window: the play has begun, and the stage is lit -->
+<g id="win" class="hot"><rect x="300" y="40" width="1000" height="380" fill="#0a0608"/>
+  <rect x="560" y="80" width="480" height="250" fill="url(#setw)"/><rect x="560" y="300" width="480" height="30" fill="#5a4632"/>
+  <rect x="960" y="140" width="60" height="150" fill="#3a2416"/><rect id="monDoorW" x="964" y="144" width="52" height="146" fill="#8a5a34"/>
+  <rect x="572" y="130" width="70" height="160" fill="#1c2a44" stroke="#efe6d4" stroke-width="4"/><rect id="bolt" x="572" y="130" width="70" height="160" fill="#fff"/>
+  <path d="M760 300v-40h80v40" fill="#3f6a4e"/><path d="M660 300v-50h40v50" fill="#2f7a56"/><circle cx="680" cy="236" r="14" fill="#e2b896"/><circle cx="680" cy="226" r="12" fill="#d8d4cc"/>
+  <path d="M1030 300v-110" stroke="#2a2018" stroke-width="5"/><path d="M1014 194l8 -34h20l8 34z" fill="#e8c070"/><circle id="lampGlow" cx="1032" cy="200" r="60" fill="url(#lg)"/>
+  <path d="M540 70h520v270H540z" fill="none" stroke="#2a0a10" stroke-width="22"/><path d="M528 66q-30 120 0 280M1072 66q30 120 0 280" stroke="#8e1622" stroke-width="30" fill="none"/>
+  <g fill="#1c1418">
+  </g>
+  <g fill="#24181c"><circle cx="420" cy="400" r="20"/><circle cx="480" cy="396" r="21"/><circle cx="545" cy="402" r="20"/><circle cx="610" cy="398" r="21"/><circle cx="680" cy="404" r="20"/><circle cx="745" cy="398" r="22"/><circle cx="815" cy="402" r="20"/><circle cx="885" cy="398" r="21"/><circle cx="955" cy="403" r="20"/><circle cx="1020" cy="397" r="22"/><circle cx="1090" cy="402" r="20"/><circle cx="1160" cy="398" r="21"/><circle cx="1230" cy="404" r="20"/></g>
+  <rect x="300" y="40" width="1000" height="380" fill="none" stroke="#2a242c" stroke-width="18"/></g>
+<!-- the plan of the space under the stage, pinned on the right -->
+<g id="uplan" class="hot" transform="rotate(-2 1460 200)"><rect x="1340" y="90" width="240" height="210" fill="#f3efe6"/><path d="M1360 120h200M1360 150h170M1360 200h200M1500 150v80M1370 270h160" stroke="#5a4a3a" stroke-width="6" opacity=".5"/>
+  <text x="1460" y="112" class="sv" font-size="13" fill="#5a4a3a" letter-spacing="2">BELOW STAGE</text><circle cx="1350" cy="98" r="5" fill="#c23a2a"/><circle cx="1570" cy="98" r="5" fill="#c23a2a"/></g>
+<!-- the monitor -->
+<g id="mon" class="hot"><rect x="1330" y="330" width="220" height="160" rx="10" fill="#222" stroke="#3a3a3a" stroke-width="6"/><rect x="1346" y="346" width="188" height="128" fill="#2a2a30"/>
+  <rect x="1356" y="356" width="168" height="108" fill="#5a5a60"/><rect x="1356" y="440" width="168" height="24" fill="#3a3a3e"/><g id="monDoor"><rect x="1490" y="380" width="26" height="60" fill="#7a7a80"/></g><rect x="1364" y="378" width="28" height="62" fill="#3a3a44"/><circle cx="1410" cy="430" r="8" fill="#8a8a90"/></g>
+<!-- the desk, the board, the cue light switch, the speaker -->
+<rect x="-1000" y="500" width="3600" height="1200" fill="#2a1e16"/><path d="M-1000 500H2600" stroke="#4a3626" stroke-width="12"/>
+<g><rect x="600" y="530" width="560" height="230" rx="10" fill="#1c1c22" stroke="#3a3a44" stroke-width="4"/>
+  <g stroke="#8a8a96" stroke-width="4"><path d="M640 660v70M680 660v70M720 660v70M760 660v70M800 660v70M840 660v70M880 660v70"/></g>
+  <g fill="#d8d8e0"><rect x="630" y="690" width="20" height="10"/><rect x="670" y="672" width="20" height="10"/><rect x="710" y="700" width="20" height="10"/><rect x="750" y="680" width="20" height="10"/><rect x="790" y="710" width="20" height="10"/><rect x="830" y="676" width="20" height="10"/><rect x="870" y="694" width="20" height="10"/></g></g>
+<g id="cl" class="hot"><rect x="620" y="548" width="180" height="70" rx="6" fill="#2a2a32" stroke="#5a5a66" stroke-width="3"/><circle id="clLed" cx="650" cy="583" r="13"/><text x="726" y="578" class="sv" font-size="15" fill="#e8e8f0">CUE LIGHT</text><text x="726" y="598" class="sv" font-size="15" fill="#e8e8f0">DOCTOR</text></g>
+<g id="readyCue"><rect x="820" y="548" width="150" height="70" rx="6" fill="#2a2a32" stroke="#5a5a66" stroke-width="3"/><circle id="readyLed" cx="844" cy="583" r="11"/><text x="904" y="578" class="sv" font-size="12" fill="#e8e8f0">STAGE CALL</text><text x="904" y="596" class="sv" font-size="12" fill="#e8e8f0">FRENCH WINDOWS</text></g>
+<g id="gobig" class="hot"><circle cx="1070" cy="660" r="56" fill="#2a8a4a" stroke="#1a4a2a" stroke-width="7"/><text x="1070" y="670" class="sv" font-size="30" fill="#eaffea">GO</text></g>
+<g id="relay" class="hot"><rect x="1190" y="530" width="120" height="110" rx="8" fill="#2a2a2a"/><g fill="#111"><circle cx="1230" cy="570" r="6"/><circle cx="1250" cy="570" r="6"/><circle cx="1270" cy="570" r="6"/><circle cx="1230" cy="590" r="6"/><circle cx="1250" cy="590" r="6"/><circle cx="1270" cy="590" r="6"/><circle cx="1230" cy="610" r="6"/><circle cx="1250" cy="610" r="6"/><circle cx="1270" cy="610" r="6"/></g><text x="1250" y="548" class="sv" font-size="11" fill="#aaa">SHOW RELAY</text></g>
+<!-- the cue sheet, and what Emrys's honey and lemon did to it -->
+<g id="sheet" class="hot"><rect x="300" y="540" width="200" height="250" fill="#f2ead6" stroke="#5a4a3a" stroke-width="3" transform="rotate(-5 400 660)"/><rect x="370" y="530" width="60" height="22" fill="#8a8a8a" transform="rotate(-5 400 660)"/>
+  <g stroke="#7a6a5a" stroke-width="3" transform="rotate(-5 400 660)"><path d="M320 580h150M320 610h130M320 640h150M320 670h120M320 700h140M320 730h110"/></g>
+  <g id="honey"><path d="M330 600q60 -40 120 10q40 40 10 90q-50 60 -110 20q-50 -50 -20 -120z" fill="#d9962a" opacity=".85"/><path d="M370 700q10 50 -6 80" stroke="#d9962a" stroke-width="12" stroke-linecap="round"/><ellipse cx="350" cy="800" rx="40" ry="10" fill="#d9962a"/></g></g>
+<!-- Emrys, looking at the honey -->
+<g pointer-events="none"><path d="M10 900q0 -170 100 -190q100 20 100 190z" fill="#3a2a22"/></g>
+<g id="emrys" class="hot"><circle cx="110" cy="610" r="56" fill="#d9a882"/><path d="M56 600q2 -62 54 -64q56 2 56 64q-10 -32 -56 -34q-46 2 -54 34z" fill="#1a1414"/><path d="M60 628q8 62 50 66q42 -4 50 -66q-12 28 -50 28q-38 0 -50 -28z" fill="#2a2222"/><path d="M40 700q70 36 140 0l8 26q-78 40 -156 0z" fill="#c23a4a"/></g>
+<!-- Huw -->
+<g id="huw" class="hot"><path d="M1400 900q0 -190 90 -210q90 20 90 210z" fill="#2a3a4a"/><circle cx="1490" cy="640" r="50" fill="#e0b494"/><path d="M1438 630q0 -62 52 -64q54 2 54 64z" fill="#3a6a4a"/><circle cx="1470" cy="644" r="14" fill="none" stroke="#1a1a1a" stroke-width="4"/><circle cx="1510" cy="644" r="14" fill="none" stroke="#1a1a1a" stroke-width="4"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">On with the play</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="th.js"></script>
+<script src="box.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, phase = 0, nextFile = null, ran = 0;
+  /* phase: 0 the doorbell and the cue light, 1 waiting at the door, 2 the door is stuck and the cards are covered in honey,
+     3 the cards are in order: run them, 4 the Doctor is on */
+  var CARDS = [
+    { id: 'thunder', what: 'SQ &middot; THUNDER', when: 'GO after the lightning, on a count of three.' },
+    { id: 'wind', what: 'SQ &middot; WIND', when: 'GO just before Mrs Angove says &ldquo;Listen to that wind!&rdquo;' },
+    { id: 'rain', what: 'SQ &middot; RAIN STOPS', when: 'GO while the Doctor is pouring the second cup of tea.' },
+    { id: 'light', what: 'LX &middot; LIGHTNING', when: 'GO as soon as Mrs Angove says &ldquo;It is.&rdquo; The French windows open on the flash.' },
+    { id: 'lamp', what: 'LX &middot; LAMP', when: 'GO as soon as Mrs Angove touches the lamp.' },
+    { id: 'clock', what: 'SQ &middot; CLOCK STRIKES', when: 'GO while Mrs Angove is looking at the clock.' }
+  ];
+  var RUN = { lamp: 'The lamp on the stage glows warm. Mrs Angove takes her hand from it.', wind: 'The wind howls round Morvoren House. &ldquo;Listen to that wind!&rdquo; says Mrs Angove.',
+    clock: 'The clock on the mantelpiece strikes half past four, while Mrs Angove frowns at it.', light: 'LIGHTNING. The French windows fly open, and there, in the white light, stands the Doctor, dripping.',
+    thunder: 'One, two, three: THUNDER. Somebody in row C drops a sweet.', rain: '' };
+
+  ER.init({
+    theme: 'duo', story: 'theatre-b', storyTitle: 'On Cue', id: 'cues', no: 'II', title: 'The Cue Cards',
+    go: 'Tabs, go',
+    intro: [
+      'The plan is drawn from the seats, so the understudy&rsquo;s left was the right of your plan. The fireplace was on their left, and so was the armchair: wrong, because the plan puts it beside the tea table, downstage right. The hat stand and the umbrella stand had been swapped. You circled all three, signed the preset sheet, and told the understudy where each one went.',
+      'Half past seven. You said, &ldquo;House lights, go,&rdquo; and the hall went dark. &ldquo;Tabs, go,&rdquo; and the curtain opened on Morvoren House. Mrs Angove is on stage, alone, knitting. The next cue on your sheet is the doorbell, and the Doctor&rsquo;s first entrance, through the door.'
+    ],
+    looks: { win: 'the window', uplan: 'the plan below stage', mon: 'the monitor', cl: 'the cue light switch', readyCue: 'the stage call lamp', gobig: 'the GO button', relay: 'the show relay', sheet: 'the cue sheet', emrys: 'Emrys', huw: 'Huw' },
+    exit: {"next":"book","w":{"4b64b4f4":"f71280e7"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b2-told') || {}; phase = ER.flag('b2-phase') || 0; nextFile = ER.flag('b2-file') || null; ran = ER.flag('b2-ran') || 0;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b2-told', told); return true; }
+  function setPhase(n) { phase = n; ER.flag('b2-phase', n); paint(); }
+  function isBusy() { return busy; }
+  function paint() {
+    document.body.classList.toggle('green', phase === 1);
+    document.body.classList.toggle('sticky', phase >= 2);
+    document.body.classList.toggle('lamp', ran >= 1);
+    TH.ready('b2-none', null, null, 'under');
+    $('#go').classList.toggle('on', phase === 4);
+    ER.pips(Math.min(phase, 4), 4);
+    if (phase === 0) TH.card([['Ask your partner', ['&ldquo;Stage, this is the box. Are you behind the door? Ready?&rdquo;']], ['Tell your partner', ['&ldquo;Doorbell and cue light, standby &hellip; go!&rdquo;']]]);
+    else if (phase === 1) TH.card([['Ask your partner', ['&ldquo;Stage, what&rsquo;s happening? Why isn&rsquo;t the door opening?&rdquo;']]]);
+    else if (phase === 2) TH.card([['Ask your partner', ['&ldquo;What can you see at the bottom of the stairs? What&rsquo;s in the way?&rdquo;', '&ldquo;Please read me the stage directions on pages 3 and 4, in order.&rdquo;']], ['Tell your partner', ['&ldquo;Go &hellip; past the &hellip;, then &hellip; on your &hellip;&rdquo;']]]);
+    else if (phase === 3) TH.card([['Ask your partner', ['&ldquo;Are you behind the French windows yet?&rdquo;']], ['Tell your partner', ['&ldquo;Stand by for the lightning. It&rsquo;s the fourth cue.&rdquo;', '&ldquo;Lightning: go!&rdquo;']]]);
+    else TH.card([['Tell your partner', ['&ldquo;You&rsquo;re on. They loved it.&rdquo;']]]);
+  }
+  function hints() {
+    if (phase === 4) return ['go', ['The Doctor is on stage. The play goes on: the button at the bottom takes you further into Act One.']];
+    if (phase === 0) return ['cue', [
+      'The play has begun. The next cue is the doorbell and the Doctor&rsquo;s entrance through the door: the green cue light beside it. Its switch is on the lighting board.',
+      'Click on the switch marked CUE LIGHT &middot; DOCTOR. If your screens are not linked, tell your partner it is green.'
+    ]];
+    if (phase === 1) return ['stuck', [
+      'Something is wrong on stage: the Doctor has not come in. Ask the understudy what is happening.',
+      'When your partner has told you, press the button in the bottom right corner. If your screens are linked, the monitor shows it by itself.'
+    ]];
+    if (phase === 2) return ['mend', [
+      'Two jobs at once. The understudy must cross under the stage to the French windows: the plan of the space under the stage is pinned on the right. And the honey has washed the numbers off the cue cards for pages 3 and 4: click on the cue sheet.',
+      'For the way: ask what the understudy can see from the bottom of the stairs, and what is in the way. Your plan is drawn from the seats. At the bottom of the stairs they are facing the back wall, the top of your plan. At the end of the back wall passage they are facing stage right, the left side of your plan.',
+      'For the cards: the understudy has the script. Ask them to read you the stage directions on pages 3 and 4, in order. As soon as, just before, after and while tell you when each card goes. One card is from a later page.'
+    ]];
+    return ['run', [
+      'The cards are in order. Press GO on the board, and then GO for each cue in turn. The fourth is the lightning: on it, the French windows open and the Doctor goes on. Do not go it until the understudy says they are behind the French windows (if your screens are linked, the STAGE CALL lamp on the board lights then).',
+      'If your screens are not linked, tell the understudy &ldquo;Lightning: go!&rdquo; when you go the lightning.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (phase === 4) { busy = false; ER.say('The Doctor is on stage, dripping, and the audience is laughing.'); return; }
+    if (phase === 3) { busy = false; ER.say('The cards are in order. Run them.'); return; }
+    if (phase === 2) { busy = false; ER.say('The door is stuck, and the cue cards are covered in honey.'); return; }
+    if (phase === 1) { busy = false; ER.say('The cue light is green. The door has not opened.'); waitStuck(); return; }
+    if (told.intro) { busy = false; ER.say('The doorbell and the cue light are next.'); return; }
+    ER.narrate([
+      'Down on the stage, under warm light, Mrs Angove knits and talks to herself. The audience is quiet, the good kind of quiet. Huw has his finger over the sound desk.',
+      'You say, &ldquo;Sound cue 2, go,&rdquo; and the doorbell rings in Morvoren House. Now the Doctor needs the green light.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the cue light: it shows on the other screen, beside the door ---------- */
+  $('#cl').addEventListener('click', function () {
+    if (busy) return;
+    if (phase !== 0) { ER.say('The cue light has done its job. The door has not.'); return; }
+    TH.sfx.switch(); TH.sfx.doorbell(); TH.tell('b2cue'); setPhase(1);
+    ER.say('Green. On stage, Mrs Angove looks up from her knitting at the door, and waits.' + (window.Link && Link.linked() ? '' : ' Tell the understudy.'));
+    waitStuck();
+  });
+  function waitStuck() {
+    TH.partner('a2rattle', 'Your partner says: the door is stuck', function (v, byLink) {
+      busy = true;
+      if (byLink) { $('#monDoor').classList.add('wob'); $('#monDoorW').setAttribute('fill', '#a07040'); }
+      ER.narrate([
+        (byLink ? 'On the monitor, the door shakes in its frame, and the whole wall of the set wobbles. It does not open. ' : 'The door does not open. ') + 'Somebody in row C giggles. In your ear, the understudy whispers: the door is stuck.',
+        'From the show relay speaker comes Eluned&rsquo;s voice, as calm as tea: &ldquo;That&rsquo;ll be the Doctor. The front door always sticks in this weather. He&rsquo;ll come round by the garden, I expect, and in at the French windows, like a burglar.&rdquo; The audience laughs. She has bought you about three minutes.',
+        'Emrys jumps up to look, and his elbow meets his honey and lemon. The mug goes over. A warm golden wave crosses the cue sheet. The cards for pages 3 and 4 come away from the board in a sticky heap, and the cue numbers on them are gone: only the words are left.',
+        'Emrys writes, very fast: SORRY. SORRY. THE STAGE HAS THE SCRIPT. AND THE UNDERSTAGE PLAN IS ON THE WALL. GO.'
+      ], function () { busy = false; setPhase(2); });
+    });
+  }
+  TH.hear('a2ready', function () { document.body.classList.add('ready'); });
+
+  /* ---------- the honeyed cards: put them in the order of the script ---------- */
+  function openCards() {
+    if (busy) return;
+    if (phase < 2) { ER.say('The cue sheet: a card for every cue, clipped in order. Emrys&rsquo;s honey and lemon is right beside it.'); return; }
+    if (phase >= 3) { openRun(); return; }
+    var box = ER.el('div', 'cb'), saved = ER.flag('b2-order') || [];
+    box.innerHTML = '<h4>Cue cards &middot; Act One &middot; pages 3 and 4</h4><p>The numbers have gone under the honey. Each card still says what it is, and when it must GO. Put them in the order they will happen tonight: drag a card, or click it and then click a place.</p>' +
+      '<div class="board"><div class="slots">' + [1, 2, 3, 4, 5].map(function (n) { return '<div class="slot" data-n="' + n + '"></div>'; }).join('') + '</div><div class="tray"></div></div>' +
+      '<p class="msg"></p><div class="row"><button type="button" class="btn" id="clip">Clip them to the board</button></div>';
+    var tray = box.querySelector('.tray'), slots = ER.$$('.slot', box);
+    CARDS.forEach(function (c) {
+      var d = ER.el('div', 'cc dnd-item', '<b>' + c.what + '</b><span>' + c.when + '</span>'); d.setAttribute('data-c', c.id);
+      var at = saved.indexOf(c.id);
+      (at >= 0 && slots[at] ? slots[at] : tray).appendChild(d);
+    });
+    var msg = function (t) { box.querySelector('.msg').innerHTML = ER.gloss(t); };
+    function order() { return slots.map(function (s) { var c = s.querySelector('.cc'); return c ? c.getAttribute('data-c') : null; }); }
+    ER.dnd(box, { item: '.cc', slot: '.slot', home: tray, change: function () { ER.flag('b2-order', order()); msg(''); }, lock: function () { return phase >= 3; } });
+    box.querySelector('#clip').addEventListener('click', function () {
+      var o = order();
+      if (o.indexOf(null) >= 0) { msg('Five places, five cards. One place is still empty.'); return; }
+      if (o.indexOf('rain') >= 0) { ER.sfx.no(); msg('Huw reads the cards down, and stops. &ldquo;Rain stops, while the Doctor pours the second cup of tea? That&rsquo;s page 22. There&rsquo;s no tea on page 4.&rdquo;'); return; }
+      var file = ER.exit([o.join('-')], { wait: true, quiet: true });
+      if (!file) { ER.sfx.no(); msg('Huw reads the cards down, slowly. &ldquo;If that&rsquo;s the order, the Doctor&rsquo;s going to have a very strange afternoon. What does the script say happens first?&rdquo;'); return; }
+      nextFile = file; ER.flag('b2-file', file);
+      msg('Huw nods at each card. &ldquo;That&rsquo;s a page I can follow.&rdquo; Now run them.');
+      setTimeout(function () { ER.closeAll(); setPhase(3); openRun(); }, 1500);
+    });
+    ER.open('ov-lock', box);
+  }
+  function openRun() {
+    var order = ['lamp', 'wind', 'clock', 'light', 'thunder'], names = { lamp: 'LX &middot; lamp', wind: 'SQ &middot; wind', clock: 'SQ &middot; clock strikes', light: 'LX &middot; lightning', thunder: 'SQ &middot; thunder' };
+    order = (ER.flag('b2-order') || order).filter(Boolean);
+    var box = ER.el('div', 'runbox');
+    function draw(text) {
+      box.innerHTML = '<h4>Pages 3 and 4 &middot; run the cues</h4><ol>' + order.map(function (c, i) { return '<li class="' + (i < ran ? 'done' : i === ran ? 'now' : '') + '">' + names[c] + '</li>'; }).join('') + '</ol>' +
+        '<button type="button" class="big" id="go1"' + (ran >= order.length ? ' disabled' : '') + '>GO</button><p>' + ER.gloss(text || (ran >= order.length ? 'Every cue on the page has gone.' : 'Standby ' + names[order[ran]] + '&hellip;')) + '</p>';
+      box.querySelector('#go1').addEventListener('click', fire);
+    }
+    function fire() {
+      if (ran >= order.length) return;
+      var c = order[ran]; ran++; ER.flag('b2-ran', ran);
+      if (c === 'lamp') document.body.classList.add('lamp');
+      if (c === 'wind') TH.sfx.wind();
+      if (c === 'clock') TH.sfx.chime();
+      if (c === 'light') { document.body.classList.remove('bolt'); void document.body.offsetWidth; document.body.classList.add('bolt'); TH.tell('b2light'); }
+      if (c === 'thunder') ER.sfx.thunder();
+      draw(RUN[c] + (c === 'light' && !(window.Link && Link.linked()) ? ' (Tell the understudy: lightning, go!)' : ''));
+      if (ran >= order.length) setTimeout(function () {
+        ER.closeAll(); busy = true;
+        ER.narrate([
+          '&ldquo;Doctor!&rdquo; cries Mrs Angove on the show relay. &ldquo;You came round by the garden!&rdquo; The audience laughs, and then claps. They think it was meant.',
+          'Emrys holds up his notepad: THEY THINK IT WAS MEANT. Then, underneath, smaller: I WILL BUY YOU A NEW CUE SHEET.'
+        ], function () { busy = false; setPhase(4); });
+      }, 2200);
+    }
+    draw();
+    ER.open('ov-lock', box);
+  }
+  $('#sheet').addEventListener('click', openCards);
+  $('#gobig').addEventListener('click', function () { if (busy) return; if (phase === 3) openRun(); else ER.say(phase < 3 ? 'The big GO button. Huw keeps his finger near it, and waits for you to say &ldquo;go&rdquo;.' : 'Every cue on the page has gone.'); });
+
+  /* ---------- people and things ---------- */
+  $('#uplan').addEventListener('click', function () {
+    if (busy) return;
+    ER.read({ html: '<h4>Below stage &middot; drawn from the seats</h4>' + BX.under() + '<p>The stage left stairs come down towards the back wall. The trap is in the middle of the stage. Last Christmas&rsquo;s panto scenery is stored down here somewhere: Kerensa never says where.</p>', cls: 'plan', clue: { id: 'under', title: 'The plan below the stage', kind: 'Pinned on the wall' } });
+  });
+  $('#emrys').addEventListener('click', function () {
+    if (busy) return;
+    ER.say(phase < 2 ? 'Emrys holds up his notepad: DOORBELL. THEN THE GREEN LIGHT. THEN THE DOOR. EASY.' : 'Emrys holds up his notepad: I KNOW. I KNOW. THE STAGE HAS THE SCRIPT: ASK THEM.');
+  });
+  $('#huw').addEventListener('click', function () {
+    if (busy) return;
+    ER.say(phase < 2 ? '&ldquo;Doorbell&rsquo;s gone,&rdquo; says Huw. &ldquo;Your cue light now.&rdquo;' : phase === 2 ? '&ldquo;Give me the cards in order and I&rsquo;ll go them,&rdquo; says Huw. &ldquo;I can&rsquo;t read honey.&rdquo;' : '&ldquo;Ready when you are,&rdquo; says Huw.');
+  });
+  TH.thing('#relay', 'show relay', 'The show relay: a speaker that plays what the microphones over the stage can hear. Every word Mrs Angove says comes up here.', isBusy);
+  TH.thing('#mon', 'monitor', 'The monitor: the stage from the back wall, small and grey.', isBusy);
+  TH.thing('#win', null, function () { return phase >= 4 ? 'On stage the Doctor is taking off a wet coat. Row C is still laughing.' : 'Down on the stage: Mrs Angove, the lamp, the armchair beside the tea table, the French windows on the left as you look, and the door on the right.'; }, isBusy);
+  TH.thing('#readyCue', null, function () { return document.body.classList.contains('ready') ? 'STAGE CALL &middot; FRENCH WINDOWS: lit. The understudy is in place.' : 'STAGE CALL &middot; FRENCH WINDOWS: a lamp that the stage can light from the stage right wing. Dark.'; }, isBusy);
+
+  $('#go').addEventListener('click', function () { if (nextFile && !busy && phase === 4) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

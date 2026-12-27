@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Emrys&rsquo;s Notes · On Cue</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="th.css">
+<style>
+  body{--bg:#140e08;--accent:#ffcf70;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(20,14,8,.95);--tc-ink:#fbf1e2;--cap-bg:rgba(22,15,8,.93);--panel:#21160c;--face-bg:#3a2814;--q-ink:#ffdf9a;--fade:#060402;--hud-bg:rgba(22,15,8,.84)}
+  #wkLed{fill:#ffe9a0}
+  body.dark #wkLed{fill:#3a3a3a}
+  body.dark #under{opacity:0}
+  #under{transition:opacity 1s}
+  #walkLed{fill:#2a2a2a}
+  body.walked #walkLed{fill:#7fffa0}
+  .crowd circle{animation:bob 3s ease-in-out infinite alternate}
+  .crowd circle:nth-child(2n){animation-delay:-1.4s}
+  @keyframes bob{to{transform:translateY(-3px)}}
+  .cnt{width:min(560px,94vw);background:#1c1c22;color:#eee;padding:16px 22px;border-top:10px solid #c9a24a;font-family:'Barlow Condensed',sans-serif;box-shadow:0 26px 70px rgba(0,0,0,.7)}
+  .cnt h4{margin:0 0 6px;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#ffcf70}
+  .cnt p{font-family:'EB Garamond',serif;font-size:18px;line-height:1.35;margin:4px 0}
+  .cnt .dial{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}
+  .cnt .num{width:120px;height:90px;display:grid;place-items:center;background:#0a0a0c;border:4px solid #3a3a44;border-radius:8px;font-family:'Space Mono',monospace;font-size:54px;color:#ff6a4a;text-shadow:0 0 12px rgba(255,90,60,.6)}
+  .cnt .arr{width:58px;height:58px;border-radius:50%;background:#2a2a32;border:2px solid #5a5a66;color:#fff;font-size:26px}
+  .cnt .arr:hover{border-color:#ffcf70}
+  .cnt .msg{min-height:48px;color:#ffdf9a}
+  .cnt .btn{--accent:#ffcf70}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="hallUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2a"/><stop offset="1" stop-color="#c98a50"/></linearGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#2a1e14"/>
+<!-- the window: the interval, with the house lights up and everybody talking -->
+<g id="win" class="hot"><rect x="260" y="40" width="1080" height="360" fill="url(#hallUp)"/>
+  <rect x="620" y="70" width="360" height="170" fill="#120a0c"/><rect x="636" y="82" width="328" height="150" fill="#8e1622"/>
+  <g stroke="#6a0e18" stroke-width="10"><path d="M662 82v150M692 82v150M722 82v150M752 82v150M782 82v150M812 82v150M842 82v150M872 82v150M902 82v150M932 82v150"/></g>
+  <rect id="under" x="636" y="228" width="328" height="4" fill="#fff6e0"/>
+  <g class="crowd" fill="#3a241a"></g>
+  <g fill="#f6efe0"><rect x="430" y="300" width="22" height="30" rx="4"/><rect x="1110" y="296" width="22" height="30" rx="4"/></g>
+  <rect x="260" y="40" width="1080" height="360" fill="none" stroke="#3a2a1c" stroke-width="18"/></g>
+<rect x="-1000" y="470" width="3600" height="1200" fill="#3a2818"/><path d="M-1000 470H2600" stroke="#5a3e24" stroke-width="12"/>
+<!-- the board: the working lights, the stage call lamp, Huw's counter -->
+<g id="wk" class="hot"><rect x="1040" y="500" width="140" height="70" rx="6" fill="#2a2a32" stroke="#5a5a66" stroke-width="3"/><circle id="wkLed" cx="1066" cy="535" r="12"/><text x="1124" y="541" class="sv" font-size="16" fill="#e8e8f0">WORKERS</text></g>
+<g id="walkCue"><rect x="1200" y="500" width="170" height="70" rx="6" fill="#2a2a32" stroke="#5a5a66" stroke-width="3"/><circle id="walkLed" cx="1224" cy="535" r="11"/><text x="1294" y="530" class="sv" font-size="12" fill="#e8e8f0">STAGE CALL</text><text x="1294" y="548" class="sv" font-size="12" fill="#e8e8f0">BLACKOUT WALK DONE</text></g>
+<g id="count" class="hot"><rect x="1040" y="600" width="330" height="170" rx="10" fill="#1c1c22" stroke="#3a3a44" stroke-width="4"/><rect x="1080" y="630" width="120" height="90" rx="6" fill="#0a0a0c"/><text id="cnum" x="1140" y="694" class="sm" font-size="54" fill="#ff6a4a">--</text>
+  <text x="1290" y="660" class="sv" font-size="15" fill="#e8e8f0">LX 15</text><text x="1290" y="682" class="sv" font-size="15" fill="#e8e8f0">COUNT</text><circle cx="1290" cy="724" r="16" fill="#3a3a44"/></g>
+<!-- Emrys's notepad, and Emrys, writing as fast as he can -->
+<g id="pad" class="hot"><rect x="560" y="520" width="380" height="290" fill="#fff7a8" transform="rotate(-3 750 665)"/><rect x="560" y="506" width="380" height="24" fill="#3a3a3a" transform="rotate(-3 750 665)"/>
+  <g stroke="#14213d" stroke-width="5" stroke-linecap="round" transform="rotate(-3 750 665)"><path d="M590 570h220M590 604h300M590 638h260M590 672h310M590 706h240M590 740h290M590 774h180"/></g></g>
+<g pointer-events="none"><path d="M80 900q0 -190 120 -210q120 20 120 210z" fill="#3a2a22"/><path d="M300 760q120 -10 270 -60l10 26q-150 56 -276 64z" fill="#3a2a22"/><path d="M560 704l40 -10" stroke="#d9a882" stroke-width="16" stroke-linecap="round"/></g>
+<g id="emrys" class="hot"><circle cx="200" cy="600" r="60" fill="#d9a882"/><path d="M142 590q2 -68 58 -70q60 2 60 70q-10 -34 -60 -36q-50 2 -58 36z" fill="#1a1414"/><path d="M146 620q8 66 54 70q46 -4 54 -70q-14 30 -54 30q-40 0 -54 -30z" fill="#2a2222"/>
+  <path d="M120 690q80 40 160 0l10 28q-90 44 -180 0z" fill="#c23a4a"/></g>
+<!-- Huw, with an ice cream -->
+<g id="huw" class="hot"><path d="M1400 900q0 -190 90 -210q90 20 90 210z" fill="#2a3a4a"/><circle cx="1490" cy="640" r="50" fill="#e0b494"/><path d="M1438 630q0 -62 52 -64q54 2 54 64z" fill="#3a6a4a"/><circle cx="1470" cy="644" r="14" fill="none" stroke="#1a1a1a" stroke-width="4"/><circle cx="1510" cy="644" r="14" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+  <path d="M1420 760l-30 -60" stroke="#d9a060" stroke-width="12"/><circle cx="1386" cy="690" r="16" fill="#f6efe0"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Act Two beginners</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="th.js"></script>
+<script src="box.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, dark = false, nextFile = null, n = 8;
+  var NOTES = '<h4>Act Two &middot; page 44 &middot; the blackout</h4>' +
+    '<p>LX 14 (BLACKOUT): GO AS SOON AS MRS A. BLOWS OUT THE CANDLE.</p>' +
+    '<p>IN THE DARK THE DOCTOR GOES FROM THE SOFA (THE STAGE RIGHT END) TO THE UMBRELLA STAND, TAKES THE LETTER OUT OF IT, AND COMES BACK TO THE SOFA THE SAME WAY.</p>' +
+    '<p>WALK ON KERENSA&rsquo;S SQUARE GLOW MARKS: THREE OF THEM, ALL UPSTAGE OF THE SOFA (BEHIND IT).</p>' +
+    '<p>NOT THE SQUARES DOWNSTAGE OF THE SOFA: THE FRONT ROW WOULD SEE YOU AGAINST THE EXIT SIGN.</p>' +
+    '<p>NOT THE ROUND ONES: THEY ARE ALADDIN&rsquo;S, FROM THE PANTO. THEY GO TO THE TRAP.</p>' +
+    '<p>LX 15 (LIGHTS UP): HUW COUNTS IN THE DARK, ONE COUNT FOR EACH STEP, THERE AND BACK. GO ON THE NEXT COUNT, AS THE DOCTOR SITS DOWN.</p>' +
+    '<p>ASK THE UNDERSTUDY HOW MANY STEPS. THEIR LEGS ARE NOT MY LEGS.</p>' +
+    '<p>P.S. HONEY. SORRY.</p>';
+  (function () {
+    var s = '', r, i, k;
+    for (r = 0; r < 4; r++) for (i = 0; i < 16; i++) { k = (i * 5 + r * 3) % 7; if (k < 2) continue; s += '<circle cx="' + (300 + i * 66 + (r % 2) * 30) + '" cy="' + (300 + r * 26 - (k === 3 ? 18 : 0)) + '" r="' + (11 + r * 2) + '"/>'; }
+    $('.crowd').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'duo', story: 'theatre-b', storyTitle: 'On Cue', id: 'notes', no: 'IV', title: 'Emrys’s Notes',
+    go: 'Read the notes',
+    intro: [
+      'Mrs Angove had said: &ldquo;Doctor, you told me on Thursday that a little sea air never hurt anybody.&rdquo; That line was on the yellow slip on page 21, stuck over the old one. You read the understudy the new reply; their old script still had the Tuesday joke and a speech about the sticking door, and both had been cut. The hat got the biggest laugh of the night.',
+      'Twenty past eight. Tabs in, house lights up: the interval, twenty minutes. Act Two has the hardest moment of the play in it, and Emrys has spent the first five minutes of the interval writing on his notepad.'
+    ],
+    looks: { win: 'the window', wk: 'the working lights', walkCue: 'the stage call lamp', count: 'the counter', pad: 'the notepad', emrys: 'Emrys', huw: 'Huw' },
+    exit: {"next":"last","w":{"72889053":"ad4b6aae"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b4-told') || {}; dark = !!told.dark; nextFile = ER.flag('b4-file') || null; n = ER.flag('b4-n') || 8;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b4-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    document.body.classList.toggle('dark', dark);
+    $('#cnum').textContent = nextFile ? String(n) : '--';
+    TH.ready('b4-file', null, 'Act Two beginners', 'glow');
+    ER.pips((told.notes ? 1 : 0) + (dark ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) TH.card([['Tell your partner', ['&ldquo;Act Two beginners, please. Huw has the count.&rdquo;']]]);
+    else if (!dark) TH.card([['Tell your partner', ['&ldquo;Stage, I&rsquo;m switching the working lights off now, so you can see the glow tape.&rdquo;']], ['Ask your partner', ['&ldquo;What can you see on the floor?&rdquo;']]]);
+    else TH.card([['Tell your partner', ['&ldquo;Emrys walks on the &hellip; marks, &hellip; the sofa. He starts at the &hellip; end.&rdquo;']], ['Ask your partner', ['&ldquo;How many steps is it from the sofa to the umbrella stand?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The count is set. Act Two is about to begin: the button at the bottom calls the beginners.']];
+    if (!told.notes) return ['notes', [
+      'Emrys has written down how he does the blackout on page 44. His notepad is on the desk, in the middle. Read it carefully: it is the only copy.'
+    ]];
+    return ['count', [
+      'Switch off the working lights on the board, so that the understudy can see the glow tape. Then ask what they can see, and tell them which marks Emrys walks on: square or round, in front of the sofa or behind it, and where he starts.',
+      'When the understudy has walked it, ask how many steps it is from the sofa to the umbrella stand. Emrys&rsquo;s note says the way back is the same, and Huw counts every step, there and back.',
+      'Huw brings the lights up on the NEXT count after the last step. Set that number on the counter: click on it, use the arrows, then set it.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('The counter says ' + n + '. Huw is finishing his ice cream.'); return; }
+    if (told.intro) { busy = false; ER.say('The interval. Emrys&rsquo;s notes are on the desk.'); return; }
+    ER.narrate([
+      'Through the window, the hall is bright and noisy: house lights up, ice creams, sixty-two people standing up to stretch and sitting down to talk. The woman in the purple hat is reading her own notebook and not talking to anybody.',
+      'Down on the stage, behind the tabs, the working lights are on, and the understudy is with Kerensa, setting up for Act Two. In your ear, Kerensa says: &ldquo;Box, the understudy needs to learn the blackout. Can we have it dark?&rdquo;',
+      'Emrys tears the top page off his notepad and pushes it at you. It is covered in capital letters, and some of them are underlined three times.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  $('#pad').addEventListener('click', function () {
+    if (busy) return;
+    ER.read({ html: NOTES, cls: 'pad', clue: { id: 'notes44', title: 'Emrys&rsquo;s notes: the blackout', kind: 'On his notepad' }, done: function () { if (tell('notes')) paint(); } });
+    ER.addWord('blackout', 'a moment when every light on the stage goes out');
+  });
+  $('#wk').addEventListener('click', function () {
+    if (busy) return;
+    if (dark) { ER.say('The working lights are off. The stage is dark, except for the glow tape.'); return; }
+    dark = true; tell('dark'); TH.sfx.switch(); TH.tell('b4dark'); paint();
+    ER.say('Clunk. The line of white light under the tabs goes out.' + (window.Link && Link.linked() ? '' : ' Tell the understudy the stage is dark.'));
+  });
+  TH.hear('a4walked', function () { document.body.classList.add('walked'); ER.say('A green lamp lights on the board: STAGE CALL &middot; BLACKOUT WALK DONE. The understudy has walked it.'); });
+
+  /* ---------- Huw's counter for LX 15 ---------- */
+  function openCount() {
+    if (busy) return;
+    if (nextFile) { ER.say('The counter is set to ' + n + '. Huw has written it on his hand as well.'); return; }
+    var box = ER.el('div', 'cnt');
+    box.innerHTML = '<h4>LX 15 &middot; lights up &middot; Huw&rsquo;s count</h4><p>In the blackout, Huw counts in his head, one count a step. On the number you set, he presses GO and the lights come up.</p>' +
+      '<div class="dial"><button type="button" class="arr" id="dn">&minus;</button><div class="num" id="num"></div><button type="button" class="arr" id="up">+</button></div>' +
+      '<p class="msg"></p><button type="button" class="btn" id="set">Set the count</button>';
+    var msg = function (t) { box.querySelector('.msg').innerHTML = ER.gloss(t); };
+    function show() { box.querySelector('#num').textContent = n; ER.flag('b4-n', n); }
+    box.querySelector('#up').addEventListener('click', function () { if (n < 30) n++; ER.sfx.tick(); show(); });
+    box.querySelector('#dn').addEventListener('click', function () { if (n > 1) n--; ER.sfx.tick(); show(); });
+    box.querySelector('#set').addEventListener('click', function () {
+      var file = ER.exit([String(n)], { wait: true });
+      if (!file) {
+        ER.sfx.no();
+        msg('Huw closes his eyes and counts it, softly: &ldquo;&hellip; ' + n + '.&rdquo; Emrys shakes his head and writes: ' + (n < 15 ? 'THE LIGHTS WOULD COME UP WITH THE DOCTOR STILL WALKING. LETTER IN HAND. IN FRONT OF EVERYBODY.' : 'THE DOCTOR WOULD SIT IN THE DARK, AND THEY WOULD THINK THE POWER HAD GONE.') + ' ASK HOW MANY STEPS.');
+        return;
+      }
+      nextFile = file; ER.flag('b4-file', file);
+      msg('Huw writes ' + n + ' on the back of his hand. &ldquo;Lights up on ' + n + ',&rdquo; he says. &ldquo;Just as the Doctor sits.&rdquo;');
+      TH.tell('b4beginners');
+      setTimeout(function () {
+        ER.closeAll(); busy = true; paint();
+        ER.narrate([
+          'You press the call button and say into the microphone, for the whole building: &ldquo;Act Two beginners, please. Act Two beginners.&rdquo; Down in the hall, people start finding their seats.',
+          'Emrys writes: SEVEN THERE, SEVEN BACK? SHORT LEGS. Then, underneath: GOOD LEGS, THOUGH.'
+        ], function () { busy = false; paint(); });
+      }, 1600);
+    });
+    show();
+    ER.open('ov-lock', box);
+  }
+  $('#count').addEventListener('click', openCount);
+  $('#emrys').addEventListener('click', function () { if (!busy) ER.say(told.notes ? 'Emrys taps his notes: SQUARE. BEHIND THE SOFA. COUNT THE STEPS.' : 'Emrys points at his notepad on the desk, and then at you, and then at the notepad again.'); });
+  $('#huw').addEventListener('click', function () { if (!busy) ER.say('&ldquo;One count a step, there and back, and the lights come up on the next one,&rdquo; says Huw, through ice cream. &ldquo;Give me the number and I&rsquo;ll be there.&rdquo;'); });
+  TH.thing('#win', null, 'The interval: the house lights up, the tabs in, and sixty-two people talking at once. Two of them are doing the hat line to each other.', isBusy);
+  TH.thing('#walkCue', null, function () { return document.body.classList.contains('walked') ? 'STAGE CALL &middot; BLACKOUT WALK DONE: lit.' : 'STAGE CALL &middot; BLACKOUT WALK DONE: a lamp the stage can light when they have practised the walk. Dark.'; }, isBusy);
+
+  $('#go').addEventListener('click', function () { var f = ER.flag('b4-file'); if (f && !busy) ER.leave(f); });
+})();
+</script>
+</body>
+</html>

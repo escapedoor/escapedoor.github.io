@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Prompt Script · On Cue</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="th.css">
+<style>
+  body{--bg:#06080e;--accent:#9ab8ff;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(6,8,16,.95);--tc-ink:#eef0fa;--cap-bg:rgba(8,10,20,.93);--panel:#121624;--face-bg:#1c2230;--q-ink:#c6d4ff;--fade:#020306;--hud-bg:rgba(8,10,20,.84)}
+  #needle{transform-origin:1375px 280px;transform:rotate(-38deg);transition:transform .25s}
+  body.laugh #needle{animation:vu .3s ease-in-out 10 alternate}
+  @keyframes vu{from{transform:rotate(10deg)}to{transform:rotate(34deg)}}
+  #laughLbl{opacity:0}
+  body.laugh #laughLbl,body.laughed #laughLbl{opacity:1}
+  #frozen{animation:fz 2s steps(2,end) infinite}
+  @keyframes fz{50%{opacity:.75}}
+  body.found #frozen{animation:none}
+  .ps{width:min(980px,96vw);display:grid;grid-template-columns:120px minmax(0,1fr);background:#fffdf6;color:#1b1b20;box-shadow:0 26px 70px rgba(0,0,0,.7);border-top:14px solid #23324a}
+  .ps .tabs{display:flex;flex-direction:column;gap:6px;padding:12px 8px;background:#e9e4d6}
+  .ps .tabs button{padding:9px 6px;background:#f2d84a;border-radius:0 6px 6px 0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;color:#23324a;text-align:left}
+  .ps .tabs button.on{background:#23324a;color:#f2d84a}
+  .ps .tabs button small{display:block;font-family:'Caveat',cursive;font-size:17px;font-weight:400;letter-spacing:0}
+  .ps .page{padding:16px 24px 14px;max-height:72vh;overflow:auto;font-family:'Special Elite','Courier New',monospace;font-size:16.5px;line-height:1.45}
+  .ps .page h4{margin:0 0 8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:#23324a}
+  .ps .ln{display:block;width:100%;text-align:left;margin:0 0 6px;padding:5px 8px;border:1px solid transparent;border-radius:3px;font:inherit;color:inherit;background:none}
+  .ps .ln.ma:hover{border-color:#23324a;background:#eef2fa}
+  .ps .ln.pick{border-color:#c23a2a;background:#fbecea}
+  .ps .ln.old{text-decoration:line-through;color:#8a8a90}
+  .ps .slip{margin:8px 0 8px;padding:10px 12px;background:#fff6b0;border:1px solid #d9cf7a;transform:rotate(-.6deg);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .ps .slip i{font-style:normal;font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.16em;color:#8a2a34}
+  .ps .pencil{font-family:'Caveat',cursive;font-size:22px;color:#4a4a58;line-height:1.15;margin:6px 0}
+  .ps .who{font-weight:bold;letter-spacing:.06em}
+  .ps .msg{min-height:24px;margin:8px 0 0;font-family:'EB Garamond',serif;font-size:18px;color:#8a2a34}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="pool" cx="38%" cy="58%" r="55%"><stop offset="0" stop-color="#7a9aff" stop-opacity=".32"/><stop offset="1" stop-color="#7a9aff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1e16"/><stop offset="1" stop-color="#1a120c"/></linearGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#wood)"/>
+<g stroke="#241a12" stroke-width="3" opacity=".7"><path d="M-1000 120H2600M-1000 260H2600M-1000 410H2600M-1000 560H2600M-1000 720H2600"/></g>
+<!-- the little video monitor, seen from the hall: the Doctor has stopped by the fireplace (stage left, so on the right of the picture); Mrs Angove sits on the left -->
+<g id="mon" class="hot"><rect x="640" y="30" width="320" height="230" rx="12" fill="#1c1c1c" stroke="#3a3a3a" stroke-width="6"/><rect x="660" y="50" width="280" height="186" fill="#5a5a62"/>
+  <rect x="660" y="190" width="280" height="46" fill="#3a3a40"/><g transform="translate(130 0)"><g id="frozen"><circle cx="740" cy="140" r="14" fill="#cfcfd4"/><path d="M724 190v-34q16 -10 32 0v34z" fill="#cfcfd4"/></g></g><g transform="translate(-130 0)"><path d="M850 190v-40q20 -12 40 0v40z" fill="#9a9aa0"/><circle cx="870" cy="138" r="13" fill="#9a9aa0"/></g></g>
+<!-- the sound monitor: a needle that swings with the noise of the hall -->
+<g id="vu" class="hot"><rect x="1240" y="110" width="270" height="200" rx="10" fill="#1c1c22" stroke="#3a3a44" stroke-width="5"/><path d="M1270 270A130 130 0 0 1 1480 270" fill="#f2ead2"/>
+  <path d="M1290 250A110 110 0 0 1 1460 250" stroke="#2a2a2a" stroke-width="3" fill="none"/><path d="M1420 196A110 110 0 0 1 1460 250" stroke="#c23a2a" stroke-width="7" fill="none"/>
+  <path id="needle" d="M1375 280V170" stroke="#1a1a1a" stroke-width="4"/><circle cx="1375" cy="280" r="9" fill="#1a1a1a"/><text x="1375" y="135" class="sv" font-size="14" fill="#e8e8f0" letter-spacing="2">HALL</text>
+  <text id="laughLbl" x="1375" y="304" class="sv" font-size="14" fill="#ffb03a" letter-spacing="2">LAUGHTER</text></g>
+<!-- the desk lamp with its blue gel -->
+<g id="lamp"><path d="M120 330l80 -150 90 30" stroke="#2a2a2a" stroke-width="12" fill="none"/><path d="M260 190l110 30 -40 70z" fill="#23324a"/><ellipse cx="120" cy="336" rx="70" ry="16" fill="#2a2a2a"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#pool)" pointer-events="none"/>
+<!-- the prompt script, open -->
+<g id="book" class="hot"><path d="M420 380l380 -40 380 40v390l-380 -40 -380 40z" fill="#fffdf6" stroke="#23324a" stroke-width="6"/><path d="M800 340v390" stroke="#23324a" stroke-width="6"/>
+  <g stroke="#a8a8b8" stroke-width="4"><path d="M450 420l320 -30M450 450l300 -28M450 480l320 -30M450 540l280 -26M450 570l320 -30M450 600l300 -28M450 660l320 -30M450 690l260 -24"/>
+  <path d="M830 392l320 30M830 422l300 28M830 452l320 30M830 512l280 26M830 542l320 30M830 572l300 28M830 632l320 30"/></g>
+  <rect x="860" y="470" width="260" height="90" fill="#fff6b0" stroke="#d9cf7a" stroke-width="2" transform="rotate(3 990 515)"/>
+  <g fill="#f2d84a"><rect x="1180" y="400" width="34" height="34"/><rect x="1180" y="470" width="34" height="34"/><rect x="1180" y="540" width="34" height="34"/><rect x="1180" y="610" width="34" height="34"/></g></g>
+<!-- the headset microphone -->
+<g id="mic" class="hot"><path d="M1260 640q60 -40 120 0" stroke="#2a2a2a" stroke-width="10" fill="none"/><rect x="1246" y="636" width="28" height="50" rx="10" fill="#3a3a3a"/><rect x="1366" y="636" width="28" height="50" rx="10" fill="#3a3a3a"/><path d="M1260 686q0 60 70 70" stroke="#2a2a2a" stroke-width="6" fill="none"/><circle cx="1336" cy="756" r="10" fill="#3a3a3a"/></g>
+<!-- Emrys's hand and his notepad -->
+<g id="emrys" class="hot"><rect x="1400" y="470" width="170" height="130" fill="#fff7a8" transform="rotate(-8 1485 535)"/><g transform="rotate(-8 1485 535)"><text x="1485" y="512" class="sk" font-size="22" fill="#14213d">THE BOOK!</text><text x="1485" y="546" class="sk" font-size="22" fill="#14213d">WHICH PAGE?</text><text x="1485" y="580" class="sk" font-size="18" fill="#14213d">SEA AIR!</text></g>
+  <path d="M1380 700q-80 -30 -170 -120l14 -12q80 70 170 100z" fill="#d9a882"/><path d="M1220 590l-24 -30" stroke="#d9a882" stroke-width="14" stroke-linecap="round"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">On with Act One</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="th.js"></script>
+<script src="box.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, laughed = false, page = 'p21';
+  var NEW = 'Did I? Then I was wrong, Mrs Angove. Sea air is like advice: a little does you good, and too much blows your hat off. I&rsquo;ll take that tea now.';
+  function ma(id, t, cls) { return '<button type="button" class="ln ma' + (cls ? ' ' + cls : '') + '" data-l="' + id + '"><span class="who">MRS ANGOVE:</span> ' + t + '</button>'; }
+  function dr(t) { return '<button type="button" class="ln dr"><span class="who">DOCTOR:</span> ' + t + '</button>'; }
+  var PAGES = {
+    p9: '<h4>Act One &middot; page 9</h4>' + ma('p9', 'The sea air is bad for my chest, Doctor. You told me so on Thursday.') + dr('Did I? I must have been talking about somebody else&rsquo;s chest.') +
+      '<span class="cue">LX 9 &middot; GO as soon as the Doctor sits</span>',
+    p12: '<h4>Act One &middot; page 12</h4>' + ma('p12', 'A little sea air never hurt anybody, Doctor? On a day like this?') + dr('Especially on a day like this. It blows the cobwebs away.') + ma('p12b', 'There are no cobwebs in Morvoren House.'),
+    p21: '<h4>Act One &middot; page 21</h4>' + ma('p21old', 'Doctor, you told me on Tuesday that the sea air was bad for my chest.', 'old') +
+      '<div class="slip"><i>NEW &middot; B.T. &middot; TUESDAY, DRESS REHEARSAL</i>' + ma('p21new', 'Doctor, you told me on Thursday that a little sea air never hurt anybody.') + dr(NEW) + '</div>' +
+      '<p class="pencil">Cut the Tuesday joke (her line says Thursday now). Cut the door speech: the door was mended on Tuesday, and the line never got a laugh. B.T.</p>' +
+      '<span class="cue">SQ 9 &middot; RAIN STOPS &middot; GO while the Doctor is pouring the second cup of tea (p. 22)</span>',
+    p33: '<h4>Act Two &middot; page 33</h4>' + ma('p33', 'You told me on Tuesday that a little sea air never hurt anybody. So I opened a window.') + dr('I say a great many things on a Tuesday.')
+  };
+
+  ER.init({
+    theme: 'duo', story: 'theatre-b', storyTitle: 'On Cue', id: 'book', no: 'III', title: 'The Prompt Script',
+    go: 'Find the place',
+    intro: [
+      'The door was stuck, so the understudy went under the stage. The passage under the middle was blocked by the panto dragon, so you sent them straight on past the pillar to the back wall, along it, and up the stairs on their right at the end. The understudy read you pages 3 and 4, and you put the honeyed cards in order: lamp, wind, clock, lightning, thunder. On the lightning, the Doctor came in through the French windows, and the audience thought it was meant.',
+      'Two minutes to eight, and Act One is more than half over. On the monitor, the Doctor is standing by the fireplace. Standing. Not moving. Not speaking. And in your ear, a very small voice says: &ldquo;Box?&rdquo;'
+    ],
+    looks: { mon: 'the monitor', vu: 'the sound monitor', book: 'the prompt script', mic: 'the headset', emrys: 'Emrys' },
+    exit: {"next":"notes","w":{"5c77506b":"2639ae79"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b3-told') || {}; nextFile = ER.flag('b3-file') || null; laughed = !!told.laughed;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b3-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    document.body.classList.toggle('found', !!nextFile);
+    document.body.classList.toggle('laughed', laughed);
+    TH.ready('b3-none', null, null, 'line');
+    $('#go').classList.toggle('on', !!nextFile && laughed);
+    ER.pips((told.intro ? 1 : 0) + (nextFile ? 1 : 0) + (laughed ? 1 : 0), 3);
+    if (!nextFile) TH.card([['Ask your partner', ['&ldquo;I&rsquo;m here. What did Mrs Angove say? Tell me her exact words.&rdquo;', '&ldquo;Which day did she say? What did she say about the sea air?&rdquo;']], ['Tell your partner', ['&ldquo;Wait one. I&rsquo;m finding the page.&rdquo;']]]);
+    else if (!laughed) TH.card([['Tell your partner', ['&ldquo;Found it. It&rsquo;s a new line. The new reply is: &lsquo;Did I? &hellip;&rsquo;&rdquo;', '&ldquo;The director cut two bits.&rdquo;']], ['Ask your partner', ['&ldquo;What does your script say? Read it to me, sentence by sentence.&rdquo;']]]);
+    else TH.card([['Tell your partner', ['&ldquo;Huge laugh. Well done. Breathe.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile && laughed) return ['go', ['The line got its laugh. On with Act One.']];
+    if (!nextFile) return ['find', [
+      'The understudy has dried: forgotten what comes next. Ask them what Mrs Angove said, word for word. Then open the prompt script on the desk.',
+      'Emrys has put a yellow tab on every page where Mrs Angove talks about sea air. Only one of her lines matches tonight&rsquo;s words exactly: listen for the day, and for what she says about the sea air.',
+      'Click on Mrs Angove&rsquo;s line when you have found it. Be careful: on one of the pages a line is crossed out, and the new one is on a slip of paper stuck over it.'
+    ]];
+    return ['reply', [
+      'Read the understudy the Doctor&rsquo;s new reply from the yellow slip, slowly. Their script is an old copy. Ask them to read you theirs, and find together the sentences the director cut.',
+      'When your partner says the audience laughed, press the button in the bottom right corner. If your screens are linked, the sound monitor shows the laugh by itself.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile && laughed) { busy = false; ER.say('Page 21 went well in the end. Very well.'); return; }
+    if (nextFile) { busy = false; ER.say('You have found the line. Now the reply.'); waitLaugh(); return; }
+    if (told.intro) { busy = false; ER.say('The understudy has dried. Find the place in the prompt script.'); return; }
+    ER.narrate([
+      'On the monitor, Mrs Angove is smiling at the Doctor. The Doctor turns slowly towards the fireplace, as if thinking very deeply about the fire. Clever: from the hall it looks like acting.',
+      '&ldquo;Box,&rdquo; whispers the understudy. &ldquo;I&rsquo;m lost. She said something that isn&rsquo;t in my script.&rdquo;',
+      'Emrys grabs his notepad and writes THE BOOK!, and then, underneath, WHICH PAGE? SEA AIR! He pushes the prompt script towards you. He has stuck yellow tabs on some of its pages: Eluned muddles her sea air lines, he says, so he marked every one.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the prompt script: find the line Mrs Angove really said ---------- */
+  function openBook() {
+    if (busy) return;
+    var box = ER.el('div', 'ps');
+    box.innerHTML = '<div class="tabs">' + ['p9', 'p12', 'p21', 'p33'].map(function (p) { return '<button type="button" data-p="' + p + '" data-look="page ' + p.slice(1) + ' of the script">Page ' + p.slice(1) + '<small>sea air</small></button>'; }).join('') + '</div><div class="page"></div>';
+    var pg = box.querySelector('.page');
+    function show(p) {
+      page = p;
+      ER.$$('.tabs button', box).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-p') === p); });
+      pg.innerHTML = ER.gloss(PAGES[p]) + '<p class="msg"></p>'; pg.scrollTop = 0;
+      ER.$$('.ln', pg).forEach(function (b) { b.addEventListener('click', function () { pick(b); }); });
+      ER.sfx.paper();
+    }
+    function msg(t) { pg.querySelector('.msg').innerHTML = ER.gloss(t); }
+    function pick(b) {
+      if (nextFile) { msg('Found already: the line on the yellow slip. Now read the understudy the new reply.'); return; }
+      if (!b.classList.contains('ma')) { msg('That is the Doctor&rsquo;s line. Which line did Mrs Angove say?'); return; }
+      var l = b.getAttribute('data-l');
+      ER.$$('.ln', pg).forEach(function (o) { o.classList.toggle('pick', o === b); });
+      var file = ER.exit([l], { wait: true });
+      if (!file) {
+        ER.sfx.no();
+        msg(l === 'p21old' ? 'Emrys taps the line twice: CROSSED OUT. SHE DOESN&rsquo;T SAY THAT ANY MORE.' : 'Emrys shakes his head and writes: ASK WHAT SHE SAID. EXACTLY. WHICH DAY? AND THE SEA AIR: GOOD OR BAD?');
+        return;
+      }
+      nextFile = file; ER.flag('b3-file', file); TH.tell('b3found');
+      msg('That&rsquo;s it: the new line, on the slip. You flash the box light twice, so that the stage knows you have found the place. Now read the Doctor&rsquo;s reply to the understudy, and find out what their old script says.');
+      paint(); waitLaugh();
+    }
+    ER.$$('.tabs button', box).forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-p')); }); });
+    show(page);
+    ER.open('ov-lock', box, function () {
+      ER.addClue('slip21', 'The yellow slip, page 21', '<h4>Prompt script &middot; page 21 &middot; the new lines</h4><p><b>MRS ANGOVE:</b> Doctor, you told me on Thursday that a little sea air never hurt anybody.</p><p><b>DOCTOR:</b> ' + NEW + '</p><p class="pencil">Cut the Tuesday joke (her line says Thursday now). Cut the door speech: the door was mended on Tuesday, and the line never got a laugh. B.T.</p>', 'prompt', 'In the prompt script', true);
+    });
+    ER.addWord('prompt script', 'the stage manager’s copy of the play, with every cue and every move written in');
+  }
+  function waitLaugh() {
+    if (laughed) return;
+    TH.partner('a3laugh', 'Your partner says: they said the line, and the audience laughed', function () {
+      laughed = true; tell('laughed'); busy = true;
+      document.body.classList.add('laugh'); TH.sfx.laugh(true);
+      setTimeout(function () { document.body.classList.remove('laugh'); }, 3200);
+      ER.narrate([
+        'The needle on the sound monitor swings over into the red and stays there. LAUGHTER, says the little label under it. On the show relay, sixty-two people are laughing at a hat.',
+        'Emrys writes: TOO MUCH BLOWS YOUR HAT OFF. I NEVER GOT A LAUGH ON THAT. NOT ONCE. Then he crosses out NOT ONCE and writes, very small, WELL DONE.'
+      ], function () { busy = false; paint(); });
+    });
+  }
+  $('#book').addEventListener('click', openBook);
+
+  /* ---------- other things ---------- */
+  TH.thing('#mon', 'monitor', function () { return nextFile && laughed ? 'On the monitor, Mrs Angove is pouring the tea, and the Doctor is holding out a cup.' : 'On the monitor, the Doctor stands by the fireplace, very still, and Mrs Angove waits in the armchair with the teapot.'; }, isBusy);
+  TH.thing('#vu', null, function () { return laughed ? 'The sound monitor. The needle has come back down, slowly, like somebody sitting after a long laugh.' : 'The sound monitor: a needle that shows how much noise the hall is making. Just now, almost none. Sixty-two people are holding their breath.'; }, isBusy);
+  TH.thing('#mic', 'headset', 'The headset. The understudy can hear every word you say into it, and nobody else can.', isBusy);
+  TH.thing('#emrys', null, function () { return nextFile ? 'Emrys holds his notepad to his chest like a hot water bottle.' : 'Emrys points at the prompt script with his whole arm.'; }, isBusy);
+
+  $('#go').addEventListener('click', function () { if (nextFile && laughed && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

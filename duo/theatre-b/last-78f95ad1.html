@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Last Cues · On Cue</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="th.css">
+<style>
+  body{--bg:#05060c;--accent:#b8c8ff;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(6,6,14,.95);--tc-ink:#eef0fa;--cap-bg:rgba(8,8,18,.93);--panel:#121424;--face-bg:#1c1e30;--q-ink:#d4dcff;--fade:#020206;--hud-bg:rgba(8,8,18,.84)}
+  .qb .lamp{fill:#2a2a2a}
+  .qb.on .lamp{fill:#7fffa0}
+  .qb.done .lamp{fill:#3a6a4a}
+  #monOpen{opacity:0;transition:opacity 1s}
+  body.open #monOpen{opacity:1}
+  body.open #monShut{opacity:0}
+  #monMoon{opacity:0;transition:opacity 1.6s}
+  body.moon #monMoon{opacity:1}
+  #stageLit{transition:opacity 1.6s}
+  body.ended #stageLit{opacity:.15}
+  body.ended #tabsIn{opacity:1}
+  #tabsIn{opacity:0;transition:opacity 2s}
+  .seqbar{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:31;padding:8px 16px;background:rgba(8,8,18,.86);border:1px solid #b8c8ff;border-radius:3px;
+    font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.1em;color:#d4dcff;display:none;white-space:nowrap}
+  .seqbar.on{display:block}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1a3a"/><stop offset="1" stop-color="#2a4a7a"/></linearGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#0a0a12"/>
+<!-- the window: the dark hall and, far off, the lit stage; seen from the hall, the door (stage left) is on the right -->
+<g id="win" class="hot"><rect x="200" y="40" width="760" height="300" fill="#05040a"/>
+  <g id="stageLit"><rect x="420" y="90" width="320" height="170" fill="#7a4a3a"/><rect x="690" y="110" width="40" height="120" fill="#3a2416"/><circle cx="634" cy="210" r="10" fill="#e2b896"/><circle cx="664" cy="210" r="10" fill="#d8d4cc"/><path d="M622 260v-40h24v40zM652 260v-40h24v40z" fill="#5a2a4a"/></g>
+  <rect id="tabsIn" x="420" y="90" width="320" height="170" fill="#8e1622"/>
+  <g fill="#1a1216"><circle cx="300" cy="320" r="16"/><circle cx="360" cy="316" r="17"/><circle cx="420" cy="320" r="16"/><circle cx="480" cy="316" r="17"/><circle cx="540" cy="320" r="16"/><circle cx="600" cy="316" r="17"/><circle cx="660" cy="320" r="16"/><circle cx="720" cy="316" r="17"/><circle cx="780" cy="320" r="16"/><circle cx="840" cy="316" r="17"/><circle cx="900" cy="320" r="16"/></g>
+  <rect x="200" y="40" width="760" height="300" fill="none" stroke="#24222e" stroke-width="16"/></g>
+<!-- the big monitor, close up: the door of Morvoren House -->
+<g id="mon" class="hot"><rect x="1010" y="40" width="460" height="340" rx="14" fill="#1c1c1c" stroke="#3a3a3a" stroke-width="8"/><rect x="1034" y="62" width="412" height="296" fill="#4a4a52"/>
+  <g transform="translate(150 0)"><rect x="1150" y="100" width="130" height="250" fill="#2a2a30"/><g id="monShut"><rect x="1158" y="108" width="114" height="242" fill="#7a7a82"/><circle cx="1215" cy="232" r="7" fill="#aaa"/></g>
+  <g id="monOpen"><rect x="1158" y="108" width="114" height="242" fill="url(#night)"/><circle id="monMoon" cx="1235" cy="150" r="18" fill="#f2f0dc"/></g></g>
+  <g transform="translate(-170 0)"><circle cx="1330" cy="250" r="16" fill="#cfcfd4"/><path d="M1314 350v-80q16 -12 32 0v80z" fill="#9a9aa0"/><circle cx="1380" cy="256" r="15" fill="#bdbdc2"/><path d="M1366 350v-74q14 -10 28 0v74z" fill="#8a8a90"/></g></g>
+<!-- the prompt script, open at the last page -->
+<g id="book" class="hot"><path d="M140 440l200 -24 200 24v210l-200 -24 -200 24z" fill="#fffdf6" stroke="#23324a" stroke-width="5"/><path d="M340 416v210" stroke="#23324a" stroke-width="5"/>
+  <g stroke="#a8a8b8" stroke-width="4"><path d="M160 476l160 -18M160 506l150 -16M160 536l160 -18M360 460l160 18M360 490l150 16M360 520l160 18"/></g><g stroke="#c23a2a" stroke-width="5"><path d="M160 576l150 -16M360 560l150 16M360 590l140 14"/></g>
+  <text x="440" y="636" class="sv" font-size="14" fill="#23324a">PAGE 58 · THE END</text></g>
+<!-- the board: four cue buttons for the last page -->
+<rect x="-1000" y="680" width="3600" height="1000" fill="#2a1e16"/><path d="M-1000 680H2600" stroke="#4a3626" stroke-width="10"/>
+<rect x="620" y="420" width="760" height="250" rx="14" fill="#1c1c22" stroke="#3a3a44" stroke-width="5"/>
+<text x="1000" y="452" class="sv" font-size="15" fill="#9aa0b8" letter-spacing="3">LAST PAGE · GO</text>
+<g id="q-moon" class="hot qb" data-q="moon"><rect x="650" y="470" width="160" height="170" rx="12" fill="#26283a" stroke="#5a5e80" stroke-width="3"/><circle class="lamp" cx="730" cy="520" r="24"/><text x="730" y="580" class="sv" font-size="22" fill="#e8ecff">LX 21</text><text x="730" y="606" class="sv" font-size="17" fill="#b8c0e0">MOON</text></g>
+<g id="q-sea" class="hot qb" data-q="sea"><rect x="830" y="470" width="160" height="170" rx="12" fill="#26283a" stroke="#5a5e80" stroke-width="3"/><circle class="lamp" cx="910" cy="520" r="24"/><text x="910" y="580" class="sv" font-size="22" fill="#e8ecff">SQ 14</text><text x="910" y="606" class="sv" font-size="17" fill="#b8c0e0">SEA</text></g>
+<g id="q-fade" class="hot qb" data-q="fade"><rect x="1010" y="470" width="160" height="170" rx="12" fill="#26283a" stroke="#5a5e80" stroke-width="3"/><circle class="lamp" cx="1090" cy="520" r="24"/><text x="1090" y="580" class="sv" font-size="22" fill="#e8ecff">LX 22</text><text x="1090" y="606" class="sv" font-size="17" fill="#b8c0e0">FADE</text></g>
+<g id="q-tabs" class="hot qb" data-q="tabs"><rect x="1190" y="470" width="160" height="170" rx="12" fill="#3a2028" stroke="#805a64" stroke-width="3"/><circle class="lamp" cx="1270" cy="520" r="24"/><text x="1270" y="580" class="sv" font-size="22" fill="#ffe8ec">TABS</text><text x="1270" y="606" class="sv" font-size="17" fill="#e0b8c0">CURTAIN</text></g>
+<!-- Emrys, holding his breath; Huw, with both hands ready -->
+<g id="emrys" class="hot"><circle cx="1500" cy="560" r="52" fill="#d9a882"/><path d="M1450 550q2 -60 50 -62q52 2 52 62q-8 -30 -52 -32q-44 2 -50 32z" fill="#1a1414"/><path d="M1454 576q8 56 46 60q38 -4 46 -60q-12 26 -46 26q-34 0 -46 -26z" fill="#2a2222"/><path d="M1430 640q70 34 140 0l8 24q-78 38 -156 0z" fill="#c23a4a"/><path d="M1440 900q0 -170 60 -250q60 80 60 250z" fill="#3a2a22"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<div class="seqbar" id="seqbar"></div>
+<button type="button" class="act" id="again">Clear the board</button>
+<button type="button" class="gobtn" id="go">House lights</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="th.js"></script>
+<script src="box.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, seq = [];
+  var NAMES = { moon: 'LX 21 moon', sea: 'SQ 14 sea', fade: 'LX 22 fade', tabs: 'TABS' };
+  var LAST = '<h4>Act Two &middot; page 58 &middot; the last page</h4>' +
+    '<p><b>MRS ANGOVE:</b> Will you stay, Doctor?</p>' +
+    '<p><b>DOCTOR</b> <span class="sd">(crossing to the door, and opening it)</span>: Only if you mind the door, Mrs Angove.</p>' +
+    '<span class="cue">LX 21 &middot; MOON &middot; GO as soon as the door opens.</span>' +
+    '<span class="cue">SQ 14 &middot; SEA &middot; GO just after the Doctor says the last line.</span>' +
+    '<span class="cue">LX 22 &middot; FADE &middot; GO as soon as they are both in the doorway.</span>' +
+    '<span class="cue">TABS &middot; GO as soon as the fade is finished.</span>' +
+    '<p><b>END OF PLAY</b></p>';
+
+  ER.init({
+    theme: 'duo', story: 'theatre-b', storyTitle: 'On Cue', id: 'last', no: 'V', title: 'The Last Cues',
+    go: 'Act Two',
+    intro: [
+      'Emrys&rsquo;s notes said: square glow marks only, the three upstage of the sofa, from its stage right end; not the round ones, which were Aladdin&rsquo;s and led to the trap. The understudy counted seven steps from the sofa to the umbrella stand, and seven back. So you set Huw&rsquo;s count to fifteen: the next count after the fourteenth step.',
+      'Twenty to nine: Act Two. At five past nine, on page 44, Mrs Angove leans over to blow out the candle.'
+    ],
+    looks: { win: 'the window', mon: 'the monitor', book: 'the last page', 'q-moon': 'a cue button', 'q-sea': 'a cue button', 'q-fade': 'a cue button', 'q-tabs': 'a cue button', emrys: 'Emrys' },
+    exit: {"next":"curtain","w":{"7afb35aa":"b6bb57e3"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b5-told') || {}; nextFile = ER.flag('b5-file') || null;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b5-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    ER.$$('.qb').forEach(function (g) { var q = g.getAttribute('data-q'); g.classList.toggle('done', seq.indexOf(q) >= 0 || !!nextFile); });
+    $('#seqbar').classList.toggle('on', seq.length > 0 && !nextFile);
+    $('#seqbar').textContent = seq.length ? 'Gone: ' + seq.map(function (q) { return NAMES[q]; }).join(' → ') : '';
+    $('#again').classList.toggle('on', seq.length > 0 && !nextFile);
+    document.body.classList.toggle('ended', !!nextFile);
+    TH.ready('b5-file', null, 'House lights', 'door');
+    ER.pips((told.intro ? 1 : 0) + (told.page ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) TH.card([['Tell your partner', ['&ldquo;Tabs are in. Listen to that. That&rsquo;s for you.&rdquo;']]]);
+    else TH.card([['Ask your partner', ['&ldquo;What did Eluned whisper to you? What will you do first?&rdquo;']], ['Tell your partner', ['&ldquo;On the plan, the hinges are on the &hellip; edge of the door.&rdquo;', '&ldquo;Sea, standby &hellip; go.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The tabs are in. The button at the bottom brings the house lights up for the curtain call.']];
+    return ['last', [
+      'Read the last page of the prompt script (click on it). It has four cues, and says when each one goes. Then ask the understudy what Eluned whispered: tonight the Doctor may not do it the way the script says.',
+      'The understudy has a stuck door to open, and cannot see its hinges from the stage. Your set plan (in your notebook) shows them: a red dot at one edge of the door, and the curve it swings along. Tell them which edge: upstage or downstage.',
+      'Press the four buttons on the board in the order they will happen tonight. The sea goes just after the last line; the moonlight as soon as the door opens. If the line comes first tonight, so does the sea.'
+    ]];
+  }
+  function begin() {
+    ER.addClue('plan', 'The set plan (Act One)', '<h4>Mind the Door &middot; set plan &middot; Act One</h4><p>Drawn from the seats: the audience at the bottom, STAGE LEFT on the right of the paper.</p>' + BX.plan({}), 'plan', 'Pinned on the wall', true);
+    paint();
+    if (nextFile) { busy = false; ER.say('The tabs are in. The hall is roaring.'); return; }
+    if (told.intro) { busy = false; ER.say('The last page. Four cues, and a door.'); waitOpen(); return; }
+    ER.narrate([
+      '&ldquo;LX 14, go.&rdquo; Huw presses, and the theatre goes black. On the show relay, nothing: then the faintest creak of a floorboard. Huw counts under his breath, one for every step, his eyes shut. &ldquo;&hellip; thirteen, fourteen, fifteen.&rdquo; &ldquo;LX 15, go.&rdquo;',
+      'The lights come up on the Doctor, sitting on the sofa, holding a blue envelope. The audience gasps, and then claps. Somebody in row C says &ldquo;How?&rdquo; out loud. Emrys writes FIFTEEN on his pad and underlines it four times.',
+      'Twenty-seven minutes past nine. The last page. On the monitor, the Doctor and Mrs Angove stand by the door of Morvoren House, the door that would not open at half past seven. Mrs Angove says: &ldquo;Will you stay, Doctor?&rdquo;',
+      'In your ear the understudy breathes: &ldquo;Box? The door&rsquo;s stuck again.&rdquo; Emrys pushes the prompt script at you, open at the last page.'
+    ], function () { busy = false; tell('intro'); paint(); waitOpen(); });
+  }
+  function waitOpen() {
+    if (told.opened) { document.body.classList.add('open'); return; }
+    TH.partner('a5open', 'Your partner says: the door is open', function (v, byLink) {
+      tell('opened'); document.body.classList.add('open');
+      ER.say(byLink ? 'On the monitor, the door of Morvoren House swings away from the Doctor into the dark. It is open.' : 'The door is open.');
+    });
+  }
+
+  /* ---------- the last page, and the four cues ---------- */
+  $('#book').addEventListener('click', function () {
+    if (busy) return;
+    ER.read({ html: LAST, cls: 'prompt', clue: { id: 'last58', title: 'The last page (page 58)', kind: 'In the prompt script' }, done: function () { if (tell('page')) paint(); } });
+  });
+  ER.$$('.qb').forEach(function (g) {
+    g.addEventListener('click', function () {
+      if (busy || nextFile) return;
+      var q = g.getAttribute('data-q');
+      if (seq.indexOf(q) >= 0) { ER.say(NAMES[q] + ' has gone already.'); return; }
+      seq.push(q); paint();
+      if (q === 'sea') { TH.sfx.sea(); TH.tell('b5sea'); }
+      if (q === 'moon') document.body.classList.add('moon');
+      ER.sfx.click();
+      if (seq.length < 4) { ER.say('&ldquo;' + NAMES[q] + ', go.&rdquo; Huw presses.'); return; }
+      var file = ER.exit([seq.join('-')], { wait: true });
+      if (!file) {
+        ER.sfx.no();
+        ER.say(seq[0] === 'moon' ? 'Moonlight pours in on a door that is still shut. On the monitor, Mrs Angove looks at it as if it had said something rude. Huw pulls everything back. &ldquo;From the top of the page,&rdquo; he says. &ldquo;What is the Doctor doing first, tonight?&rdquo;' : 'The sound and the light arrive in the wrong order, and the audience shifts in its seats. Huw pulls everything back. &ldquo;From the top of the page. Ask the stage what happens first.&rdquo;');
+        seq = []; document.body.classList.remove('moon'); paint();
+        return;
+      }
+      nextFile = file; ER.flag('b5-file', file); TH.tell('b5tabs'); busy = true; paint();
+      ER.narrate([
+        'The Doctor says the last line, and the sea comes up under it, soft and slow. Then the door swings away into the dark, and as soon as it opens, the moonlight pours across the floor. The two of them stand in the doorway. The fade. Only the lamp. Then the tabs come in, like a big red tide.',
+        'For one second the hall is completely silent. Then sixty-two people stand up at once. On the sound monitor the needle goes over into the red and stays there.',
+        'Emrys is crying, silently, into his scarf. He writes on his pad, in letters an inch high: PERFECT. Then he crosses it out and writes BETTER THAN ME. Then he crosses that out too, and writes: NEARLY AS GOOD AS ME.'
+      ], function () { busy = false; paint(); });
+    });
+  });
+  $('#again').addEventListener('click', function () { if (busy) return; seq = []; document.body.classList.remove('moon'); paint(); ER.say('Huw pulls the faders back. The board is clear.'); });
+  $('#emrys').addEventListener('click', function () { if (!busy) ER.say(nextFile ? 'Emrys blows his nose, very loudly, with no voice at all.' : 'Emrys points at the last page, and then at the door on the monitor, and holds his breath.'); });
+  TH.thing('#mon', 'monitor', function () { return document.body.classList.contains('open') ? 'On the monitor, the door of Morvoren House is open onto a painted night.' : 'On the monitor, the Doctor stands with a hand on the door handle. The door is shut.'; }, isBusy);
+  TH.thing('#win', null, 'The hall in the dark, and far off, the stage: two small figures by a door.', isBusy);
+
+  $('#go').addEventListener('click', function () { var f = ER.flag('b5-file'); if (f && !busy) ER.leave(f); });
+})();
+</script>
+</body>
+</html>
