@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Office · The Final Word</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-cipher.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="../../assets/wordkit.css">
+<link rel="stylesheet" href="lex.css">
+<style>
+  body{--bg:#120b06;--accent:#e9b44c;--font-display:'Special Elite',monospace;--font-ui:'Oswald',sans-serif;--font-body:'Courier Prime',monospace;
+    --tc-bg:rgba(16,10,5,.95);--tc-ink:#f3ecd6;--cap-bg:rgba(18,11,6,.93);--panel:#21160d;--face-bg:#2e2114;--q-ink:#e9b44c;--fade:#060302;--hud-bg:rgba(18,11,6,.76)}
+  .tc-room{letter-spacing:.02em;font-size:clamp(40px,5.6vw,76px)}
+  .tc-text,.cap{font-size:clamp(17px,1.36vw,21px)}
+  .led{font-family:'VT323',monospace;text-anchor:middle}
+  .ty{font-family:'Special Elite',monospace;text-anchor:middle}
+  .mk{font-family:'Permanent Marker',cursive;text-anchor:middle}
+  .nm{font-family:'Oswald',sans-serif;font-weight:500;text-anchor:middle;letter-spacing:2px}
+  #lampGl{animation:lampg 6.3s steps(1,end) infinite}
+  @keyframes lampg{0%{opacity:1}83%{opacity:.86}85%{opacity:1}91%{opacity:.9}93%{opacity:1}}
+  .st{animation:st 3.4s steps(6,end) infinite}
+  .st.b{animation-delay:-1.3s}.st.c{animation-delay:-2.4s}
+  @keyframes st{from{transform:translateY(0);opacity:.5}to{transform:translateY(-46px);opacity:0}}
+  #rain{animation:rain .9s steps(4,end) infinite}
+  @keyframes rain{from{transform:translateY(-16px)}to{transform:translateY(0)}}
+  #kbLamp{fill:#d8271a;animation:kbl 1.6s steps(1,end) infinite}
+  #kbLamp.ok{fill:#3ddc6a;animation:none}
+  @keyframes kbl{50%{fill:#5a120c}}
+  #kbDoor{transform-box:fill-box;transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.6,0,.3,1)}
+  #kbDoor.open{transform:scaleX(.12)}
+
+  /* the box of cards */
+  .doc.index{width:min(1080px,96vw);padding:11px 18px 7px;background:#5d4326 linear-gradient(170deg,rgba(255,255,255,.12),rgba(0,0,0,.22));color:#1b1a16;
+    font-family:'Courier Prime',monospace;font-size:14px;line-height:1.24;border-top:8px solid #3c2a15}
+  .doc.index h4{margin:0 0 4px;font-family:'Special Elite',monospace;font-weight:normal;font-size:20px;letter-spacing:.08em;color:#f3ecd6}
+  .doc.index .hd{margin:0 0 4px;padding:5px 11px 4px;background:#f3ecd6;font-size:14px}
+  .ix-grid{display:flex;flex-wrap:wrap;margin:3px -4px 0}
+  .ix-c{box-sizing:border-box;width:calc(33.33% - 8px);margin:4px;padding:5px 10px 5px;background:#fbf7e8;border-top:4px solid #b3261c;box-shadow:0 3px 7px rgba(0,0,0,.35)}
+  .ix-c small{display:block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.6}
+  .ix-c b{display:block;margin:0 0 2px;font-family:'Special Elite',monospace;font-weight:normal;font-size:18px;letter-spacing:.1em}
+  .ix-c p{margin:0}
+  /* the plan, the staff board */
+  .doc.plan{width:min(660px,92vw);padding:14px 20px 12px;background:#f3ecd6;color:#1b1a16;border:6px solid #b3261c;font-family:'Courier Prime',monospace;font-size:15.5px;line-height:1.3}
+  .doc.plan h4{margin:0 0 6px;font-family:'Oswald',sans-serif;font-weight:500;font-size:19px;letter-spacing:.2em;color:#b3261c}
+  .doc.plan svg{display:block;width:100%;height:auto}
+  .doc.plan p{margin:6px 0 0}
+  .doc.inout{width:min(540px,92vw);padding:18px 24px 16px;background:#22332a linear-gradient(170deg,rgba(255,255,255,.08),rgba(0,0,0,.2));color:#f1eee2;border:8px solid #6b4a2a;
+    font-family:'Courier Prime',monospace;font-size:17px;line-height:1.3}
+  .doc.inout h4{margin:0 0 10px;font-family:'Oswald',sans-serif;font-weight:500;font-size:18px;letter-spacing:.24em;color:#e9b44c}
+  .doc.inout table{width:100%;border-collapse:collapse}
+  .doc.inout td{padding:6px 8px 4px;border-bottom:1px solid rgba(255,255,255,.2)}
+  .doc.inout td:first-child{background:#f1eee2;color:#1b1a16;font-weight:700}
+  .doc.inout td.out{color:#ff8a7a;font-weight:700}
+  .doc.inout td.in{color:#8fe3a6;font-weight:700}
+  .doc.inout .scrawl{margin:12px 0 0;font-family:'Permanent Marker',cursive;font-size:19px;line-height:1.15;color:#ff8a7a;transform:rotate(-1.5deg)}
+  .doc.inout .w:hover{color:#e9b44c}
+
+  /* the key box */
+  .kb{box-sizing:border-box;width:min(880px,94vw);padding:16px 24px 16px;color:#f3ecd6;border-radius:10px;border:3px solid #8a8f94;
+    background:#30353a linear-gradient(165deg,#4a5057,#23272b);box-shadow:0 0 0 8px #15181a,0 30px 80px rgba(0,0,0,.7)}
+  .kb-card{padding:11px 18px 9px;background:#fbf7e8;color:#1b1a16;font-family:'Special Elite',monospace;font-size:16.5px;line-height:1.36;transform:rotate(-.4deg);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+  .kb-card small{display:block;margin-bottom:2px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.6}
+  .kb-wheels{display:flex;justify-content:center;margin:14px 0 4px}
+  .kb-w{width:56px;height:64px;margin:0 3px;border-radius:7px;font-family:'Special Elite',monospace;font-size:38px;line-height:70px;text-align:center;color:#2a1d08;
+    background:#d9b45a linear-gradient(#f7e2a0,#d9b45a 45%,#8f6c1e);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25),0 4px 0 #3d2d0a}
+  .kb-w.cur{box-shadow:inset 0 0 0 3px #fff,0 4px 0 #3d2d0a}
+  .kb-help{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#e9b44c;opacity:.75;text-align:center}
+  .kb-why{margin-top:10px}
+  .kb-why h5{margin:0 0 6px;font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:#e9b44c}
+  .kb-r{display:block;width:100%;margin:0 0 6px;padding:8px 14px 6px;text-align:left;background:#e9dfc2;color:#1b1a16;font-family:'Courier Prime',monospace;font-weight:700;font-size:16.5px;line-height:1.25;
+    border-radius:3px;box-shadow:0 3px 0 #7a6a44}
+  .kb-r:hover{background:#fff}
+  .kb-r.hit{background:#fff;box-shadow:0 0 0 3px #e9b44c,0 3px 0 #7a6a44}
+  .kb-foot{display:flex;align-items:flex-start;margin-top:8px}
+  .kb-msg{flex:1;min-height:62px;margin-right:14px;padding:8px 13px 7px;background:rgba(233,180,76,.1);border-left:3px solid #e9b44c;font-family:'Courier Prime',monospace;font-size:16.5px;line-height:1.34}
+  .kb-msg .w:hover{color:#e9b44c}
+  .kb-go{flex:none;padding:14px 20px 11px;border-radius:4px;background:#b3261c;color:#fff;font-family:'Oswald',sans-serif;font-weight:500;font-size:16px;letter-spacing:.18em;text-transform:uppercase;
+    box-shadow:0 5px 0 #5a120c}
+  .kb-go:active{transform:translateY(4px);box-shadow:0 1px 0 #5a120c}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="owall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1b"/><stop offset=".6" stop-color="#5a4128"/><stop offset="1" stop-color="#40301e"/></linearGradient>
+  <linearGradient id="opan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2716"/><stop offset="1" stop-color="#22160c"/></linearGradient>
+  <linearGradient id="ofl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2b25"/><stop offset="1" stop-color="#120c09"/></linearGradient>
+  <linearGradient id="odesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5f34"/><stop offset=".12" stop-color="#6b4826"/><stop offset="1" stop-color="#3a2613"/></linearGradient>
+  <linearGradient id="osky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1322"/><stop offset="1" stop-color="#1b2a3f"/></linearGradient>
+  <linearGradient id="obrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e2a0"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#8f6c1e"/></linearGradient>
+  <linearGradient id="osteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c848b"/><stop offset="1" stop-color="#3a4046"/></linearGradient>
+  <radialGradient id="oglow"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".62"/><stop offset=".45" stop-color="#ffd27a" stop-opacity=".2"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ovig" cx="56%" cy="52%" r="76%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".9"/></radialGradient>
+  <pattern id="opaper" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M16 0V64M48 0V64" stroke="#000" stroke-opacity=".1" stroke-width="5"/><path d="M32 0V64" stroke="#fff" stroke-opacity=".04" stroke-width="2"/></pattern>
+  <pattern id="ocarp" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 1H46M1 0V46" stroke="#000" stroke-opacity=".25" stroke-width="2" fill="none"/></pattern>
+  <clipPath id="owin"><rect x="612" y="158" width="256" height="252"/></clipPath>
+</defs>
+
+<!-- wall, panelling, floor -->
+<rect x="-1000" y="-400" width="3600" height="1170" fill="url(#owall)"/><rect x="-1000" y="-400" width="3600" height="960" fill="url(#opaper)"/>
+<rect x="-1000" y="560" width="3600" height="214" fill="url(#opan)"/><rect x="-1000" y="552" width="3600" height="12" fill="#6b4826"/>
+<g stroke="#160e07" stroke-width="3" opacity=".7"><path d="M-900 572V766M-640 572V766M-380 572V766M-120 572V766M140 572V766M400 572V766M660 572V766M920 572V766M1180 572V766M1440 572V766M1700 572V766M1960 572V766M2220 572V766"/></g>
+<rect x="-1000" y="770" width="3600" height="600" fill="url(#ofl)"/><rect x="-1000" y="770" width="3600" height="600" fill="url(#ocarp)"/>
+<rect x="-1000" y="-400" width="3600" height="470" fill="#0f0905"/><rect x="-1000" y="70" width="3600" height="10" fill="#6b4826"/>
+
+<!-- the staff board -->
+<g id="inout" class="hot">
+  <rect x="136" y="166" width="268" height="238" rx="4" fill="#6b4a2a"/><rect x="148" y="178" width="244" height="214" fill="#22332a"/>
+  <text x="270" y="204" class="nm" font-size="15" fill="#e9b44c">STAFF · IN / OUT</text>
+  <g fill="#f1eee2"><rect x="160" y="216" width="128" height="26"/><rect x="160" y="252" width="128" height="26"/><rect x="160" y="288" width="128" height="26"/><rect x="160" y="324" width="128" height="26"/></g>
+  <g stroke="#55524a" stroke-width="2"><path d="M168 230h100M168 266h84M168 302h110M168 338h76"/></g>
+  <g fill="#3ddc6a"><rect x="300" y="218" width="36" height="22" rx="3"/><rect x="300" y="254" width="36" height="22" rx="3"/><rect x="300" y="290" width="36" height="22" rx="3"/></g>
+  <rect x="344" y="326" width="36" height="22" rx="3" fill="#d8271a"/>
+  <text x="270" y="378" class="mk" font-size="14" fill="#ff8a7a">THIS MEANS YOU, DEXTER</text>
+</g>
+
+<!-- the clock -->
+<g id="wclock" class="hot"><rect x="436" y="150" width="124" height="48" rx="6" fill="#0b0c0e"/><rect x="436" y="150" width="124" height="48" rx="6" fill="none" stroke="#6b4826" stroke-width="3"/>
+  <text id="clk" x="498" y="188" class="led" font-size="44" fill="#ff4a36">7.45</text></g>
+
+<!-- the window: the staff car park, in the rain -->
+<g id="win" class="hot">
+  <rect x="596" y="142" width="288" height="284" fill="#d8ccac"/>
+  <g clip-path="url(#owin)">
+    <rect x="612" y="158" width="256" height="252" fill="url(#osky)"/>
+    <rect x="612" y="340" width="256" height="70" fill="#101820"/>
+    <circle cx="668" cy="250" r="46" fill="#ffb347" opacity=".16"/><circle cx="668" cy="250" r="7" fill="#ffd27a"/><path d="M668 257V352" stroke="#05080c" stroke-width="4"/>
+    <circle cx="820" cy="270" r="40" fill="#ffb347" opacity=".14"/><circle cx="820" cy="270" r="6" fill="#ffd27a"/><path d="M820 276V352" stroke="#05080c" stroke-width="4"/>
+    <rect x="690" y="352" width="64" height="26" rx="8" fill="#1d2b3a"/><rect x="766" y="346" width="92" height="30" rx="9" fill="#3a1d24"/>
+    <g stroke="#3d4e61" stroke-width="3" fill="none"><path d="M624 382h44M630 382v-14M642 382v-14M654 382v-14M666 382v-14"/></g>
+    <g id="rain" stroke="#9fc4e8" stroke-width="1.500" opacity=".4"><path d="M626 170l-5 16M660 184l-5 16M700 166l-5 16M742 190l-5 16M780 172l-5 16M826 186l-5 16M856 168l-5 16M640 230l-5 16M690 250l-5 16M734 232l-5 16M790 246l-5 16M840 228l-5 16M622 300l-5 16M676 316l-5 16M724 298l-5 16M770 314l-5 16M818 302l-5 16M860 318l-5 16"/></g>
+  </g>
+  <path d="M740 158V410M612 284H868" stroke="#d8ccac" stroke-width="10"/><rect x="588" y="424" width="304" height="14" fill="#c4b790"/>
+</g>
+
+<!-- the plan of the ground floor -->
+<g id="plan" class="hot" transform="rotate(-1 1070 250)">
+  <rect x="950" y="160" width="240" height="180" fill="#b3261c"/><rect x="958" y="168" width="224" height="164" fill="#f3ecd6"/>
+  <text x="1070" y="190" class="nm" font-size="13" fill="#b3261c">FIRE PLAN · GROUND FLOOR</text>
+  <g fill="none" stroke="#1b1a16" stroke-width="2.500"><rect x="972" y="200" width="54" height="40"/><rect x="1026" y="200" width="58" height="40"/><rect x="972" y="240" width="54" height="40"/><rect x="1026" y="240" width="58" height="40"/><rect x="1084" y="200" width="84" height="100"/><path d="M972 280v20h112"/></g>
+  <path d="M990 316h60M1070 316h40" stroke="#6b6657" stroke-width="2"/>
+</g>
+
+<!-- the key box, and the door to the landing -->
+<rect x="1520" y="110" width="1080" height="664" fill="#0c0805"/><rect x="1508" y="100" width="14" height="674" fill="#6b4826"/>
+<g id="keybox" class="hot">
+  <rect x="1278" y="186" width="200" height="252" rx="8" fill="#15181a"/>
+  <rect x="1288" y="196" width="180" height="232" rx="5" fill="#1d2023"/>
+  <g fill="url(#obrass)"><rect x="1330" y="256" width="20" height="96" rx="3"/><rect x="1368" y="256" width="20" height="96" rx="3"/><rect x="1406" y="256" width="20" height="96" rx="3"/></g>
+  <g fill="#2a1d08"><circle cx="1340" cy="262" r="5"/><circle cx="1378" cy="262" r="5"/><circle cx="1416" cy="262" r="5"/></g>
+  <path d="M1378 262v40" stroke="#e2c21c" stroke-width="5"/>
+  <g id="kbDoor">
+    <rect x="1288" y="196" width="180" height="232" rx="5" fill="url(#osteel)"/><rect x="1288" y="196" width="180" height="232" rx="5" fill="none" stroke="#9aa2a8" stroke-width="2"/>
+    <text x="1378" y="226" class="nm" font-size="15" fill="#15181a">KEYS</text>
+    <g fill="url(#obrass)"><rect x="1300" y="246" width="16" height="30" rx="3"/><rect x="1319" y="246" width="16" height="30" rx="3"/><rect x="1338" y="246" width="16" height="30" rx="3"/><rect x="1357" y="246" width="16" height="30" rx="3"/><rect x="1376" y="246" width="16" height="30" rx="3"/><rect x="1395" y="246" width="16" height="30" rx="3"/><rect x="1414" y="246" width="16" height="30" rx="3"/><rect x="1433" y="246" width="16" height="30" rx="3"/><rect x="1452" y="246" width="12" height="30" rx="3"/></g>
+    <rect x="1358" y="300" width="40" height="14" rx="7" fill="#15181a"/><circle cx="1378" cy="307" r="13" fill="url(#obrass)"/>
+    <g transform="rotate(-3 1378 380)"><rect x="1306" y="342" width="144" height="74" fill="#fbf7e8"/><g stroke="#55524a" stroke-width="1.800"><path d="M1316 356h124M1316 366h124M1316 376h100M1316 386h124M1316 396h80"/></g><text x="1424" y="410" class="ty" font-size="12" fill="#1b1a16">N.P.</text></g>
+  </g>
+  <rect x="1366" y="164" width="24" height="20" rx="4" fill="#15181a"/><circle id="kbLamp" cx="1378" cy="174" r="6"/>
+</g>
+
+<!-- Miss Teague's desk -->
+<g id="tdesk" class="hot">
+  <path d="M40 600H548V612H40Z" fill="#8a5f34"/><path d="M56 612H532V780H56Z" fill="url(#odesk)"/><rect x="76" y="634" width="150" height="124" fill="none" stroke="#2a1b0d" stroke-width="3"/><circle cx="151" cy="660" r="5" fill="#c9b27a"/>
+  <g transform="rotate(-9 190 580)"><rect x="110" y="562" width="150" height="40" fill="#faf8f0"/></g><g transform="rotate(6 320 578)"><rect x="250" y="558" width="150" height="44" fill="#f1eee2"/></g>
+  <g transform="rotate(-3 420 580)"><rect x="360" y="566" width="140" height="36" fill="#faf8f0"/><text x="430" y="591" class="mk" font-size="17" fill="#c8372d">READ MEMOS</text></g>
+  <g transform="rotate(14 150 566)"><rect x="96" y="548" width="120" height="34" fill="#e6e1d2"/></g>
+  <g><rect x="76" y="556" width="30" height="44" rx="4" fill="#f1eee2"/><rect x="232" y="546" width="30" height="44" rx="4" fill="#1f5fd0"/><rect x="330" y="552" width="30" height="40" rx="4" fill="#c8372d"/><rect x="492" y="560" width="30" height="40" rx="4" fill="#f1eee2"/></g>
+  <g stroke="#3a2613" stroke-width="4" fill="none"><path d="M106 566q14 0 14 12t-14 10M262 556q14 0 14 12t-14 10"/></g>
+</g>
+
+<!-- the kettle -->
+<g id="kettle" class="hot">
+  <rect x="664" y="600" width="170" height="176" fill="#3a2613"/><rect x="664" y="600" width="170" height="10" fill="#8a5f34"/><rect x="680" y="626" width="138" height="60" fill="none" stroke="#22160c" stroke-width="3"/><rect x="680" y="698" width="138" height="60" fill="none" stroke="#22160c" stroke-width="3"/>
+  <path d="M716 600v-44q0-22 32-22t32 22v44z" fill="#b9c4cf"/><path d="M780 566q26-4 22 18" stroke="#b9c4cf" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="738" y="524" width="20" height="12" rx="4" fill="#15181a"/>
+  <path d="M716 570q-22 0-22 16" stroke="#8d97a2" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><path class="st" d="M742 516q-8-10 0-20"/><path class="st b" d="M752 514q8-10 0-20"/><path class="st c" d="M747 512q-6-8 0-16"/></g>
+</g>
+
+<!-- Mrs Pryce's desk -->
+<ellipse id="lampGl" cx="1346" cy="560" rx="330" ry="250" fill="url(#oglow)" pointer-events="none"/>
+<path d="M884 600H1470V612H884Z" fill="#8a5f34"/><path d="M900 612H1454V780H900Z" fill="url(#odesk)"/>
+<rect x="1250" y="634" width="180" height="124" fill="none" stroke="#2a1b0d" stroke-width="3"/><circle cx="1340" cy="660" r="5" fill="#c9b27a"/>
+<rect x="930" y="640" width="290" height="140" fill="#160e07"/>
+<g id="boxu" class="hot">
+  <rect x="1004" y="700" width="150" height="78" fill="#a8845a"/><path d="M1004 700h150M1079 700v78" stroke="#6b4a2a" stroke-width="3"/>
+  <path d="M996 706q10-24 84-22t82 22q-6 16-82 14t-84-14z" fill="#4f6b45"/><path d="M1020 698q50-12 110 0" stroke="#3a5233" stroke-width="3" fill="none"/>
+</g>
+<g id="typew" class="hot">
+  <path d="M966 600l10-40h150l10 40z" fill="#23432f"/><rect x="984" y="524" width="134" height="38" rx="5" fill="#1b3324"/><rect x="996" y="496" width="110" height="34" fill="#fbf7e8"/>
+  <g stroke="#55524a" stroke-width="2"><path d="M1006 508h80M1006 518h56"/></g><rect x="976" y="530" width="150" height="8" rx="4" fill="#0f1f16"/>
+  <g fill="#e9dfc2"><circle cx="1000" cy="576" r="5"/><circle cx="1018" cy="576" r="5"/><circle cx="1036" cy="576" r="5"/><circle cx="1054" cy="576" r="5"/><circle cx="1072" cy="576" r="5"/><circle cx="1090" cy="576" r="5"/><circle cx="1108" cy="576" r="5"/><circle cx="1009" cy="590" r="5"/><circle cx="1027" cy="590" r="5"/><circle cx="1045" cy="590" r="5"/><circle cx="1063" cy="590" r="5"/><circle cx="1081" cy="590" r="5"/><circle cx="1099" cy="590" r="5"/></g>
+  <g transform="rotate(8 1150 594)"><rect x="1128" y="588" width="46" height="12" fill="#c9b27a"/></g>
+</g>
+<g id="cards" class="hot">
+  <path d="M1176 600v-40h128v40z" fill="#6b4826"/><path d="M1176 560l10-12h108l10 12z" fill="#3c2a15"/>
+  <g fill="#fbf7e8" stroke="#b9b3a0" stroke-width="1"><rect x="1190" y="528" width="100" height="26"/><rect x="1192" y="522" width="96" height="26"/><rect x="1194" y="516" width="92" height="26"/></g>
+  <rect x="1194" y="516" width="92" height="5" fill="#b3261c"/><rect x="1214" y="572" width="52" height="18" rx="2" fill="#e9dfc2"/><text x="1240" y="586" class="ty" font-size="11" fill="#1b1a16">FINAL</text>
+</g>
+<g id="lamp" class="hot">
+  <path d="M1376 600h60v-8h-60z" fill="#8f6c1e"/><path d="M1406 592V520" stroke="#d9b45a" stroke-width="6"/>
+  <path d="M1336 520q70-56 140 0z" fill="#1f7a4a"/><path d="M1350 520q56-40 112 0z" fill="#2fa063" opacity=".6"/><ellipse cx="1406" cy="521" rx="60" ry="7" fill="#fff3c0"/>
+</g>
+
+<rect x="-1000" y="-400" width="3600" height="1760" fill="url(#ovig)" pointer-events="none"/>
+</svg>
+</div>
+
+<script src="words.js"></script>
+<script src="cast.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/wordkit.js"></script>
+<script src="lex.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = false, got, read, outKey, gone = false, inKb = false, tries = 0;
+
+  ER.init({
+    theme: 'cipher', story: 'lexicon', storyTitle: 'The Final Word', id: 'office', no: 'III', title: 'The Office',
+    go: 'Along the landing',
+    intro: [
+      'Nine letters at the gallery door, and no clue. But you had heard the word before you ever saw it: &ldquo;oh-vuh-HURD&rdquo;, through a red door. It is spelt OVERHEARD, and it means heard by accident, or by listening where you should not.',
+      'The log says that somebody made LOCKED IN ready at the board desk at half past seven, and typed a note for every screen in the building. Miss Teague is sure that they wanted the envelope with the final word in it.',
+      'The only way onto the set now is through the audience doors, and the key to those is in a box in the office that Miss Teague shares with Mrs Pryce. The office is not on LEX. Its door has an ordinary handle, and it opens.'
+    ],
+    exit: {"next":"studio","w":{"8feb3f98":"acd569f2"}}, tags: {"kw":["f101f22f"],"kr":["3bd0ea61"]},
+    sound: ['studio', { root: 43, bpm: 84, drop: ['hit', 'ost'], level: 1.05 }],
+    hints: hints,
+    onBegin: begin
+  });
+  LEX.clock({ start: 45 * 60, range: 290, lin: 240 });
+  LEX.onTick(function () { $('#clk').textContent = LEX.hhmm(); });
+  got = !!ER.flag('o1'); read = ER.flag('or') || {}; outKey = ER.flag('oout') || null;
+
+  function isBusy() { return busy; }
+  function paint() {
+    $('#kbDoor').setAttribute('class', got ? 'open' : ''); $('#kbLamp').setAttribute('class', got ? 'ok' : '');
+    ER.pips((read.cards ? 1 : 0) + (read.plan ? 1 : 0) + (read.inout ? 1 : 0) + (got ? 1 : 0), 4);
+    if (got && read.inout && outKey) LEX.go('Down to Studio Two', function () { if (!gone) gone = ER.exit([outKey]); });
+  }
+  function mark(k) { if (!read[k]) { read[k] = 1; ER.flag('or', read); paint(); } }
+  function begin() {
+    paint();
+    if (ER.flag('oseen')) return;
+    ER.flag('oseen', 1);
+    ER.narrate([
+      'The office has two desks and one lamp. The desk on the left looks as if somebody has emptied a bin onto it. The desk on the right has a typewriter, a box of cards and nothing else.',
+      'On the wall by the door hangs a steel box with nine brass wheels on its front, and a typed card stuck underneath them.'
+    ]);
+  }
+
+  /* ---------- papers ---------- */
+  function card(n, w, t) { return '<div class="ix-c"><small>Week ' + n + '</small><b><!--nogloss-->' + w + '<!--/nogloss--></b><p>' + t + '</p></div>'; }
+  var CARDS = '<h4>FINAL WORDS &middot; THIS SERIES</h4>' +
+    '<p class="hd">N. Pryce. One card for each Friday, written up on the Saturday morning. Mr V. is our host. Mr B. is our champion.</p>' +
+    '<p class="hd">Every Friday Mr V. says his nine cards aloud at his mirror in Dressing Room 1, from 7.40 until he is called to the set at 7.55. Always in order: card 1 first, and card 9, the final word, last. The finalists wait next door in the green room until 7.55.</p>' +
+    '<div class="ix-grid">' +
+    card(1, 'KNOWLEDGE', 'Nothing unusual. Mr B.&rsquo;s first Friday.') +
+    card(2, 'LIGHTNING', 'Dressing Room 1 was being painted. Mr V. said his cards in Make-up instead, at the usual time.') +
+    card(3, 'DANGEROUS', 'Nothing unusual. Memo to M.') +
+    card(4, 'SIGNATURE', 'Mr V. had a sore throat and was saving his voice: not a word above a whisper until eight o&rsquo;clock. So at 7.40 I read all nine cards aloud to him at his mirror, twice over. He nodded.') +
+    card(5, 'TELESCOPE', 'Fire practice at 7.35. Everybody stood in the car park until 7.50: crew, host and both finalists. Mr V. went through his cards out there, at the top of his voice.') +
+    card(6, 'BRILLIANT', 'Nothing unusual. Memo to M.') +
+    card(7, 'EAVESDROP', 'Mr V.&rsquo;s train was late. He ran in at two minutes to eight, and I put the cards into his hand as he walked onto the set. He read each one for the first time when he came to it.') +
+    card(8, 'PASSENGER', 'Mr B.&rsquo;s bus was late. He was not in the green room until ten to eight. By then Mr V. had got as far as card 7.') +
+    card(9, 'IMPATIENT', 'Nothing unusual. Memo to M.') + '</div>';
+  var PLAN = '<h4>FIRE PLAN &middot; GROUND FLOOR</h4>' +
+    '<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg"><g fill="#fff" stroke="#1b1a16" stroke-width="3">' +
+    '<rect x="16" y="14" width="150" height="86"/><rect x="166" y="14" width="160" height="86"/><rect x="326" y="14" width="70" height="86"/>' +
+    '<rect x="16" y="100" width="150" height="86"/><rect x="166" y="100" width="160" height="86"/><rect x="326" y="100" width="70" height="86"/>' +
+    '<rect x="16" y="186" width="380" height="46"/><rect x="396" y="14" width="188" height="172"/><rect x="396" y="186" width="188" height="100"/></g>' +
+    '<g stroke="#b3261c" stroke-width="7"><path d="M70 186h40M226 186h40M396 198v22M456 186h68"/></g>' +
+    '<g font-family="Oswald,sans-serif" font-size="14" text-anchor="middle" fill="#1b1a16" letter-spacing="1">' +
+    '<text x="91" y="62">WARDROBE</text><text x="246" y="62">MAKE-UP</text><text x="361" y="62">STORE</text>' +
+    '<text x="91" y="140">DRESSING</text><text x="91" y="158">ROOM 1</text><text x="246" y="148">GREEN ROOM</text><text x="361" y="140">STAIRS</text><text x="361" y="158">UP</text>' +
+    '<text x="206" y="215">CORRIDOR</text><text x="490" y="96" font-size="17">STUDIO TWO</text><text x="490" y="116" font-size="11">(the set)</text><text x="490" y="246">FOYER</text><text x="490" y="204" font-size="10" fill="#b3261c">AUDIENCE DOORS</text></g></svg>' +
+    '<p>Red: doors. Every wall inside the building is one brick thick. Meet in the staff car park.</p>';
+  var INOUT = '<h4>STAFF &middot; IN / OUT</h4><table>' +
+    '<tr><td>Miss M. Teague</td><td class="in">IN</td><td>since 9.00 a.m.</td></tr>' +
+    '<tr><td>Mrs N. Pryce</td><td class="in">IN</td><td>since 8.30 a.m.</td></tr>' +
+    '<tr><td>Mr D. Valentine</td><td class="in">IN</td><td>since 5.15 p.m.</td></tr>' +
+    '<tr><td>Mr R. Marlow</td><td class="out">OUT</td><td>at 7.02 p.m.</td></tr>' +
+    '<tr><td>The runner</td><td class="in">IN</td><td>since Monday</td></tr></table>' +
+    '<p class="scrawl">SLIDE YOUR NAME ACROSS WHEN YOU LEAVE. THIS MEANS YOU, DEXTER. M.</p>';
+  $('#cards').addEventListener('click', function () {
+    if (busy) return;
+    ER.read({ html: CARDS, cls: 'index', clue: { id: 'cards', title: 'Mrs Pryce’s cards: nine final words', kind: 'Box of cards' }, done: function () { mark('cards'); } });
+  });
+  $('#plan').addEventListener('click', function () {
+    if (busy) return;
+    ER.read({ html: PLAN, cls: 'plan', clue: { id: 'plan', title: 'Plan of the ground floor', kind: 'On the office wall' }, done: function () { mark('plan'); } });
+  });
+  $('#inout').addEventListener('click', function () {
+    if (busy) return;
+    ER.read({ html: INOUT, cls: 'inout', clue: { id: 'inout', title: 'The staff board: in and out', kind: 'On the office wall' }, done: function () { mark('inout'); } });
+  });
+  LEX.thing('#tdesk', null, 'Miss Teague&rsquo;s desk. Four cups of cold coffee, three memos that nobody has unfolded, and a note to herself in red marker: READ MEMOS.', isBusy);
+  LEX.thing('#typew', 'typewriter', 'Mrs Pryce&rsquo;s typewriter. She does not trust anything that has a screen. Beside it lie her copies of tonight&rsquo;s cards, face down: nine thin sheets, and on top of them one more, typed later than the rest.', isBusy);
+  $('#boxu').addEventListener('click', function () {
+    if (busy) return;
+    ER.flag('obox', 1);
+    ER.say('Under Mrs Pryce&rsquo;s desk, pushed well back, there is a cardboard box with a green coat folded over it. You move it with your foot. It is heavy, and it clinks. It is not yours to open.');
+  });
+  LEX.thing('#lamp', null, 'A green desk lamp. It is the only light in the room that anybody has remembered to switch on.', isBusy);
+  LEX.thing('#kettle', 'kettle', 'The kettle is still warm. Somebody made one cup of tea here not long ago, drank it, and washed the cup.', isBusy);
+  LEX.thing('#win', null, 'The window looks down on the staff car park, in the rain. A small car, a very long car, and a bicycle rack with nothing in it.', isBusy);
+  LEX.thing('#wclock', null, function () { return 'The office clock says ' + LEX.hhmm() + '. The audience should be going in about now. The audience is eating crisps.'; }, isBusy);
+  $('#keybox').addEventListener('click', function () {
+    if (busy) return;
+    if (got) { ER.say('The key box hangs open. Two keys are left in it. The one on the yellow ribbon is in your hand.'); return; }
+    openKb();
+  });
+
+  /* ---------- the key box: one word of nine letters, and the reason ---------- */
+  var BOXCARD = 'This box opens with a word of nine letters, and I change the word every Friday. This week it is one of the nine final words of the series: the only one that Mr Bloom cannot have heard before the programme began. Turn the wheels, push in the reason, try the handle. Maxine: you would know the word if you had read one memo. Kindly ask me. N.P.';
+  var WHY = [
+    ['a', 'Because Mr Valentine said his cards in a different room that week.'],
+    ['b', 'Because Mr Valentine could not speak above a whisper that week.'],
+    ['c', 'Because Mr Bloom was not in the green room at twenty to eight.'],
+    ['d', 'Because nobody said the last card aloud until the programme was on air.']
+  ];
+  var NO = {
+    lightning: 'Week 2: another room, certainly. Before you decide what could be heard from it, find that room on the plan by the window.',
+    signature: 'Week 4: a whisper would not go through a wall. Read the card again. Was a whisper the only voice in Dressing Room 1 that evening?',
+    telescope: 'Week 5: nobody was in the green room, that is true. Where was Mr Bloom standing instead, and who was standing there with him?',
+    passenger: 'Week 8: Mr Bloom was late. But late for which card? Mr Valentine told you himself which card he keeps for last.'
+  };
+  function openKb() {
+    var box = ER.el('div', 'kb'), buf = '', why = null, hold = false, off, wheels, msgEl;
+    box.innerHTML = '<div class="kb-card"><small>Typed card, stuck to the front of the box</small>' + BOXCARD + '</div>' +
+      '<div class="kb-wheels">' + '123456789'.replace(/\d/g, '<span class="kb-w"></span>') + '</div>' +
+      '<div class="kb-help">type the nine letters &middot; backspace takes one away</div>' +
+      '<div class="kb-why"><h5>He cannot have heard it ...</h5></div>' +
+      '<div class="kb-foot"><div class="kb-msg"></div><button type="button" class="kb-go" id="kb-go">Try the handle</button></div>';
+    wheels = ER.$$('.kb-w', box); msgEl = box.querySelector('.kb-msg');
+    ER.glossIn(box, '.kb-card');
+    function msg(t) { msgEl.innerHTML = ER.gloss(t); }
+    function draw() {
+      wheels.forEach(function (w, i) { w.textContent = (buf.charAt(i) || '').toUpperCase(); w.classList.toggle('cur', i === buf.length); });
+      ER.$$('.kb-r', box).forEach(function (b) { b.classList.toggle('hit', b.getAttribute('data-id') === why); });
+      box.setAttribute('data-word', buf); box.setAttribute('data-tries', tries);
+    }
+    WHY.forEach(function (o) {
+      var b = ER.el('button', 'kb-r'); b.type = 'button'; b.setAttribute('data-id', o[0]); b.textContent = o[1];
+      b.addEventListener('click', function () { if (hold) return; why = o[0]; ER.sfx.click(); b.blur(); draw(); });
+      box.querySelector('.kb-why').appendChild(b);
+    });
+    function press(k) {
+      if (hold) return false;
+      if (k === 'back') { buf = buf.slice(0, -1); draw(); return; }
+      if (k === 'enter') { tryIt(); return; }
+      if (k.length !== 1) return false;
+      if (buf.length < 9) { buf += k; LEX.sfx.flip(); draw(); }
+    }
+    function tryIt() {
+      var cand, kw, kr;
+      if (hold) return;
+      if (buf.length < 9) { msg('Nine wheels, and ' + (9 - buf.length === 1 ? 'one of them still shows' : (9 - buf.length) + ' of them still show') + ' nothing. The handle does not move.'); return; }
+      if (!why) { msg('The word is set, but the handle will not move until one of the four reasons is pushed in.'); return; }
+      cand = buf + '-' + why;
+      if (ER.exitOk([cand])) { win(cand, msg); hold = true; return; }
+      kw = ER.check('kw', buf); kr = ER.check('kr', why);
+      tries++; LEX.lose(20); LEX.sfx.buzz(); ER.shake(box.querySelector('.kb-wheels'));
+      msg((kw !== kr ? 'Something inside the box moves, and stops. Either the word or the reason is right. Mrs Pryce&rsquo;s box wants both, and it does not say which one it liked.' :
+        (NO[buf] || 'The box does not move. Take the nine cards one at a time, and ask three things of each. Was the last card said aloud before eight? Where? And was Mr Bloom near enough to hear it?')) +
+        ' The wheels spin back to nothing, and the studio clock loses twenty seconds.');
+      buf = ''; why = null; draw();
+    }
+    box.querySelector('#kb-go').addEventListener('click', function () { this.blur(); tryIt(); });
+    off = WK.keys(box, press);
+    msg('Nine brass wheels, four reasons and a handle. Everything you need is in Mrs Pryce&rsquo;s box of cards, on the plan, and in what Mr Valentine told you about his cards.');
+    draw();
+    if (!ER.state().clues.some(function (c) { return c.id === 'boxcard'; })) ER.addClue('boxcard', 'The card on the key box', '<h4>Typed card on the key box</h4><p>' + BOXCARD + '</p>', 'statement', 'Key box', true);
+    ER.open('ov-lock', box, function () { inKb = false; off(); });
+    inKb = true;
+  }
+  function win(cand, msg) {
+    var W = cand.split('-')[0].toUpperCase();
+    busy = true; got = true; ER.flag('o1', 1); outKey = cand; ER.flag('oout', outKey);
+    LEX.learn(W.toLowerCase()); LEX.sfx.ding(); ER.sfx.ok();
+    msg('Nine wheels click, one after another. The handle turns.');
+    setTimeout(function () {
+      ER.closeAll(); LEX.sfx.door(); paint();
+      ER.narrate([
+        'The box swings open. Three keys hang inside, and the middle one is on a yellow ribbon: AUDIENCE DOORS.',
+        W + ': to listen in secret to what other people are saying. In week 7 it was the one thing that nobody could do. Mr Valentine first read his last card on the set, at three minutes to nine, with the cameras on him.',
+        'You turn the week 7 card over. On the back, in pencil: &ldquo;The only Friday he did not buzz. He won on points, and the newspaper never noticed. Of all the words.&rdquo;',
+        'So the cutting in the corridor is wrong. Nine Fridays, nine words, eight seconds. And Mrs Pryce has known how Mr Bloom wins for much longer than anybody has been listening to her.'
+      ], function () {
+        busy = false;
+        ER.addClue('week7', 'Week 7, on the back of the card', '<h4>Week 7 &middot; ' + W + '</h4><p>On the back of the card, in pencil:</p><p>&ldquo;The only Friday he did not buzz. He won on points, and the newspaper never noticed. Of all the words.&rdquo;</p>' +
+          '<p>That Friday Mr Valentine&rsquo;s train was late, and nobody said the last card aloud before the programme.</p>', 'statement', 'Box of cards');
+        if (!read.inout) ER.say('The key is in your hand. One thing on these walls you have not looked at yet: the staff board, on the left.');
+      });
+    }, 1900);
+  }
+
+  /* ---------- hints ---------- */
+  function hints() {
+    if (!got) {
+      if (inKb) return ['kb', [
+        'The box wants the one final word that Mr Bloom cannot have heard before the programme. So take the cards one week at a time, and ask three things. Was the last card said aloud before eight o&rsquo;clock? Where? And was Mr Bloom near enough to hear it?',
+        'Five weeks have something unusual on the card, and four of the five only look like the answer. Find Make-up on the plan. In week 4, whose voice read the cards? In week 5, who else was in the car park? In week 8, which card was Mr Bloom late for, and which card matters?',
+        'In one week only, nobody said the last card aloud before the programme: the host read each card for the first time when he came to it, and he came to card 9 at three minutes to nine. Type that week&rsquo;s word, and push in the reason that says so.'
+      ]];
+      if (!read.cards || !read.plan) return ['look', [
+        'The key is in the steel box by the door, and the box wants a word. Click on the box and read its card. Then look for the nine final words: there is a box of cards on the tidy desk.',
+        'Three things in this room help: Mrs Pryce&rsquo;s box of cards, the red plan of the ground floor beside the window, and the staff board on the left. One thing from the corridor helps too: what Mr Valentine told you about his cards.'
+      ]];
+      return ['kb0', [
+        'You have read the cards and the plan. Now click on the steel box by the door.',
+        'The card on the box says which of the nine words it wants. It wants a reason as well.'
+      ]];
+    }
+    if (!read.inout) return ['board', [
+      'One thing on the walls you have not looked at: the staff board, on the left. It says who is in the building tonight, and who is not.'
+    ]];
+    return ['go', [
+      'You have the key to the audience doors. The yellow button at the bottom of the screen takes you down to Studio Two.',
+      'Before you go: the typewriter, and whatever is under Mrs Pryce&rsquo;s desk, are worth a look each.'
+    ]];
+  }
+})();
+</script>
+</body>
+</html>

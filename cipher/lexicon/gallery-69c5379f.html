@@ -222,17 +222,17 @@
     theme: 'cipher', story: 'lexicon', storyTitle: 'The Final Word', id: 'gallery', no: 'II', title: 'The Gallery',
     go: 'Climb the stairs',
     intro: [
-      'You put the vowels back into six things on television (LIVE AUDIENCE, INTERVIEW, SUBTITLES, TALENT SHOW, EPISODE, NEWSREADER) and Dressing Room 1 let Dexter Valentine out.',
-      'Then five odd ones out, each with its reason, opened the green room: CAREFUL, THE, WALLS, HAVE, EARS.',
+      'You put the vowels back into the six things that are on television tonight (LIVE AUDIENCE, INTERVIEW, SUBTITLES, TALENT SHOW, EPISODE, NEWSREADER) and Dressing Room 1 let Dexter Valentine out. The football match and the weather forecast were real enough, but the television page had taken both of them off.',
+      'Then five odd ones out opened the green room, each with a reason that was true of all three of the others: CAREFUL, THE, WALLS, HAVE, EARS.',
       'Mr Valentine has gone back to his mirror, and Miss Okafor to her singing. Mr Bloom calls up the stairs after you: &ldquo;I should leave Maxine where she is. She only shouts.&rdquo;',
       'The gallery is the room where the programme is put together: a wall of screens, a desk of buttons, and the producer. Its door is at the top of the stairs.'
     ],
-    exit: {"next":"studio","w":{"f7daa7f2":"a540042d"}}, tags: {"c1":["267757e4"],"c1@":["520e2521","33722b3f","cf1f0be2","fe9b9b34","36cab099","a0ce82de","7d705885","45398b26","46599bdc"],"c1?":["633e97e0","d4d321f2","74072c26","12c8a0cd","164e215b","bb0275df","ef71093c","1803bcfa","58406714"],"c1#":["433b6b78"]},
+    exit: {"next":"office","w":{"f7daa7f2":"b9f568cb"}}, tags: {"c1":["267757e4"],"c1@":["520e2521","33722b3f","cf1f0be2","fe9b9b34","36cab099","a0ce82de","7d705885","45398b26","46599bdc"],"c1?":["633e97e0","d4d321f2","74072c26","12c8a0cd","164e215b","bb0275df","ef71093c","1803bcfa","58406714"],"c1#":["433b6b78"]},
     sound: ['studio', { root: 45, bpm: 92, drop: ['arp', 'hit', 'ost'], level: 1.2, beds: [['hum', 0.6]] }],     /* a quiet room, much to read, and a clock to listen for: nothing with a beat */
     hints: hints,
     onBegin: begin
   });
-  LEX.clock({ start: 41 * 60, range: 470, lin: 300 });
+  LEX.clock({ start: 41 * 60, range: 230, lin: 200 });
   LEX.onTick(function () { $('#clk').textContent = LEX.hhmm(); });
   open = !!ER.flag('g1'); heard = !!ER.flag('gt'); read = ER.flag('gr') || {}; outKey = ER.flag('gout') || null;
 
@@ -244,7 +244,7 @@
     ER.$$('.in').forEach(function (n) { n.classList.toggle('on', open); });
     $('#glass').style.display = open ? 'none' : '';
     ER.pips((open ? 1 : 0) + (heard ? 1 : 0) + (read.log ? 1 : 0) + (read.memos ? 1 : 0), 4);
-    if (open && heard && read.log && read.memos && outKey) LEX.go('Down to Studio Two', function () { if (!gone) gone = ER.exit([outKey]); });
+    if (open && heard && read.log && read.memos && outKey) LEX.go('Along the landing to the office', function () { if (!gone) gone = ER.exit([outKey]); });
   }
   function begin() {
     paint();
@@ -283,7 +283,7 @@
     var box = ER.el('div', 'lx-screen cn'), C = 2 * Math.PI * 42, rack, msgEl, arc, num, left = TIME, timer = 0, done = false, cur = null;
     box.innerHTML = '<div class="lx-top"><b>ROUND 3</b><span>THE CONUNDRUM</span><i>NINE LETTERS, ONE WORD</i></div>' +
       '<div class="lx-note">' + NOTE + '</div>' +
-      '<div class="cn-head"><div class="cn-clue"><small>The clue</small>&ldquo;Heard by accident, or by listening where you should not.&rdquo;</div>' +
+      '<div class="cn-head"><div class="cn-clue"><small>The clue</small>There is none. On LEXICON a conundrum never has a clue: nine letters, forty-five seconds, and whatever you already know.</div>' +
       '<svg class="cn-clk" viewBox="0 0 104 104"><circle cx="52" cy="52" r="50" fill="#17181b"/><circle cx="52" cy="52" r="42" fill="none" stroke="#3a3b40" stroke-width="8"/>' +
       '<circle id="cnArc" cx="52" cy="52" r="42" fill="none" stroke="#f4e04d" stroke-width="8" transform="rotate(-90 52 52)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="0"/>' +
       '<text id="cnNum" x="52" y="66"></text></svg></div>' +
@@ -321,7 +321,7 @@
         ER.say(text.toUpperCase() + '. You say it under your breath: oh-vuh-HURD. You have heard that word once already tonight, through a red door. Then the gallery door opens, and you can hear Miss Teague.', 9000);
       }, 2300);
     }
-    msg('&ldquo;Fingers on buzzers!&rdquo; There are no buzzers. There are nine letters, a clue, and a clock that has already started.');
+    msg('&ldquo;Fingers on buzzers!&rdquo; There are no buzzers. There are nine letters, no clue, and a clock that has already started.');
     dealOut();
     ER.open('ov-lock', box, function () { inCn = false; clearInterval(timer); if (!done) deal++; cur = null; });
     inCn = true; timer = setInterval(tick, 250);
@@ -331,11 +331,11 @@
   var LOG = '<h4>LEX &middot; LOG &middot; FRIDAY</h4>' +
     '<p>12.00 &nbsp; FINAL WORD typed in by the WRITER. Envelope sealed.</p>' +
     '<p>16.30 &nbsp; Technical rehearsal. PRACTICE SET 14, for the 9th Friday running. Nobody has asked for a new one.</p>' +
-    '<p>18.00 &nbsp; Set up by MARLOW. From 19.00 LEX runs itself.</p>' +
-    '<p>19.30 &nbsp; LOCKED IN made ready at the board desk. Questions: PRACTICE SET 14. Start in 60 seconds.</p>' +
-    '<p>19.30 &nbsp; Note typed for every screen: <b>&ldquo;' + NOTE + '&rdquo;</b></p>' +
-    '<p>19.31 &nbsp; LOCKED IN started. Doors locked: 6. Players in the corridor: 1.</p>' +
-    '<p>NOW &nbsp;&nbsp; Rounds 1, 2 and 3 won by PLAYER 1. Round 4, THE WALL: not yet played.</p>';
+    '<p>18.00 &nbsp; Set up by MARLOW. From 19.00 LEX runs itself. Logged in: MARLOW.</p>' +
+    '<p>19.30 &nbsp; LOCKED IN made ready at the board desk. Questions: PRACTICE SET 14. Start in 60 seconds. Logged in: MARLOW.</p>' +
+    '<p>19.30 &nbsp; Note typed for every screen: <b>&ldquo;' + NOTE + '&rdquo;</b> Logged in: MARLOW.</p>' +
+    '<p>19.31 &nbsp; LOCKED IN started. Doors locked: 6. Players in the corridor: 1. Logged in: MARLOW.</p>' +
+    '<p>NOW &nbsp;&nbsp; Rounds 1, 2 and 3 won by PLAYER 1. Round 4, THE WALL: not yet played. Logged in: MARLOW.</p>';
   var MEMOS = '<h4>Pinned to Miss Teague&rsquo;s board</h4>' +
     '<div class="m"><small>Memo &middot; week 3</small><p>Maxine, Mr Bloom solved the final conundrum in one second again. Kindly look into it. N.P.</p><p class="scrawl">HE&rsquo;S GOOD TELEVISION!! M.</p></div>' +
     '<div class="m"><small>Memo &middot; week 6</small><p>Maxine, tonight he answered before the last two letters had turned over. Nobody can read a letter from the back. Kindly look into it. N.P.</p><p class="scrawl">VIEWERS UP 40%. LEAVE HIM ALONE. M.</p></div>' +
@@ -368,11 +368,12 @@
       { q: 'What happened at 7.31?', a: 'LEX started LOCKED IN. And do not tell me it started by itself. Somebody set it going at the board desk, down on the set, and typed a little note for every screen in the building. It is all in the log: that screen there, with the yellow writing.' },
       { q: 'Why would anybody do that?', a: 'Nine weeks, one champion, and tonight is the final. The final word is in a sealed envelope, in a glass case on the set. Somebody wanted ten minutes alone with that envelope. I would bet my job on it.' },
       { q: 'Mr Bloom can hear Mr Valentine through the green-room wall.', a: 'And? I can hear Dexter from the car park. I am not stopping a live final because a man has ears. He is good television.' },
-      'Now. The set is shut by round four, but the audience doors are not on LEX: the audience does not play. Here is my key. Read that log, read what is on my pinboard, then get into the studio before the audience does and clear that wall.'
+      'Now. The set is shut by round four, but the audience doors are not on LEX: the audience does not play. They open with a key, and the key lives in a box in the office, next door along the landing. Nora put a word lock on that box in week three, after Dexter went home with the key in his pocket. I have never opened it. I shout, and somebody brings me a key.',
+      'So. Read that log, read what is on my pinboard, then get that key, get into the studio before the audience does, and clear that wall.'
     ], { id: 'teague', title: 'Maxine Teague, in the gallery', kind: 'What she said' }, function (seen) {
       if (!seen || heard) return;
       heard = true; ER.flag('gt', 1); paint();
-      if (!(read.log && read.memos)) ER.say('A key on a yellow ribbon, still warm from her hand. She has already turned back to her wall of screens.');
+      if (!(read.log && read.memos)) ER.say('She has already turned back to her wall of screens. Nobody is going to bring her a key tonight but you.');
     });
   });
 
@@ -380,25 +381,25 @@
   function hints() {
     if (!open) {
       if (inCn) return ['c1', [
-        'Read the clue first. The answer is about hearing, and it is two short words joined into one.',
-        'One of the two short words is the past of &ldquo;hear&rdquo;. Find those five letters and put them at the end.',
-        'Four letters are left for the beginning, and the first of them is O. The whole word means: heard something that was not said to you.'
+        'There is no clue on the screen, but you have heard this word tonight, before you ever saw it. Somebody has been saying it to a mirror. Your notebook has what Mr Valentine said at his door.',
+        'It sounded like &ldquo;oh-vuh-HURD&rdquo;. But there is no U among the nine letters: Mrs Pryce writes hard words the way they sound, not the way they are spelt. Which five of these letters say &ldquo;hurd&rdquo;?',
+        'The last five letters are the past of &ldquo;hear&rdquo;. The first four say &ldquo;oh-vuh&rdquo;, and the first of them is O. The whole word means: heard something that was not said to you.'
       ]];
       return ['r3', [
         'Miss Teague cannot open her own door, and she cannot hear you. The yellow screen to the right of the door can help. Click on it.',
-        'It is a conundrum: nine letters that make one word. There is a clue, and there is a clock. If the clock runs out, nothing terrible happens: LEX deals the letters again.'
+        'It is a conundrum: nine letters that make one word. There is no clue, and there is a clock. If the clock runs out, nothing terrible happens: LEX deals the letters again.'
       ]];
     }
     if (!heard) return ['teague', [
       'The door is open. Click on Miss Teague, behind the desk, before she breaks something.',
-      'Hear her to the end. She gives you two things to read, and one thing to take away.'
+      'Hear her to the end. She gives you two things to read, and one thing to fetch.'
     ]];
     if (!read.log || !read.memos) return ['read', [
       'Miss Teague told you to read two things: the log (the screen with the yellow writing, in the bottom row) and the papers on her pinboard, on the left.',
-      'In the log, look hard at the note that was typed at 19.30. On the pinboard, look at how each of the two people writes.'
+      'In the log, look hard at the note that was typed at 19.30, and at the three words that end every line. On the pinboard, look at how each of the two people writes.'
     ]];
     return ['go', [
-      'You have a key, and less than twenty minutes. The yellow button at the bottom of the screen takes you down to the studio.',
+      'You need a key, and you have less than twenty minutes. The yellow button at the bottom of the screen takes you along the landing to the office.',
       'The other screens in the gallery are worth a look first. One of them shows the corridor.'
     ]];
   }
