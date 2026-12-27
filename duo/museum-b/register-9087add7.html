@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Register · Nothing Is Missing</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="office.css">
+<style>
+  body{--bg:#100c08;--accent:#d8c27a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(16,12,8,.95);--tc-ink:#f4ecd8;--cap-bg:rgba(18,13,8,.93);--panel:#1c150e;--face-bg:#2a2016;--q-ink:#f0dc9a;--fade:#050403;--hud-bg:rgba(18,13,8,.82)}
+  .tc-room{font-family:'Fraunces',serif;font-weight:700;text-transform:none;letter-spacing:0}
+  .rg{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:380px;background:#f1ead6;color:#2a2214}
+  .rg-list{background:#6a1f22;padding:10px 0}
+  .rg-list button{display:block;width:100%;text-align:left;padding:9px 14px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.06em;color:#f6e6c8}
+  .rg-list button.on{background:#f1ead6;color:#6a1f22}
+  .rg-page{padding:18px 24px;font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.38}
+  .rg-page h4{margin:0 0 6px;font-family:'Fraunces',serif;font-size:22px}
+  .rg-page p{margin:0 0 8px}
+  .rg-page .no{font-family:'Space Mono',monospace;font-size:13px;color:#6a1f22}
+  .form{padding:14px 18px;font-family:'EB Garamond',Georgia,serif;font-size:18px;color:#e8e2d0}
+  .form h6{margin:4px 0 8px;font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .form .opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .form .opts button{padding:8px 12px 7px;border:1px solid #6a5e48;border-radius:2px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.06em;color:#e8e2d0}
+  .form .opts button.on{background:var(--accent);color:#1c150e;border-color:var(--accent)}
+  .doc.card2{width:min(720px,94vw);display:grid;grid-template-columns:1fr 1fr;gap:0;background:#f6f1e2;color:#2a2214;font-family:'EB Garamond',Georgia,serif;font-size:17px;line-height:1.35}
+  .doc.card2 .front{background:#1d2560;padding:10px}
+  .doc.card2 .front svg{width:100%;height:auto;display:block}
+  .doc.card2 .back{padding:16px 20px}
+  .doc.card2 .back h4{margin:0 0 6px;font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#6a1f22}
+  .doc.card2 .note{font-family:'Kalam',cursive;color:#2a6a3a;background:#fffbe6;padding:8px 10px;transform:rotate(-1.5deg);margin-top:10px}
+  #lamp .shade{animation:lampf 6s steps(2,end) infinite alternate}
+  @keyframes lampf{from{opacity:.92}to{opacity:1}}
+  .blink{animation:blink 1s steps(1,end) infinite}
+  @keyframes blink{50%{opacity:.2}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="panelW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3420"/><stop offset="1" stop-color="#3a2818"/></linearGradient>
+  <radialGradient id="lampG" cx="44%" cy="62%" r="50%"><stop offset="0" stop-color="#fff0b0" stop-opacity=".45"/><stop offset="1" stop-color="#fff0b0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigG" cx="50%" cy="50%" r="76%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".88"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#panelW)"/>
+<g stroke="#2a1c10" stroke-width="4" opacity=".7"><path d="M-1000 300H2600M100 -700V300M420 -700V300M740 -700V300M1060 -700V300M1380 -700V300"/></g>
+<!-- the wall of drawers -->
+<g id="drawers" class="hot"></g>
+<!-- the case controls on the wall -->
+<g id="casebox" class="hot"><rect x="1250" y="80" width="300" height="200" rx="6" fill="#c9c6b8" stroke="#3a3a32" stroke-width="5"/><text x="1400" y="108" class="sv" font-size="15" letter-spacing="2" fill="#2a2a24">SILVER ROOM CASES</text><g id="caserows"></g></g>
+<g id="caselights" class="hot"><rect x="1250" y="300" width="300" height="70" rx="6" fill="#c9c6b8" stroke="#3a3a32" stroke-width="5"/><rect id="clk" x="1270" y="318" width="40" height="34" rx="4" fill="#5a5e58"/><text x="1420" y="342" class="sv" font-size="15" fill="#2a2a24" letter-spacing="1">CASE LIGHTS</text></g>
+<!-- the desk, the lamp, the lectern with the Register, the postcards, the telephone -->
+<polygon points="-1000,600 2600,600 2600,1700 -1000,1700" fill="#2a1a10"/><path d="M-1000 600H2600" stroke="#5a3e22" stroke-width="12"/>
+<g id="lamp"><path d="M560 600v-150" stroke="#3a3428" stroke-width="10"/><path class="shade" d="M490 470q70 -70 140 0z" fill="#2a6a3a" stroke="#14381e" stroke-width="3"/><ellipse cx="560" cy="604" rx="60" ry="10" fill="#3a3428"/></g>
+<g id="reg" class="hot"><path d="M720 600l60 -160h260l60 160z" fill="#3a2414"/><path d="M760 470l20 -60h280l20 60z" fill="#6a1f22" stroke="#3a0e10" stroke-width="3"/>
+  <path d="M790 466l14 -46h112v46zM920 466v-46h112l14 46z" fill="#f1ead6"/><g stroke="#8a7a5a" stroke-width="2"><path d="M812 436h90M808 448h96M940 436h86M940 448h80"/></g><text x="920" y="404" class="sv" font-size="14" fill="#d8c27a" letter-spacing="3">REGISTER</text></g>
+<g id="post" class="hot" transform="rotate(-8 420 640)"><rect x="350" y="610" width="140" height="94" fill="#1d2560" stroke="#efe9d8" stroke-width="5"/><path d="M400 690q-6 -40 10 -50q16 4 14 50z" fill="#c9d0da"/><path d="M406 642q-4 -24 4 -36M416 640q10 -18 22 -16" stroke="#d8b04a" stroke-width="4" fill="none"/>
+  <rect x="440" y="604" width="60" height="40" fill="#fffbe6" transform="rotate(10 470 624)"/></g>
+<g id="form" class="hot" transform="rotate(3 640 680)"><rect x="580" y="630" width="130" height="100" fill="#f6f1e2" stroke="#8a7a5a" stroke-width="2"/><rect x="580" y="630" width="130" height="16" fill="#6a1f22"/><text x="645" y="643" class="sv" font-size="10" fill="#f6e6c8" letter-spacing="1">OBJECT REPORT</text><g stroke="#8a7a5a" stroke-width="1.5"><path d="M592 664h100M592 680h80M592 696h100M592 712h60"/></g></g>
+<g id="phone" class="hot"><path d="M1100 680q0 -40 20 -50h80q20 10 20 50z" fill="#1b1b1b"/><path d="M1104 622q-6 -24 16 -28h80q22 4 16 28l-14 4q-2 -14 -10 -16h-64q-8 2 -10 16z" fill="#1b1b1b"/></g>
+<g id="planw"><rect x="1260" y="430" width="240" height="190" fill="#d9dfe2" stroke="#2a1c10" stroke-width="5"/><g id="mini" class="hot" transform="translate(1270 442) scale(.34)"></g></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#lampG)" pointer-events="none"/>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigG)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Back to Control, and the door board</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="office.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, caseF = false, lit = false;
+  (function () {
+    var s = '', r, c;
+    for (r = 0; r < 4; r++) for (c = 0; c < 7; c++) s += '<rect x="' + (110 + c * 140) + '" y="' + (40 + r * 62) + '" width="128" height="52" fill="#5a3e22" stroke="#2a1c10" stroke-width="3"/><rect x="' + (156 + c * 140) + '" y="' + (52 + r * 62) + '" width="36" height="14" fill="#e6dcc0"/><circle cx="' + (174 + c * 140) + '" cy="' + (78 + r * 62) + '" r="5" fill="#c9a94e"/>';
+    $('#drawers').innerHTML = s;
+  })();
+
+  var REG = [
+    ['C.1931.1', 'Case A', 'The Owl', 'Silver. 9 cm tall. An owl standing on a short branch with three leaves. Its eyes are two round yellow stones (citrines). Its head is turned to its left, so that as you face it, it is looking towards your right. Rows of feathers engraved on its breast.'],
+    ['C.1931.2', 'Case B', 'The Fox', 'Silver. 14 cm long. A fox lying down, with its tail curled round its front paws and its ears up. Its eyes are two small black stones (jet).'],
+    ['C.1931.3', 'Case C', 'The Swan', 'Silver, on a base of blue glass for the water. 12 cm long. Its neck makes the shape of an S. A small chip on the end of its beak (dropped in 1987; see the file).'],
+    ['C.1931.4', 'Case D', 'The Hedgehog', 'Silver. 7 cm long. Rolled half into a ball, with only its nose and its two front paws showing. Every spine engraved, one by one.'],
+    ['C.1931.5', 'Case E', 'The Cockerel', 'Silver-gilt (silver covered with gold), so gold-coloured all over. 15 cm tall. Standing on one leg, with the other leg raised. A tail of seven long feathers.'],
+    ['C.1931.6', 'Case F', 'The Ayliffe Hare', 'Silver, with gilt (gold-coloured) ears. 11.5 cm tall. Made in 1702 by Dorcas Ayliffe, silversmith, of Colverton: the most valuable thing in the museum. A hare sitting up on an oval base, with its front paws held up together. Eyes: two small red stones (garnets). Oak leaves engraved round the edge of the base, and on the front of the base the letters D A and the date 1702. Her hallmark is under the base.</p><p>As you face it, the ear on your <b>LEFT</b> stands straight up; the ear on your <b>RIGHT</b> bends forward over its eye.']
+  ];
+  var KEYS = ['owl', 'fox', 'swan', 'hedgehog', 'cockerel', 'hare'];
+  function regHtml() {
+    return '<h4>The Register · SMALL WONDERS (the Silver Room)</h4><p>Exhibition labels: cards 10 cm wide.</p>' +
+      REG.map(function (r) { return '<p><b>' + r[0] + ' · ' + r[1] + ' · ' + r[2] + '.</b> ' + r[3] + '</p>'; }).join('');
+  }
+
+  /* the hare, drawn: the real one (left ear up), or as the postcard shows it */
+  function hareSvg(flip) {
+    var G = 'fill="#d8b04a" stroke="#7a5a18" stroke-width="2.5"', S = 'fill="#c9d0da" stroke="#5a626c" stroke-width="2.5"';
+    var up = '<path d="M0 0q-6 -50 4 -96q14 -6 16 6q2 44 -6 90z" ' + G + '/>', bent = '<path d="M0 0q2 -40 30 -60q22 -8 30 4q-6 14 -26 22q-18 10 -24 34z" ' + G + '/>';
+    return '<svg viewBox="0 0 300 270" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="270" fill="#1d2560"/><g' + (flip ? ' transform="translate(300 0) scale(-1 1)"' : '') + '>' +
+      '<ellipse cx="150" cy="232" rx="96" ry="20" ' + S + '/><path d="M110 228q-20 -70 10 -110q30 -24 60 0q30 40 10 110z" ' + S + '/><circle cx="150" cy="100" r="34" ' + S + '/>' +
+      '<g transform="translate(136 76)">' + up + '</g><g transform="translate(164 76) scale(-1 1)">' + bent + '</g>' +
+      '<circle cx="138" cy="100" r="5" fill="#b0202a"/><circle cx="162" cy="100" r="5" fill="#b0202a"/><path d="M134 150q16 -10 32 0q-2 22 -16 26q-14 -4 -16 -26z" ' + S + '/></g>' +
+      (flip ? '<text x="150" y="262" font-family="Fraunces,serif" font-size="13" text-anchor="middle" fill="#efe9d8">THE AYLIFFE HARE · 1702</text>' : '') + '</svg>';
+  }
+  var POST = '<div class="front">' + hareSvg(true) + '</div><div class="back"><h4>SMALL WONDERS · postcard</h4><p>The Ayliffe Hare, 1702. Silver and gilt. Colverton City Museum. On sale in the museum shop, 60p.</p>' +
+    '<p class="note">Clipped to the top card, in green ink: The printer has printed the photograph BACK TO FRONT. 3,000 of them. Sell them anyway: nobody will notice. A.B.</p></div>';
+
+  ER.init({
+    theme: 'duo', story: 'museum-b', storyTitle: 'Nothing Is Missing', id: 'register', no: 'IV', title: 'The Register',
+    go: 'Open the Register',
+    looks: { drawers: 'the wall of drawers', casebox: 'the case controls', caselights: 'the case light key', reg: 'the Register', post: 'the postcards', form: 'the report form', phone: 'the telephone', mini: 'the small plan', lamp: 'the desk lamp' },
+    intro: [
+      'Channels 5 and 6 had been playing ten minutes of Thursday afternoon, from 16.50 to 17.00, again and again since 17.21: user 9 had set them. The guard saw a dark gallery, the station clock at nineteen minutes past ten, an empty bench and a dark Silver Room, and found the movement sensor under a strip of grey tape. When the tape came off, the lights came on.',
+      'The Registrar&rsquo;s office is next door to Control: the museum&rsquo;s memory. On the lectern lies the Register, with every object the museum owns, its number, its case and a careful description.',
+      'The guard has gone into the Silver Room, where the detector saw somebody move at 21:57.'
+    ],
+    exit: {"next":"doors","w":{"214f7947":"17ba31e7"}}, tags: {"obj":["d88c046a"],"diff":["d921489c"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b4-told') || {}; nextFile = ER.flag('b4-file') || null; lit = !!ER.flag('b4-lit');
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b4-told', told); return true; }
+  function isBusy() { return busy; }
+  function drawCases() {
+    var s = '';
+    ['A', 'B', 'C', 'D', 'E', 'F'].forEach(function (k, i) {
+      var x = 1272 + (i % 3) * 94, y = 130 + Math.floor(i / 3) * 70, open = k === 'F' && caseF;
+      s += '<circle cx="' + (x + 10) + '" cy="' + (y + 10) + '" r="9" fill="' + (open ? '#e0574a' : '#4ad07a') + '"' + (open ? ' class="blink"' : '') + '/><text x="' + (x + 26) + '" y="' + (y + 16) + '" font-family="Space Mono,monospace" font-weight="700" font-size="15" fill="#2a2a24">' + k + (open ? ' OPEN' : '') + '</text>';
+    });
+    s += '<text x="1400" y="268" font-family="Space Mono,monospace" font-size="12" fill="#8a2a20" text-anchor="middle">TEST MODE: NO ALARM (CODE 9)</text>';
+    $('#caserows').innerHTML = s;
+    $('#clk').setAttribute('fill', lit ? '#f0d060' : '#5a5e58');
+  }
+  function paint() {
+    drawCases();
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((told.reg ? 1 : 0) + (told.post ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) OF.card([['Tell your partner', ['&ldquo;Patrol, this is Control. The police are on their way: two officers, about twenty-five minutes. Stay where I can see you. Over.&rdquo;']]]);
+    else OF.card([['Ask your partner', ['&ldquo;Patrol, this is Control. What is in Case A? Describe it exactly. Over.&rdquo;', '&ldquo;As you face it, is that on your left or on your right?&rdquo;']], ['Tell your partner', ['&ldquo;The Register says the &hellip; is &hellip; centimetres &hellip;. Its eyes are &hellip;.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The hare in Case F is a copy, and the police are on their way. Back to Control.']];
+    return ['report', [
+      'Read the Register to the guard one animal at a time, and ask the guard to check every detail: what it is made of, its size (the labels are 10 cm wide), what it is doing, its eyes, its base.',
+      'The night book says that two labels were swapped this afternoon. A wrong label is not a wrong animal.',
+      'Look at the postcard on the desk, and the note clipped to it. Then ask the guard exactly which ear of the hare bends forward, as the guard faces it.'
+    ]];
+  }
+  function begin() {
+    paint();
+    OF.mini('#mini', 0);
+    if (nextFile) { busy = false; ER.say('The report is written, and the police are coming.'); return; }
+    if (told.intro) { busy = false; ER.say('The Registrar&rsquo;s office: the Register, the postcards, the case controls.'); return; }
+    ER.narrate([
+      'The Registrar&rsquo;s office smells of old paper and furniture polish. A green lamp, a lectern, a wall of little drawers. You have been in here once before, to borrow a stapler.',
+      'On the lectern lies the Register, open at SMALL WONDERS. On the desk, a pile of the exhibition&rsquo;s postcards, with a note clipped to the top one.',
+      'On the wall, the controls of the Silver Room cases: six green lights, and a line of red letters that you have seen before tonight, on the printer.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the Register ---------- */
+  function openReg() {
+    if (busy) return;
+    var box = ER.el('div', 'rg'), pick = 0;
+    box.innerHTML = '<div class="rg-list"></div><div class="rg-page"></div>';
+    function fill() {
+      var l = box.querySelector('.rg-list'); l.innerHTML = '';
+      REG.forEach(function (r, i) { var b = ER.el('button', i === pick ? 'on' : '', r[1] + ' · ' + r[2]); b.type = 'button'; b.setAttribute('data-i', i); b.setAttribute('data-look', 'the page for ' + r[1]); l.appendChild(b); });
+      var r = REG[pick];
+      box.querySelector('.rg-page').innerHTML = ER.gloss('<p class="no">' + r[0] + ' · ' + r[1] + '</p><h4>' + r[2] + '</h4><p>' + r[3] + '</p>' + (pick === 0 ? '<p class="no">Exhibition labels: cards 10 cm wide.</p>' : ''));
+    }
+    box.querySelector('.rg-list').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('button') : null; if (!b) return; pick = parseInt(b.getAttribute('data-i'), 10); fill(); ER.sfx.paper(); });
+    fill(); ER.sfx.paper();
+    ER.open('ov-read', box, function () { ER.addClue('reg', 'The Register: SMALL WONDERS', regHtml(), 'reg', 'From the lectern'); if (tell('reg')) paint(); });
+  }
+  $('#reg').addEventListener('click', openReg);
+  $('#post').addEventListener('click', function () { if (busy) return; ER.read({ html: POST, cls: 'card2', clue: { id: 'post', title: 'The hare postcard', kind: 'On the desk' }, done: function () { if (tell('post')) paint(); } }); });
+
+  /* ---------- the report ---------- */
+  var DIFF = [['size', 'its size'], ['eyes', 'its eyes'], ['ears', 'its ears'], ['base', 'its base and letters'], ['paws', 'its paws'], ['colour', 'its colour']];
+  function openForm() {
+    if (busy) return;
+    if (nextFile) { ER.say('The report is written: C.1931.6, the Ayliffe Hare, its ears the wrong way round. A copy.'); return; }
+    var obj = null, dif = null, body = ER.el('div', 'form');
+    function fill() {
+      body.innerHTML = '<h6>Which object is not as the Register says?</h6><div class="opts o1">' + REG.map(function (r, i) { return '<button type="button" data-o="' + KEYS[i] + '"' + (obj === KEYS[i] ? ' class="on"' : '') + '>' + r[1] + ' · ' + r[2] + '</button>'; }).join('') + '</div>' +
+        '<h6>What is different?</h6><div class="opts o2">' + DIFF.map(function (d) { return '<button type="button" data-d="' + d[0] + '"' + (dif === d[0] ? ' class="on"' : '') + '>' + d[1] + '</button>'; }).join('') + '</div>';
+    }
+    fill();
+    var api = OF.box({ head: 'Colverton City Museum · object report', body: body, acts: [{ id: 'write', label: 'Write the report', fn: function () { write(obj, dif, api); } }] });
+    body.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      if (b.getAttribute('data-o')) obj = b.getAttribute('data-o'); else dif = b.getAttribute('data-d');
+      ER.sfx.paper(); fill(); api.msg('');
+    });
+    api.msg('The form wants one object, and one thing that is different about it.');
+    api.open();
+  }
+  function write(obj, dif, api) {
+    if (!obj || !dif) { api.msg('Choose an object, and what is different about it.'); return; }
+    var file = ER.exit([obj + '|' + dif], { wait: true });
+    if (!file) {
+      ER.sfx.no();
+      if (ER.check('obj', obj)) api.msg('The hare, yes: but is that really what is different? Ask the guard again, detail by detail, and read the Register with the guard.');
+      else if (obj === 'owl' || obj === 'fox') api.msg('The guard said this animal was in the wrong place. Was it the animal that was wrong, or only its label? Read the night book again.');
+      else api.msg('Read the Register again, with the guard: everything the guard said about this one matches it.');
+      return;
+    }
+    nextFile = file; ER.flag('b4-file', file);
+    api.msg('C.1931.6, the Ayliffe Hare: its ears are the wrong way round. As if somebody had made it from a picture printed back to front.');
+    api.acts([]);
+    setTimeout(function () {
+      ER.closeAll(); busy = true; paint(); OF.sfx.phone();
+      ER.narrate([
+        'A picture printed back to front: like the 3,000 postcards on the desk in front of you. Somebody made a copy of the hare from the museum&rsquo;s own postcard, and put it in Case F. Somebody with code 9, who knew how to make the cameras lie.',
+        'You pick up the telephone and dial 999. Police. Two officers will come, in about twenty-five minutes. They will come in by the staff door, next to Control, and up the back stairs. &ldquo;Keep your guard away from any door he might be behind,&rdquo; says the voice. &ldquo;And do not open one.&rdquo;',
+        'Behind? You put the phone down. Then you look at the panel through the doorway, and see a light that was not lit before.'
+      ], function () { busy = false; ER.addClue('police', 'What the police said', '<h4>The police (rung at 22.35)</h4><p>Two officers, in about twenty-five minutes. They will come in by the staff door, next to Control, and up the back stairs. Keep the guard away from any door he might be behind, and do not open it.</p>', 'book', 'On the telephone'); paint(); });
+    }, 2600);
+  }
+  $('#form').addEventListener('click', openForm);
+  OF.thing('#phone', null, function () { return nextFile ? 'The police are on their way: two officers, in about twenty-five minutes.' : 'The telephone. Not yet: be sure first. The police do not come out for a pigeon.'; }, isBusy);
+  OF.thing('#drawers', null, 'A wall of little drawers full of index cards: eleven thousand objects, one card each. Tonight only six of them matter.', isBusy);
+
+  /* ---------- the case controls, and the guard's screen ---------- */
+  $('#caselights').addEventListener('click', function () {
+    if (busy) return;
+    OF.sfx.sw();
+    if (lit) { ER.say('The case lights are on.'); return; }
+    lit = true; ER.flag('b4-lit', 1); paint(); OF.tell('cases', 'on');
+    ER.say('You turn the key: SILVER ROOM, CASE LIGHTS ON. Up there, six glass cases are suddenly glowing.');
+  });
+  OF.thing('#casebox', null, function () { return caseF ? 'CASE F: OPEN, says the panel, and the light blinks red. TEST MODE, so it does not ring. Somebody put the cases into TEST at 15:12, with code 9.' : 'Six lights, one for each case, all green. Under them, in red: TEST MODE: NO ALARM (CODE 9). In test mode the cases can be opened without a sound.'; }, isBusy);
+  OF.hear('caseF', 'Patrol: &ldquo;The glass of Case F slides open.&rdquo;', function (v, quiet) {
+    caseF = true; paint();
+    if (!quiet) { OF.sfx.beeps(3); ER.say('On the case controls the light for F turns red and starts to blink: CASE F OPEN. The guard has found a case that is not locked.'); }
+  });
+  OF.thing('#lamp', null, 'A green-shaded lamp, the kind that makes everything under it look important.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'silver');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

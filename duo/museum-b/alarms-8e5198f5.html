@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Alarm Panel · Nothing Is Missing</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="office.css">
+<style>
+  body{--bg:#16130e;--accent:#f0b64a;--font-display:'Barlow Condensed',sans-serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(22,18,12,.95);--tc-ink:#f6eedc;--cap-bg:rgba(24,20,12,.93);--panel:#1e1a12;--face-bg:#2c2618;--q-ink:#ffd690;--fade:#070604;--hud-bg:rgba(24,20,12,.82)}
+  .blink{animation:blink 1.2s steps(1,end) infinite}
+  @keyframes blink{50%{opacity:.25}}
+  #paper{animation:sway 5s ease-in-out infinite alternate;transform-origin:1240px 410px}
+  @keyframes sway{from{transform:rotate(-1deg)}to{transform:rotate(1.5deg)}}
+  .zt{width:100%;border-collapse:collapse;font-family:'Space Mono',monospace;font-size:14px}
+  .zt td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:middle}
+  .zt td.n{width:34px;font-weight:700;color:#f0b64a;font-size:17px}
+  .zt .lamp{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px;background:#55504a}
+  .zt .lamp.g{background:#4ad07a;box-shadow:0 0 8px #4ad07a}.zt .lamp.a{background:#f0b64a;box-shadow:0 0 8px #f0b64a}.zt .lamp.r{background:#e0574a}
+  .zt button{min-width:96px;padding:6px 10px 5px;border:1px solid #6a6458;border-radius:2px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.14em;color:#c9c2b2}
+  .zt button.on{background:#c4372b;border-color:#c4372b;color:#fff}
+  .zbody{padding:6px 14px 4px}
+  .sw2.on rect.k{fill:#f0b64a}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfcabb"/><stop offset="1" stop-color="#a39e90"/></linearGradient>
+  <radialGradient id="bulbA" cx="50%" cy="10%" r="70%"><stop offset="0" stop-color="#ffd890" stop-opacity=".3"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigA" cx="50%" cy="45%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#5a5040"/>
+<rect x="-1000" y="-700" width="3600" height="1420" fill="#6e6450"/>
+<g stroke="#5a5040" stroke-width="2" opacity=".5">
+  <path d="M-1000 60H2600M-1000 150H2600M-1000 240H2600M-1000 330H2600M-1000 420H2600M-1000 510H2600M-1000 600H2600"/></g>
+<path d="M-1000 720H2600" stroke="#3a3428" stroke-width="12"/><rect x="-1000" y="726" width="3600" height="1000" fill="#3e372a"/>
+<!-- the bare bulb -->
+<path d="M800 -60v80" stroke="#222" stroke-width="3"/><circle cx="800" cy="34" r="14" fill="#ffe8b0"/>
+<!-- the panel -->
+<g id="panel" class="hot"><rect x="520" y="90" width="560" height="480" rx="8" fill="url(#metal)" stroke="#5a5446" stroke-width="6"/>
+  <rect x="540" y="108" width="520" height="40" fill="#3a3a34"/><text x="800" y="136" class="sv" font-size="20" letter-spacing="4" fill="#f0e6c8">BASTION 800 · ALARM PANEL</text>
+  <g id="rows"></g>
+  <g transform="translate(900 180)"><rect width="150" height="200" rx="6" fill="#2a2a26"/><rect x="14" y="14" width="122" height="34" fill="#18321e"/><text x="75" y="37" font-family="Space Mono,monospace" font-size="14" fill="#7fe0a0" text-anchor="middle" id="pscr">UNSET</text>
+    <g fill="#d8d4c8">
+      <rect x="18" y="62" width="30" height="24" rx="3"/><rect x="60" y="62" width="30" height="24" rx="3"/><rect x="102" y="62" width="30" height="24" rx="3"/>
+      <rect x="18" y="96" width="30" height="24" rx="3"/><rect x="60" y="96" width="30" height="24" rx="3"/><rect x="102" y="96" width="30" height="24" rx="3"/>
+      <rect x="18" y="130" width="30" height="24" rx="3"/><rect x="60" y="130" width="30" height="24" rx="3"/><rect x="102" y="130" width="30" height="24" rx="3"/>
+      <rect x="60" y="164" width="30" height="24" rx="3"/></g></g></g>
+<!-- the printer and its long paper tongue -->
+<g id="log" class="hot"><rect x="1150" y="320" width="190" height="100" rx="6" fill="#d8d2c2" stroke="#5a5446" stroke-width="4"/><rect x="1170" y="336" width="150" height="10" fill="#2a2a26"/>
+  <path id="paper" d="M1180 340h120l-6 360q-40 30 -60 0t-54 10z" fill="#fbfaf3" stroke="#c9c4b4" stroke-width="2"/>
+  <g stroke="#7a7466" stroke-width="2"><path d="M1194 380h90M1194 400h70M1194 420h86M1194 440h60M1194 460h90M1194 480h74M1194 500h88M1194 520h66M1194 540h90"/></g>
+  <path d="M1192 556h96" stroke="#e0b030" stroke-width="10" opacity=".7"/></g>
+<!-- the court lights switch -->
+<g id="swc" class="sw2 hot"><rect x="1150" y="140" width="110" height="120" rx="4" fill="#c9c6b8" stroke="#3a3a32" stroke-width="4"/><rect class="k" x="1190" y="168" width="30" height="40" rx="5" fill="#5a5e58" stroke="#2a2a24" stroke-width="2"/>
+  <text x="1205" y="232" class="sv" font-size="14" fill="#2a2a24" letter-spacing="1">COURT</text><text x="1205" y="248" class="sv" font-size="12" fill="#2a2a24" letter-spacing="1">LIGHTS</text></g>
+<!-- the papers pinned up, and the book -->
+<g id="staff" class="hot" transform="translate(205 30) rotate(-2 220 230)"><rect x="140" y="110" width="170" height="230" fill="#f6f6f2"/><rect x="140" y="110" width="170" height="18" fill="#1f6a48"/><g stroke="#55615e" stroke-width="2"><path d="M156 150h130M156 170h110M156 190h130M156 210h96M156 230h124M156 250h110M156 280h130M156 300h80"/></g><circle cx="225" cy="114" r="5" fill="#c42a20"/></g>
+<g id="rules" class="hot" transform="translate(-190 210) rotate(2 400 260)"><rect x="330" y="130" width="160" height="250" fill="#f6f6f2"/><rect x="330" y="130" width="160" height="18" fill="#1f6a48"/><g stroke="#55615e" stroke-width="2"><path d="M344 170h130M344 186h110M344 202h126M344 226h96M344 242h124M344 258h110M344 282h130M344 298h80M344 322h120M344 338h100"/></g><circle cx="410" cy="134" r="5" fill="#c42a20"/></g>
+<g id="tbl"><rect x="300" y="640" width="200" height="18" fill="#5a3e22"/><path d="M316 658v62M484 658v62" stroke="#3a2814" stroke-width="10"/></g>
+<g id="book" class="hot" transform="translate(120 42) rotate(-5 280 585)"><rect x="200" y="560" width="160" height="40" fill="#3c5a46" stroke="#22382a" stroke-width="3"/><rect x="206" y="566" width="148" height="28" fill="#f3eedf"/><path d="M216 576h110M216 586h80" stroke="#7a7466" stroke-width="2"/></g>
+<!-- the small live plan -->
+<g id="planw"><rect x="1360" y="80" width="214" height="176" fill="#d9dfe2" stroke="#3a3428" stroke-width="5"/><g id="mini" class="hot" transform="translate(1370 92) scale(.3)"></g></g>
+<g id="heater" class="hot"><rect x="1400" y="620" width="110" height="90" rx="10" fill="#8a2a22"/><g stroke="#ffb060" stroke-width="3" opacity=".8"><path d="M1416 640h78M1416 656h78M1416 672h78M1416 688h78"/></g></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#bulbA)" pointer-events="none"/>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigA)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Back to the screens</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="office.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, garden = false, armed = false;
+  var Z = [
+    [1, 'FRONT DOORS', 'door'], [2, 'STAFF DOOR', 'door'], [3, 'GARDEN DOOR', 'iso'], [4, 'COURT ROOF LIGHT', 'iso'],
+    [5, 'COURT FIRE DOOR', 'iso'], [6, 'GROUND FLOOR MOVEMENT', 'move'], [7, 'FIRST FLOOR MOVEMENT', 'still'], [8, 'YARD GATES', 'door']
+  ];
+  function state(z) {
+    if (armed && ['1', '2', '3', '5', '7', '8'].indexOf(String(z[0])) >= 0) return ['g', 'SET'];
+    if (z[0] === 3 && garden) return ['g', 'SHUT'];
+    return { door: ['g', 'SHUT'], iso: ['', 'ISOLATED: NOT SEEN'], move: ['a', 'MOVEMENT (6/3 COURT)'], still: ['g', 'NO MOVEMENT'] }[z[2]];
+  }
+  function drawRows() {
+    var s = '';
+    Z.forEach(function (z, i) {
+      var y = 172 + i * 46, st = state(z), col = { g: '#4ad07a', a: '#f0b64a', '': '#55504a' }[st[0]];
+      s += '<rect x="548" y="' + (y - 18) + '" width="340" height="38" fill="#e8e4d6" stroke="#8a8476" stroke-width="1.5"/>' +
+        '<circle cx="568" cy="' + y + '" r="9" fill="' + col + '"' + (st[0] === 'a' ? ' class="blink"' : '') + '/>' +
+        '<text x="586" y="' + (y + 6) + '" font-family="Space Mono,monospace" font-weight="700" font-size="15" fill="#2a2a24">' + z[0] + '</text>' +
+        '<text x="606" y="' + (y + 6) + '" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="16" fill="#2a2a24">' + z[1] + '</text>';
+    });
+    $('#rows').innerHTML = s;
+    $('#pscr').textContent = armed ? 'SET' : 'UNSET';
+  }
+
+  ER.init({
+    theme: 'duo', story: 'museum-b', storyTitle: 'Nothing Is Missing', id: 'alarms', no: 'II', title: 'The Alarm Panel',
+    go: 'Go to the panel',
+    looks: { panel: 'the alarm panel', log: 'the printer paper', swc: 'a light switch', staff: 'the staff list', rules: 'the instructions', book: 'the night book', mini: 'the small plan', heater: 'the heater' },
+    intro: [
+      'Camera 1 showed the guard at Point 1: the brass plate on the east wall of the Front Hall, between the wooden lift and the poster, with the fire extinguisher under it. Camera 2, from the other corner, shows the west wall, with a bench under its poster. Seen from up there, in the dark, the two walls are twins.',
+      'Now the 21:47 alarm. The alarm panel lives in an alcove next to Control, with its printer, the staff list and the Night Instructions pinned up beside it.',
+      'The guard has gone through the glass doors under the stairs, into the Sculpture Court. At the far end of the court is the garden door: zone 3.'
+    ],
+    exit: {"next":"recorder","w":{"ed8b986a":"42f8de92"}}, tags: {"z":["034ce699","994dcaf5","aa6a0d7b","78a62250","15afc95c","5bd700e4"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b2-told') || {}; nextFile = ER.flag('b2-file') || null; armed = !!nextFile;
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b2-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    drawRows();
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((told.log ? 1 : 0) + (told.panel ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) OF.card([['Tell your partner', ['&ldquo;Patrol, this is Control. The zones are set. Which way do the prints go? Over.&rdquo;']], ['Ask your partner', ['&ldquo;Where are you now? What can you see?&rdquo;']]]);
+    else if (told.log) OF.card([['Tell your partner', ['&ldquo;At 21:47 the garden door alarm went off. Somebody stopped it thirty-five seconds later, with code 9.&rdquo;', '&ldquo;It started raining at half past nine.&rdquo;']], ['Ask your partner', ['&ldquo;Is the garden door shut and locked? Is the fire door shut? And the roof light?&rdquo;']]]);
+    else OF.card([['Ask your partner', ['&ldquo;Patrol, this is Control. Are you at the garden door? What does it look like? Over.&rdquo;']], ['Tell your partner', ['&ldquo;Wait one. I&rsquo;m reading the printer.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['The zones are set. The guard is following the prints. The cameras are next.']];
+    return ['zones', [
+      'The printer has the whole evening in order. Read the lines round 21:47 to the guard. Then ask about the doors and the window of the court, one by one.',
+      'Zones 3, 4 and 5 are ISOLATED: the panel cannot see them at all. Only the guard can tell you whether the garden door, the roof light and the fire door are shut. And the guard needs two things from you for the footprints: the time it started raining (the night book) and what a guard&rsquo;s boots look like underneath (the staff list).',
+      'The Night Instructions: set every door and window zone that is shut, never one that is open, and never a movement zone where somebody is walking. The guard is walking on the ground floor. Nobody should be on the first floor before eleven.'
+    ]];
+  }
+  function begin() {
+    paint();
+    OF.mini('#mini', 0);
+    if (nextFile) { busy = false; ER.say('The panel says SET. The building has an alarm again.'); return; }
+    if (told.intro) { busy = false; ER.say('The alarm panel, the printer, the staff list and the instructions.'); return; }
+    ER.narrate([
+      'The alarm panel is a grey metal box with a light for each zone, a keypad, and a printer that has been printing all evening on a long paper tongue.',
+      'At 21:38 the evening guard set every zone and went home. At 21:47 one of them went off. Since a few seconds later the whole building has had no alarm at all: every zone is UNSET.',
+      'Three of the lights are not lit. The panel cannot see those three zones. It can only see what somebody tells it.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the panel: choose the zones, then set them ---------- */
+  function openPanel() {
+    if (busy) return;
+    if (nextFile) { ER.say('The panel says SET. Zones 4 and 6 stay off: the roof light is open, and the guard is walking about downstairs.'); return; }
+    tell('panel'); paint();
+    var on = {}, body = ER.el('div', 'zbody');
+    function fill() {
+      var s = '<table class="zt">';
+      Z.forEach(function (z) {
+        var st = state(z);
+        s += '<tr><td class="n">' + z[0] + '</td><td>' + z[1] + '</td><td><span class="lamp ' + st[0] + '"></span>' + st[1] + '</td><td><button type="button" data-z="' + z[0] + '"' + (on[z[0]] ? ' class="on">SET' : '>UNSET') + '</button></td></tr>';
+      });
+      body.innerHTML = s + '</table>';
+    }
+    fill();
+    var api = OF.box({ head: 'Bastion 800 · choose the zones to set, then press SET', body: body,
+      acts: [{ id: 'setz', label: 'Set these zones', fn: function () { setZones(on, api); } }] });
+    body.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      var z = parseInt(b.getAttribute('data-z'), 10); on[z] = !on[z]; OF.sfx.key(); fill(); api.msg('');
+    });
+    api.msg('Every zone is UNSET. Click a zone to choose it.');
+    api.open();
+    refresh = fill;
+  }
+  var refresh = null;
+  function setZones(on, api) {
+    var list = Object.keys(on).filter(function (k) { return on[k]; }).sort(), cand = list.join('-');
+    if (!list.length) { api.msg('No zones chosen. The panel waits, with the patience of a machine.'); return; }
+    var file = ER.exit([cand], { wait: true });
+    if (!file) {
+      ER.sfx.no(); OF.sfx.beeps(3);
+      var bad = list.filter(function (z) { return !ER.check('z', z); });
+      var all = ['1', '2', '3', '4', '5', '6', '7', '8'].filter(function (z) { return ER.check('z', z); });
+      var missing = all.filter(function (z) { return list.indexOf(z) < 0; });
+      if (bad.indexOf('6') >= 0) api.msg('Three beeps, and nothing is set. Zone 6 shows MOVEMENT: somebody is walking about on the ground floor, and you know exactly who.');
+      else if (bad.length) api.msg('Three beeps, and nothing is set. One of the zones you chose cannot be set: if it is open, the panel would ring for the police in a minute. Check every isolated zone with the guard, one at a time.');
+      else if (missing.length) api.msg('Three beeps, and nothing is set: not yet. There is still a zone that could be set, and you have not chosen it. Read the Night Instructions again.');
+      else api.msg('Three beeps. Something is not right yet.');
+      return;
+    }
+    nextFile = file; ER.flag('b2-file', file); armed = true; paint(); if (refresh) refresh();
+    OF.tell('armed', 1); OF.sfx.beeps(2);
+    api.msg('Two beeps. SET. Zones 1, 2, 3, 5, 7 and 8 are on guard again. Zone 4 stays off, because the roof light is open; zone 6 stays off, because the guard is walking in it.');
+    api.acts([]);
+    setTimeout(function () {
+      ER.closeAll(); busy = true; paint();
+      ER.narrate([
+        'The building has an alarm again: every door and window that is shut, and the whole of the first floor, where nobody should be.',
+        'And now you can say it in one sentence: at 21:47 somebody came in through the garden door, with the engineer&rsquo;s code, and walked into the museum.',
+        'The guard is following that somebody&rsquo;s footprints into the Clock Gallery, and you are going back to your screens.'
+      ], function () { busy = false; paint(); });
+    }, 2600);
+  }
+  $('#panel').addEventListener('click', openPanel);
+
+  /* ---------- the guard's screen ---------- */
+  OF.hear('garden', 'Patrol: &ldquo;The garden door is locked.&rdquo;', function (v, quiet) {
+    garden = true; paint(); if (refresh && ER.isOpen()) refresh();
+    if (!quiet) { OF.sfx.key(); ER.say('On the panel the light for zone 3 changes: GARDEN DOOR, SHUT. The guard has locked it.'); }
+  });
+
+  /* ---------- the court lights ---------- */
+  var courtOn = !!ER.flag('b2-court');
+  if (courtOn) $('#swc').classList.add('on');
+  $('#swc').addEventListener('click', function () {
+    if (busy) return;
+    OF.sfx.sw();
+    if (courtOn) { ER.say('The court lights are on.'); return; }
+    courtOn = true; ER.flag('b2-court', 1); $('#swc').classList.add('on'); OF.tell('courtlit', 1);
+    ER.say('You switch on the lights of the Sculpture Court. Up there the guard is suddenly standing in the light, among the statues.');
+  });
+
+  /* ---------- papers ---------- */
+  $('#log').addEventListener('click', function () { if (busy) return; OF.papers.log(function () { if (tell('log')) paint(); }); });
+  $('#staff').addEventListener('click', function () { if (!busy) OF.papers.staff(); });
+  $('#rules').addEventListener('click', function () { if (!busy) OF.papers.rules(); });
+  $('#book').addEventListener('click', function () { if (!busy) OF.papers.book(); });
+  OF.thing('#heater', null, 'A small electric heater, glowing. The alcove is the coldest place in the building, and the heater knows it is losing.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'court');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

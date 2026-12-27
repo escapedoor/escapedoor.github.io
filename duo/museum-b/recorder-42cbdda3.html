@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Recorder · Nothing Is Missing</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="office.css">
+<style>
+  body{--bg:#05080c;--accent:#5fd0e8;--font-display:'Barlow Condensed',sans-serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(5,8,12,.95);--tc-ink:#e4f2f6;--cap-bg:rgba(6,10,14,.93);--panel:#0e151c;--face-bg:#18222c;--q-ink:#a8eaf8;--fade:#020304;--hud-bg:rgba(6,10,14,.82)}
+  .led{animation:led 2.4s steps(1,end) infinite}
+  .led.b{animation-delay:.8s}
+  @keyframes led{50%{opacity:.55}}
+  .chg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px}
+  .chg .ch{background:#000;border:2px solid #22303a;line-height:0;position:relative}
+  .chg .ch svg{width:100%;height:auto;display:block}
+  .chg .ch button{position:absolute;right:6px;bottom:6px;line-height:1;padding:5px 9px 4px;border:1px solid #4ad07a;border-radius:2px;background:rgba(0,0,0,.75);
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;color:#4ad07a}
+  .chg .ch button.off{border-color:#ff6a4a;color:#ff6a4a;background:rgba(60,8,0,.85)}
+  .chg .ch.zoom{outline:3px solid var(--accent)}
+  @media (max-height:760px){.chg{gap:5px;padding:8px 12px}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="glowR" cx="55%" cy="40%" r="60%"><stop offset="0" stop-color="#5fd0e8" stop-opacity=".14"/><stop offset="1" stop-color="#5fd0e8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigR" cx="50%" cy="45%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="#141c22"/>
+<rect x="-1000" y="-700" width="3600" height="1460" fill="#1c262e"/>
+<g stroke="#141c22" stroke-width="3" opacity=".7"><path d="M-1000 100H2600M-1000 240H2600M-1000 380H2600M-1000 520H2600M-1000 660H2600"/></g>
+<!-- the rack -->
+<g id="rack" class="hot"><rect x="380" y="150" width="440" height="610" fill="#0a0d10" stroke="#2a343c" stroke-width="6"/><g id="units"></g></g>
+<!-- the big monitor -->
+<g id="mon" class="hot"><rect x="852" y="200" width="460" height="270" fill="#0a0d10" stroke="#2a343c" stroke-width="8"/><g id="monpic"></g><rect x="1052" y="470" width="60" height="40" fill="#0a0d10"/><rect x="1002" y="508" width="160" height="12" fill="#0a0d10"/></g>
+<!-- the detector repeater -->
+<g id="det" class="hot"><rect x="1350" y="200" width="220" height="300" rx="6" fill="#2a2e30" stroke="#101214" stroke-width="5"/><rect x="1364" y="214" width="192" height="272" fill="#0e1a12"/>
+  <text x="1460" y="240" font-family="Space Mono,monospace" font-weight="700" font-size="13" fill="#7fe0a0" text-anchor="middle">ZONE 6 DETECTORS</text>
+  <text x="1460" y="258" font-family="Space Mono,monospace" font-size="11" fill="#7fe0a0" text-anchor="middle">LAST MOVEMENT</text><g id="detl"></g></g>
+<!-- the engineer's job sheet, and the small plan -->
+<g id="kit" class="hot" transform="translate(0 150) rotate(-3 230 300)"><rect x="130" y="170" width="200" height="260" fill="#f6f6f2"/><rect x="130" y="170" width="200" height="22" fill="#2a4a8a"/><text x="230" y="186" class="sv" font-size="13" fill="#fff" letter-spacing="2">BASTION SECURITY</text>
+  <g stroke="#55615e" stroke-width="2"><path d="M146 214h160M146 232h130M146 250h150M146 268h100M146 300h160M146 318h120M146 336h150M146 354h90M146 386h140M146 404h110"/></g><circle cx="230" cy="174" r="5" fill="#c42a20"/></g>
+<g id="planw"><rect x="1350" y="530" width="220" height="166" fill="#d9dfe2" stroke="#0a0d10" stroke-width="5"/><g id="mini" class="hot" transform="translate(1358 540) scale(.32)"></g></g>
+<polygon points="-1000,760 2600,760 2600,1700 -1000,1700" fill="#2a2420"/><path d="M-1000 760H2600" stroke="#3a322a" stroke-width="10"/>
+<g id="mug" class="hot"><path d="M1240 700h50l-6 60h-38z" fill="#d8d2c2"/><path d="M1290 714q24 4 14 26" stroke="#d8d2c2" stroke-width="7" fill="none"/></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#glowR)" pointer-events="none"/>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vigR)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Next door, to the Register</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="office.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, box = null;
+  var S = { time: '22:19', rec5: true, rec6: true };
+
+  var KIT = '<h4>Bastion Security · job sheet · Thursday 12 November · engineer: C. Dwyer</h4>' +
+    '<p><b>Work done.</b> Camera 6: new cable, flicker fixed. Recorder: settings checked. Clock Gallery: sensor checked, OK. Names on the camera screens to go back on Monday.</p>' +
+    '<p><b>What is on the ceilings</b> (a page for the museum staff):</p><table>' +
+    '<tr><th>Smoke detector</th><td>Round and flat, about as big as a saucer, with slots round its edge. While the decorators are working: under a white plastic cap.</td></tr>' +
+    '<tr><th>Movement sensor</th><td>White plastic, about as big as your hand, shaped like a small shield: wide and flat at the top, narrower at the bottom. On its front, a smooth dark window, like a pair of sunglasses, and behind it a tiny red light that blinks when it sees somebody move. Fixed high in a corner. In the Clock Gallery it also switches on the lights.</td></tr>' +
+    '<tr><th>Loudspeaker</th><td>Square and flat, with a grille of small holes.</td></tr>' +
+    '<tr><th>Sprinkler</th><td>A small brass flower, pointing down.</td></tr>' +
+    '<tr><th>Thermostat</th><td>A small box on a wall, with a round dial.</td></tr>' +
+    '<tr><th>Camera</th><td>A black glass dome. A small red lamp beside it is lit while the camera is sending live pictures.</td></tr></table>';
+  var DET = [['6/1', 'FRONT HALL', '22:06'], ['6/2', 'CLOCK GALLERY', '15:40'], ['6/3', 'SCULPTURE COURT', '22:15'], ['6/4', 'SILVER ROOM', '21:57'], ['6/5', 'CAFÉ AND SHOP', '20:24']];
+
+  function drawUnits() {
+    var s = '';
+    for (var n = 1; n <= 9; n++) {
+      var y = 168 + (n - 1) * 64;
+      s += '<rect x="396" y="' + y + '" width="408" height="54" fill="#12181e" stroke="#2a343c" stroke-width="2"/>' +
+        '<text x="414" y="' + (y + 34) + '" font-family="Space Mono,monospace" font-weight="700" font-size="20" fill="#9fb2bc">' + n + '</text>' +
+        OF.cam(n, S).replace('<svg ', '<svg x="446" y="' + (y + 5) + '" width="78" height="44" ') +
+        '<circle class="led' + (n % 2 ? '' : ' b') + '" cx="560" cy="' + (y + 27) + '" r="7" fill="' + (n === 3 ? '#f0b64a' : '#4ad07a') + '"/>' +
+        '<text x="576" y="' + (y + 33) + '" font-family="Space Mono,monospace" font-weight="700" font-size="15" fill="' + (n === 3 ? '#f0b64a' : '#4ad07a') + '">' + (n === 3 ? 'NO INPUT' : 'LIVE') + '</text>' +
+        '<rect x="700" y="' + (y + 16) + '" width="90" height="22" rx="3" fill="#1e262c"/>';
+    }
+    $('#units').innerHTML = s;
+    $('#monpic').innerHTML = OF.cam(5, S).replace('<svg ', '<svg x="862" y="210" width="440" height="248" ');
+    var d = '';
+    DET.forEach(function (r, i) {
+      var t = r[0] === '6/2' && S.lit5 ? '22:2' + (i + 1) : r[2];
+      d += '<text x="1376" y="' + (288 + i * 40) + '" font-family="Space Mono,monospace" font-size="12" fill="#7fe0a0">' + r[0] + ' ' + r[1] + '</text>' +
+        '<text x="1376" y="' + (304 + i * 40) + '" font-family="Space Mono,monospace" font-weight="700" font-size="13" fill="' + (r[0] === '6/2' && !S.lit5 ? '#f0b64a' : '#7fe0a0') + '">   ' + t + '</text>';
+    });
+    $('#detl').innerHTML = d;
+  }
+
+  ER.init({
+    theme: 'duo', story: 'museum-b', storyTitle: 'Nothing Is Missing', id: 'recorder', no: 'III', title: 'The Recorder',
+    go: 'Pull your chair up',
+    looks: { rack: 'the recorder', mon: 'the big monitor', det: 'the detector board', kit: 'the job sheet', mini: 'the small plan', mug: 'the mug' },
+    intro: [
+      'The zones are set: 1, 2, 3, 5, 7 and 8. Zone 4 stayed off, because the roof light in the court is open a crack, and zone 6 because the guard is walking in it. The garden door had tape over its latch; the guard took it off and locked the door, and then followed the wet zigzag prints into the Clock Gallery.',
+      'Back at the screens, the recorder sits in its black rack under the camera wall: nine channels, one for each camera, and on every one a green light that says LIVE.',
+      'The guard is in the Clock Gallery now. That is camera 5.'
+    ],
+    exit: {"next":"register","w":{"c8b0e74f":"34f036e5"}}, tags: {"ch":["af12502c","436efef4"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('b3-told') || {}; nextFile = ER.flag('b3-file') || null;
+  S.hall = !!ER.flag('b1-hall'); S.court = !!ER.flag('b2-court');
+  if (nextFile) { S.rec5 = S.rec6 = false; }
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('b3-told', told); return true; }
+  function isBusy() { return busy; }
+  function paint() {
+    drawUnits();
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((told.kit ? 1 : 0) + (told.chan ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) OF.card([['Tell your partner', ['&ldquo;Patrol, this is Control. Cameras 5 and 6 were showing old pictures. They&rsquo;re live now: I can see you. Over.&rdquo;']], ['Ask your partner', ['&ldquo;Can you go into the Silver Room and look at every case?&rdquo;']]]);
+    else OF.card([['Ask your partner', ['&ldquo;Patrol, this is Control. Are the lights on in there? What time does the big clock say? Is there anything on the bench? Over.&rdquo;', '&ldquo;Can you see into the Silver Room? Are its lights on?&rdquo;']], ['Tell your partner', ['&ldquo;On camera 5 I can see &hellip;. That&rsquo;s not what you can see.&rdquo;', '&ldquo;A movement sensor looks like &hellip;.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['Cameras 5 and 6 are live again. Next: the Register, next door, and the Silver Room.']];
+    return ['chan', [
+      'Every channel says LIVE. Ask the guard what the Clock Gallery is like tonight: are the lights on or off? What time does the big clock say? Is there anything on the bench? Then look hard at camera 5. (And the guard needs the engineer&rsquo;s page: what a movement sensor looks like.)',
+      'A recording can look live: the second hand goes round, and the time in the corner is tonight&rsquo;s, because the recorder writes it there. Look at what is IN the picture, not at the numbers in its corner.',
+      'From the Clock Gallery the guard can see through the glass door into the Silver Room. Ask whether its lights are on, and then look at camera 6.'
+    ]];
+  }
+  function begin() {
+    paint();
+    OF.mini('#mini', 0);
+    if (nextFile) { busy = false; ER.say('Cameras 5 and 6 are live again. Somebody made them lie.'); return; }
+    if (told.intro) { busy = false; ER.say('The recorder: nine channels, nine green lights.'); return; }
+    ER.narrate([
+      'You pull your chair up to the recorder. Nine channels, nine little lights: LIVE, LIVE, NO INPUT, LIVE, LIVE, LIVE. In eleven years the recorder has never lied to you.',
+      'On the big monitor, camera 5: the Clock Gallery, lit up and peaceful. The station clock, the long bench, and a red umbrella that somebody has left on it.',
+      'The guard is in that gallery now, with a torch. Ask what it looks like from the inside.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the channels: mark the ones you cannot trust ---------- */
+  function openRack() {
+    if (busy) return;
+    if (nextFile) { ER.say('Channels 5 and 6 are live again. The others always were.'); return; }
+    tell('chan'); paint();
+    var off = {}, body = ER.el('div', 'chg');
+    function fill() {
+      body.innerHTML = '';
+      for (var n = 1; n <= 9; n++) {
+        var d = ER.el('div', 'ch', OF.cam(n, S)), b = ER.el('button', off[n] ? 'off' : '', off[n] ? 'NOT LIVE' : 'LIVE');
+        b.type = 'button'; b.setAttribute('data-n', n); d.setAttribute('data-look', 'channel ' + n); d.appendChild(b); body.appendChild(d);
+      }
+    }
+    fill();
+    var api = OF.box({ head: 'The recorder · mark every channel whose picture is not live', body: body,
+      acts: [{ id: 'restart', label: 'Restart the channels marked NOT LIVE', fn: function () { restart(off, api); } }] });
+    body.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      var n = parseInt(b.getAttribute('data-n'), 10); off[n] = !off[n]; OF.sfx.key(); fill(); api.msg('');
+    });
+    box = { fill: fill };
+    api.msg('Every channel says LIVE. Click LIVE to mark a channel NOT LIVE.');
+    api.open();
+  }
+  function restart(off, api) {
+    var list = Object.keys(off).filter(function (k) { return off[k]; }).sort();
+    if (!list.length) { api.msg('Nothing is marked. The recorder sits there, believing itself.'); return; }
+    var file = ER.exit([list.join('-')], { wait: true });
+    if (!file) {
+      ER.sfx.no();
+      var bad = list.filter(function (n) { return !ER.check('ch', n); });
+      if (bad.indexOf('3') >= 0) api.msg('Camera 3 is not showing you old pictures: it is showing you nothing at all. It is broken, not lying. Nothing has been restarted.');
+      else if (bad.length) api.msg('Before it restarts anything, the recorder asks ARE YOU SURE?, and you are not. Camera ' + bad[0] + ' has done nothing tonight that the guard says is wrong. Nothing has been restarted.');
+      else api.msg('Nothing has been restarted. There is still a picture on this wall that does not agree with what the guard can see.');
+      return;
+    }
+    nextFile = file; ER.flag('b3-file', file);
+    S.rec5 = S.rec6 = false; OF.tell('cam5', 'live');
+    api.msg('You restart channels 5 and 6. For a second they go black. Then camera 5 shows the Clock Gallery as it really is: no umbrella on the bench, the station clock at twenty past ten, and the guard, waving. Camera 6 shows the Silver Room in the dark.');
+    if (box) box.fill(); paint();
+    api.acts([]);
+    setTimeout(function () {
+      ER.closeAll(); busy = true; paint();
+      ER.narrate([
+        'You open the recorder&rsquo;s settings, which you have done twice in eleven years. Channels 5 and 6: PLAYBACK, 16.50 TO 17.00, LOOP. Changed at 17.21, by USER 9.',
+        'Ten minutes of a quiet Thursday afternoon, played again and again all evening, so that anybody watching the Clock Gallery and the Silver Room would see two quiet, empty, lit-up rooms.',
+        'User 9. Code 9. The engineer who was here today. Camera 6 is the Silver Room, and the detector there saw somebody move at 21:57, when the building should have been empty. The museum&rsquo;s Register is in the office next door.'
+      ], function () { busy = false; paint(); });
+    }, 3000);
+  }
+  $('#rack').addEventListener('click', openRack);
+  $('#mon').addEventListener('click', openRack);
+
+  /* ---------- the guard's screen ---------- */
+  OF.hear('sensor', 'Patrol: &ldquo;The lights in the Clock Gallery are on.&rdquo;', function (v, quiet) {
+    S.lit5 = true; paint(); if (box && ER.isOpen()) box.fill();
+    if (!quiet) { OF.sfx.beeps(1); ER.say('On the detector board, 6/2 CLOCK GALLERY changes from 15:40 to now: somebody is moving in there. The guard has found the sensor, and taken something off it.'); }
+  });
+
+  /* ---------- papers and other things ---------- */
+  $('#kit').addEventListener('click', function () { if (busy) return; ER.read({ html: KIT, cls: 'sheet', clue: { id: 'kit', title: 'The engineer&rsquo;s job sheet', kind: 'Pinned by the rack' }, done: function () { if (tell('kit')) paint(); } }); });
+  OF.thing('#det', 'detector', function () { return 'The detector board: the last time each movement detector of zone 6 saw somebody move. ' + (S.lit5 ? '6/2, the Clock Gallery, now shows the guard.' : '6/2, the Clock Gallery: 15:40. The museum was open until five, full of visitors, and nobody moved in the Clock Gallery after twenty to four?') + ' And 6/4, the Silver Room: 21:57.'; }, isBusy);
+  OF.thing('#mug', null, 'Your tea, cold. It is the kind of night on which tea goes cold.', isBusy);
+  if (window.Link) Link.follow($('#go'), 'clocks');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

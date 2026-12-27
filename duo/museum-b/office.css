@@ -1,0 +1,145 @@
+/* Nothing Is Missing, part B (Control) - what the six rooms share: lettering, the card that says what to ask first, the boxes
+   that open on the desk (screens, panels, papers), the box for what the guard says when the screens are not linked, and a
+   skin for the notebook and the hints (the night book). Each room sets its own palette on <body>. */
+
+.tc-theme{font-family:'Space Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.3em;padding-left:.3em}
+.tc-room{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(36px,5vw,68px)}
+.tc-text{font-family:'EB Garamond',Georgia,serif;font-size:clamp(18px,1.5vw,22px);line-height:1.5}
+.tc-text p{margin:0 0 12px}
+.tc-text .two{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(17px,1.4vw,20px);letter-spacing:.04em;line-height:1.35;
+  border:1px solid var(--accent);padding:10px 14px 9px;color:var(--accent);display:block}
+.cap{font-family:'EB Garamond',Georgia,serif;font-size:clamp(18.5px,1.5vw,22.5px);line-height:1.46}
+.chip,.hbtn,.ov-x{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.14em}
+.btn{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.14em}
+.hot:hover{filter:brightness(1.25)}
+.sv{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-anchor:middle}
+.sm{font-family:'Space Mono',monospace;font-weight:700;text-anchor:middle}
+
+.gobtn{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);z-index:35;display:none;padding:13px 30px 11px;border:1px solid var(--accent);
+  color:var(--accent);background:var(--hud-bg);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:.24em;
+  text-transform:uppercase;border-radius:3px}
+.gobtn.on{display:block}
+.gobtn:hover{background:var(--accent);color:#0b0d12}
+
+/* ---- the card: what to say first ---- */
+.pcard{position:fixed;left:14px;top:58px;z-index:31;width:292px;padding:10px 14px 9px;background:rgba(236,244,238,.95);color:#14231c;
+  border-left:6px solid var(--accent);border-radius:2px;box-shadow:0 12px 30px rgba(0,0,0,.45);cursor:pointer}
+.pcard h6{margin:0 0 3px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#1f6a48}
+.pcard p{margin:0 0 7px;font-family:'Kalam',cursive;font-size:17px;line-height:1.22}
+.pcard p:last-child{margin-bottom:0}
+.pcard.min p{display:none}
+.pcard.min h6{margin:0}
+.pcard.min h6+h6{display:none}
+.pcard .fold{position:absolute;right:8px;top:6px;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.12em;color:#1f6a48;opacity:.7}
+.pcard.ping{animation:pc .8s ease-out}
+@keyframes pc{30%{transform:translateX(8px)}}
+
+/* ---- what the guard says, when the screens are not linked ---- */
+.rx{position:fixed;right:14px;bottom:14px;z-index:31;width:300px;padding:9px 12px 10px;background:rgba(10,16,14,.88);color:#e3ece6;
+  border:1px solid rgba(255,255,255,.22);border-top:3px solid var(--accent);border-radius:2px;font-family:'Barlow Condensed',sans-serif}
+.rx h6{margin:0 0 6px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.rx button{display:block;width:100%;margin-top:6px;padding:7px 9px 6px;text-align:left;border:1px dashed rgba(255,255,255,.4);border-radius:2px;
+  font-family:'Kalam',cursive;font-size:15.5px;line-height:1.2;color:#f0f6f2}
+.rx button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- a box on the desk (screens, panels, forms) ---- */
+.bx{width:min(1000px,95vw);background:#11161a;color:#e6ece8;border:1px solid rgba(255,255,255,.2);box-shadow:0 26px 70px rgba(0,0,0,.7)}
+.bx-head{padding:12px 18px 10px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);
+  border-bottom:1px solid rgba(255,255,255,.12)}
+.bx-foot{display:flex;gap:12px;align-items:center;padding:10px 16px 12px;border-top:1px solid rgba(255,255,255,.12)}
+.bx-foot .pmsg{flex:1;margin:0;min-height:22px;font-family:'EB Garamond',Georgia,serif;font-size:17.5px;line-height:1.32;color:#ffd88a}
+.bx .btn{background:rgba(0,0,0,.3);white-space:nowrap}
+
+/* the camera wall, in a box: nine small pictures and a big one */
+.cw{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px;padding:12px 14px}
+.cw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cw-grid button{position:relative;display:block;border:2px solid #2a3238;background:#000;padding:0;line-height:0}
+.cw-grid button.on{border-color:var(--accent)}
+.cw-grid button svg{width:100%;height:auto;display:block}
+.cw-big{background:#000;border:2px solid #2a3238;line-height:0;align-self:start}
+.cw-big svg{width:100%;height:auto;display:block}
+.cw-cap{line-height:1.3;padding:6px 2px 0;font-family:'Space Mono',monospace;font-size:12.5px;color:#9fb2a8}
+@media (max-height:760px){.cw-grid{gap:4px}.cw{padding:8px 12px}}
+
+/* ---- papers ---- */
+.doc.book{width:min(640px,92vw);background:#f3eedf;color:#2a261c;font-family:'Kalam',cursive;font-size:18.5px;line-height:1.3;padding:20px 28px 16px;
+  border-left:18px solid #3c5a46;box-shadow:inset 8px 0 12px -8px rgba(0,0,0,.35)}
+.doc.book h4{margin:0 0 8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#3c5a46}
+.doc.book p{margin:0 0 8px}
+.doc.book .sig{text-align:right;margin-top:-4px}
+.doc.print{width:min(620px,92vw);background:#fbfaf3 repeating-linear-gradient(#fbfaf3 0 26px,#eef3e8 26px 52px);color:#1d1f1c;font-family:'Space Mono',monospace;font-size:13.5px;
+  line-height:26px;padding:14px 26px 12px;border-left:14px dotted #d8d4c4;border-right:14px dotted #d8d4c4}
+.doc.print h4{margin:0 0 4px;font-family:'Space Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.06em}
+.doc.print p{margin:0;white-space:pre-wrap}
+.doc.print .hl{background:#ffe9a0}
+.doc.sheet{width:min(640px,92vw);background:#f6f6f2;color:#1b2420;font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.38;padding:20px 28px 16px;border-top:12px solid #1f6a48}
+.doc.sheet h4{margin:0 0 8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#1f6a48}
+.doc.sheet p{margin:0 0 8px}
+.doc.sheet table{border-collapse:collapse;width:100%;font-size:16.5px;margin:4px 0 8px}
+.doc.sheet td,.doc.sheet th{border-bottom:1px solid #c9d2cc;padding:4px 6px;text-align:left;vertical-align:top}
+.doc.sheet th{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#1f6a48}
+.doc.sheet .pen{font-family:'Kalam',cursive;color:#2a3a8a}
+.doc.plan{width:min(720px,94vw);background:#e8edf0;color:#1a3a5a;font-family:'Barlow Condensed',sans-serif;font-size:16px;padding:14px 18px 10px}
+.doc.plan h4{margin:0 0 6px;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+.doc.plan svg{width:100%;height:auto;display:block}
+.doc.plan p{margin:6px 0 0;font-family:'EB Garamond',Georgia,serif;font-size:16.5px;color:#22323e}
+.doc.plan.old{background:#efe3c4;color:#5a3e1e}
+.doc.plan.old p{color:#4a3418}
+.doc.reg{width:min(640px,92vw);background:#f1ead6;color:#2a2214;font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.36;padding:18px 26px 14px;border-top:10px solid #6a1f22}
+.doc.reg h4{margin:0 0 6px;font-family:'Fraunces',serif;font-weight:700;font-size:21px}
+.doc.reg p{margin:0 0 7px}
+
+/* ---- the notebook and the hints: the night book ---- */
+.nb{background:#15201b linear-gradient(120deg,#1a2a22,#10171a);border-color:#2f4a3c;box-shadow:0 30px 90px rgba(0,0,0,.75),inset 0 0 0 5px #3c5a46}
+.nb-tabs{border-bottom-color:#2f4a3c}
+.nb-tabs button{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;color:#a9c4b6}
+.nb-tabs button.on{background:#ecf4ee;color:#15201b;border-color:#2f4a3c}
+.nb-list{border-right-color:#2f4a3c}
+.nb-list button{color:#e3ece6}
+.nb-list button small{font-family:'Barlow Condensed',sans-serif;font-weight:600}
+.nb-list button.on{background:#ecf4ee;color:#15201b}
+.nb-view{background:#0c1210}
+.nb-words{background:#ecf4ee}
+.nb-words b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px}
+.wtip b,.wtag b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px}
+.wtip,.wtag{background:#ecf4ee;box-shadow:0 10px 26px rgba(0,0,0,.55),inset 5px 0 0 #3c5a46}
+.hintbox{background:#ecf4ee;border-top-color:#1f6a48}
+.hintbox h6{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:#1f6a48}
+.toast{font-family:'Barlow Condensed',sans-serif;font-weight:600}
+
+/* ---- the card at the end, and the last task ---- */
+.done{position:fixed;right:2.2vw;top:62px;z-index:34;width:min(440px,94vw);max-height:calc(100vh - 80px);overflow:auto;padding:18px 24px 16px;display:none;
+  background:#f3f5ef;color:#15201b;border-top:10px solid #1f6a48;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.done.on{display:block}
+.done h3{margin:0 0 6px;font-family:'Fraunces',serif;font-weight:700;font-size:27px;line-height:1.05}
+.done h3 small{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#1f6a48;margin-bottom:3px}
+.done p{margin:0 0 4px;font-family:'Space Mono',monospace;font-size:13px;line-height:1.45}
+.done h4{margin:10px 0 4px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#1f6a48}
+.done ul{margin:0;padding-left:18px;font-family:'EB Garamond',Georgia,serif;font-size:16.5px;line-height:1.3}
+.done li{margin-bottom:3px}
+.done .row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.done .btn{--accent:#1f6a48;font-size:14px;padding:9px 13px 7px}
+.done .btn:hover:not([disabled]){color:#f3f5ef}
+.done small{display:block;margin-top:10px;font-family:'Space Mono',monospace;font-size:11.5px;opacity:.8;line-height:1.5}
+.done small button{text-decoration:underline;font:inherit}
+.rp{width:min(760px,94vw);max-height:84vh;overflow:auto;background:#f6f8f3;color:#15201b;padding:22px 34px 18px;box-shadow:0 26px 70px rgba(0,0,0,.5);
+  -webkit-user-select:text;user-select:text;border-top:14px solid #1f6a48}
+.rp h4{margin:0 0 3px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:#1f6a48}
+.rp h3{margin:0 0 8px;font-family:'Fraunces',serif;font-weight:700;font-size:28px;line-height:1.1}
+.rp p,.rp label{display:block;font-family:'EB Garamond',serif;font-size:18px;line-height:1.4;margin:0 0 7px}
+.rp textarea,.rp input[type=text]{width:100%;font-family:'Kalam',cursive;font-size:21px;line-height:30px;color:#15201b;
+  background:#fffef8 repeating-linear-gradient(transparent 0 29px,rgba(31,106,72,.25) 29px 30px);border:1px solid #9aa9a1;padding:0 12px;border-radius:0;resize:vertical;
+  -webkit-user-select:text;user-select:text}
+.rp textarea{min-height:184px}
+.rp input[type=text]{height:32px}
+.rp .count{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;text-align:right;margin-top:3px}
+.rp .foot{display:flex;gap:10px;align-items:center;margin-top:10px}
+.rp .foot span{flex:1;font-family:'Space Mono',monospace;font-size:12px;opacity:.75}
+.rp .btn{--accent:#1f6a48}.rp .btn:hover:not([disabled]){color:#f6f8f3}
+@media print{
+  body{overflow:visible;background:#fff}
+  body>*:not(.ov){display:none!important}
+  .ov{position:static!important;display:block!important;background:#fff!important;padding:0!important;overflow:visible!important}
+  .ov-bar,.rp .foot{display:none!important}
+  .rp{box-shadow:none;max-height:none;width:auto;overflow:visible}
+}
