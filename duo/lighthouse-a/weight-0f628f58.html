@@ -95,6 +95,7 @@
 
   ER.init({
     theme: 'duo', story: 'lighthouse-a', storyTitle: 'Show a Light', id: 'weight', no: 'V', title: 'The Weight',
+    looks: { bar: 'the sand bar', ship: 'the ship', yard: 'the yard below', case: 'the clock case', bino: 'the binoculars', aldis: 'the signal lamp', tube: 'the speaking tube' },
     go: 'Back to the clock',
     intro: [
       'The ship sent 15 POB: fifteen persons on board. (Down in the watch room, the coastguard heard it as fifty, and your partner had to say it again: one five.) Then BAR?: can we cross the bar? The tide table is in GMT. High water at 23.35 GMT is 00.35 by the island&rsquo;s clocks, and the bar is open from two hours before that: 22.35. It was 22.20. So you sent N: no, not yet. She hove to and waited.',
@@ -207,7 +208,7 @@
     if (busy) return;
     if (nextFile) { ER.say('She is steering straight for you: red and green together, and the white light on her mast between them.'); return; }
     var box = ER.el('div', 'bx bino');
-    box.innerHTML = '<div class="bino-view">' + binoSvg() + '</div><div class="doc pad">' + ER.gloss(notes()) + '</div>';
+    box.innerHTML = '<div class="bino-view" data-look="the binoculars">' + binoSvg() + '</div><div class="doc pad" data-look="their notes">' + ER.gloss(notes()) + '</div>';
     ER.open('ov-look', box, function () { if (bLamp) bLamp.stop(); bLamp = null; ER.addClue('notes5', 'Notes: the ship&rsquo;s fourth message', notes(), 'pad', 'Your own notes'); });
     bLamp = KP.ship({ node: box.querySelector('#blamp'), glow: box.querySelector('#bglow'), text: MSG, unit: 230 });
     if (tell('looked')) paint();

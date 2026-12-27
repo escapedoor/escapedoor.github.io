@@ -77,6 +77,7 @@
 
   ER.init({
     theme: 'duo', story: 'lighthouse-a', storyTitle: 'Show a Light', id: 'squall', no: 'IV', title: 'The Squall',
+    looks: { ship: 'the ship', bino: 'the binoculars', aldis: 'the signal lamp', tube: 'the speaking tube', towel: 'the towel' },
     go: 'Back to the glass',
     intro: [
       'The ship&rsquo;s bearings were taken from the ship: Siller Ness light at 040, Mallack Head light at 310. Your bearing of the ship from the gallery was 220: the same line, seen from the other end (040 + 180 = 220). So your partner drew the lines FROM the lights, at 220 and 130, and they crossed three sea miles south-west of the light, a mile west of the Mares. You could see her red light, her port side: she was heading east, onto the rocks. You sent U: &ldquo;You are running into danger.&rdquo; She turned south.',
@@ -133,7 +134,7 @@
     if (busy) return;
     if (nextFile) { ER.say('Her lamp is dark now. Her lights are still: she is waiting.'); return; }
     var box = ER.el('div', 'bx bino');
-    box.innerHTML = '<div class="bino-view">' + binoSvg() + '</div><div class="doc pad">' + ER.gloss(notes()) + '</div>';
+    box.innerHTML = '<div class="bino-view" data-look="the binoculars">' + binoSvg() + '</div><div class="doc pad" data-look="their notes">' + ER.gloss(notes()) + '</div>';
     ER.open('ov-look', box, function () { if (bLamp) bLamp.stop(); bLamp = null; ER.addClue('notes4', 'Notes: the ship&rsquo;s third message', notes(), 'pad', 'Your own notes'); });
     bLamp = KP.ship({ node: box.querySelector('#blamp'), glow: box.querySelector('#bglow'), text: MSG, unit: 230 });
     if (tell('looked')) paint();

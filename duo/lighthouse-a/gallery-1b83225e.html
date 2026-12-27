@@ -90,6 +90,7 @@
 
   ER.init({
     theme: 'duo', story: 'lighthouse-a', storyTitle: 'Show a Light', id: 'gallery', no: 'III', title: 'The Gallery',
+    looks: { ship: 'the ship', tube: 'the speaking tube', pelorus: 'the brass compass', aldis: 'the signal lamp' },
     go: 'Step outside',
     intro: [
       'The book said: open the curtains, pump the tank to 70 lb, light the spirit, and only when the burner was hot, open the oil. Then wind the clock, set the governor, and take off the brake. The lens has four faces, and the List of Lights says a group every 15 seconds: so one turn of the lens takes 4 &times; 15 = 60 seconds. The plate on the clock case was from 1911, when the light flashed every 30.',
@@ -151,7 +152,7 @@
     if (busy) return;
     if (nextFile) { ER.say('One white light, low down, going away to the south. Her stern light: you are behind her now.'); return; }
     var box = ER.el('div', 'bx bino');
-    box.innerHTML = '<div class="bino-view">' + binoSvg(false) + '</div><div class="doc pad">' + ER.gloss(notes()) + '</div>';
+    box.innerHTML = '<div class="bino-view" data-look="the binoculars">' + binoSvg(false) + '</div><div class="doc pad" data-look="their notes">' + ER.gloss(notes()) + '</div>';
     ER.open('ov-look', box, function () { if (bLamp) bLamp.stop(); bLamp = null; ER.addClue('notes3', 'Notes: the ship&rsquo;s second message', notes(), 'pad', 'Your own notes'); });
     bLamp = KP.ship({ node: box.querySelector('#blamp'), glow: box.querySelector('#bglow'), text: MSG, unit: 230 });
     ER.addWord('masthead light', 'a white light high on a ship&rsquo;s mast, that shines ahead');
