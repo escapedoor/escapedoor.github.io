@@ -105,7 +105,8 @@ function signIn(user, cloud, made) {
 /* -> a promise of {ok: true} or {ok: false, err}:  'name' no name · 'chars' a name the record book would not take ·
       'short' password under four characters · 'new' nobody has this name yet, or its password was cleared by the teacher
       (reset: true): ask for the password again, then call with make = true · 'pass' the name is taken and this is not
-      its password · 'net' the record book cannot be reached */
+      its password · 'net' the record book cannot be reached · 'rude', 'private' a new name the record book will not
+      take (only when NAME_CHECK is switched on in Code.gs) */
 A.enter = function (name, pass, make) {
   name = norm(name);
   var id = idOf(name), key, known = get('keyhole.accounts', {});
@@ -121,7 +122,7 @@ A.enter = function (name, pass, make) {
   if (!API) return Promise.resolve(here());
   return call({ a: 'enter', name: name, key: key, make: !!make }).then(function (r) {
     if (r && r.ok) signIn({ name: r.name || name, id: id, key: key }, r.saves, !!r.made);
-    return r && (r.ok || r.err === 'new' || r.err === 'pass' || r.err === 'chars') ? r : { ok: false, err: 'net' };
+    return r && (r.ok || r.err === 'new' || r.err === 'pass' || r.err === 'chars' || r.err === 'rude' || r.err === 'private') ? r : { ok: false, err: 'net' };
   }, function () {
     if (known[id] && known[id].key === key) { signIn({ name: known[id].name, id: id, key: key }, null, false); return { ok: true, local: true }; }
     return { ok: false, err: 'net' };
@@ -216,6 +217,8 @@ var CSS = '.ac-veil{position:fixed;top:0;right:0;bottom:0;left:0;z-index:95;disp
   '.ac-chip{position:fixed;right:14px;top:12px;z-index:6;display:flex;height:36px;align-items:center;border:1px solid rgba(255,255,255,.24);border-radius:3px;background:rgba(8,8,9,.7);color:#efe9dc;font-family:"Oswald",Arial,sans-serif;font-size:14px;letter-spacing:.13em;text-transform:uppercase}' +
   '.ac-chip b{padding:0 12px;font-weight:500;color:#f4e04d;max-width:200px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}' +
   '.ac-chip button{height:34px;margin:0;padding:0 12px;border:0;border-left:1px solid rgba(255,255,255,.24);border-radius:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.ac-chip button:hover{color:#f4e04d}' +
+  '@media (max-width:760px){.ac-chip{left:6px;right:6px;top:6px;font-size:11.5px;letter-spacing:.02em;background:rgba(8,8,9,.88)}.ac-chip b{flex:0 1 auto;min-width:0;padding:0 7px;max-width:84px}.ac-chip button{flex:1 1 auto;padding:0 4px}' +
+    '.ac-chip.ac-low{top:auto;bottom:6px}body.ac-haslow{padding-bottom:50px}}' +
   '.ac-board{width:780px;max-width:100%;max-height:calc(100vh - 40px);box-sizing:border-box;overflow:auto;padding:28px 34px 24px;background:#f3ecd9;color:#27231d;box-shadow:0 26px 70px rgba(0,0,0,.6);font-family:"EB Garamond",Georgia,serif;font-size:18px;text-align:left;letter-spacing:0;text-transform:none}' +
   '.ac-board h2{margin:0;font-family:"Special Elite","Courier New",monospace;font-weight:normal;font-size:27px;color:#27231d}' +
   '.ac-board .ac-week{margin:2px 0 16px;font-family:"Oswald",Arial,sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#6b6457}' +
@@ -268,6 +271,8 @@ A.ui.card = function (done, o) {
       if (r.ok) { close(); if (done) done(A.user()); return; }
       if (r.err === 'name') { say('Type a name first.'); name.focus(); }
       else if (r.err === 'chars') { say('A name starts with a letter or a number, and has only letters, numbers and spaces.'); name.focus(); }
+      else if (r.err === 'rude') { say('Choose another name, please. Everybody can see it.'); name.focus(); }
+      else if (r.err === 'private') { say('Use a nickname: no phone number, no e-mail address and no school. Everybody can see it.'); name.focus(); }
       else if (r.err === 'short') { say('A password needs four characters or more.'); pass.focus(); }
       else if (r.err === 'new') {
         step = 1; card.querySelector('.ac-again').style.display = 'block'; go.textContent = r.reset ? 'Keep this password' : 'Keep this name';
@@ -366,10 +371,12 @@ A.ui.chip = function () {
   chip.appendChild(el('b', '', esc(u ? u.name : 'No name')));
   b = el('button', 'ac-rec', 'Records'); b.type = 'button'; b.addEventListener('click', A.ui.board); chip.appendChild(b);
   b = el('button', 'ac-pp', 'Passport'); b.type = 'button'; b.addEventListener('click', function () { if (window.Passport) Passport.open(); }); chip.appendChild(b);
+  b = el('button', 'ac-wb', 'Words'); b.type = 'button'; b.title = 'Every word you have kept, and practice'; b.addEventListener('click', function () { if (window.WordBook) WordBook.open(); }); chip.appendChild(b);
   b = el('button', 'ac-fbk', 'Feedback'); b.type = 'button'; b.addEventListener('click', A.ui.feedback); chip.appendChild(b);
   b = el('button', 'ac-who', u ? 'Change' : 'Sign in'); b.type = 'button';
   b.addEventListener('click', function () { A.ui.card(function () { location.reload(); }, { cancel: true }); });      /* another player: the page reads that player's game */
   chip.appendChild(b); D.body.appendChild(chip);
+  if (!D.getElementById('lift')) { chip.classList.add('ac-low'); D.body.classList.add('ac-haslow'); }      /* on a telephone: along the bottom of a story list, along the top of the building */
   return chip;
 };
 /* on the corridor: ask once who is playing, then show the plate. Calls ready() when the player is known. */
@@ -436,5 +443,7 @@ if (API && inRoom() && !ER.cfg.transient) room();
 if (!(inRoom() && ER.cfg.transient)) {
   var me = D.currentScript || D.querySelector('script[src*="account.js"]'), pp = D.createElement('script');
   if (me && me.src) { pp.src = me.src.replace(/account\.js.*$/, 'passport.js'); D.head.appendChild(pp); }
+  if (me && me.src && inRoom() && ER.cfg.exit && ER.cfg.exit.last) { var sp = D.createElement('script'); sp.src = me.src.replace(/account\.js.*$/, 'speak.js'); D.head.appendChild(sp); }      /* one minute of speaking: in a story's last room */
+  if (me && me.src && !inRoom()) { var wb = D.createElement('script'); wb.src = me.src.replace(/account\.js.*$/, 'wordbook.js'); D.head.appendChild(wb); }      /* every word kept, and practice: on the building and the lists */
 }
 })();

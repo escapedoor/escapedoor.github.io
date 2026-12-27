@@ -18,7 +18,12 @@
      Link.partner()         {role, room, no, title, done: [room ids solved], online} or null
      Link.press(button, key, line)   when the partner says key: show line, then press the button (an exit that the
                             player would otherwise press when the partner says so on the radio)
-   Every screen also says by itself which room it is in and which rooms it has finished. */
+     Link.look('the drain plan')   say what the player is looking at now ('' for nothing): only for things that the
+                            two ways below cannot reach
+   Every screen also says by itself which room it is in, which rooms it has finished, and what the player is looking at:
+   the room names its things in ER.init({ looks: { plan: 'the drain plan', win: 'the window' } }) (the id of the .hot
+   thing : its name), and a thing inside an open panel can carry data-look="the second drawer". The name says WHICH thing,
+   never what is on it, and never that it matters. */
 /* A room loads it with its own script tag, after engine.js and before the room's script; it starts when ER.init has run.
    With no record book (a copy of the site without one) the tag never shows and Link.linked() is always false. */
 (function () {
@@ -68,6 +73,7 @@ function own() {
   for (k in mine) out[k] = mine[k];
   out['@room'] = cfg.id; out['@no'] = cfg.no || ''; out['@title'] = cfg.title || '';
   out['@done'] = Object.keys(st.done || {});
+  if (look) out['@look'] = look;
   return out;
 }
 /* account.js is fetched by engine.js after the page has started, so the first call may have to wait for it */
@@ -152,7 +158,35 @@ function start(code, make) {
   }, function () { lk = null; mine = {}; return { ok: false, err: 'net' }; });
 }
 
+/* ---------- what the player is looking at ---------- */
+var look = '', lookAt = 0, lookOpen = false;
+function setLook(t) {
+  t = String(t || '').slice(0, 60);
+  if (t) lookAt = Date.now();
+  if (t === look) return;
+  look = t;
+  if (lk) { again = true; tick(); }
+}
+function panelOpen() { return !!D.querySelector('.ov.on:not(.ov-top)'); }
+D.addEventListener('click', function (e) {
+  if (!booted) return;
+  var n = e.target, names = cfg.looks || {}, t;
+  for (; n && n.getAttribute; n = n.parentNode) {
+    t = n.getAttribute('data-look') || (n.id && Object.prototype.hasOwnProperty.call(names, n.id) ? names[n.id] : '');
+    if (t) { setLook(t); return; }
+  }
+}, true);
+/* a name goes when the panel it opened is shut, or after a while when the thing opened none */
+setInterval(function () {
+  if (!booted) return;
+  var o = panelOpen();
+  if (o && !look) setLook('something close up');
+  else if (!o && look && (lookOpen || Date.now() - lookAt > 9000)) setLook('');
+  lookOpen = o;
+}, 400);
+
 /* ---------- for the rooms ---------- */
+L.look = function (t) { boot(); setLook(t); };
 L.linked = function () { boot(); return !!lk; };
 L.set = function (k, v) {
   boot();
@@ -171,7 +205,7 @@ L.when = function (k, fn) {
 L.on = function (fn) { hears.push(fn); if (peer) fn(L.partner()); };
 L.partner = function () {
   if (!peer) return null;
-  return { role: peer.role, room: peer.s['@room'], no: peer.s['@no'], title: peer.s['@title'], done: peer.s['@done'] || [], online: peer.online };
+  return { role: peer.role, room: peer.s['@room'], no: peer.s['@no'], title: peer.s['@title'], done: peer.s['@done'] || [], look: peer.s['@look'] || '', online: peer.online };
 };
 /* engine.js asks before a room is left. With a partner on the other screen who has not yet got through the lock that
    goes with this one, the player waits on a card that says so (and can go on anyway); the card lets them through
@@ -274,7 +308,7 @@ function paint() {
   } else if (!p.online) {
     t = 'Partner away'; tag.classList.add('away');
   } else {
-    t = 'Partner: ' + (p.no ? 'room ' + esc(p.no) + ' &middot; ' : '') + esc(p.title || ''); tag.classList.add('on');
+    t = 'Partner: ' + (p.no ? 'room ' + esc(p.no) + ' &middot; ' : '') + (p.look ? 'looking at ' + esc(p.look) : esc(p.title || '')); tag.classList.add('on');
   }
   if (t !== said) { said = t; tag.querySelector('span').innerHTML = t; }
   if (card && card.parentNode) fill();
@@ -291,7 +325,8 @@ function fill() {
     s = '<h3>Your screens are linked</h3><p class="lk-code">' + lk.code + '</p><p class="lk-spell">' + spell(lk.code) + '</p>';
     if (clash) s += '<p class="lk-msg">Your partner has chosen the same part as you. One of you must go back to the stories and choose the other part.</p>';
     else if (!p) s += '<p>Waiting for your partner. Read them the code, letter by letter. They choose <b>Link with your partner</b> on their screen, then <b>I have a code</b>.</p>';
-    else s += '<p>Your partner is ' + (p.online ? '<b>here</b>' : '<b>away</b> (no word from their screen for a little while)') + (p.title ? ', in room ' + esc(p.no || '') + ': <b>' + esc(p.title) + '</b>' : '') + '.</p>';
+    else s += '<p>Your partner is ' + (p.online ? '<b>here</b>' : '<b>away</b> (no word from their screen for a little while)') + (p.title ? ', in room ' + esc(p.no || '') + ': <b>' + esc(p.title) + '</b>' : '') + '.</p>' +
+      (p.online && p.look ? '<p>They are looking at <b>' + esc(p.look) + '</b>. Ask them about it: <i>What can you see there?</i></p>' : '');
     s += '<p class="lk-small">What one of you does can now change the other screen. The clues are still only on your own screen: say them.</p>' +
       '<div class="lk-row"><button type="button" class="plain" id="lk-off">Unlink</button><button type="button" id="lk-ok">Back to the story</button></div>';
     card.innerHTML = s;
