@@ -216,14 +216,14 @@
     '<text class="inkT t3" x="670" y="300" font-size="19">cocoa at 9.10</text><text class="inkT t4" x="670" y="338" font-size="19">no sugar</text>';
 
   ER.init({
-    theme: 'ghost', story: 'room13', storyTitle: 'Room 13 Is Not on the Plan', id: 'morning', no: 'IV', title: 'Breakfast',
+    theme: 'ghost', story: 'room13', storyTitle: 'Room 13 Is Not on the Plan', id: 'morning', no: 'V', title: 'Breakfast',
     go: 'Tell her everything',
     intro: [
-      'No sugar, and the little table by the window: the way she has it now. In the mirror Miss Moss drank her cocoa. Then she wrote THANK YOU on the glass, in very large letters.',
+      'Two sugars, less one, less as much again: no sugar. And not the table that used to stand by her bed, beside the window with the tree, but the little table by the window with the moon in it. That is the way she has it now. In the mirror Miss Moss drank her cocoa. Then she wrote THANK YOU on the glass, in very large letters.',
       'Under it she wrote one more line: NOW PUT ME BACK ON THE PLAN.',
       'At eight in the morning Aunt Viv comes downstairs. Her headache has gone. On her desk she finds two plans, a brass 3, and you, asleep in Wilf&rsquo;s chair.'
     ],
-    exit: {"last":true,"rooms":4,"stars":2}, tags: {},
+    exit: {"last":true,"rooms":5,"stars":3}, tags: {},
     hints: hints,
     onBegin: begin
   });
@@ -286,7 +286,7 @@
     }, 4600);
   }
   function bill() {
-    var st = ER.state(), mins = Math.max(1, Math.round((ER.flag('tEnd') - (st.t0 || ER.flag('tEnd'))) / 60000)), hn = ER.hintsUsed(), wn = Object.keys(st.words).length;
+    var st = ER.state(), mins = Math.max(1, Math.round(st.fin && st.fin.secs ? st.fin.secs / 60 : (ER.flag('tEnd') - (st.t0 || ER.flag('tEnd'))) / 60000)), hn = ER.hintsUsed(), wn = Object.keys(st.words).length;
     $('#b-time').textContent = mins + (mins === 1 ? ' minute' : ' minutes');
     $('#b-hints').textContent = hn ? String(hn) : 'none';
     $('#b-book').textContent = st.clues.length + ' papers, ' + wn + (wn === 1 ? ' word' : ' words');
@@ -322,8 +322,8 @@
   $('#b-report').addEventListener('click', function () {
     var saved = ER.flag('report') || {}, box = ER.el('div', 'rp');
     box.innerHTML = '<h3>The Swan Hotel</h3><h4>A Guide for Guests &middot; the new page</h4>' +
-      '<label for="r1">1. Finding Room 13. Tell a new guest the way from the lift. <i>Try to use: on your left, opposite, next to, at the end of.</i></label><textarea id="r1"></textarea>' +
-      '<label for="r2">2. Miss Moss, then and now. What did she use to do? What does she do now? <i>Write three sentences with &ldquo;used to&rdquo;.</i></label><textarea id="r2"></textarea>' +
+      '<label for="r1">1. Finding Room 13. Tell a new guest the way from the lift. <i>Try to use: on your left, opposite, beyond, at the far end of.</i></label><textarea id="r1"></textarea>' +
+      '<label for="r2">2. Miss Moss, then and now. What did she use to do? What does she do now? <i>Write three or four sentences with &ldquo;used to&rdquo; and &ldquo;now&rdquo;.</i></label><textarea id="r2"></textarea>' +
       '<label>3. Aunt Viv wants to know: should the hotel let other guests sleep in Room 13?</label><div class="yn"><label><input type="radio" name="yn" value="yes"> Yes</label><label><input type="radio" name="yn" value="no"> No</label></div>' +
       '<textarea id="r3" placeholder="Because&hellip;"></textarea>' +
       '<div class="by"><label for="r4">Written by</label><input type="text" id="r4" maxlength="60"></div>' +

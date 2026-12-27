@@ -92,6 +92,14 @@
   <ellipse cx="792" cy="410" rx="10" ry="8" fill="#b79a4a"/><path d="M782 416h20l4 44h-28z" fill="#6a547c"/><path d="M780 460v14M786 460v16M792 460v18M798 460v16M804 460v14" stroke="#8f78a3" stroke-width="2.500"/>
 </g>
 
+<!-- the table that used to stand by the bed -->
+<g id="bedside" class="hot">
+  <rect x="770" y="604" width="76" height="12" fill="#4d3341"/><rect x="776" y="616" width="64" height="38" fill="#33212b"/>
+  <rect x="784" y="624" width="48" height="16" fill="none" stroke="#4d3341" stroke-width="2"/><circle cx="808" cy="632" r="2.500" fill="#6f6040"/>
+  <path d="M780 654v40M836 654v40" stroke="#33212b" stroke-width="7"/>
+  <path d="M774 607h68" stroke="#8a8494" stroke-width="3" opacity=".5"/>
+</g>
+
 <!-- two windows -->
 <g id="win1" class="hot">
   <rect x="822" y="102" width="176" height="486" fill="#2c2537"/><rect x="834" y="114" width="152" height="462" fill="url(#nightG)"/>
@@ -195,6 +203,11 @@
   <g stroke="#7f8baa" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"><path d="M1040 410q-18 150-10 292M1090 390q4 160-6 314M1136 404q10 150 18 300M1196 546q4 80 18 160M1232 560q8 70 20 140"/></g>
   <path d="M974 700q30 14 70 6 60 18 120 0 50 16 102 2" stroke="#5f6a88" stroke-width="3" fill="none"/>
 </g>
+<g id="sheetB" class="sheet drag">
+  <path d="M762 594Q808 582 854 594L870 706Q838 716 808 704Q780 716 746 704Z" fill="url(#sheetG)"/>
+  <g stroke="#7f8baa" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"><path d="M782 598q-8 50-14 104M808 592q2 56 0 110M836 598q8 50 14 104"/></g>
+  <path d="M746 704q32 12 62 0 30 12 62 2" stroke="#5f6a88" stroke-width="3" fill="none"/>
+</g>
 <g id="sheetM" class="sheet drag">
   <path d="M196 124Q340 80 484 124Q522 136 530 192L560 760Q502 786 452 764Q400 790 348 768Q296 792 240 766Q196 782 146 760L152 192Q160 136 196 124Z" fill="url(#sheetG)"/>
   <g stroke="#7f8baa" stroke-width="3.500" fill="none" stroke-linecap="round" opacity=".7"><path d="M220 130q-26 300-22 640M290 104q-10 330 0 668M360 100q14 330 2 670M430 110q22 320 30 656M484 126q30 300 52 630"/></g>
@@ -225,9 +238,9 @@
 <script src="kit.js"></script>
 <script>
 (function () {
-  var $ = ER.$, svg = $('#scene'), busy = false, phase = 0, chairOff = false, writeT = 0, toldLump = false;
+  var $ = ER.$, svg = $('#scene'), busy = false, phase = 0, chairOff = false, bedOff = false, writeT = 0, toldLump = false;
   /* phase: 0 the mirror is under its sheet · 1 the glass is fogged · 1.5 she is seen · 2 she has written · 3 her words are read · 4 served */
-  var HOME = { x: 1410, y: 836, s: 1 }, SPOT = { table: { x: 1198, y: 566, s: 0.46 }, mantel: { x: 1560, y: 386, s: 0.46 }, bed: { x: 662, y: 782, s: 0.82 } };
+  var HOME = { x: 1410, y: 836, s: 1 }, SPOT = { table: { x: 1198, y: 566, s: 0.46 }, mantel: { x: 1560, y: 386, s: 0.46 }, bed: { x: 662, y: 782, s: 0.82 }, bedside: { x: 808, y: 598, s: 0.4 }, mirror: { x: 340, y: 806, s: 0.92 } };
   var tray = { x: HOME.x, y: HOME.y, s: 1, at: 'home' };
   var LUMP = [{ on: true, ox: 6, oy: 3, x: 0, y: 0 }, { on: true, ox: 21, oy: -6, x: 0, y: 0 }];
 
@@ -250,10 +263,10 @@
   drawTray();
 
   ER.init({
-    theme: 'ghost', story: 'room13', storyTitle: 'Room 13 Is Not on the Plan', id: 'thirteen', no: 'III', title: 'Room 13',
+    theme: 'ghost', story: 'room13', storyTitle: 'Room 13 Is Not on the Plan', id: 'thirteen', no: 'IV', title: 'Room 13',
     go: 'Go in',
     intro: [
-      'The coldest place in the hotel was the wall at the end of the corridor. Under the wallpaper there was a door, with a brass 1 and a crooked brass 3.',
+      'The coldest thing on the second floor was the draught at the door of Room 16, but its number would not keep still. One place low on the end wall stood at 4 degrees, exactly as cold as Cook&rsquo;s larder, and never moved. Under the wallpaper there was a door, with a brass 1 and a crooked brass 3.',
       'You knocked. The handle turned by itself, slowly, like the hand of somebody who has not opened a door for a very long time.',
       'Inside it is dark, and so cold that the cocoa has stopped steaming.'
     ],
@@ -276,9 +289,9 @@
       'Somebody has written on the mirror. Click on the glass, and read everything she writes: keep clicking Next.'
     ]];
     return ['serve', [
-      'Miss Moss told you three things with &ldquo;used to&rdquo;. &ldquo;I used to take sugar&rdquo; means: I took it before, but I do not take it now.',
-      'She used to take two sugars. Does she take them now? She used to drink it in bed. Where does she sit now? You may have to pull a dust sheet off first.',
-      'Wilf laid the tray the way she used to have it. Take away what she does not take any more: you can drag things off the saucer. Then carry the tray to the place where she sits now, and let go.'
+      'Wilf laid the tray the way she used to have it, and &ldquo;used to&rdquo; means that it is not so now. Miss Moss told you what has changed. Read her again in your Notebook: one thing is a sum, and one thing is a place.',
+      'The sum: she used to take two sugars, she gave one up, and then she gave up as much again. The place: not the bed, which has gone, and not the table that stood beside it. She sits by a window now, and she tells you which one by telling you which one it is not.',
+      'Two, less one, less one more: drag both lumps off the saucer. There is a tree in one window and the moon in the other, and she does not sit by the tree. Pull the dust sheet off whatever is standing by the window with the moon in it, carry the tray there, and let go.'
     ]];
   }
   function pips() { ER.pips((phase >= 1.5 ? 1 : 0) + (phase >= 3 ? 1 : 0) + (phase >= 4 ? 1 : 0), 3); }
@@ -304,7 +317,8 @@
   thing('#pic', null, 'A pale square on the wall. A picture used to hang here.');
   thing('#tally', 'tally marks', 'Chalk marks, in fives, all over the wallpaper. Somebody has been counting something for a very long time.');
   thing('#fire', 'mantelpiece', 'A cold fireplace. On the mantelpiece there is a box of chalk. It is nearly empty.');
-  thing('#win1', null, 'Two windows, just as the old guide said.');
+  thing('#win1', null, 'The branches of a tree, black against the sky. Two windows, just as the old guide said.');
+  thing('#bedside', 'bedside table', 'A little bedside table, grey with dust. Nothing has stood on it for a very long time.');
   thing('#win2', null, 'The moon is in this window. It is the only light in the room.');
   thing('#chair', 'armchair', 'An armchair by the window. Nobody is sitting in it. But the cushion is not quite flat.');
   thing('#table', null, 'A small round table beside the armchair. There is a ring on it, the size of a saucer.');
@@ -336,7 +350,11 @@
   });
   sheet('#sheetC', 'A dust sheet. There are two things under it: one tall, and one small and round. Drag it down to pull it off.', function () {
     chairOff = true;
-    ER.say('An old armchair, and a small round table beside it. They are standing by the window.', 5000);
+    ER.say('An old armchair, and a small round table beside it. They are standing by the window with the moon in it.', 5000);
+  });
+  sheet('#sheetB', 'A dust sheet over something small and square, where the head of the bed used to be. Drag it down to pull it off.', function () {
+    bedOff = true;
+    ER.say('A little bedside table. It is standing under the bell-pull, beside the window with the tree in it.', 5000);
   });
 
   /* ---------- the mirror: rub the cold off the glass ---------- */
@@ -410,9 +428,10 @@
         'I ring at ten past nine every night. I have rung more than seventeen thousand times. I used to teach arithmetic. I count.',
         'Nobody comes. A man took the number off my door. Then he told the staff that there was no Room 13. So my bell rings, and they look at the plan, and they say: there is no such room.',
         'Twelve, fourteen. That is what the plan says now. Twelve, fourteen! No pupil of mine ever counted like that.',
-        { note: 'She looks at the tray for some time.', a: 'Wilfred made this. I can tell. It is exactly the way I used to have it.' },
-        'I used to take two sugars. I do not now. Fifty years is a long time to go without sugar. In the end you stop wanting it.',
-        'I used to drink it in bed. They took my bed away in 1978. I sit by the window now.',
+        { note: 'She looks at the tray for some time.', a: 'Wilfred made this. I can tell. Milk and nothing else, and it has never boiled. It is exactly the way I used to have it.' },
+        'I used to take two sugars. When nobody had come for a year, I resolved to manage with one. When nobody had come for ten, I gave up as much again. Do the sum. I always made my pupils do the sum.',
+        'I used to drink it in bed. They took my bed away in 1978. They left the little table that stood beside it, and a table without a bed is no use to anybody.',
+        'I sit by the window now. Not the window with the tree in it: I have counted the branches of that tree, and it has nothing more to tell me. The other one.',
         'I used to say thank you, too. Bring it to me the way I have it now, and I shall say it again. I have been saving it.'
       ],
       clue: { id: 'moss', title: 'Miss Moss, on the mirror', kind: 'Written on glass' },
@@ -446,6 +465,8 @@
   function goHome(done) { glide(HOME, function () { tray.at = 'home'; if (done) done(); }); }
   function zoneAt(x, y) {
     if (Math.abs(x - 1198) < 104 && y > 430 && y < 650) return 'table';
+    if (Math.abs(x - 808) < 70 && y > 470 && y < 656) return 'bedside';
+    if (x < 470 && y > 690) return 'mirror';
     if (x > 1380 && y > 290 && y < 480) return 'mantel';
     if (x > 470 && x < 860 && y > 660 && y < 880) return 'bed';
     return null;
@@ -466,7 +487,7 @@
       var z = zoneAt(tray.x, tray.y);
       if (!moved) { goHome(); ER.say('Pick the tray up and carry it: drag it to the place where you want to put it down.'); return; }
       if (!z) { goHome(); return; }
-      if (z === 'table' && !chairOff) { goHome(); ER.say('Something is standing by the window, but it is under a dust sheet. You cannot put a tray down on a sheet.', 6000); return; }
+      if ((z === 'table' && !chairOff) || (z === 'bedside' && !bedOff)) { goHome(); ER.say('Something is standing there, but it is under a dust sheet. You cannot put a tray down on a sheet.', 6000); return; }
       tray.at = z; busy = true; ER.hush(); ER.sfx.tock(0.6);
       glide(SPOT[z], function () { judge(z); });
     }
@@ -495,8 +516,10 @@
   var WRONG = {
     bed: [['MY BED USED', 'TO BE THERE.'], 26,'She writes: &ldquo;My bed used to be there. It is not there now, and I do not sit on the floor.&rdquo; The tray slides back across the floor to your feet.'],
     mantel: [['I CANNOT', 'REACH THAT.'], 28,'She writes: &ldquo;I cannot reach that. I am not as tall as I used to be.&rdquo; The tray comes down again by itself.'],
-    sweet2: [['TOO SWEET.'], 31,'She writes: &ldquo;Too sweet. That is how I used to have it.&rdquo; The tray slides back to your feet.'],
-    sweet1: [['STILL', 'TOO SWEET.'], 28,'She writes: &ldquo;Still too sweet. I do not take sugar now. Not one lump.&rdquo; The tray slides back to your feet.']
+    bedside: [['THAT TABLE', 'HAS NO BED.'], 26,'She writes: &ldquo;That table has no bed. Wilfred&rsquo;s memory is fifty years old, and so is his table.&rdquo; The tray slides back across the floor to your feet.'],
+    mirror: [['I AM NOT', 'IN THE GLASS.'], 27,'She writes: &ldquo;I am not in the glass. The glass only shows you where I am.&rdquo; The tray slides back to your feet.'],
+    sweet2: [['TOO SWEET.'], 31,'She writes: &ldquo;Too sweet. That is how I used to have it. Do the sum.&rdquo; The tray slides back to your feet.'],
+    sweet1: [['STILL', 'TOO SWEET.'], 28,'She writes: &ldquo;Still too sweet. You have done half of the sum.&rdquo; The tray slides back to your feet.']
   };
   function judge(z) {
     var n = LUMP.filter(function (l) { return l.on; }).length, file = ER.exitOk([z + '+' + n]);
@@ -518,7 +541,8 @@
       ER.narrate([
         'In the mirror, Miss Moss takes the blue cup in both hands. She drinks. She does not hurry.',
         'On the real table, the real cup is empty. You did not see it happen.',
-        'She has written two words on the glass, in very large letters. Now she is writing seven more.'
+        'Low down in a corner of the glass she has written, very small: &ldquo;Fifty years is a long time to go without sugar. In the end you stop wanting it.&rdquo;',
+        'Above that are two words in very large letters. Now she is writing seven more.'
       ], function () {
         $('#mHold').setAttribute('opacity', 0); $('#mArms').setAttribute('opacity', 1); $('#mCup').setAttribute('opacity', 1);
         ER.sfx.glass();

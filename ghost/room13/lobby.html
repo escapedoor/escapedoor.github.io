@@ -62,6 +62,13 @@
   .pp-foot{display:flex;align-items:center;gap:14px;margin-top:10px}
   .pp-msg{flex:1;min-height:26px;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:19px;color:#ffd9a8}
   .pp .btn{background:rgba(20,12,4,.4)}
+  .pp-l{min-width:0}
+  .pp-tabs{display:flex;gap:6px;margin:0 0 -1px 10px;position:relative;z-index:1}
+  .pp-tab{padding:7px 13px 5px;border:1px solid #6b5937;border-bottom:0;border-radius:5px 5px 0 0;background:#a8956a;color:#2a2114;cursor:pointer;
+    font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .pp-tab.on{background:#efe3c4}
+  .pp .doc.round{width:auto;max-height:none;overflow:visible;transform:rotate(.5deg);font-size:16.5px;line-height:1.38;padding:28px 28px 16px}
+  .pp .doc[hidden]{display:none}
   @media (max-width:900px){.pp{grid-template-columns:1fr}}
 </style>
 </head>
@@ -307,7 +314,7 @@
       'There is no Room 13. Aunt Viv has looked at the plan. She has counted the doors. Twice.',
       'Tonight she has gone to bed early with a headache. She has left you a torch and a note. It is eight minutes past nine.'
     ],
-    exit: {"next":"second","w":{"6c6e4058":"32fe2509"}}, tags: {"p0":["0dbd54cc"],"p1":["a8d304e0"],"p2":["838f9ecc"],"p3":["bd985e11"],"p4":["cab344eb"],"p5":["48e3714c"],"p6":["b57a5674"],"p7":["95c6310a"]},
+    exit: {"next":"kitchen","w":{"6c6e4058":"97201b0b"}}, tags: {"p0":["0dbd54cc"],"p1":["a8d304e0"],"p2":["838f9ecc"],"p3":["bd985e11"],"p4":["cab344eb"],"p5":["48e3714c"],"p6":["b57a5674"],"p7":["95c6310a"]},
     hints: hints,
     onBegin: begin
   });
@@ -319,14 +326,20 @@
     '<p>Aunt Viv</p>';
   var GUIDE = '<h4>The Swan Hotel</h4><h5>A Guide for Guests &middot; 1936</h5>' +
     '<h6>Finding your room: the second floor</h6>' +
-    '<p>Come out of the lift. The stairs are on your right, and the corridor is in front of you.</p>' +
-    '<p>Room 11 is the first door on your left. Room 12 is next to it.</p>' +
-    '<p>The linen cupboard is opposite Room 12.</p>' +
-    '<p>The bathroom is between Room 12 and Room 14. There is hot water from seven until nine.</p>' +
-    '<p>Room 16 is opposite Room 14.</p>' +
-    '<p>Room 15 is between the linen cupboard and Room 16.</p>' +
-    '<p>Room <span class="ink"></span> is at the end of the corridor. It has two windows, and it is the quietest room in the hotel.</p>' +
+    '<p>On leaving the lift you will find the staircase immediately on your right, and the corridor before you.</p>' +
+    '<p>The bedrooms are numbered from the lift. Rooms 11 and 12 are the first two doors on your left.</p>' +
+    '<p>Every bedroom has a full-sized window. The bathroom has only a small one, and the linen cupboard has none at all.</p>' +
+    '<p>There is hot water in the bathroom from seven until nine.</p>' +
+    '<p>Room <span class="ink"></span> lies beyond all the others, at the far end of the corridor. It has two windows, and it is the quietest room in the hotel.</p>' +
     '<p class="small">Guests are asked not to ring for the porter after ten.</p>';
+  var ROUND = '<h4>Second floor: the morning round</h4>' +
+    '<p>Take the trolley up in the lift and wheel it straight to the far end. Begin there, and work back towards the lift.</p>' +
+    '<p>1. The end room wants no maid. Leave the towels outside the door and come away.</p>' +
+    '<p>2. Coming back, the first door on your left is Room 16.</p>' +
+    '<p>3. Room 14 faces it. If the card is hanging on the handle of 14, leave that room till last and go on to 15, which is on the other side from 14 and one door nearer the lift.</p>' +
+    '<p>4. Clean sheets are in the linen cupboard. The bathroom is not to be done before nine, when the hot water goes off.</p>' +
+    '<p>5. Finish with 12 and 11, and take the trolley down.</p>' +
+    '<p class="small">The Housekeeper</p>';
 
   function hints() {
     if (solved) return null;
@@ -339,9 +352,9 @@
       'The wooden box is on the floor at the end of the desk, next to Wilf&rsquo;s chair. Click on it.'
     ]];
     return ['plan', [
-      'Read the old guide beside the plan. Each sentence tells you where one or two labels go. Begin at the lift, like a guest.',
-      'You come out of the lift and walk along the corridor. &ldquo;On your left&rdquo; is the top side of this plan. &ldquo;Opposite&rdquo; means across the corridor. &ldquo;Next to&rdquo; and &ldquo;between&rdquo; mean on the same side.',
-      'Put Room 11 and Room 12 in first. Then the linen cupboard, the bathroom and Room 14. Then Room 16 and Room 15. Now one label is left, and one room. Somebody covered that number in the guide with ink.'
+      'Two papers lie beside the plan: the guide for guests, and the card that used to hang in the linen cupboard for the maids. Neither is enough alone. Begin with the guide, at the lift, like a guest: it gives you two bedrooms, and it tells you something about windows.',
+      'The builder drew every window. One room on the plan has a small window and one has none, and the guide says what those two are. Then read the card. The maid begins at the far end and walks back towards the lift, so her left is not the guest&rsquo;s left.',
+      'Walking back from the far end, the maid&rsquo;s left is the bottom side of this plan. So Room 16 is the last room on that side, Room 14 faces it across the corridor, and Room 15 is on the same side as 16, one door nearer the lift. Now one label is left, and one room: the one whose number somebody covered with ink.'
     ]];
   }
   function pips() { ER.pips((talked ? 1 : 0) + (boxOpen ? 1 : 0) + (solved ? 1 : 0), 3); }
@@ -402,7 +415,7 @@
         'Then, one night in 1977, the bell didn&rsquo;t ring. The year after, Mr Cray shut the room up. Guests didn&rsquo;t like the number, he said. He took the 13 off the door and off that board. He had the door papered over and a new plan drawn. Then he told us there had never been a Room 13.',
         'The bell started again the same week. Ten past nine, every night, for nearly fifty years. Nobody answers it. You can&rsquo;t take cocoa to a room that isn&rsquo;t on the plan.',
         { q: 'Can I go up and look?', a: 'On your own? In the dark? Then you show me that you know exactly where you&rsquo;re going. There&rsquo;s a box at the end of the desk. Mr Cray told me to burn it in 1978. I&rsquo;m a slow worker.' },
-        'The builder&rsquo;s old plan is in that box, and the guide we used to give the guests. All the labels have come off the plan. Put them back. Show me her room, and I&rsquo;ll work the lift for you. I won&rsquo;t come up. I went up once.'
+        'The builder&rsquo;s old plan is in that box, with the guide we used to give the guests, and the card that hung in the linen cupboard for the maids. All the labels have come off the plan. Put them back. Show me her room, and then we&rsquo;ll see about her cocoa. I won&rsquo;t come up with you. I went up once.'
       ],
       clue: { id: 'wilf', title: 'Wilf Tully, in the lobby' },
       done: function (seen) {
@@ -425,8 +438,9 @@
       c = R13.SLOTS[i];
       s += '<div class="pslot" data-i="' + i + '" style="left:' + ((c[0] - 45) / 7.6).toFixed(2) + '%;top:' + ((c[1] - 19.5) / 4.3).toFixed(2) + '%"></div>';
     }
-    box.innerHTML = '<div class="doc guide">' + ER.gloss(GUIDE) + '</div>' +
-      '<div class="pp-r"><p class="pp-say">The builder&rsquo;s plan of the second floor. Every label has come unstuck and fallen to the bottom of the box. Put each one back in its room.</p>' +
+    box.innerHTML = '<div class="pp-l"><div class="pp-tabs"><button type="button" class="pp-tab on" data-t="g">The guide, 1936</button><button type="button" class="pp-tab" data-t="r">The maids&rsquo; card</button></div>' +
+      '<div class="doc guide" data-t="g">' + ER.gloss(GUIDE) + '</div><div class="doc round" data-t="r" hidden>' + ER.gloss(ROUND) + '</div></div>' +
+      '<div class="pp-r"><p class="pp-say">The builder&rsquo;s plan of the second floor. Every label has come unstuck and fallen to the bottom of the box. Put each one back in its room. There are two papers to go by.</p>' +
       '<div class="pp-plan">' + R13.plan({ old: true }) + s + '</div><div class="pp-tray"></div>' +
       '<div class="pp-foot"><div class="pp-msg"></div><button type="button" class="btn">Show it to Wilf</button></div></div>';
     ER.glossIn(box, '.pp-say');
@@ -443,16 +457,32 @@
       if (solved) return;
       readSlots();
       if (placed.indexOf(null) >= 0) { msg.textContent = 'Some labels are still lying in the box.'; ER.shake(tray); return; }
-      var n = 0, file; placed.forEach(function (id, j) { if (ER.check('p' + j, id)) n++; });
+      var bad = {}, n = 0, file;                       /* which labels are in the wrong room: Wilf says what kind of mistake it is, never where */
+      placed.forEach(function (id, j) { if (ER.check('p' + j, id)) n++; else bad[id] = 1; });
       file = n === placed.length ? ER.exitOk([placed.join('-')]) : null;
       if (!file) {
         ER.sfx.no(); ER.shake(plan);
-        msg.textContent = '“Not yet,” says Wilf. “' + n + ' of the 8 are where they used to be.”';
+        msg.textContent = bad.bath || bad.linen ? '“Not yet,” says Wilf. “The guide talks about windows, and the builder drew every one. Count the windows before you count the rooms.”' :
+          bad['11'] || bad['12'] ? '“The guide numbers them from the lift,” says Wilf. “Which door does a guest come to first?”' :
+          bad['13'] ? '“Twelve, thirteen, fourteen, like houses in a street? Not in this hotel,” says Wilf. “The maids’ card names three bedrooms. Find those three first.”' :
+          !bad['15'] ? '“The maid says ‘on your left’, and so does the guide,” says Wilf. “Were they walking the same way?”' :
+          '“Nearly,” says Wilf. “Read the line on the card that begins with If. And ask which way she was walking when she wrote ‘left’.”';
         return;
       }
       done(file, msg);
     });
-    if (!boxOpen) { boxOpen = true; pips(); ER.addClue('guide', 'A Guide for Guests, 1936', GUIDE, 'guide', 'Hotel booklet'); }
+    ER.$$('.pp-tab', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-t'); ER.sfx.paper();
+        ER.$$('.pp-tab', box).forEach(function (q) { q.classList.toggle('on', q === b); });
+        ER.$$('.pp-l .doc', box).forEach(function (d) { d.hidden = d.getAttribute('data-t') !== t; });
+      });
+    });
+    if (!boxOpen) {
+      boxOpen = true; pips();
+      ER.addClue('guide', 'A Guide for Guests, 1936', GUIDE, 'guide', 'Hotel booklet');
+      ER.addClue('round', 'The maids’ card: the morning round', ROUND, 'round', 'Card from the linen cupboard');
+    }
     $('#box').classList.remove('ready');
     ER.open('ov-lock', box);
   }
@@ -467,9 +497,11 @@
       ER.closeAll();
       ER.narrate([
         '&ldquo;That&rsquo;s it,&rdquo; says Wilf at last. &ldquo;That&rsquo;s where I used to take the tray. I had forgotten how far it was.&rdquo;',
-        'Behind him the bell rings once more. It sounds like somebody who has been very patient.'
+        '&ldquo;They never did put 13 after 12. They put it at the far end, where no guest had to walk past the number. It was the quietest room in the hotel, and that suited her.&rdquo;',
+        'Behind him the bell rings once more. It sounds like somebody who has been very patient.',
+        '&ldquo;She&rsquo;ll want her cocoa,&rdquo; says Wilf. He gets up out of his chair, which takes some time, and opens a door behind the desk.'
       ], function () {
-        document.body.classList.add('up', 'ringing'); R13.bell(0.7); ER.sfx.chain();
+        document.body.classList.add('ringing'); R13.bell(0.7);
         setTimeout(function () { ER.leave(file); }, 1500);
       });
     }, 2100);

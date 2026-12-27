@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Kitchen · Room 13 Is Not on the Plan</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-ghost.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="story.css">
+<style>
+  body{--bg:#17130d;--accent:#f0c36a;--font-display:'Stardos Stencil',serif;--font-ui:'Oswald',sans-serif;
+    --tc-bg:rgba(22,17,10,.94);--cap-bg:rgba(24,19,12,.95);--panel:#2a2216;--face-bg:#3a2f1e;--q-ink:#f0d49a;--fade:#0b0805;--hud-bg:rgba(20,15,8,.74)}
+  .tc-room{letter-spacing:.06em;font-size:clamp(40px,6vw,82px);text-transform:uppercase}
+  .cap:not(.seq){pointer-events:none}
+  .cap:not(.seq) .w{pointer-events:auto}
+  .sten{font-family:'Stardos Stencil',serif;font-weight:700;text-anchor:middle}
+  .tin{font-family:'Oswald',sans-serif;font-weight:600;text-anchor:middle}
+  #fireGlow{animation:fg 3.1s steps(5) infinite}
+  @keyframes fg{0%,100%{opacity:.55}30%{opacity:.9}60%{opacity:.4}80%{opacity:.75}}
+  #lampK{animation:lk 6s steps(3) infinite}
+  @keyframes lk{50%{opacity:.9}}
+  #steamK{opacity:0;transition:opacity 1.2s}
+  body.made #steamK{opacity:1;animation:stk 3.6s ease-in-out infinite}
+  @keyframes stk{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  #cupK{opacity:0;transition:opacity .9s}
+  body.made #cupK{opacity:1}
+  body.made #blueCup{opacity:0}
+  .ready{animation:rdy 2.3s ease-in-out infinite}
+  @keyframes rdy{50%{filter:brightness(1.35)}}
+
+  /* the docket, and the papers it is written from */
+  .kd{display:grid;grid-template-columns:minmax(0,716px) 376px;gap:20px;align-items:start;justify-content:center;width:min(1130px,97vw)}
+  .kd-l{min-width:0}
+  .kd-tabs{display:flex;gap:6px;margin:0 0 -1px 10px;position:relative;z-index:1}
+  .kd-tab{padding:7px 13px 5px;border:1px solid #6b5937;border-bottom:0;border-radius:5px 5px 0 0;background:#a8956a;color:#2a2114;cursor:pointer;
+    font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .kd-tab.on{background:#efe6cf}
+  .kd .doc{width:auto;max-height:none;overflow:visible;transform:none;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .kd .doc[hidden]{display:none}
+  .kd .doc.wsay{background:#efe6cf;color:#2a2114;font-family:'EB Garamond',Georgia,serif;font-size:18.5px;line-height:1.38;padding:22px 28px 16px}
+  .kd .doc.wsay p{margin:0 0 9px}
+  .kd .doc.wsay .q{font-style:italic;color:#7a5a22}
+  .kd .doc.wsay .note{font-style:italic;opacity:.75}
+  .dk{position:relative;padding:20px 22px 16px;background:#f3d9d2 linear-gradient(170deg,rgba(255,255,255,.5),rgba(160,90,70,.12));color:#2a1f1c;
+    box-shadow:0 22px 60px rgba(0,0,0,.6);border-top:9px dotted #17130d;transform:rotate(.6deg)}
+  .dk h4{margin:0;font-family:'Stardos Stencil',serif;font-size:21px;letter-spacing:.1em;text-align:center}
+  .dk h5{margin:2px 0 10px;padding-bottom:8px;border-bottom:2px solid #2a1f1c;font-family:'Special Elite',monospace;font-weight:normal;font-size:15px;text-align:center}
+  .dk-row{display:flex;flex-direction:column;gap:2px;padding:6px 0 7px;border-bottom:1px dotted #8c6a60}
+  .dk-row b{font-family:'Oswald',sans-serif;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7a4a40}
+  .gap{display:block;width:100%;text-align:left;padding:3px 8px 1px;border:1px dashed #8c6a60;border-radius:3px;background:rgba(255,255,255,.4);cursor:pointer;
+    font-family:'Architects Daughter','Caveat',cursive;font-size:19px;line-height:1.25;color:#1d2a6b}
+  .gap.unset{color:#8c6a60}
+  .gap:hover{background:rgba(255,255,255,.75)}
+  .dk-msg{min-height:74px;margin:10px 0 8px;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:17.5px;line-height:1.3;color:#3a1f18}
+  .dk .btn{--accent:#2a1f1c;display:block;margin-left:auto}.dk .btn:hover{color:#f3d9d2}
+  @media (max-width:900px){.kd{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="tile" width="64" height="44" patternUnits="userSpaceOnUse">
+    <rect width="64" height="44" fill="#d9cfb4"/><rect x="1.5" y="1.5" width="61" height="41" rx="2" fill="#e6dcc2"/>
+    <path d="M4 4h56" stroke="#f3ecd8" stroke-width="2" opacity=".7"/>
+  </pattern>
+  <pattern id="chq" width="150" height="150" patternUnits="userSpaceOnUse" patternTransform="translate(800 640) scale(1 .42) rotate(45)">
+    <rect width="150" height="150" fill="#d2c8ac"/><rect width="75" height="75" fill="#2a2620"/><rect x="75" y="75" width="75" height="75" fill="#2a2620"/>
+  </pattern>
+  <linearGradient id="copG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0a26a"/><stop offset=".5" stop-color="#b9642e"/><stop offset="1" stop-color="#7a3a16"/></linearGradient>
+  <linearGradient id="steelG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6dbdc"/><stop offset="1" stop-color="#8d9698"/></linearGradient>
+  <linearGradient id="tabG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c79c"/><stop offset="1" stop-color="#a8956a"/></linearGradient>
+  <linearGradient id="rangeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2e"/><stop offset="1" stop-color="#101012"/></linearGradient>
+  <linearGradient id="doorG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c4a3a"/><stop offset="1" stop-color="#1f382b"/></linearGradient>
+  <radialGradient id="lampKG"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".7"/><stop offset=".4" stop-color="#ffd27a" stop-opacity=".16"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fireG"><stop offset="0" stop-color="#ffb04a" stop-opacity=".95"/><stop offset="1" stop-color="#c8361a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigK" cx="50%" cy="46%" r="74%"><stop offset="0" stop-color="#0b0805" stop-opacity="0"/><stop offset=".55" stop-color="#0b0805" stop-opacity=".34"/><stop offset="1" stop-color="#0b0805" stop-opacity=".92"/></radialGradient>
+  <radialGradient id="dialK"><stop offset="0" stop-color="#fbf6e6"/><stop offset="1" stop-color="#d9cfb0"/></radialGradient>
+</defs>
+
+<!-- tiled wall, a green line of tiles, the floor -->
+<rect x="-1000" y="-400" width="3600" height="1040" fill="url(#tile)"/>
+<rect x="-1000" y="296" width="3600" height="14" fill="#2f5a45"/><rect x="-1000" y="596" width="3600" height="44" fill="#2f5a45"/>
+<rect x="-1000" y="-400" width="3600" height="420" fill="#17130d" opacity=".45"/>
+<rect x="-1000" y="640" width="3600" height="700" fill="url(#chq)"/>
+<rect x="-1000" y="640" width="3600" height="700" fill="#17130d" opacity=".42"/>
+<rect x="-1000" y="640" width="3600" height="10" fill="#000" opacity=".5"/>
+
+<!-- the cold larder -->
+<g id="larder" class="hot">
+  <rect x="58" y="138" width="256" height="504" fill="#17251d"/>
+  <rect x="72" y="152" width="228" height="490" fill="url(#doorG)"/>
+  <g fill="none" stroke="#17291f" stroke-width="4"><rect x="92" y="262" width="188" height="150"/><rect x="92" y="436" width="188" height="186"/></g>
+  <text x="186" y="226" class="sten" font-size="44" fill="#e6dcc2" letter-spacing="5">LARDER</text>
+  <circle cx="186" cy="322" r="40" fill="#8d9698"/><circle cx="186" cy="322" r="34" fill="url(#dialK)"/>
+  <g stroke="#2a2620" stroke-width="2"><path d="M186 292v7M160 307l6 4M212 307l-6 4M156 330h7M216 330h-7"/></g>
+  <path d="M186 324L166 306" stroke="#b3261c" stroke-width="3.5" stroke-linecap="round"/><circle cx="186" cy="324" r="4" fill="#2a2620"/>
+  <rect x="136" y="446" width="100" height="62" fill="#fbf8ee"/><path d="M146 460h80M146 472h80M146 484h60M146 496h70" stroke="#3b4a7a" stroke-width="2.5"/>
+  <rect x="286" y="372" width="12" height="66" rx="4" fill="url(#steelG)"/>
+</g>
+
+<!-- the range, its flue, the milk pan -->
+<g id="range" class="hot">
+  <rect x="536" y="-400" width="64" height="800" fill="#1b1b1d"/><rect x="536" y="-400" width="12" height="800" fill="#2c2c2e"/>
+  <rect x="352" y="398" width="436" height="244" rx="5" fill="url(#rangeG)"/>
+  <rect x="340" y="384" width="460" height="20" rx="4" fill="#3a3a3d"/>
+  <g fill="#1a1a1c" stroke="#4a4a4e" stroke-width="2"><ellipse cx="430" cy="392" rx="50" ry="7"/><ellipse cx="690" cy="392" rx="50" ry="7"/></g>
+  <rect x="376" y="432" width="172" height="118" rx="4" fill="#161618" stroke="#3a3a3d" stroke-width="3"/>
+  <rect x="592" y="432" width="172" height="184" rx="4" fill="#161618" stroke="#3a3a3d" stroke-width="3"/>
+  <rect x="376" y="566" width="172" height="50" rx="4" fill="#0c0c0d" stroke="#3a3a3d" stroke-width="3"/>
+  <g stroke="#3a3a3d" stroke-width="4"><path d="M392 578v26M412 578v26M432 578v26M452 578v26M472 578v26M492 578v26M512 578v26M532 578v26"/></g>
+  <ellipse id="fireGlow" cx="462" cy="592" rx="92" ry="34" fill="url(#fireG)" pointer-events="none"/>
+  <g fill="url(#steelG)"><rect x="404" y="486" width="116" height="9" rx="4"/><rect x="620" y="520" width="116" height="9" rx="4"/></g>
+  <path d="M640 384v-34h100v34z" fill="url(#copG)"/><ellipse cx="690" cy="350" rx="50" ry="8" fill="#5a2a12"/><ellipse cx="690" cy="350" rx="50" ry="8" fill="none" stroke="#f0a26a" stroke-width="2"/>
+  <path d="M740 360h74" stroke="#2a2620" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g id="pans" class="hot">
+  <rect x="352" y="196" width="170" height="7" fill="url(#steelG)"/><rect x="614" y="196" width="170" height="7" fill="url(#steelG)"/>
+  <g stroke="#2a2620" stroke-width="7" stroke-linecap="round"><path d="M388 203v52M462 203v44M650 203v40M730 203v36"/></g>
+  <circle cx="388" cy="292" r="38" fill="url(#copG)"/><circle cx="462" cy="278" r="32" fill="url(#copG)"/><circle cx="650" cy="270" r="28" fill="url(#copG)"/><circle cx="730" cy="262" r="24" fill="url(#copG)"/>
+  <g fill="none" stroke="#f0b98a" stroke-width="2" opacity=".6"><path d="M364 280q10-18 30-20M442 268q8-14 24-16M632 262q8-12 20-14M714 254q6-10 18-12"/></g>
+</g>
+
+<!-- shelves: cups, tins -->
+<g id="cups" class="hot">
+  <rect x="826" y="246" width="324" height="64" fill="transparent"/>
+  <rect x="826" y="300" width="324" height="12" fill="#6b4c30"/><path d="M846 312v22M1130 312v22" stroke="#4a3320" stroke-width="7"/>
+  <g id="hcups"></g>
+  <g id="blueCup"><path d="M1086 300v-34h44v34z" fill="#2c5b9b"/><path d="M1130 272q16 2 14 13t-14 9" stroke="#2c5b9b" stroke-width="6" fill="none"/><ellipse cx="1108" cy="266" rx="22" ry="5" fill="#e9f0f7"/><path d="M1090 284h36" stroke="#e9f0f7" stroke-width="2.5" opacity=".8"/></g>
+</g>
+<g id="tins" class="hot">
+  <rect x="826" y="400" width="324" height="12" fill="#6b4c30"/><path d="M846 412v22M1130 412v22" stroke="#4a3320" stroke-width="7"/>
+  <rect x="848" y="336" width="74" height="64" rx="4" fill="#5a2a1c"/><rect x="848" y="336" width="74" height="12" rx="4" fill="#7a3a26"/><text x="885" y="382" class="sten" font-size="19" fill="#f0d49a">COCOA</text>
+  <rect x="940" y="348" width="62" height="52" rx="4" fill="#e9e3d2"/><rect x="940" y="348" width="62" height="10" rx="4" fill="#b9b29c"/><text x="971" y="386" class="tin" font-size="13" fill="#2a2620" letter-spacing="1">SUGAR</text>
+  <rect x="1022" y="342" width="104" height="58" rx="5" fill="#b9642e"/><rect x="1022" y="342" width="104" height="12" rx="5" fill="#8a4a20"/><text x="1074" y="384" class="tin" font-size="14" fill="#f9e9c8" letter-spacing="1.5">BISCUITS</text>
+</g>
+
+<!-- old dockets on the rail -->
+<g id="rail" class="hot">
+  <rect x="826" y="462" width="324" height="8" rx="3" fill="url(#steelG)"/>
+  <g fill="#f3d9d2"><rect x="852" y="468" width="56" height="84"/><rect x="930" y="468" width="56" height="70"/><rect x="1052" y="468" width="56" height="92"/></g>
+  <g stroke="#8c6a60" stroke-width="2"><path d="M860 484h40M860 496h40M860 508h28M938 484h40M938 496h30M1060 484h40M1060 496h40M1060 508h40M1060 520h24"/></g>
+</g>
+
+<!-- the rack of standing orders -->
+<g id="rack" class="hot">
+  <rect x="1196" y="238" width="168" height="168" fill="#4a3320"/><rect x="1204" y="246" width="152" height="152" fill="#2a1c10"/>
+  <g fill="#6b4c30"><rect x="1204" y="290" width="152" height="8"/><rect x="1204" y="342" width="152" height="8"/><rect x="1204" y="392" width="152" height="6"/></g>
+  <g fill="#e9e2cf"><rect x="1214" y="258" width="38" height="34"/><rect x="1262" y="262" width="38" height="30"/><rect x="1216" y="312" width="38" height="32"/><rect x="1308" y="310" width="38" height="34"/><rect x="1262" y="362" width="38" height="32"/></g>
+  <g id="card13" transform="rotate(7 1284 322)"><rect x="1262" y="298" width="42" height="46" fill="#fbf8ee"/><path d="M1268 310h30M1268 320h30M1268 330h20" stroke="#27231d" stroke-width="2"/></g>
+</g>
+
+<!-- the clock: twenty-two minutes past nine -->
+<g id="clockK" class="hot">
+  <circle cx="1280" cy="138" r="50" fill="#2a2620"/><circle cx="1280" cy="138" r="43" fill="url(#dialK)"/>
+  <g id="kticks" stroke="#2a2018" stroke-width="2.6" stroke-linecap="round"></g>
+  <path d="M1280 138V112" stroke="#1b140f" stroke-width="5" stroke-linecap="round" transform="rotate(281 1280 138)"/>
+  <path d="M1280 138V102" stroke="#1b140f" stroke-width="3" stroke-linecap="round" transform="rotate(132 1280 138)"/>
+  <circle cx="1280" cy="138" r="4" fill="#1b140f"/>
+</g>
+
+<!-- the lamp over the table -->
+<path d="M800-400V86" stroke="#17130d" stroke-width="4"/>
+<path d="M742 132q58-64 116 0z" fill="#2f5a45"/><path d="M742 132h116" stroke="#f3ecd8" stroke-width="5"/>
+<circle id="lampK" cx="800" cy="150" r="430" fill="url(#lampKG)" pointer-events="none"/>
+
+<!-- Wilf, on the far side of the table -->
+<g id="wilfK" class="hot">
+  <rect x="1380" y="560" width="174" height="140" fill="#efe9dc"/>
+  <use href="#ch-wilf" x="1352" y="398" width="230" height="299"/>
+</g>
+
+<!-- the long scrubbed table -->
+<path d="M210 690H1590L1760 1300H-10Z" fill="url(#tabG)"/>
+<path d="M210 690H1590" stroke="#efe2bd" stroke-width="5"/>
+<g stroke="#9a8558" stroke-width="2" opacity=".55"><path d="M440 690L330 1300M700 690L650 1300M960 690L980 1300M1220 690L1310 1300M1440 690L1580 1300"/></g>
+
+<!-- the spike -->
+<g id="spike" class="hot">
+  <rect x="430" y="610" width="170" height="190" fill="transparent"/>
+  <ellipse cx="516" cy="790" rx="62" ry="13" fill="#000" opacity=".3"/><ellipse cx="516" cy="784" rx="56" ry="12" fill="#3a3a3d"/>
+  <g>
+    <path d="M462 778l100-10 6 14-104 10z" fill="#efe6cf"/><path d="M458 768l104-4 4 13-106 5z" fill="#f6efd9"/><path d="M466 756l96 4-2 13-98-5z" fill="#f3d9d2"/>
+    <path d="M460 745l102-7 5 14-104 6z" fill="#efe6cf"/><path d="M464 734l98 2-2 13-98-3z" fill="#f6efd9"/><path d="M459 722l104-5 4 14-106 4z" fill="#efe6cf"/>
+    <path d="M465 711l96 3-2 12-96-4z" fill="#f6efd9"/><path d="M462 699l100-5 4 13-102 5z" fill="#efe6cf"/>
+  </g>
+  <path d="M516 784V634" stroke="#c3cacd" stroke-width="5" stroke-linecap="round"/><path d="M516 634l-3 10h6z" fill="#d6dbdc"/>
+</g>
+
+<!-- the docket pad and a pencil -->
+<g id="pad" class="hot">
+  <path d="M770 742h150l14 96h-178z" fill="#000" opacity=".25" transform="translate(6 8)"/>
+  <path d="M770 742h150l14 96h-178z" fill="#f3d9d2"/><path d="M770 742h150" stroke="#17130d" stroke-width="5" stroke-dasharray="3 6"/>
+  <g stroke="#8c6a60" stroke-width="2.2"><path d="M782 764h126M780 780h130M778 796h134M776 812h100"/></g>
+  <g transform="rotate(-24 900 840)"><rect x="850" y="834" width="120" height="11" rx="3" fill="#e0b23a"/><path d="M970 834l18 5.5-18 5.500z" fill="#e7c9a0"/><rect x="844" y="834" width="10" height="11" fill="#c9705e"/></g>
+</g>
+
+<!-- the tray, waiting -->
+<g id="trayK" class="hot">
+  <ellipse cx="1150" cy="812" rx="170" ry="34" fill="#000" opacity=".35"/>
+  <ellipse cx="1150" cy="800" rx="166" ry="34" fill="#8c9599"/><ellipse cx="1150" cy="797" rx="150" ry="27" fill="#aab3b7"/><ellipse cx="1150" cy="797" rx="150" ry="27" fill="none" stroke="#6f777b" stroke-width="2"/>
+  <ellipse cx="1112" cy="797" rx="60" ry="13" fill="#eef2f5"/><ellipse cx="1112" cy="797" rx="60" ry="13" fill="none" stroke="#c3ccd3" stroke-width="2"/>
+  <path d="M1196 802l70-13" stroke="#d6dde0" stroke-width="5" stroke-linecap="round"/><ellipse cx="1192" cy="803" rx="12" ry="6.500" fill="#d6dde0"/>
+  <g id="cupK">
+    <path d="M1076 790v-40h66v40q-33 13-66 0z" fill="#2c5b9b"/><path d="M1142 758q22 2 20 17t-20 12" stroke="#2c5b9b" stroke-width="8" fill="none"/>
+    <ellipse cx="1109" cy="750" rx="33" ry="8" fill="#e9f0f7"/><ellipse cx="1109" cy="750" rx="28" ry="6" fill="#5a3520"/><path d="M1084 772h52" stroke="#e9f0f7" stroke-width="3" opacity=".8"/>
+    <g fill="#fbfbf6" stroke="#c9ccc4" stroke-width="1.200"><rect x="1150" y="790" width="14" height="11" transform="rotate(-12 1157 795)"/><rect x="1136" y="797" width="14" height="11" transform="rotate(9 1143 802)"/></g>
+    <path id="steamK" d="M1100 740q-10-16 0-30t0-28M1118 738q9-14 0-26" stroke="#f3ecd8" stroke-width="4" fill="none" stroke-linecap="round" opacity=".3"/>
+  </g>
+</g>
+
+<rect x="-1000" y="-400" width="3600" height="1700" fill="url(#vigK)" pointer-events="none"/>
+</svg>
+</div>
+
+<script src="words.js"></script>
+<script src="cast.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="kit.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, talked = false, seenCard = false, seenSpike = false, solved = false, kd = null, pick = {};
+
+  /* clock ticks, and a row of thick white hotel cups */
+  (function () {
+    var s = '', i, an, x;
+    for (i = 0; i < 12; i++) { an = i * Math.PI / 6; s += '<path d="M' + (1280 + Math.sin(an) * 34).toFixed(1) + ' ' + (138 - Math.cos(an) * 34).toFixed(1) + 'L' + (1280 + Math.sin(an) * 39).toFixed(1) + ' ' + (138 - Math.cos(an) * 39).toFixed(1) + '"/>'; }
+    $('#kticks').innerHTML = s; s = '';
+    for (i = 0; i < 5; i++) {
+      x = 840 + i * 48;
+      s += '<path d="M' + x + ' 300v-30h36v30z" fill="#efeadb"/><path d="M' + (x + 36) + ' 276q13 2 11 11t-11 7" stroke="#efeadb" stroke-width="6" fill="none"/><ellipse cx="' + (x + 18) + '" cy="270" rx="18" ry="4.5" fill="#fbf8ee"/><path d="M' + (x + 4) + ' 292h28" stroke="#17473a" stroke-width="2.5"/>';
+    }
+    $('#hcups').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'ghost', story: 'room13', storyTitle: 'Room 13 Is Not on the Plan', id: 'kitchen', no: 'II', title: 'The Kitchen',
+    go: 'Follow Wilf',
+    intro: [
+      'Room 13 was never between 12 and 14. The guide numbered the bedrooms from the lift, but the maids&rsquo; card was written by somebody walking the other way, from the far end back, so that her left was the guests&rsquo; right. Room 16 was the last door on the stairs&rsquo; side, 14 faced it, and 15 came one door nearer the lift. The only room left without a number was the one at the far end, under the ink.',
+      'Behind the desk there is a door, and behind the door there is a passage that smells of soup. Wilf walks down it slowly, with one hand on the wall.',
+      '&ldquo;She has had no cocoa since 1977,&rdquo; he says. &ldquo;If she is to have it tonight, she will have it right.&rdquo;'
+    ],
+    exit: {"next":"second","w":{"457d266f":"eb5593b3"}}, tags: {"cup":["4970150c"],"made":["3961e28e"],"heat":["44c0e3bd"],"sugar":["b7621c48"],"where":["138d2836"],"bis":["8f8b1908"]},
+    sound: ['hush', { root: 50, bpm: 52, drop: ['bass'], level: 1.0, beds: [['hum', 0.45]] }],
+    hints: hints,
+    onBegin: begin
+  });
+
+  /* ---------- the papers ---------- */
+  var CARD = '<h4>The Swan Hotel &middot; Kitchen</h4><h5>Standing order &middot; Room 13</h5>' +
+    '<p>Miss W. Moss. Permanent, from October 1949.</p>' +
+    '<p>NIGHTLY, when she rings: COCOA, one cup.</p>' +
+    '<p>The hotel cup and saucer.</p>' +
+    '<p>To be made with milk and water, half and half.</p>' +
+    '<p>One lump of sugar, in the cup.</p>' +
+    '<p>One plain biscuit on the saucer.</p>' +
+    '<p class="pen">Changes: see her notes. Cook</p>';
+  var SLIPS = [
+    ['October 1968', 'No biscuit in future. Miss Moss has counted the crumbs in her bed. There were thirty-one.'],
+    ['March 1951', 'Miss Moss presents her compliments to the kitchen. Water is for washing in. From tonight her cocoa is to be made with milk and nothing else.'],
+    ['April 1976', 'Miss Moss has changed her doctor. The sugar is to be as it was before the last one interfered.'],
+    ['Nov. 1979 &middot; Cook', 'Rm <span class="hole"></span>3. Cocoa nightly till the 14th. Water only: he says milk upsets him. Hotel cup. NO sugar. 2 biscuits.', 'pad'],
+    ['January 1960', 'The sugar is to be put on the saucer and not in the cup. Two lumps. Miss Moss will decide for herself how many of them the day has deserved.'],
+    ['February 1972', 'Last night the milk had boiled. Miss Moss can always tell. If it boils again, it is to be poured away and the cocoa begun afresh. It should be hot enough to steam, and no hotter.'],
+    ['June 1956', 'Miss Moss has bought a cup of her own. It is blue, and it holds exactly half a pint, which the hotel cup does not. Her cocoa is to come up in it.'],
+    ['November 1975', 'Until further notice, no sugar at all. Miss Moss does not agree with her doctor, but she will obey him.']
+  ];
+  var SPIKE = '<h4>From the spike</h4><div class="slips">' + SLIPS.map(function (s) {
+    return '<div class="slip' + (s[2] ? ' ' + s[2] : '') + '"><i>' + s[0] + '</i><p>' + s[1] + '</p></div>';
+  }).join('') + '</div>';
+  var LARD = '<h4>Cold larder</h4><p>THIS LARDER IS KEPT AT 4 DEGREES.</p><p>If the needle says more, tell Cook. If it says less, shut the window.</p>' +
+    '<p class="pen">Checked every night. W. T.</p>';
+  var WILF = [
+    'This was my first job in the building. Kitchen boy, 1974. I peeled what Cook told me to peel, and at ten past nine I carried one tray up two floors.',
+    { q: 'How did she have it?', a: 'The blue cup: I&rsquo;d know it anywhere. And two lumps of sugar on the saucer, not in the cup. That is what I see when I shut my eyes.' },
+    'But there was a time when she had no sugar at all. Some doctor&rsquo;s idea. Was that at the end, or in the middle? I couldn&rsquo;t swear to it now. As for a biscuit: I was sixteen. If there had been a biscuit on that saucer, I would have eaten it, and I would remember.',
+    { q: 'And the cocoa itself?', a: 'Ah. That I never made. I only carried it. Cook made it, and Cook has been gone since 1983. Milk and water, half and half, I should think, and brought to the boil. That is how every other cup of cocoa left this kitchen. But I never once looked into her pan.' },
+    'Cook kept a card for every guest who lived here. Hers was typed in 1949, and it was never typed again. When Miss Moss wanted something changed, she sent a note down on the tray, and Cook put it on the spike.',
+    'So the card is the beginning, and the notes are what came after. Mind the years: I dropped that spike once, and nothing on it is in order now. And Cook spiked everything.',
+    { q: 'What do you want me to do?', a: 'Nothing leaves this kitchen without a docket. Write me one: her cocoa, exactly as it was at the end, in 1977. Then I&rsquo;ll make it. My hands remember more than my head does.' }
+  ];
+  function fmt(l) { return typeof l === 'string' ? '<p>' + l + '</p>' : (l.q ? '<p class="q">' + l.q + '</p>' : '') + '<p>' + l.a + '</p>'; }
+
+  function hints() {
+    if (solved) return null;
+    if (kd && kd.parentNode) return ['docket', [
+      'The typed card is how her cocoa began, in 1949. Each of her notes changes one thing. Put the notes in order by their year, and for each line of the docket find the last word that she had on it.',
+      'Two of her notes after 1960 are about sugar, and the later one sends you back to an earlier one. One slip is not in her handwriting at all: look at its year, and at the word &ldquo;he&rdquo;. And remember what Wilf did and what he never did: he carried the tray, but he never looked into the pan.',
+      'Her bell stopped in 1977 and her room was shut in 1978, so the slip of 1979 cannot be hers: leave it out. Wilf is only guessing about the pan, and her notes of 1951 and 1972 say something different. In 1976 the sugar went back to what the note of 1960 says. The cup changed in 1956, and the biscuit stopped in 1968.'
+    ]];
+    if (!talked) return ['wilf', [
+      'Wilf used to work in this kitchen. Ask him how Miss Moss had her cocoa.',
+      'Click on Wilf, on the far side of the table, and hear him to the end: keep clicking Next.'
+    ]];
+    if (!seenCard || !seenSpike) return ['papers', [
+      'Wilf told you about two things: a typed card for every guest who lived here, and a spike where Cook put the notes.',
+      'The cards are in the wooden rack on the wall, under the clock. The spike is standing on the table, on the left, with a pile of paper on it. Read both.'
+    ]];
+    return ['pad', [
+      'Nothing leaves this kitchen without a docket. Where do you write one?',
+      'Click on the pink docket pad in the middle of the table, beside the pencil.'
+    ]];
+  }
+  function pips() { ER.pips((talked ? 1 : 0) + (seenCard && seenSpike ? 1 : 0) + (solved ? 1 : 0), 3); }
+  function glow() {
+    $('#wilfK').classList.toggle('ready', !talked);
+    $('#rack').classList.toggle('ready', talked && !seenCard);
+    $('#spike').classList.toggle('ready', talked && !seenSpike);
+    $('#pad').classList.toggle('ready', talked && seenCard && seenSpike && !solved);
+  }
+  function begin() {
+    pips(); glow();
+    ER.narrate([
+      'The kitchen of the Swan Hotel, at twenty-two minutes past nine. White tiles, copper pans, and a black range that has not quite gone out.',
+      'On the long table there is a spike with a pile of old paper on it, a pad of pink dockets, and an empty tray.',
+      'Wilf puts on an apron. It still fits him, more or less.'
+    ], function () { busy = false; });
+  }
+
+  /* ---------- things in the kitchen ---------- */
+  function thing(sel, word, line) {
+    $(sel).addEventListener('click', function (e) {
+      if (busy) return;
+      if (word) ER.wordAt(e.clientX, e.clientY, word);
+      if (line) ER.say(typeof line === 'function' ? line() : line);
+    });
+  }
+  thing('#range', 'range', 'The range: a great black iron cooker. Wilf says it has been alight since before he was born, and he was born in 1958.');
+  thing('#pans', 'copper', 'Copper pans, in order of size. The smallest is the milk pan.');
+  thing('#cups', null, 'Five thick white hotel cups, each with a green line round it. At the end of the shelf, by itself, stands one blue cup. There is no dust on it.');
+  thing('#tins', 'tin', 'COCOA, SUGAR, BISCUITS. Somebody fills these tins every week, whether anybody wants them or not.');
+  thing('#rail', 'docket', 'Old dockets on the rail: soup for two in Room 5, toast for Room 9. A docket is how this kitchen is told what to make.');
+  thing('#clockK', null, 'Twenty-two minutes past nine. &ldquo;Never after ten,&rdquo; says Wilf. &ldquo;We have time. Not a great deal of it.&rdquo;');
+  thing('#trayK', 'tray', function () { return solved ? 'The blue cup, hot cocoa, and two lumps of sugar on the saucer.' : 'A tray, a saucer and a spoon. Nothing else yet.'; });
+  $('#larder').addEventListener('click', function (e) {
+    if (busy) return;
+    ER.wordAt(e.clientX, e.clientY, 'larder');
+    ER.read({ html: LARD, cls: 'lard', clue: { id: 'larder', title: 'The card on the larder door', kind: 'Kitchen notice' },
+      done: function () { ER.say('The needle on the door stands at 4, and it does not move. Wilf has checked it every night for fifty years.'); } });
+  });
+  $('#wilfK').addEventListener('click', function () {
+    if (busy) return;
+    if (solved) return;
+    var c = CAST.wilf;
+    ER.talk({
+      who: c.who, role: 'Kitchen boy, 1974 to 1977', face: FACE('wilf'), lines: WILF,
+      clue: { id: 'wilf2', title: 'Wilf Tully, in the kitchen' },
+      done: function (seen) {
+        if (!seen || talked) return;
+        talked = true; pips(); glow();
+        ER.say('The typed cards are in the rack on the wall. The spike is on the table.');
+      }
+    });
+  });
+  $('#rack').addEventListener('click', function (e) {
+    if (busy) return;
+    ER.wordAt(e.clientX, e.clientY, 'standing order');
+    ER.read({ html: CARD, cls: 'ordc', clue: { id: 'order49', title: 'The standing order for Room 13, 1949', kind: 'Kitchen card' },
+      done: function () { if (!seenCard) { seenCard = true; pips(); glow(); ER.say('Typed in 1949, and never typed again. One line has been added in pencil.'); } } });
+  });
+  $('#spike').addEventListener('click', function (e) {
+    if (busy) return;
+    ER.wordAt(e.clientX, e.clientY, 'spike');
+    ER.read({ html: SPIKE, cls: 'spike', clue: { id: 'spike', title: 'Eight slips from the spike', kind: 'Notes to the kitchen' },
+      done: function () { if (!seenSpike) { seenSpike = true; pips(); glow(); ER.say('Eight slips of paper. Seven are in the same small, straight handwriting. They are not in order.'); } } });
+  });
+  $('#pad').addEventListener('click', function (e) {
+    if (busy) return;
+    if (solved) { ER.say('The docket is in your notebook, and the cocoa is on the tray.'); return; }
+    if (!talked) { ER.wordAt(e.clientX, e.clientY, 'docket'); ER.say('A pad of pink dockets, and a pencil. Ask Wilf what to write.'); return; }
+    if (!seenCard || !seenSpike) { ER.say('&ldquo;Read the card and the spike first,&rdquo; says Wilf. &ldquo;A docket with a guess on it is worse than no docket.&rdquo;'); return; }
+    openDocket();
+  });
+
+  /* ---------- the lock: write the docket for her cocoa as it was in 1977 ---------- */
+  var F = [
+    ['cup', 'Cup', [['hotel', 'the hotel cup'], ['blue', 'her own blue cup'], ['mug', 'a kitchen mug']]],
+    ['made', 'Made with', [['half', 'milk and water, half and half'], ['milk', 'milk and nothing else'], ['water', 'water only']]],
+    ['heat', 'Heat it until', [['boil', 'it boils'], ['steam', 'it steams, and no hotter']]],
+    ['sugar', 'Sugar', [['0', 'none'], ['1', 'one lump'], ['2', 'two lumps'], ['3', 'three lumps']]],
+    ['where', 'The sugar goes', [['cup', 'in the cup'], ['saucer', 'on the saucer']]],
+    ['bis', 'Biscuit', [['none', 'none'], ['one', 'one plain biscuit'], ['two', 'two biscuits']]]
+  ];
+  function label(f) { var i; for (i = 0; i < f[2].length; i++) if (f[2][i][0] === pick[f[0]]) return f[2][i][1]; return 'click to write'; }
+  function docketHtml() {
+    return '<h4>Kitchen docket</h4><h5>Room 13 &middot; cocoa, one cup &middot; as it was in 1977</h5>' +
+      F.map(function (f) { return '<p><b>' + f[1] + ':</b> ' + label(f) + '</p>'; }).join('');
+  }
+  function openDocket() {
+    var box = ER.el('div', 'kd'), s, msg;
+    s = '<div class="kd-l"><div class="kd-tabs"><button type="button" class="kd-tab on" data-t="s">The spike</button><button type="button" class="kd-tab" data-t="c">The typed card</button><button type="button" class="kd-tab" data-t="w">What Wilf said</button></div>' +
+      '<div class="doc spike" data-t="s">' + ER.gloss(SPIKE) + '</div><div class="doc ordc" data-t="c" hidden>' + ER.gloss(CARD) + '</div>' +
+      '<div class="doc wsay" data-t="w" hidden>' + ER.gloss(WILF.slice(1, 6).map(fmt).join('')) + '</div></div>';
+    s += '<div class="dk"><h4>THE SWAN HOTEL</h4><h5>Kitchen docket &middot; Room 13 &middot; cocoa, one cup</h5>';
+    F.forEach(function (f) { s += '<div class="dk-row"><b>' + f[1] + '</b><button type="button" class="gap' + (pick[f[0]] ? '' : ' unset') + '" data-k="' + f[0] + '">' + label(f) + '</button></div>'; });
+    s += '<div class="dk-msg"></div><button type="button" class="btn" id="dk-go">Give it to Wilf</button></div>';
+    box.innerHTML = s; kd = box;
+    msg = box.querySelector('.dk-msg');
+    msg.innerHTML = ER.gloss('Her cocoa, exactly as it was at the end, in 1977. Click a line to write on it, and click again to change it.');
+    ER.$$('.kd-tab', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-t'); ER.sfx.paper();
+        ER.$$('.kd-tab', box).forEach(function (q) { q.classList.toggle('on', q === b); });
+        ER.$$('.kd-l .doc', box).forEach(function (d) { d.hidden = d.getAttribute('data-t') !== t; });
+      });
+    });
+    ER.$$('.gap', box).forEach(function (g) {
+      g.addEventListener('click', function () {
+        if (solved) return;
+        var k = g.getAttribute('data-k'), f = F.filter(function (q) { return q[0] === k; })[0], i, at = -1;
+        for (i = 0; i < f[2].length; i++) if (f[2][i][0] === pick[k]) at = i;
+        pick[k] = f[2][(at + 1) % f[2].length][0];
+        g.textContent = label(f); g.classList.remove('unset'); ER.sfx.tick(); msg.textContent = '';
+      });
+    });
+    box.querySelector('#dk-go').addEventListener('click', function () {
+      if (solved) return;
+      var bad = {}, n = 0, file = null;
+      if (F.some(function (f) { return !pick[f[0]]; })) { msg.innerHTML = ER.gloss('Wilf holds the docket at arm&rsquo;s length. &ldquo;There are gaps in it. Cook would have sent it straight back.&rdquo;'); ER.shake(box.querySelector('.dk')); return; }
+      F.forEach(function (f) { if (!ER.check(f[0], pick[f[0]])) { bad[f[0]] = 1; n++; } });
+      if (!n) file = ER.exitOk([F.map(function (f) { return pick[f[0]]; }).join('|')]);
+      if (!file) {
+        ER.sfx.no(); ER.shake(box.querySelector('.dk'));
+        msg.innerHTML = ER.gloss(pick.made === 'water' || pick.bis === 'two' ?
+          '&ldquo;That is somebody&rsquo;s cocoa,&rdquo; says Wilf, &ldquo;but I never carried it to her. Look at every slip again. Who wrote it, and in what year? Could it have been about her at all?&rdquo;' :
+          bad.cup || bad.sugar || bad.where || bad.bis ?
+          '&ldquo;That is not the tray I carried,&rdquo; says Wilf. &ldquo;I carried it for three years, and I would know. Put her notes in order, by the year, and go by the last word on each thing.&rdquo;' :
+          '&ldquo;The tray is right. That is what I carried,&rdquo; says Wilf. &ldquo;But what went into the pan I never saw, and she could always tell. Do not go by me. Go by what she wrote to Cook.&rdquo;');
+        return;
+      }
+      made(file, msg);
+    });
+    ER.open('ov-lock', box);
+  }
+  function made(file, msg) {
+    solved = true; busy = true; pips(); glow();
+    var st = ER.state(); st.done = st.done || {}; st.done.kitchen = 1; ER.flag('kitchen', 1);
+    ER.sfx.ok();
+    msg.style.color = '#1f4a2a'; msg.innerHTML = ER.gloss('Wilf reads the docket twice: once with his glasses on, and once with them off.');
+    ER.addClue('docket', 'The docket: cocoa for Room 13', docketHtml(), 'dkt', 'Kitchen docket');
+    setTimeout(function () {
+      ER.closeAll();
+      ER.narrate([
+        '&ldquo;Milk and nothing else,&rdquo; says Wilf. &ldquo;And never boiled. I would have got that wrong tonight, and she would have known.&rdquo;',
+        'He fetches the milk from the cold larder. On its door there is a card: THIS LARDER IS KEPT AT 4 DEGREES. He warms the milk with Cook&rsquo;s thermometer standing in the pan, and takes it off the moment it steams.',
+        'The blue cup. Two lumps on the saucer. No biscuit. &ldquo;That slip about water and two biscuits,&rdquo; he says, &ldquo;was a salesman in Room 3, in 1979. The spike went through the paper just in front of the 3. He complained about everything.&rdquo;',
+        'He wipes the thermometer and gives it to you. &ldquo;Take this up. I went up once, years ago, with that in my pocket, and I wrote down what it said. The card is on the tray.&rdquo;'
+      ], function () {
+        document.body.classList.add('made'); ER.sfx.clunk();
+        ER.addClue('larder', 'The card on the larder door', LARD, 'lard', 'Kitchen notice');
+        setTimeout(function () { ER.leave(file); }, 2600);
+      });
+    }, 2300);
+  }
+})();
+</script>
+</body>
+</html>

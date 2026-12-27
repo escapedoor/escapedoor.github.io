@@ -281,12 +281,12 @@
   })();
 
   ER.init({
-    theme: 'ghost', story: 'room13', storyTitle: 'Room 13 Is Not on the Plan', id: 'second', no: 'II', title: 'The Second Floor',
+    theme: 'ghost', story: 'room13', storyTitle: 'Room 13 Is Not on the Plan', id: 'second', no: 'III', title: 'The Second Floor',
     go: 'Walk to the end of the corridor',
     intro: [
-      'The room at the end of the corridor. On the builder&rsquo;s plan it has a door, two windows, and a number that somebody covered with ink.',
-      '&ldquo;She&rsquo;ll want her cocoa,&rdquo; says Wilf. He makes it himself, the way she used to have it: the blue cup, and two sugars on the saucer. He puts the tray into your hands and works the lift from the lobby. He does not get in.',
-      'The second floor is colder than the lobby. Much colder. Wilf has put a card on the tray.'
+      'The typed card was only the beginning. Her notes changed it, one thing at a time: milk and nothing else in 1951, the blue cup in 1956, two lumps on the saucer in 1960, no biscuit in 1968, never boiled in 1972. In 1975 a doctor stopped the sugar, and in 1976 she changed the doctor. The slip about water and two biscuits was for a man in Room 3, two years after her bell had stopped.',
+      'Wilf made the cocoa from your docket, the way she used to have it. He puts the tray into your hands and Cook&rsquo;s thermometer into your pocket, and works the lift from the lobby. He does not get in.',
+      'The second floor is colder than the lobby. Much colder. Somewhere a window is rattling in the wind. Wilf has put a card on the tray.'
     ],
     exit: {"next":"thirteen","w":{"4b0ac8bb":"039ff30e"}}, tags: {},
     hints: hints,
@@ -294,10 +294,12 @@
   });
 
   var CARD = '<h4>The second floor at night</h4>' +
-    '<p>1. The bathroom door is cold. That is only the pipes.</p>' +
-    '<p>2. Room 16 is colder than the bathroom. That is only the window. It has not shut since 1990.</p>' +
-    '<p>3. Her door is colder than Room 16. It is the coldest thing in this hotel, and it always was.</p>' +
-    '<p>Use your hand. Wallpaper is thin.</p><p>W. T.</p>';
+    '<p>I went up once, with Cook&rsquo;s thermometer. This is what it said.</p>' +
+    '<p>1. The corridor: 14 degrees.</p>' +
+    '<p>2. The bathroom door: three degrees colder than the corridor. That is only the pipes.</p>' +
+    '<p>3. Room 16: colder than the bathroom by as much again. That is only the window, which has not shut since 1990. On a windy night it is colder still, and it may be the coldest thing you find. Do not be taken in. A draught comes and goes. If the number will not keep still, it is only weather.</p>' +
+    '<p>4. Her door: exactly as cold as Cook&rsquo;s larder, and the number never moved. I found nothing colder that kept still.</p>' +
+    '<p>Wallpaper is thin. W. T.</p>';
   var PLAN = R13.plan({ print: ['11', '12', 'BATH', '14', 'LINEN', '15', '16', null], you: true }) +
     '<p>In case of fire, use the stairs. Do not use the lift.</p>';
 
@@ -315,9 +317,9 @@
       'Click on Wilf&rsquo;s card, at the bottom of the screen, and read it.'
     ]];
     return ['cold', [
-      'Wilf&rsquo;s card names three cold places. The mouse is your hand: move it slowly over the walls and the doors. The small word beside your hand tells you what it feels.',
-      '&ldquo;Colder&rdquo; means you are getting nearer to a cold place. But the three places are not the same. One is cold, one is colder, and one is the coldest. Which one is hers?',
-      'Her door is colder than the bathroom and colder than Room 16. Look at the builder&rsquo;s plan in your Notebook: where did her room use to be? Move your hand over that wall until you find its coldest spot. Then keep your hand still.'
+      'Wilf&rsquo;s card gives a number, or a way to work one out, for every cold place. The mouse is your hand, and Cook&rsquo;s thermometer is in it: move it slowly over the walls and the doors, and read the number beside it.',
+      'The coldest number you can find is not the answer: read what the card says about Room 16 and the wind. Her door has two marks. The number keeps still, and it is exactly as cold as something you saw in the kitchen.',
+      'The card from the larder door is in your Notebook: the larder is kept at 4 degrees. On the builder&rsquo;s plan her door is in the wall at the very end of the corridor. Move the thermometer over that wall until it says 4 and goes on saying 4. Then keep your hand still.'
     ]];
   }
   function pips() { ER.pips((cardRead ? 1 : 0) + (found ? 1 : 0) + (revealed ? 1 : 0), 3); }
@@ -342,13 +344,13 @@
   thing('#bulb', 'bulb', 'One bare bulb for the whole corridor. It flickers when it thinks nobody is looking.');
   thing('#sconce', null, 'A wall light. It has not worked for years.');
   thing('#fern', 'fern', 'A fern on a tall stand. It died some time ago, and nobody has told it.');
-  thing('#exting', 'fire extinguisher', null);
+  thing('#exting', 'fire extinguisher', 'A fire extinguisher, on the outside wall. The metal is cold.');
   thing('#tray', 'tray', 'Wilf&rsquo;s tray: the blue cup, the cocoa, and two sugar lumps on the saucer. The cocoa is still hot.');
   var DOORS = {
     r14: 'Room 14. Behind the door, somebody is snoring.',
     bath: 'The bathroom. Hot water from seven until nine. It is after nine.',
     r15: 'Room 15. Somebody has hung a card on the handle, and gone to sleep.',
-    r16: 'Room 16. Nobody is staying in it tonight. Its window does not shut.'
+    r16: 'Room 16. Nobody is staying in it tonight. Its window does not shut, and tonight there is a wind.'
   };
   ER.$$('.sdoor').forEach(function (n) {
     n.addEventListener('click', function () { if (!busy) ER.say(DOORS[n.getAttribute('data-k')]); });
@@ -364,30 +366,33 @@
       done: function () {
         if (cardRead) return;
         cardRead = true; pips();
-        if (!found) ER.say('The mouse is your hand. Move it slowly over the walls and the doors, and read the small word beside it.', 6500);
+        if (!found) ER.say('The mouse is your hand, with Cook&rsquo;s thermometer in it. Move it slowly over the walls and the doors, and read the number beside it.', 6500);
       } });
   });
 
   /* ---------- the lock: find the coldest place with your hand ---------- */
-  var WELLS = [{ id: 'bath', x: 300, y: 520, dep: 3.5, r: 120, core: 46 }, { id: 'r16', x: 1132, y: 724, dep: 5.5, r: 115, core: 40 },
-               { id: 'wall', x: KX, y: KY, dep: 6, r: 250, core: 34 }];
-  var hand = $('#hand'), feelEl = $('#feel'), px = 800, py = 620, cx = 0, cy = 0, lastMove = 0, refT = null, feelT = 0, curWell = null, breathAt = 0, seen = false;
+  /* Each cold place has its own number, flat across its middle; the thermometer reads the coldest of whatever reaches it.
+     gust: the draught under Room 16 will not keep still. */
+  var WELLS = [{ id: 'bath', x: 300, y: 520, t: 11, core: 46, r: 110 }, { id: 'r16', x: 1136, y: 610, t: 5, core: 36, r: 40, gust: true },
+               { id: 'ext', x: 1027, y: 640, t: 6, core: 30, r: 34 }, { id: 'chill', x: KX, y: KY, t: 9, core: 0, r: 120 },
+               { id: 'wall', x: KX, y: KY, t: 4, core: 26, r: 46 }];
+  var GUST = [5, 3, 6, 2, 4, 6, 3, 5, 2, 6, 4, 3], gi = 0;
+  var hand = $('#hand'), feelEl = $('#feel'), px = 800, py = 620, cx = 0, cy = 0, lastMove = 0, curWell = null, breathAt = 0, seen = false;
   function temp(x, y) {
-    var t = 15, i, w, dx, dy;
-    for (i = 0; i < WELLS.length; i++) { w = WELLS[i]; dx = x - w.x; dy = y - w.y; t -= w.dep * Math.exp(-(dx * dx + dy * dy) / (2 * w.r * w.r)); }
-    dx = x - KX; dy = y - KY; t -= 5 * Math.exp(-(dx * dx + dy * dy) / (2 * 58 * 58));
-    dx = x - 800; dy = y - 198; t += 2 * Math.exp(-(dx * dx + dy * dy) / (2 * 150 * 150));
-    return t;
+    var t = 14, i, w, d, g, v;
+    for (i = 0; i < WELLS.length; i++) {
+      w = WELLS[i]; d = Math.sqrt((x - w.x) * (x - w.x) + (y - w.y) * (y - w.y));
+      g = d <= w.core ? 1 : Math.exp(-(d - w.core) * (d - w.core) / (2 * w.r * w.r));
+      v = 14 - (14 - w.t) * g; if (v < t) t = v;
+    }
+    d = (x - 800) * (x - 800) + (y - 198) * (y - 198);
+    return t + 2 * Math.exp(-d / (2 * 150 * 150));
   }
   function tint(t) {
-    var a = Math.max(0, Math.min(1, (15 - t) / 11), 0), w = [241, 199, 164], c = [150, 212, 255];
+    var a = Math.max(0, Math.min(1, (14 - t) / 10)), w = [241, 199, 164], c = [150, 212, 255];
     return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(w[i] + (c[i] - w[i]) * a); }).join(',') + ')';
   }
   function paused() { return busy || !searching || ER.isOpen() || !!document.querySelector('.capshade.on') || !!document.querySelector('.tc'); }
-  function feel(word, cold) {
-    feelEl.textContent = word; feelEl.className = 'on' + (cold ? ' c' : '');
-    clearTimeout(feelT); feelT = setTimeout(function () { feelEl.className = cold ? 'c' : ''; }, 1500);
-  }
   function puff() {
     var b = ER.el('div', 'puff'); b.style.left = (cx - 44 + Math.random() * 16) + 'px'; b.style.top = (cy + 6 + Math.random() * 12) + 'px';
     document.body.appendChild(b); setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 2000);
@@ -402,32 +407,36 @@
     if (Math.abs(p.x - px) + Math.abs(p.y - py) > 7) lastMove = Date.now();
     px = p.x; py = p.y; seen = true;
   });
+  setInterval(function () { gi = (gi + 1) % GUST.length; WELLS[1].t = GUST[gi]; }, 620);
   setInterval(function () {
     if (paused() || !seen) return;
-    var t = temp(px, py), now = Date.now(), w = null, i;
+    var t = temp(px, py), now = Date.now(), w = null, i, d;
     hand.style.setProperty('--hc', tint(t));
-    if (refT === null) refT = t;
-    if (t <= refT - 0.7) { feel('colder', true); refT = t; }
-    else if (t >= refT + 0.7) { feel('warmer', false); refT = t; }
-    for (i = 0; i < WELLS.length; i++) if (Math.abs(px - WELLS[i].x) < WELLS[i].core && Math.abs(py - WELLS[i].y) < WELLS[i].core) w = WELLS[i];
+    feelEl.textContent = Math.round(t) + '°'; feelEl.className = 'on' + (t < 9.5 ? ' c' : '');
+    for (i = 0; i < WELLS.length; i++) {
+      d = Math.sqrt((px - WELLS[i].x) * (px - WELLS[i].x) + (py - WELLS[i].y) * (py - WELLS[i].y));
+      if (WELLS[i].core && d < WELLS[i].core) w = WELLS[i];
+    }
     if (w !== curWell) { curWell = w; if (w) { w.held = false; arrive(w); } }
     if (w && !w.held && now - lastMove > 1300) { w.held = true; hold(w); }
-    if (t < 8.2 && now - breathAt > 1500) { breathAt = now; puff(); }
+    if (t < 6.5 && now - breathAt > 1500) { breathAt = now; puff(); }
   }, 160);
   var ARRIVE = {
-    bath: 'Cold. Behind the bathroom door, the old pipes are knocking.',
-    r16: 'Colder than the bathroom. A draught is coming under the door of Room 16.',
-    wall: 'Colder than Room 16. Colder than anything else in the hotel. Your breath is white. Keep your hand just there.'
+    bath: 'Eleven degrees at the bathroom door. Behind it, the old pipes are knocking.',
+    r16: 'Low down on the door of Room 16 the number will not keep still. It jumps about with the wind.',
+    ext: 'Six degrees on the fire extinguisher, and steady. Cold metal against an outside wall.',
+    wall: 'Four degrees here, low down on the wall. Your breath is white. The number does not move.'
   };
   var HOLD = {
-    bath: 'It is cold here, but it is not the coldest place. Wilf&rsquo;s card says that something is colder than the bathroom.',
-    r16: 'Colder than the bathroom, yes. But it is only a draught from a window. The card says that her door is colder than this.'
+    bath: 'Eleven. Three degrees colder than the corridor, just as the card says. It is only the pipes.',
+    r16: 'For a moment it is the coldest place on the floor, and then it is not. A draught comes and goes, and Wilf&rsquo;s card says what that means.',
+    ext: 'It keeps still, but it is not as cold as the larder. The card says exactly as cold.'
   };
   function arrive(w) {
     var now = Date.now();
     if (w.said && now - w.said < 6000) return;
     w.said = now; ER.say(ARRIVE[w.id], 5200);
-    if (w.id === 'wall') { feel('the coldest', true); ER.sfx.glass(); }
+    if (w.id === 'wall') ER.sfx.glass();
   }
   function hold(w) {
     var file = ER.exitOk([w.id]);
