@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unsure of Position · Home Before Dark</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="cockpit.css">
+<style>
+  body{--bg:#1c2229;--accent:#ffcf5a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(20,25,31,.95);--tc-ink:#eef0f2;--cap-bg:rgba(18,22,28,.93);--panel:#1d232b;--face-bg:#2a323c;--q-ink:#ffe2a0;--fade:#0b0e12;--hud-bg:rgba(16,20,26,.84)}
+  .streak{animation:streak 1.1s linear infinite}
+  .streak.b{animation-delay:.4s;animation-duration:.9s}
+  .streak.c{animation-delay:.75s;animation-duration:1.3s}
+  @keyframes streak{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}100%{transform:translate(-60px,120px);opacity:0}}
+  .cars{animation:cars 7s linear infinite}
+  @keyframes cars{from{stroke-dashoffset:0}to{stroke-dashoffset:-240}}
+  .steam{animation:steam 6s ease-in-out infinite alternate}
+  @keyframes steam{from{transform:translate(0,0)}to{transform:translate(-26px,-6px)}}
+  #land{transition:transform 3.2s ease-in-out}
+  body.turned #land{transform:translate(-520px,0)}
+  body.turned #curtain{transform:translate(-620px,0)}
+  #curtain{transition:transform 3.2s ease-in-out}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b646d"/><stop offset="1" stop-color="#9aa2a6"/></linearGradient>
+  <linearGradient id="hazeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa2a6" stop-opacity=".9"/><stop offset="1" stop-color="#9aa2a6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="rainG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d868d" stop-opacity="0"/><stop offset=".35" stop-color="#7d868d" stop-opacity=".85"/><stop offset="1" stop-color="#6f777e" stop-opacity=".95"/></linearGradient>
+  <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#skyG)"/>
+<g id="land">
+  <rect x="-1600" y="250" width="4800" height="1500" fill="#59654f"/>
+  <g opacity=".9"><path d="M-1600 250H3200V275H-1600Z" fill="#76806f"/><path d="M-1600 275H3200V305H-1600Z" fill="#66725a"/>
+    <path d="M-200 305L140 560H520L380 305Z" fill="#6c7a52"/><path d="M380 305L520 560H860L700 305Z" fill="#5b6a48"/><path d="M700 305L860 560H1240L1010 305Z" fill="#748257"/><path d="M1010 305L1240 560H1700L1330 305Z" fill="#617048"/>
+    <path d="M-1600 340H3200M-1600 400H3200M-1600 470H3200" stroke="#4b5641" stroke-width="3" opacity=".6"/></g>
+  <!-- the lake, with an island like a boot -->
+  <g id="lake" class="hot"><path d="M140 372q90 -26 230 -14q120 12 120 34q-30 26 -190 30q-170 2 -190 -22q-4 -18 30 -28z" fill="#8c9ba3" stroke="#6d7c84" stroke-width="3"/>
+    <path d="M300 384q16 -10 32 -6l4 12q14 2 20 10q-24 6 -50 2z" fill="#4d5a42"/><path d="M170 380q80 -10 140 -6M360 396q60 -4 100 0" stroke="#c8d2d6" stroke-width="2" opacity=".6"/></g>
+  <!-- the motorway: it comes from ahead on the left and passes under you -->
+  <g id="mway" class="hot"><path d="M560 300L620 300L1380 1000L980 1000Z" fill="#4a4c4e"/><path d="M590 300L1180 1000" stroke="#d9d4c0" stroke-width="3" stroke-dasharray="14 18"/>
+    <path class="cars" d="M572 300L1060 1000" stroke="#fff6c8" stroke-width="5" stroke-dasharray="3 37" stroke-linecap="round"/><path class="cars" d="M608 300L1300 1000" stroke="#ff6a52" stroke-width="5" stroke-dasharray="3 47" stroke-linecap="round" style="animation-direction:reverse"/></g>
+  <!-- the power station, ahead and to the right -->
+  <g id="power" class="hot"><path d="M1090 262q-8 -36 2 -60h36q10 24 2 60z" fill="#b9b8b0"/><path d="M1140 264q-9 -42 2 -70h40q11 28 2 70z" fill="#c4c3bb"/><path d="M1196 262q-8 -36 2 -60h36q10 24 2 60z" fill="#b2b1a9"/>
+    <rect x="1252" y="150" width="9" height="112" fill="#8f8e88"/><rect x="1060" y="255" width="220" height="12" fill="#77766f"/>
+    <g class="steam" fill="#eef0f0" opacity=".85"><ellipse cx="1100" cy="190" rx="40" ry="16"/><ellipse cx="1152" cy="180" rx="48" ry="18"/><ellipse cx="1205" cy="192" rx="38" ry="15"/><ellipse cx="1060" cy="178" rx="50" ry="14" opacity=".6"/></g></g>
+</g>
+<rect x="-1000" y="200" width="3600" height="80" fill="url(#hazeG)" pointer-events="none"/>
+<!-- low cloud, and the rain to the right -->
+<path d="M-1000 -700H2600V120Q2200 150 1900 120T1300 140T800 112T200 134T-1000 120Z" fill="#4e565e"/>
+<g id="curtain"><path id="rainc" class="hot" d="M1290 100L1650 100L1750 600L1320 600Q1260 340 1290 100Z" fill="url(#rainG)"/>
+  <g stroke="#c9d1d6" stroke-width="2" opacity=".4" pointer-events="none"><path d="M1340 140l-30 300M1420 120l-34 330M1500 130l-36 360M1580 120l-30 340"/></g></g>
+<!-- rain on the glass -->
+<g stroke="#dfe7ec" stroke-width="2.5" stroke-linecap="round" opacity=".7" pointer-events="none">
+  <path class="streak" d="M1100 160l-10 18"/><path class="streak b" d="M1250 240l-10 18"/><path class="streak c" d="M1330 120l-10 18"/><path class="streak" d="M1200 380l-10 18"/>
+  <path class="streak b" d="M960 300l-10 18"/><path class="streak c" d="M1400 330l-10 18"/><path class="streak b" d="M720 200l-10 18"/></g>
+<g id="cockpit"></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">On towards the hill</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="fly.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, TRUE0 = 100, DI0 = 85;
+  $('#cockpit').innerHTML = FL.cockpit({ panel: '#2a2e33', frame: '#16181b' });
+
+  ER.init({
+    theme: 'duo', story: 'tower-a', storyTitle: 'Home Before Dark', id: 'rain', no: 'I', title: 'Unsure of Position',
+    go: 'Take a deep breath',
+    intro: [
+      '<b class="two">This is a story for two. Your partner plays THE TOWER (part B) on another screen. Do not show each other your screens: talk. You can link your two screens with the tag in the bottom left corner.</b>',
+      'Sunday 1 November, eight minutes to four in the afternoon. You are flying a little two-seat training plane, Golf Echo Foxtrot Hotel Golf, home to Fellstead, alone. It is your first long flight on your own: out to Hartmoor, a cup of tea, and back. At one o&rsquo;clock your instructor, Hal Gadsby, signed your logbook and said, &ldquo;Easy. Home by quarter past four.&rdquo;',
+      'The rain was forecast for six o&rsquo;clock. It is here now. The cloud has come down, the ground has gone grey, and the line you drew on your map an hour ago does not seem to match anything underneath you.',
+      'There is plenty of fuel, and three quarters of an hour of daylight. What you need is somebody who can see where you are.'
+    ],
+    looks: FL.looks({ lake: 'the ground below', mway: 'the ground below', power: 'the ground below', rainc: 'the rain' }),
+    exit: {"next":"cloud","w":{"69e03a7c":"33b83d33"}}, tags: {},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a1-told') || {}; nextFile = ER.flag('a1-file') || null;
+  var di = ER.flag('a1-di'), hdg = ER.flag('a1-hdg'), bug = ER.flag('a1-bug');
+  if (di == null) { di = DI0; hdg = TRUE0; bug = 100; }
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a1-told', told); return true; }
+  function isBusy() { return busy; }
+  function save() { ER.flag('a1-di', di); ER.flag('a1-hdg', hdg); ER.flag('a1-bug', bug); }
+  FL.show({ di: di, hdg: hdg, bug: bug, ind: 2000, qnh: 1018, h: 15, m: 52 });
+  if (nextFile) document.body.classList.add('turned');
+
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((told.looked ? 1 : 0) + (told.ident ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) FL.card([['Tell your partner', ['&ldquo;Golf Hotel Golf, steady on heading one six zero.&rdquo;']], ['Ask your partner', ['&ldquo;What is ahead of me on your map?&rdquo;']]]);
+    else if (told.ident) FL.card([['Tell your partner', ['Read back what the tower tells you: &ldquo;Turn right heading &hellip;, Golf Hotel Golf.&rdquo;', 'If the DI and the compass disagree, say so.']], ['Ask your partner', ['&ldquo;Say again the heading, please.&rdquo;', '&ldquo;Am I turning the right way on your screen?&rdquo;']]]);
+    else FL.card([['Tell your partner', ['&ldquo;Fellstead Tower, Golf Echo Foxtrot Hotel Golf. I&rsquo;m not sure of my position. On my left I can see &hellip;. Right below me there&rsquo;s &hellip;. Ahead and to the right &hellip;&rdquo;', '&ldquo;My heading on the compass is &hellip;, and I&rsquo;m at two thousand feet.&rdquo;']], ['Ask your partner', ['&ldquo;Can you see me on your radar?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['You are on your way home. The tower can see you on the radar now.']];
+    if (!told.ident) return ['call', [
+      'Your partner is the tower, with the radar. Tell them what you can see. Click on things through the windscreen to look at them properly.',
+      'On a radar every plane is a dot, and the map on it has north at the top. The tower needs what is on your LEFT, what is right UNDER you, and what is AHEAD and to the RIGHT. And your heading: read the compass at the top of the windscreen, at its red line.',
+      'When the tower says &ldquo;squawk ident&rdquo;, click the transponder (XPDR, on the right of the panel) and press IDENT. Your dot on the radar will bloom.'
+    ]];
+    return ['turn', [
+      'The tower will give you a heading to fly. Read it back: &ldquo;Turn right heading &hellip;, Golf Hotel Golf.&rdquo; Then click the DI, the round instrument with the orange bug.',
+      'Before you turn, read Hal&rsquo;s notes on your kneeboard. Does the DI say the same as the compass at the top of the windscreen?',
+      'In the DI: first turn the PUSH knob until the DI shows what the compass shows. Then turn the HDG knob to put the orange bug on the tower&rsquo;s heading. Then turn onto the bug.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('Heading one six zero, and the tower can see you.'); return; }
+    if (told.intro) { busy = false; ER.say('Rain on the right, a lake on the left, and a voice in the tower waiting to hear from you.'); return; }
+    ER.narrate([
+      'The engine drones. Rain ticks on the windscreen, then streams. To the right, the sky has come down to meet the fields in one grey curtain.',
+      'You do what Hal told you to do: fly the plane first. Wings level. Two thousand feet. Then you look around, properly, and you press the button on the control column to talk.',
+      'Somewhere ahead, in a glass room on top of a tower, somebody is sitting in front of a radar screen, waiting to hear what you can see.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the windscreen ---------- */
+  function looked() { if (tell('looked')) paint(); }
+  FL.thing('#lake', 'lake', function () { looked(); return 'On your left, and a little behind you: a long grey lake, with a small island in it shaped like a boot. Probably ducks. You are too high to see ducks.'; }, isBusy);
+  FL.thing('#mway', 'motorway', function () { looked(); return document.body.classList.contains('turned') ? 'The motorway, behind you now.' : 'Right under the nose: a motorway, three lanes each way, every car with its lights on. You crossed it a moment ago. It comes from ahead on your left and goes away behind you on your right.'; }, isBusy);
+  FL.thing('#power', 'cooling tower', function () { looked(); return document.body.classList.contains('turned') ? 'The power station, on your left now. Ahead, beyond the drizzle, a dark hill.' : 'Ahead and to the right: a power station. Three fat cooling towers with white steam coming out of them, and one tall, thin chimney. The steam is lying over to the left.'; }, isBusy);
+  FL.thing('#rainc', null, 'The rain, from the cloud right down to the ground. You cannot see through it, and you are not going to try.', isBusy);
+  FL.thing('#i-asi', 'airspeed', 'The airspeed indicator, in knots. Ninety: the speed Hal likes for going somewhere.', isBusy);
+  FL.thing('#i-ai', null, 'The attitude indicator: a little orange plane against the sky and the ground. Wings level. Good.', isBusy);
+  FL.thing('#i-clock', null, 'The clock on the panel. Hal set it before you took off, and it is never wrong, he says, unlike some people.', isBusy);
+  $('#i-comp').addEventListener('click', function () {
+    if (busy) return;
+    looked();
+    FL.look({ kicker: 'At the top of the windscreen', title: 'The compass', pic: FL.compass(hdg), lock: false,
+      text: '<p>The magnetic compass: a magnet floating in a bowl of liquid. It needs no electricity and no gyro, so it is always right when the plane is flying straight, and it is the one Hal says to believe.</p><p>Read it at the red line. You are looking at the back of its card, so the numbers grow to the LEFT: 3 means 30, 12 means 120, and so on.</p>' });
+  });
+  $('#i-alt').addEventListener('click', function () {
+    if (busy) return;
+    FL.look({ kicker: 'On the panel', title: 'The altimeter', pic: '<svg viewBox="0 0 200 200">' + FL.alt(2000, 1018) + '</svg>', lock: false,
+      text: '<p>Your height above the sea, in feet: the short hand counts thousands, the long hand hundreds. The little window on the right holds the air pressure that the altimeter works from, in hectopascals: Hal set it at the briefing, before you took off.</p>' });
+  });
+  $('#i-radio').addEventListener('click', function () {
+    if (busy) return;
+    FL.look({ kicker: 'On the panel', title: 'The radio', lock: false, pic: '<svg viewBox="0 0 300 120"><rect width="300" height="120" rx="8" fill="#121417"/><rect x="40" y="30" width="220" height="60" rx="4" fill="#050806"/><text x="150" y="72" font-family="Space Mono,monospace" font-weight="700" font-size="32" fill="#9ff0b0" text-anchor="middle">' + FL.st.freq + '</text></svg>',
+      text: '<p>COM: your radio, on Fellstead Tower&rsquo;s frequency. To talk, you press the button on the control column, say your piece, and let go. In this story, you talk to your partner: they are the tower.</p>' });
+  });
+  $('#knee').addEventListener('click', function () { if (!busy) FL.knee(['route', 'radio', 'hal'], 'hal'); });
+
+  /* ---------- the transponder: squawk ident ---------- */
+  $('#i-xpdr').addEventListener('click', function () {
+    if (busy) return;
+    var api = FL.look({ kicker: 'On the panel', title: 'The transponder',
+      pic: '<svg viewBox="0 0 300 120"><rect width="300" height="120" rx="8" fill="#121417"/><rect x="24" y="30" width="150" height="60" rx="4" fill="#050806"/><text x="99" y="72" font-family="Space Mono,monospace" font-weight="700" font-size="32" fill="#ffb35a" text-anchor="middle">' + FL.st.sq + '</text><rect x="190" y="36" width="86" height="48" rx="6" fill="#3a1d1a" stroke="#a54" stroke-width="2"/><text x="233" y="66" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" fill="#f3c6b8" text-anchor="middle">IDENT</text></svg>',
+      text: '<p>When a radar beam sweeps over you, this box answers it, so that you show on the tower&rsquo;s screen as a dot with your code beside it. Every small plane in the area that is not talking to anybody shows the same code, so on the radar you look just like the others.</p><p>The IDENT button makes your dot bloom on the radar for a few seconds. Press it when the tower says &ldquo;squawk ident&rdquo;, and not before.</p>',
+      acts: [{ id: 'ident', label: 'Press IDENT', fn: function (a) {
+        FL.sfx.beep(); FL.bump('ident');
+        var first = tell('ident'); paint();
+        a.msg(first ? 'The little reply light blinks for a few seconds. On the tower&rsquo;s radar, your dot is blooming. Tell the tower you have pressed it.' : 'IDENT again. The reply light blinks.');
+      } }] });
+  });
+
+  /* ---------- the DI and the turn: the lock ---------- */
+  var turning = false;
+  $('#i-di').addEventListener('click', function () {
+    if (busy) return;
+    if (nextFile) { ER.say('Steady on one six zero, on the DI and on the compass. They agree now.'); return; }
+    var box, cardK, bugK, api;
+    function pic() { return '<svg viewBox="0 0 420 220"><svg x="0" y="10" width="200" height="200" viewBox="0 0 200 200">' + FL.di(di, bug) + '</svg><svg x="214" y="60" width="200" height="100" viewBox="0 0 240 120">' + FL.compass(hdg).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg>' +
+      '<text x="100" y="218" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="14" fill="#aaa" text-anchor="middle" letter-spacing="2">THE DI</text><text x="314" y="180" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="14" fill="#aaa" text-anchor="middle" letter-spacing="2">THE COMPASS</text></svg>'; }
+    api = FL.look({ kicker: 'On the panel', title: 'The DI and the turn', pic: pic(),
+      text: '<p>The DI (the heading indicator) is a gyro: steady and easy to read, even in a turn, when the compass swings about. But gyros drift. The PUSH knob turns the card; the HDG knob moves the orange bug. When you turn, you turn until the DI is under the bug.</p>' +
+        '<div class="knobs"><label>PUSH: the card</label><span id="k-card"></span><label>HDG: the bug</label><span id="k-bug"></span></div>',
+      acts: [{ id: 'turn', label: 'Turn onto the bug', fn: function (a) { doTurn(a); } }] });
+    cardK = FL.counter(FL.range(0, 355, 5, 3), ('00' + di).slice(-3), { id: 'kcard', change: function (v) { di = parseInt(v, 10); save(); FL.show({ di: di }); api.pic(pic()); } });
+    bugK = FL.counter(FL.range(0, 355, 5, 3), ('00' + bug).slice(-3), { id: 'kbug', change: function (v) { bug = parseInt(v, 10); save(); FL.show({ bug: bug }); api.pic(pic()); } });
+    api.box.querySelector('#k-card').appendChild(cardK.el); api.box.querySelector('#k-bug').appendChild(bugK.el);
+    function doTurn(a) {
+      if (turning) return;
+      if (bug === di) { a.msg('The bug is already under the top of the DI. You are flying that heading already, as far as the DI knows.'); return; }
+      turning = true; FL.sfx.bank();
+      var off = hdg - di;                                  /* how far the DI is out: this does not change in a turn */
+      FL.show({ bank: bug > di ? 20 : -20 });
+      a.msg('You roll into the turn, watching the DI swing round towards the bug &hellip;');
+      setTimeout(function () {
+        di = bug; hdg = (((bug + off) % 360) + 360) % 360; save();
+        FL.show({ bank: 0, di: di, hdg: hdg }); a.pic(pic()); turning = false;
+        if (cardK) cardK.set(('00' + di).slice(-3));
+        var file = ER.exit([String(hdg)], { wait: true });
+        FL.bump(file ? 'turnok' : 'turnoff');
+        if (!file) {
+          ER.sfx.no();
+          if (off !== 0) a.msg('Wings level, the DI exactly under the bug. But the compass, swinging in its bowl, settles somewhere else. Which one is the plane really flying? Read Hal&rsquo;s notes.');
+          else a.msg('Wings level, and the DI and the compass agree now. Is that the heading the tower gave you? Read it back, and ask.');
+          return;
+        }
+        nextFile = file; ER.flag('a1-file', file); paint();
+        a.msg('Wings level. The DI under the bug, and the compass, after a wobble, saying exactly the same. One six zero.');
+        setTimeout(function () {
+          ER.closeAll(); busy = true; document.body.classList.add('turned');
+          ER.narrate([
+            'The nose comes round to the right. The power station slides across the windscreen to your left, and the grey curtain of rain swings in front of you. You fly into its thin edge: not the heavy middle, just a drizzle that runs up the glass.',
+            '&ldquo;Golf Hotel Golf, that&rsquo;s it,&rdquo; says the tower. &ldquo;Steady on one six zero. Fellstead is twelve miles ahead.&rdquo; It sounds as relieved as you feel.',
+            'Beyond the steam of the power station, the ground rises into a dark hill with a mast on top. The cloud is sitting on it like a lid.'
+          ], function () { busy = false; paint(); });
+        }, 2400);
+      }, 2600);
+    }
+  });
+
+  if (window.Link) Link.follow($('#go'), 'radar');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

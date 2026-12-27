@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Engine Off · Home Before Dark</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="cockpit.css">
+<style>
+  body{--bg:#2a2018;--accent:#ffc66a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(36,26,18,.95);--tc-ink:#fbf1e2;--cap-bg:rgba(32,24,16,.93);--panel:#2a2018;--face-bg:#3c2e22;--q-ink:#ffe0b0;--fade:#0f0a06;--hud-bg:rgba(30,22,14,.86)}
+  #prop .disc{animation:spin .12s linear infinite;transform-origin:800px 470px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #prop .blades{display:none}
+  body.off #prop .disc{display:none}
+  body.off #prop .blades{display:inline}
+  #walker{transition:transform 7s ease-in-out,opacity 1s;transform:translate(0,0);opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+  body.walk #walker{opacity:1;transform:translate(-380px,150px) scale(2.2)}
+  .glint{animation:glint 4s ease-in-out infinite alternate}
+  @keyframes glint{from{opacity:.35}to{opacity:.7}}
+  #ml2{transition:transform 9s ease-out,opacity 1s;opacity:0}
+  body.walk #ml2{opacity:1;transform:translate(520px,40px)}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3440"/><stop offset=".55" stop-color="#b8704a"/><stop offset="1" stop-color="#f0b060"/></linearGradient>
+  <radialGradient id="sunG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2c0"/><stop offset=".3" stop-color="#ffc66a" stop-opacity=".8"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wetG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5a4a"/><stop offset="1" stop-color="#2a221c"/></linearGradient>
+  <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#skyG)"/>
+<path d="M-1000 -700H2600V110Q2000 140 1400 112T400 130T-1000 100Z" fill="#3c3640"/>
+<circle id="sun" class="hot" cx="300" cy="300" r="120" fill="url(#sunG)"/>
+<rect x="-1600" y="300" width="4800" height="1400" fill="url(#wetG)"/>
+<g class="glint" fill="#ffd28a"><path d="M180 330L420 330L520 560L80 560Z" opacity=".35"/></g>
+<!-- the hangar on the left, the tower ahead on the right -->
+<g id="hangar2"><path d="M-200 300q190 -150 380 0z" fill="#5a4c42"/><rect x="-200" y="296" width="380" height="40" fill="#4a3e36"/></g>
+<g id="tower" class="hot"><rect x="1080" y="140" width="80" height="190" fill="#6a5a50"/><rect x="1050" y="96" width="140" height="56" fill="#3a3238"/><rect x="1058" y="104" width="124" height="38" fill="#ffd98a" opacity=".85"/>
+  <rect x="1104" y="276" width="32" height="54" fill="#2a2228"/><circle cx="1120" cy="88" r="6" fill="#bfffcf"/></g>
+<g id="walker"><g transform="translate(1120 300)"><path d="M-22 -40q22 -22 44 0z" fill="#2a3a6a"/><path d="M0 -40v8" stroke="#222" stroke-width="2"/><rect x="-6" y="-32" width="12" height="26" fill="#3a3a3a"/><circle cy="-36" r="5" fill="#d9a888"/><path d="M-4 -6l-3 12M4 -6l3 12" stroke="#222" stroke-width="3"/>
+  <path d="M12 2q6 -6 12 0q2 -5 6 -2" fill="#6a6a6a"/><ellipse cx="18" cy="4" rx="7" ry="4" fill="#6a6a6a"/></g></g>
+<g id="ml2"><g transform="translate(300 250)"><path d="M-16 0h32" stroke="#f0ece0" stroke-width="4"/><circle cy="5" r="2.5" fill="#c33"/></g></g>
+<!-- the propeller -->
+<g id="prop" class="hot"><ellipse class="disc" cx="800" cy="470" rx="150" ry="150" fill="#ddd" opacity=".12"/><path class="disc" d="M800 470L790 330h20z" fill="#222" opacity=".25"/>
+  <g class="blades"><path d="M800 470L786 340q14 -8 28 0z" fill="#1e1e20"/><path d="M800 470L814 600q-14 8 -28 0z" fill="#1e1e20"/><path d="M790 340l20 0v12h-20z" fill="#ffdd44"/><path d="M790 588l20 0v12h-20z" fill="#ffdd44"/></g>
+  <circle cx="800" cy="470" r="22" fill="#3a3a3e"/></g>
+<g id="cockpit"></g>
+<g id="mix" class="hot"><circle cx="480" cy="788" r="18" fill="#c4372b" stroke="#5a1410" stroke-width="3"/><text x="480" y="822" class="sv" font-size="13" fill="#ddd" letter-spacing="2">MIXTURE</text></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<div class="done" id="done">
+  <h3><small>Home Before Dark · the pilot&rsquo;s part</small>Home before dark.</h3>
+  <p id="d-time"></p><p id="d-hints"></p><p id="d-words"></p>
+  <p>Your partner&rsquo;s screen shows the same evening, from the top of the tower.</p>
+  <h4>What you now know</h4>
+  <ul>
+    <li>On the radio, numbers are said digit by digit, &ldquo;heading one six zero&rdquo;, &ldquo;QNH one zero zero eight&rdquo;; heights in thousands, &ldquo;two thousand feet&rdquo;.</li>
+    <li>A read-back repeats headings, heights, the QNH, the runway and frequencies, so that a mistake can be heard; a wrong one is answered with &ldquo;Negative, I say again &hellip;&rdquo;.</li>
+    <li>Roger: I have heard. Wilco: I will do it. Affirm: yes. Negative: no, or that is wrong. Say again: please repeat.</li>
+    <li>The QNH is the pressure in hectopascals that makes an altimeter show height above the sea. If the pressure falls and nobody changes it, you are lower than you think: about 30 feet for every hectopascal.</li>
+    <li>A wind is named by where it comes FROM; a windsock&rsquo;s thin end points where it is going.</li>
+    <li>A runway&rsquo;s number is its direction in tens of degrees: on runway 21 you fly towards 210, so you arrive over its north-east end.</li>
+    <li>A circuit is downwind, base and final; on a right-hand circuit every corner is a right turn.</li>
+  </ul>
+  <div class="row"><button type="button" class="btn" id="b-task">Write the flight report</button><button type="button" class="btn" id="b-book">Notebook</button><button type="button" class="btn" id="b-lobby">Back to the stories</button></div>
+  <small>Home Before Dark &middot; <button type="button" id="b-reset">play this part again from the start</button></small>
+</div>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="fly.js"></script>
+<script>
+(function () {
+  var $ = ER.$, B = document.body, busy = true, walked = false;
+  $('#cockpit').innerHTML = FL.cockpit({ panel: '#2c241e', frame: '#171210' });
+  FL.show({ di: 330, hdg: 330, bug: 210, ind: 300, qnh: 1008, h: 16, m: 17, kt: 0 });
+
+  ER.init({
+    theme: 'duo', story: 'tower-a', storyTitle: 'Home Before Dark', id: 'apron', no: 'VI', title: 'Engine Off',
+    go: 'Taxi in',
+    intro: [
+      'Fellstead&rsquo;s circuit for runway 21 is right-hand: every corner a right turn. Final along the runway, 210; downwind the other way, 030; base at right angles between them, 120. Circuit height is 1000 feet above the airfield, and the airfield is 300 feet above the sea: 1300 on the QNH. On final the tower showed you a steady green, and you landed at 16.13.',
+      'You taxi in off the runway, slowly, to the apron in front of the tower, and stop where the painted line says to stop.'
+    ],
+    looks: FL.looks({ sun: 'the low sun', tower: 'the control tower', prop: 'the propeller', mix: 'the red knob' }),
+    exit: {"last":true,"rooms":6,"stars":4}, tags: {},
+    hints: function () { return ER.flag('a6-done') ? null : ['end', ['Nothing to solve here. Shut down the engine with the red MIXTURE knob, and see who comes out of the tower.']]; },
+    onBegin: begin
+  });
+  function isBusy() { return busy; }
+  function begin() {
+    if (ER.flag('a6-done')) { B.classList.add('off', 'walk'); busy = false; finish(true); return; }
+    ER.narrate([
+      'The rain has moved on to the east, as rain does. Behind it, in the west, there is a long gap between the cloud and the hills, and the sun, very low, comes through it and turns every wet thing on the airfield gold.',
+      'The engine is still running. Your hands are still on the controls. You find that you are smiling at nobody.'
+    ], function () {
+      busy = false;
+      FL.card([['Tell your partner', ['&ldquo;Fellstead Tower, Golf Hotel Golf, on the apron, shutting down.&rdquo;']], ['Ask your partner', ['&ldquo;Are you coming down?&rdquo;']]]);
+    });
+  }
+  /* the red knob stops the engine; the partner's screen sees the propeller stop */
+  $('#mix').addEventListener('click', function () {
+    if (busy || B.classList.contains('off')) return;
+    B.classList.add('off'); FL.bump('shutdown'); FL.sfx.power(false); ER.sfx.clunk();
+    ER.say('You pull the red knob. The engine coughs, runs down, and stops. The propeller swings round twice more and stands still. It is very quiet. You can hear birds.', 6000);
+    if (FL.linked()) { FL.once('stairs', walk); setTimeout(walk, 30000); }
+    else setTimeout(walk, 4500);
+  });
+  function walk() {
+    if (walked) return;
+    walked = true; B.classList.add('walk'); busy = true;
+    setTimeout(function () {
+      ER.narrate([
+        'The door at the foot of the tower opens, and somebody comes across the wet apron towards you with a big umbrella, a clipboard, and a grey cat walking behind, complaining about the puddles.',
+        'You have never seen each other before. You have been talking for twenty-five minutes. The person from the tower holds up the clipboard, and on it is your strip: G-EFHG, due 16.13, and beside it, in pen, landed 16.13.',
+        '&ldquo;I was on my own up there too,&rdquo; says the controller. &ldquo;First Sunday.&rdquo; And then, after a moment: &ldquo;You read back very well.&rdquo; Neither of you knows the other&rsquo;s name. That can be put right.',
+        'Behind you, slow as a leaf, a microlight comes down onto runway 21, taxis in, and stops beside you, and a man in a woolly hat climbs out and says, to nobody in particular, &ldquo;Lovely sunset.&rdquo;'
+      ], function () { busy = false; ER.flag('a6-done', 1); finish(false); });
+    }, 2600);
+  }
+  function finish(quick) {
+    var st = ER.state(), mins = FL.mins(), hn = ER.hintsUsed();
+    $('#d-time').textContent = 'From the first call to engine off: ' + mins + (mins === 1 ? ' minute.' : ' minutes.');
+    $('#d-hints').textContent = hn ? 'Hints asked for: ' + hn + '.' : 'Hints asked for: none at all.';
+    $('#d-words').textContent = 'In your notebook: ' + st.clues.length + ' things and ' + Object.keys(st.words).length + ' words.';
+    ER.glossIn($('#done'), 'li');
+    $('#done').classList.add('on');
+    FL.card([['Ask your partner', ['&ldquo;What did I look like on your radar?&rdquo;', '&ldquo;What did you do up there when I couldn&rsquo;t see the airfield?&rdquo;']], ['Tell your partner', ['Your name. You never said it on the radio.']]]);
+    if (quick) ER.say('The apron at Fellstead, gold in the last of the sun.');
+    else { try { if (ER.track && ER.music()) ER.track.play(['duet', { root: 53, bpm: 84, scale: [0, 2, 4, 5, 7, 9, 11], drop: ['ost'], level: 1.0, beds: [['birds', 0.4]] }]); } catch (e) {} }
+  }
+  FL.thing('#sun', null, 'The sun, very low, under the edge of the cloud. Sunset at 16.38. You beat it by twenty-five minutes.', isBusy);
+  FL.thing('#tower', 'control tower', function () { return walked ? 'The tower, with its windows lit. Nobody up there now: they are down here.' : 'The control tower, with its windows lit and the beacon still flashing on top. Somebody up there found you on a radar screen.'; }, isBusy);
+  FL.thing('#prop', null, function () { return B.classList.contains('off') ? 'The propeller, still, with yellow tips.' : 'The propeller, a blur. Time to stop it: the red MIXTURE knob.'; }, isBusy);
+  FL.thing('#i-clock', null, 'Seventeen minutes past four.', isBusy);
+  FL.thing('#i-alt', null, 'Three hundred feet: the height of Fellstead above the sea. Exactly right, on 1008.', isBusy);
+  $('#knee').addEventListener('click', function () { if (!busy) FL.knee(['route', 'radio', 'hal', 'brief', 'freqs', 'limits', 'circuit'], 'route'); });
+  $('#b-book').addEventListener('click', ER.notebook);
+  $('#b-lobby').addEventListener('click', function () { ER.leave('../index.html'); });
+  $('#b-reset').addEventListener('click', function () {
+    var b = $('#b-reset');
+    if (b.getAttribute('data-sure')) { ER.resetStory(); location.href = '../index.html'; return; }
+    b.setAttribute('data-sure', '1'); b.textContent = 'this empties your notebook. click again to do it';
+  });
+  $('#b-task').addEventListener('click', function () {
+    var saved = ER.flag('task') || {}, box = ER.el('div', 'rp');
+    box.innerHTML = '<h4>For your logbook</h4><h3>The flight report</h3>' +
+      '<p>Hal Gadsby wants to know what happened on your first long flight alone, in order, in your own words: what went wrong, who noticed, and what you did about it.</p>' +
+      '<p><b>A</b> Write the report in 60 to 90 words. Use at least five of these: heading, read back, QNH, the wind is from, runway, crosswind, downwind, base, final, negative.<br><b>B</b> Or, with your partner: say the whole flight on the radio again, from the first call to &ldquo;cleared to land&rdquo;, without looking at your screens. Then swap parts.</p>' +
+      '<textarea id="r1"></textarea><div class="count"></div><label for="r2">Written by</label><input type="text" id="r2" maxlength="60">' +
+      '<div class="foot"><span>Nobody marks this. It is saved in this browser as you write.</span><button type="button" class="btn" id="r-print">Print</button><button type="button" class="btn" id="r-done">Done</button></div>';
+    ER.glossIn(box, '.rp > p');
+    box.querySelector('#r1').value = saved.r1 || ''; box.querySelector('#r2').value = saved.r2 || '';
+    function keep() {
+      var o = { r1: box.querySelector('#r1').value, r2: box.querySelector('#r2').value }, n = (o.r1.match(/[A-Za-z’']+/g) || []).length;
+      box.querySelector('.count').textContent = n + (n === 1 ? ' word' : ' words');
+      ER.flag('task', o);
+    }
+    box.addEventListener('input', keep);
+    box.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    box.querySelector('#r-print').addEventListener('click', function () { keep(); window.print(); });
+    box.querySelector('#r-done').addEventListener('click', ER.close);
+    ER.open('ov-report', box); keep();
+  });
+})();
+</script>
+</body>
+</html>

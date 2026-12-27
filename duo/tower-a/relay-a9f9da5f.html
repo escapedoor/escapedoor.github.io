@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Relay · Home Before Dark</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="cockpit.css">
+<style>
+  body{--bg:#262a20;--accent:#c8e86a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(30,34,24,.95);--tc-ink:#f0f2e6;--cap-bg:rgba(26,30,22,.93);--panel:#262a20;--face-bg:#343a2a;--q-ink:#e4f4b0;--fade:#0d0f0a;--hud-bg:rgba(24,28,20,.84)}
+  #ml{animation:ml 14s linear infinite;transform-origin:1180px 400px}
+  @keyframes ml{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  #ml .body{animation:mlc 14s linear infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes mlc{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+  body.held #ml{animation-duration:20s}
+  .dz{animation:dz 1.2s linear infinite}.dz.b{animation-delay:.4s}.dz.c{animation-delay:.8s}
+  @keyframes dz{from{transform:translate(0,0);opacity:0}20%{opacity:.5}to{transform:translate(-26px,80px);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f4a"/><stop offset="1" stop-color="#8d9283"/></linearGradient>
+  <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#skyG)"/>
+<path d="M-1000 -700H2600V60Q2000 86 1500 66T600 82T-1000 64Z" fill="#5a5f58"/>
+<!-- farmland, wet -->
+<rect x="-1600" y="250" width="4800" height="1400" fill="#55613f"/>
+<g><path d="M-200 250L-600 560H200L360 250Z" fill="#6a7448"/><path d="M360 250L200 560H700L640 250Z" fill="#5d6a3e"/><path d="M640 250L700 560H1180L940 250Z" fill="#7a7e4c"/><path d="M940 250L1180 560H1700L1260 250Z" fill="#5f6a42"/>
+  <path d="M-1600 290H3200M-1600 340H3200M-1600 420H3200" stroke="#45502f" stroke-width="3" opacity=".6"/></g>
+<!-- the quarry ahead, the water tower far off in the rain -->
+<g id="quarry" class="hot"><path d="M700 262q60 -14 130 0l-14 18q-50 8 -100 0z" fill="#b8b2a0"/><path d="M714 266h100M724 274h76" stroke="#8e8878" stroke-width="2"/></g>
+<g id="wtower" class="hot" opacity=".45"><path d="M380 250v-34M398 250v-34" stroke="#3e423c" stroke-width="4"/><ellipse cx="389" cy="210" rx="20" ry="10" fill="#4a4e48"/></g>
+<path d="M200 120L700 120L740 270L160 270Z" fill="#8a8f86" opacity=".5" pointer-events="none"/>
+<!-- the windmill on its hill, below on the right, and the microlight going round it -->
+<g id="mill" class="hot"><path d="M1020 470Q1180 380 1340 470Z" fill="#4f5a38"/><path d="M1168 420l6 -46h12l6 46z" fill="#e8e2d0"/><path d="M1170 376h20l-10 -12z" fill="#5a4a3a"/>
+  <g transform="translate(1180 380)" stroke="#d8d0bc" stroke-width="5"><path d="M0 0L-30 -34M0 0L34 -28M0 0L28 34M0 0L-32 30"/></g></g>
+<g id="strip" class="hot"><path d="M1280 520L1520 500L1560 520L1300 545Z" fill="#7d8b4e"/><path d="M1300 532L1540 512" stroke="#6b7740" stroke-width="2" stroke-dasharray="10 8"/><rect x="1460" y="470" width="40" height="26" fill="#6b4a32"/><path d="M1456 470l24 -14 24 14z" fill="#4a3022"/></g>
+<g id="ml" class="hot"><g transform="translate(1180 330)"><g class="body"><path d="M-22 0h44" stroke="#f0ece0" stroke-width="5"/><path d="M0 -2v10" stroke="#333" stroke-width="3"/><circle cy="8" r="3" fill="#c33"/></g></g></g>
+<g stroke="#d6dccc" stroke-width="2" opacity=".5" pointer-events="none"><path class="dz" d="M300 160l-7 18M900 140l-7 18M1300 200l-7 18"/><path class="dz b" d="M600 190l-7 18M1100 130l-7 18M1460 160l-7 18"/><path class="dz c" d="M450 130l-7 18M1000 240l-7 18M760 170l-7 18"/></g>
+<g id="cockpit"></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">On to Fellstead</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="fly.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, TOWER = '118.405', FARM = '129.830';
+  $('#cockpit').innerHTML = FL.cockpit({ panel: '#2b2d26', frame: '#171914' });
+
+  ER.init({
+    theme: 'duo', story: 'tower-a', storyTitle: 'Home Before Dark', id: 'relay', no: 'III', title: 'Relay',
+    go: 'Listen',
+    intro: [
+      'Your altimeter still had the pressure from the one o&rsquo;clock briefing in its window: 1018. The pressure had fallen to 1008, and HIGH TO LOW, LOOK OUT BELOW: the altimeter said two thousand feet when you were really at seventeen hundred, only 250 feet above the top of the mast. You set 1008, watched the needles drop, and climbed to two thousand: more than 500 feet above the mast, and still under the cloud.',
+      'One minute past four. The mast is behind you. Ahead, the land is flatter: wet fields, a windmill on a little hill, and somewhere beyond the drizzle, Fellstead.'
+    ],
+    looks: FL.looks({ mill: 'a building below', ml: 'the microlight', strip: 'a field below', quarry: 'the ground ahead', wtower: 'something far off' }),
+    exit: {"next":"field","w":{"fe97afd8":"fa404c02"}}, tags: {"relay":["406181da"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a3-told') || {}; nextFile = ER.flag('a3-file') || null;
+  var R = ER.flag('a3-r') || { f: TOWER, heard: 0, sent: '', back: '', corr: '', done: 0, log: [] };
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a3-told', told); return true; }
+  function isBusy() { return busy; }
+  function save() { ER.flag('a3-r', R); }
+  FL.show({ di: 160, hdg: 160, bug: 160, ind: 2000, qnh: 1008, h: 16, m: 1, freq: R.f });
+  if (R.done) document.body.classList.add('held');
+
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((R.heard ? 1 : 0) + (R.sent ? 1 : 0) + (R.done ? 1 : 0), 3);
+    if (nextFile) FL.card([['Tell your partner', ['&ldquo;Fellstead Tower, Golf Hotel Golf, back with you. Hotel Foxtrot is holding over the &hellip; at &hellip; feet.&rdquo;']], ['Ask your partner', ['&ldquo;Can you see the airfield from the tower?&rdquo;']]]);
+    else if (R.done) FL.card([['Tell your partner', ['Go back to the tower&rsquo;s frequency first. Then: &ldquo;Fellstead Tower, Golf Hotel Golf, back with you. He read back &hellip;&rdquo;']]]);
+    else if (R.sent) FL.card([['Tell your partner', ['&ldquo;He read back: &hellip;&rdquo; (say it exactly)']], ['Ask your partner', ['&ldquo;Is that what you wanted?&rdquo;']]]);
+    else if (R.heard) FL.card([['Tell your partner', ['&ldquo;Hotel Foxtrot can see &hellip;, but not &hellip;&rdquo;', '&ldquo;He says he has &hellip; minutes of fuel.&rdquo;']], ['Ask your partner', ['&ldquo;Where should he wait, and how high? Say again slowly, please.&rdquo;']]]);
+    else FL.card([['Ask your partner', ['&ldquo;Who do you want me to call? Which frequency is he on?&rdquo;']], ['Tell your partner', ['&ldquo;Wilco. Changing frequency. Back in a minute.&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['Hedley is holding over the windmill. Fly on towards Fellstead.']];
+    if (R.done) return ['back', ['Hedley has it right. Go back to the tower&rsquo;s frequency (Fellstead Tower, on your kneeboard), and tell the tower.']];
+    if (R.sent) return ['check', [
+      'Listen to Hedley&rsquo;s read-back. Is it exactly what you sent? Tell the tower what he said, word for word.',
+      'If he had it right, you would say &ldquo;Roger&rdquo;. If he has it wrong, which word do you start with? Look at your radio card.',
+      'Start with &ldquo;Negative, I say again&rdquo;, and send the right place, height and QNH. Then listen to his read-back again.'
+    ]];
+    if (R.heard) return ['relay', [
+      'Tell the tower what Hedley can see. The tower will decide where he should wait, and how high.',
+      'In the radio, click the dashed words to change them until the message says what the tower wants. Then press Transmit.',
+      'The QNH is the one you set on your own altimeter a few minutes ago.'
+    ]];
+    return ['tune', [
+      'The tower needs you to talk to somebody the tower cannot reach. Ask who, and on which frequency. Your kneeboard has a page of frequencies.',
+      'Click the radio (COM, on the right of the panel). Three knobs set the frequency: the number before the decimal point, then the two parts after it.',
+      'A microlight from a farm strip uses the farm&rsquo;s frequency. Find Barley Hall on your kneeboard, set it, and listen.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('Hedley is circling the windmill, where he should be.'); return; }
+    if (told.intro) { busy = false; ER.say('The windmill on the right, and the little microlight going round it.'); return; }
+    ER.narrate([
+      'Down on your right, a windmill stands on its hill with its sails still. And round it, slowly, like a fly round a lamp, goes something very small with wings: a microlight.',
+      'On the radio, the tower is calling somebody who does not answer.'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the radio: the lock ---------- */
+  var OPEN = ['', 'Roger.', 'Wilco.', 'Affirm.', 'Negative, I say again:'], PLACE = ['windmill', 'water tower', 'quarry'], HT = ['1000', '1500', '2000', '2500'], Q = ['1008', '1018'];
+  var SAY = { '1000': 'one thousand', '1500': 'one thousand five hundred', '2000': 'two thousand', '2500': 'two thousand five hundred', '1008': 'one zero zero eight', '1018': 'one zero one eight' };
+  var pick = ER.flag('a3-pick') || [0, 0, 0, 0];
+  function items() { return PLACE[pick[1]] + '-' + HT[pick[2]] + '-' + Q[pick[3]]; }
+  function words(it) { var p = it.split('-'); return 'hold over the ' + p[0] + ' at ' + SAY[p[1]] + ' feet, QNH ' + SAY[p[2]]; }
+  function log(who, text, cls) { R.log.push([who, text, cls || '']); if (R.log.length > 30) R.log.shift(); save(); }
+  function hear(text) { log('HOTEL FOXTROT', text); FL.sfx.crackle(); FL.rx('HOTEL FOXTROT', text, 6500); }
+  $('#i-radio').addEventListener('click', function () {
+    if (busy) return;
+    var box = ER.el('div', 'rd'), mhz, khz1, khz2;
+    box.innerHTML = '<div class="rd-top"><div class="rd-win"><span id="r-f"></span><small id="r-n"></small></div><div class="knobs" style="margin:0"><label>MHz</label><span id="k1"></span><label>kHz</label><span><span id="k2"></span> <span id="k3"></span></span></div></div>' +
+      '<div class="rd-log" id="r-log"></div><div class="rd-say"><p class="line" id="r-line"></p><p class="rd-msg" id="r-msg"></p><div class="lk-acts"><button type="button" class="btn" id="tx">Transmit</button></div></div>';
+    var f = R.f.split('.');
+    mhz = FL.counter(FL.range(118, 136, 1), f[0], { id: 'fm', change: retune });
+    khz1 = FL.counter(FL.range(0, 9, 1), f[1].charAt(0), { id: 'fk', change: retune });
+    khz2 = FL.counter(FL.range(0, 95, 5, 2), f[1].slice(1), { id: 'fs', change: retune });
+    box.querySelector('#k1').appendChild(mhz.el); box.querySelector('#k2').appendChild(khz1.el); box.querySelector('#k3').appendChild(khz2.el);
+    function msg(t) { box.querySelector('#r-msg').innerHTML = ER.gloss(t || ''); }
+    function name(fr) { return { '118.405': 'FELLSTEAD TOWER', '129.830': 'BARLEY HALL', '130.105': 'HAGG HILL GLIDERS', '122.355': 'HARTMOOR TOWER', '120.180': 'HARTMOOR RADAR' }[fr] || ''; }
+    function showLog() {
+      var l = box.querySelector('#r-log');
+      if (R.f === TOWER) l.innerHTML = '<p class="hiss">Fellstead Tower. (On this frequency, the tower is your partner: talk.)</p>';
+      else if (R.f === FARM) l.innerHTML = R.log.length ? R.log.map(function (x) { return '<p class="' + x[2] + '"><b>' + x[0] + '</b> ' + x[1] + '</p>'; }).join('') : '<p class="hiss">A hiss.</p>';
+      else l.innerHTML = '<p class="hiss">' + ({ '130.105': 'The gliders packed up an hour ago. Only a hiss.', '122.355': 'Hartmoor, a long way behind you now: faint voices, not for you.', '120.180': 'Hartmoor Radar: nothing. It shut at four.' }[R.f] || 'A hiss, and nobody.') + '</p>';
+      l.scrollTop = l.scrollHeight;
+    }
+    function line() {
+      var s = (R.f === FARM ? '&ldquo;Hotel Foxtrot, Golf Hotel Golf, ' : '&ldquo;') + '<button type="button" class="cyc" id="c0">' + (OPEN[pick[0]] || '&hellip;') + '</button> ' +
+        (pick[0] === 4 ? '' : 'Relaying for Fellstead Tower: ') + 'hold over the <button type="button" class="cyc" id="c1">' + PLACE[pick[1]] + '</button> at <button type="button" class="cyc" id="c2">' + SAY[HT[pick[2]]] + '</button> feet, QNH <button type="button" class="cyc" id="c3">' + SAY[Q[pick[3]]] + '</button>.&rdquo;';
+      box.querySelector('#r-line').innerHTML = s;
+      [OPEN, PLACE, HT, Q].forEach(function (list, i) {
+        box.querySelector('#c' + i).addEventListener('click', function () { pick[i] = (pick[i] + 1) % list.length; ER.flag('a3-pick', pick); ER.sfx.tick(0.5); line(); });
+      });
+    }
+    function retune() {
+      var was = R.f;
+      R.f = mhz.value() + '.' + khz1.value() + khz2.value(); save();
+      FL.show({ freq: R.f });
+      box.querySelector('#r-f').textContent = R.f; box.querySelector('#r-n').textContent = name(R.f);
+      if (was === TOWER && R.f !== TOWER) FL.bump('away');
+      if (R.f === TOWER && was !== TOWER) { FL.bump('home'); back(); }
+      if (R.f === FARM && !R.heard) {
+        R.heard = 1; save(); paint();
+        setTimeout(function () {
+          hear('Barley Hall, Hotel Foxtrot. Glenda? Anybody? &hellip; Well, I can see the windmill, and the motorway, and that&rsquo;s about all. The quarry&rsquo;s gone in the rain, and so has the water tower. Forty minutes of fuel. Where do you want me?');
+          showLog();
+        }, 700);
+      }
+      showLog(); line(); msg('');
+    }
+    box.querySelector('#tx').addEventListener('click', function () {
+      FL.sfx.crackle();
+      if (R.f === TOWER) { msg('You are on the tower&rsquo;s own frequency: the tower is your partner. Say it out loud.'); return; }
+      if (R.f !== FARM) { msg('You call. Nobody answers. Only the hiss.'); return; }
+      var it = items(), o = pick[0];
+      log('YOU', box.querySelector('#r-line').textContent.replace(/[“”]/g, '').replace(/…\s*/, ''), 'me');
+      if (!R.sent) {
+        if (o) { hear(o === 4 ? 'Negative what? I haven&rsquo;t said anything yet. Who&rsquo;s that?' : 'Eh? Who&rsquo;s that? I haven&rsquo;t asked you anything.'); showLog(); return; }
+        R.sent = it;
+        R.back = ER.check('relay', it) ? 'windmill-2500-1018' : it;      /* he hears what he expects to hear */
+        save(); paint();
+        setTimeout(function () { hear('Hotel Foxtrot. Thanks, Fellstead. ' + words(R.back).charAt(0).toUpperCase() + words(R.back).slice(1) + '. Er. I think.'); showLog(); }, 900);
+        return;
+      }
+      if (R.done) { setTimeout(function () { hear('Yes, yes, I&rsquo;ve got it. Windmill, fifteen hundred, one zero zero eight. Go and land, you.'); showLog(); }, 700); return; }
+      if (o === 4) {
+        R.corr = 'neg-' + it; R.back = it;
+        if (ER.check('relay', it)) R.done = 1;
+        save(); paint();
+        setTimeout(function () {
+          hear(R.done ? 'Ah. Sorry. Hold over the windmill at one thousand five hundred, QNH one zero zero eight. Wilco. And thank you, Fellstead&rsquo;s student. Good luck with the landing.' : 'Ah, sorry. ' + words(it).charAt(0).toUpperCase() + words(it).slice(1) + '.');
+          showLog();
+          if (R.done) { document.body.classList.add('held'); msg('Now go back to the tower&rsquo;s frequency and tell the tower.'); }
+        }, 900);
+        return;
+      }
+      if (o === 0) { setTimeout(function () { hear('Yes, yes, I heard you the first time. ' + words(R.back).charAt(0).toUpperCase() + words(R.back).slice(1) + '.'); showLog(); }, 800); return; }
+      setTimeout(function () { hear('Lovely. ' + words(R.back).charAt(0).toUpperCase() + words(R.back).slice(1) + ' it is, then.'); showLog(); }, 800);
+    });
+    function back() {
+      if (!R.corr || nextFile) return;
+      var file = ER.exit([R.corr], { wait: true });
+      if (!file) { ER.sfx.no(); msg('You are back with the tower. Tell them exactly what Hedley read back last. Is it what the tower wanted?'); return; }
+      nextFile = file; ER.flag('a3-file', file); paint();
+      msg('Back on Fellstead Tower. The receiver light flickers: the tower is listening.');
+      setTimeout(function () {
+        ER.closeAll(); busy = true;
+        ER.narrate([
+          'Back on the tower&rsquo;s frequency, you tell the tower what Hedley read back, word for word. On the other end, somebody lets out a long breath.',
+          'Below you on the right, the microlight stops wandering, climbs a little, and settles into slow circles round the windmill, five hundred feet below you.',
+          'Ahead, through the drizzle, there is a darker patch that might be a town, and might be Fellstead.'
+        ], function () { busy = false; paint(); });
+      }, 2400);
+    }
+    ER.open('ov-lock', box);
+    box.querySelector('#r-f').textContent = R.f; box.querySelector('#r-n').textContent = name(R.f);
+    line(); showLog();
+    if (R.f === TOWER && R.corr && !nextFile) back();
+  });
+
+  /* ---------- things ---------- */
+  FL.thing('#mill', 'windmill', 'A windmill on its own little hill, below you on the right, its sails still. Something very small is going round and round it.', isBusy);
+  FL.thing('#ml', 'microlight', function () { return R.done ? 'Hedley&rsquo;s microlight, circling the windmill, lower than you and well away from your way in.' : 'A microlight: a wing, a seat, an engine and a man in a woolly hat, going round the windmill as if he were waiting for somebody to tell him what to do.'; }, isBusy);
+  FL.thing('#strip', 'farm strip', 'A strip of grass on a farm, with a barn at one end. The bottom end of it is shining: standing water.', isBusy);
+  FL.thing('#quarry', 'quarry', 'Straight ahead, on your way in to Fellstead: a quarry, a pale scar in the ground.', isBusy);
+  FL.thing('#wtower', 'water tower', 'Far off on the left, half hidden by the rain: something tall that might be a water tower.', isBusy);
+  FL.thing('#i-asi', 'airspeed', 'Ninety knots.', isBusy);
+  FL.thing('#i-ai', null, 'Wings level.', isBusy);
+  FL.thing('#i-alt', null, 'Two thousand feet, on 1008.', isBusy);
+  FL.thing('#i-di', null, 'One six zero, on the DI and on the compass.', isBusy);
+  FL.thing('#i-comp', null, 'One six zero.', isBusy);
+  FL.thing('#i-clock', null, 'The clock on the panel.', isBusy);
+  FL.thing('#i-xpdr', null, 'The transponder, answering the radar.', isBusy);
+  $('#knee').addEventListener('click', function () { if (!busy) FL.knee(['route', 'radio', 'hal', 'brief', 'freqs'], 'freqs'); });
+  if (window.Link) Link.follow($('#go'), 'farm');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

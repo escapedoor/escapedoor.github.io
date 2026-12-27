@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Under the Cloud · Home Before Dark</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-duo.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="cockpit.css">
+<style>
+  body{--bg:#22262b;--accent:#ff9f6a;--font-display:'Fraunces',serif;--font-ui:'Barlow Condensed',sans-serif;--font-body:'EB Garamond',serif;
+    --tc-bg:rgba(26,28,32,.95);--tc-ink:#f0eeea;--cap-bg:rgba(24,26,30,.93);--panel:#23262b;--face-bg:#30343a;--q-ink:#ffd2b0;--fade:#0c0d0f;--hud-bg:rgba(22,24,28,.84)}
+  .red{animation:red 2.2s steps(1,end) infinite}
+  .red.b{animation-delay:1.1s}
+  @keyframes red{50%{opacity:.15}}
+  #hillg{transition:transform 3s ease-in-out}
+  #cloudb{transition:transform 3s ease-in-out}
+  .wisp{animation:wisp 9s ease-in-out infinite alternate}
+  @keyframes wisp{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+  .dz{animation:dz 1s linear infinite}.dz.b{animation-delay:.35s}.dz.c{animation-delay:.7s}
+  @keyframes dz{from{transform:translate(0,0);opacity:0}20%{opacity:.6}to{transform:translate(-30px,90px);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d4248"/><stop offset="1" stop-color="#7c8186"/></linearGradient>
+  <linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3630"/><stop offset="1" stop-color="#46523f"/></linearGradient>
+  <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient>
+</defs>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#skyG)"/>
+<rect x="-1600" y="300" width="4800" height="1400" fill="#4a5640"/>
+<g opacity=".7"><path d="M-1600 330H3200M-1600 380H3200M-1600 450H3200" stroke="#3c4634" stroke-width="3"/><path d="M200 300L-200 560M600 300L420 560M1000 300L1180 560M1400 300L1800 560" stroke="#3c4634" stroke-width="2"/></g>
+<!-- the hill and its mast: they rise or sink as the plane goes down or up -->
+<g id="hillg">
+  <g id="hill" class="hot"><path d="M380 304Q560 236 760 214Q960 230 1180 304Z" fill="url(#hillG)"/><path d="M520 268Q700 236 900 250" stroke="#25302a" stroke-width="3" fill="none" opacity=".6"/></g>
+  <g id="mast" class="hot"><path d="M792 216L800 84L808 216Z" fill="none" stroke="#1b1e20" stroke-width="3"/><path d="M795 190h10M797 160h7M798 130h5M799 104h3" stroke="#1b1e20" stroke-width="2"/>
+    <circle class="red" cx="800" cy="84" r="6" fill="#ff3b2a"/><circle class="red b" cx="800" cy="150" r="5" fill="#ff3b2a"/><circle cx="800" cy="84" r="16" fill="#ff3b2a" opacity=".18"/></g>
+</g>
+<!-- the bottom of the cloud -->
+<g id="cloudb"><path id="cloud" class="hot" d="M-1000 -700H2600V70Q2300 96 2000 74T1500 96T1100 70T700 98T300 72T-100 94T-1000 78Z" fill="#555b61"/>
+  <g class="wisp" fill="#61676d" opacity=".9"><ellipse cx="300" cy="86" rx="180" ry="16"/><ellipse cx="900" cy="96" rx="220" ry="14"/><ellipse cx="1400" cy="84" rx="160" ry="15"/></g></g>
+<g stroke="#d0d6da" stroke-width="2" opacity=".5" pointer-events="none"><path class="dz" d="M300 160l-8 20M900 120l-8 20M1300 220l-8 20"/><path class="dz b" d="M600 200l-8 20M1100 160l-8 20M1450 120l-8 20"/><path class="dz c" d="M450 120l-8 20M1000 260l-8 20M760 180l-8 20"/></g>
+<g id="cockpit"></g>
+<rect x="-1000" y="-700" width="3600" height="2400" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Past the mast</button>
+
+<script src="words.js"></script>
+<script src="../../assets/engine.js"></script>
+<script src="../../assets/link.js"></script>
+<script src="fly.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = true, told = {}, nextFile = null, NOW = 1008;
+  $('#cockpit').innerHTML = FL.cockpit({ panel: '#2d2b29', frame: '#18171a' });
+
+  ER.init({
+    theme: 'duo', story: 'tower-a', storyTitle: 'Home Before Dark', id: 'cloud', no: 'II', title: 'Under the Cloud',
+    go: 'Look ahead',
+    intro: [
+      'The DI had drifted: it said 85 when the plane was really flying 100. You set it to the compass with the PUSH knob, put the bug on the tower&rsquo;s heading, one six zero, and turned. The tower had found you from three things that only you could see: the lake with the island on your left, the motorway right under you, and the power station ahead and to the right.',
+      'Two minutes to four. The drizzle is steady now, and the cloud is lower than it was. Straight ahead, on the way home, there is a hill with a mast on top.'
+    ],
+    looks: FL.looks({ hill: 'the hill ahead', mast: 'the mast', cloud: 'the cloud above' }),
+    exit: {"next":"relay","w":{"1302983c":"be1b3cc7"}}, tags: {"qnh":["3715f839"]},
+    hints: hints, onBegin: begin
+  });
+
+  told = ER.flag('a2-told') || {}; nextFile = ER.flag('a2-file') || null;
+  var qnh = ER.flag('a2-qnh') || 1018, trueAlt = ER.flag('a2-true') || 1700;
+  function ind() { return trueAlt + (qnh - NOW) * 30; }
+  function tell(k) { if (told[k]) return false; told[k] = 1; ER.flag('a2-told', told); return true; }
+  function isBusy() { return busy; }
+  function save() { ER.flag('a2-qnh', qnh); ER.flag('a2-true', trueAlt); }
+  function view() {                                   /* the higher the plane, the lower the hill and the closer the cloud */
+    var d = (trueAlt - 1700) / 10;
+    $('#hillg').setAttribute('transform', 'translate(0 ' + (d * 1.1).toFixed(1) + ')');
+    $('#cloudb').setAttribute('transform', 'translate(0 ' + (d * 0.7).toFixed(1) + ')');
+  }
+  FL.show({ di: 160, hdg: 160, bug: 160, ind: ind(), qnh: qnh, h: 15, m: 58 }); view();
+
+  function paint() {
+    $('#go').classList.toggle('on', !!nextFile);
+    ER.pips((told.told ? 1 : 0) + (qnh === NOW ? 1 : 0) + (nextFile ? 1 : 0), 3);
+    if (nextFile) FL.card([['Tell your partner', ['&ldquo;Golf Hotel Golf, level at two thousand feet, QNH one zero zero eight.&rdquo;']], ['Ask your partner', ['&ldquo;Can you see me higher on the radar now?&rdquo;']]]);
+    else FL.card([['Tell your partner', ['&ldquo;Fellstead Tower, Golf Hotel Golf. My altimeter says &hellip; feet. The pressure in its window is &hellip;&rdquo;', '&ldquo;I can see a hill with a mast ahead. Its red light looks &hellip;&rdquo;']], ['Ask your partner', ['&ldquo;What is the QNH now?&rdquo;', '&ldquo;What altitude should I fly?&rdquo;']]]);
+  }
+  function hints() {
+    if (nextFile) return ['go', ['You are at two thousand feet on the new pressure, above the mast and under the cloud.']];
+    return ['qnh', [
+      'Tell the tower what your altimeter says, and what pressure is in its little window. The tower has the radar, which knows your height, and the weather reports.',
+      'Read the briefing page on your kneeboard. When was that pressure measured? Ask the tower for the QNH now, and read it back.',
+      'Click the altimeter. Set the new QNH in the window and watch the needles move. Then fly to the altitude the tower gives you, and level off.'
+    ]];
+  }
+  function begin() {
+    paint();
+    if (nextFile) { busy = false; ER.say('Two thousand feet, on the new pressure. The mast is below you.'); return; }
+    if (told.intro) { busy = false; ER.say('The hill, the mast with its red lights, and the cloud sitting on top of both.'); return; }
+    ER.narrate([
+      'The hill grows out of the grey. You can see the mast properly now: thin, with a red light on top and another half way up, blinking slowly.',
+      'Your altimeter says two thousand feet. The hill is under a thousand. You should be well above everything. So why does the red light on top of the mast look so nearly level with your eyes?'
+    ], function () { busy = false; tell('intro'); paint(); });
+  }
+
+  /* ---------- the altimeter: the lock ---------- */
+  var flying = false;
+  $('#i-alt').addEventListener('click', function () {
+    if (busy) return;
+    if (nextFile) { ER.say('Two thousand feet on 1008. The cloud is just above you, and that is where it can stay.'); return; }
+    var api, pk, tk;
+    function pic() { return '<svg viewBox="0 0 200 200">' + FL.alt(ind(), qnh) + '</svg>'; }
+    api = FL.look({ kicker: 'On the panel', title: 'The altimeter', pic: pic(),
+      text: '<p>The short hand counts thousands of feet, the long hand hundreds. The knob sets the pressure in the little window; the throttle and the control column take you up or down.</p>' +
+        '<div class="knobs"><label>Pressure (hPa)</label><span id="k-qnh"></span><label>Fly to (feet)</label><span id="k-alt"></span></div>',
+      acts: [{ id: 'level', label: 'Fly to it and level off', fn: function (a) { fly(a); } }] });
+    pk = FL.counter(FL.range(995, 1030, 1), String(qnh), { id: 'kqnh', change: function (v) {
+      var was = ind(); qnh = parseInt(v, 10); save(); FL.show({ qnh: qnh, ind: ind() }); api.pic(pic());
+      if (qnh === NOW && tell('dropped')) { paint(); api.msg('The needles swing DOWN as you turn the knob: ' + 'the altimeter, on the new pressure, shows how high you really are. You were never at two thousand. The mast is closer than you thought.'); }
+      else if (qnh !== NOW && was !== ind()) api.msg('');
+    } });
+    tk = FL.counter(FL.range(1000, 3000, 100), '2000', { id: 'kalt' });
+    api.box.querySelector('#k-qnh').appendChild(pk.el); api.box.querySelector('#k-alt').appendChild(tk.el);
+    function fly(a) {
+      if (flying) return;
+      tell('told');
+      var target = parseInt(tk.value(), 10), from = trueAlt, to = target - (qnh - NOW) * 30, i = 0, n = 12;
+      if (to === from) { a.msg('The altimeter already shows that. You are level there.'); check(a, target); return; }
+      flying = true; FL.sfx.power(to > from);
+      a.msg(to > from ? 'A little more power, the nose up a touch: climbing &hellip;' : 'A little less power, the nose down a touch: descending &hellip;');
+      var t = setInterval(function () {
+        i++; trueAlt = Math.round(from + (to - from) * i / n); FL.show({ ind: ind() }); a.pic(pic()); view();
+        if (i >= n) { clearInterval(t); flying = false; save(); check(a, target); }
+      }, 160);
+    }
+    function check(a, target) {
+      var file = ER.exit([qnh + '|' + target], { wait: true });
+      if (file) {
+        nextFile = file; ER.flag('a2-file', file); FL.bump('level'); paint();
+        a.msg('Level at two thousand feet on 1008. The red light of the mast is well below the nose now, and the grey bottom of the cloud is just above it.');
+        setTimeout(function () {
+          ER.closeAll(); busy = true;
+          ER.narrate([
+            'The mast slides past below you on the left, its red light blinking at nothing. Above you, close enough to touch, is the ragged grey underside of the cloud.',
+            'Hal&rsquo;s rhyme, which you thought was silly at the briefing: HIGH TO LOW, LOOK OUT BELOW. It is not silly. You will never think it is silly again.',
+            'The tower comes back on the radio. There is somebody else out in the rain, and the tower needs your help.'
+          ], function () { busy = false; paint(); });
+        }, 2600);
+        return;
+      }
+      ER.sfx.no();
+      if (trueAlt >= 2200) {
+        trueAlt = 2100; save(); FL.show({ ind: ind() }); a.pic(pic()); view();
+        a.msg('Grey. Everything goes grey: you are in the cloud, and you cannot see the ground or the mast. You push the nose down at once and come out underneath. A student pilot does not belong in there. What altitude did the tower give you?');
+      } else if (!ER.check('qnh', String(qnh))) a.msg(qnh === 1018 ? 'Level, on the altimeter. But that pressure in the window is the one Hal gave you at one o&rsquo;clock. Has it changed? Ask the tower for the QNH now, and read it back.' : 'That is not a pressure anybody has given you. Ask the tower for the QNH, and read it back.');
+      else if (trueAlt < 1950) a.msg('The red light on top of the mast is nearly level with your eyes. Much too close. What altitude did the tower give you?');
+      else a.msg('Level, out of the cloud, and above the mast. But it is not the altitude the tower gave you. Read it back.');
+    }
+  });
+
+  /* ---------- the rest ---------- */
+  FL.thing('#hill', null, 'Hagg Hill, according to your route card: a long dark hump of moor, and the cloud sitting on it like a lid.', isBusy);
+  FL.thing('#mast', 'mast', function () { return nextFile ? 'The mast, below you now, blinking.' : 'A thin mast on top of the hill, with a red light on top and another half way up. Masts like that have red lights so that pilots can see them. You can see it. That is the worrying part.'; }, isBusy);
+  FL.thing('#cloud', 'cloud base', 'The bottom of the cloud: grey, ragged, and not far above you. Hal&rsquo;s rule: stay out of it. In cloud you cannot see the ground, or the mast, and you are not trained to fly by instruments alone.', isBusy);
+  FL.thing('#i-asi', 'airspeed', 'Ninety knots.', isBusy);
+  FL.thing('#i-ai', null, 'Wings level.', isBusy);
+  FL.thing('#i-clock', null, 'The clock on the panel.', isBusy);
+  FL.thing('#i-di', null, 'The DI and the compass agree now: one six zero.', isBusy);
+  FL.thing('#i-comp', null, 'The compass, settled on one six zero.', isBusy);
+  FL.thing('#i-xpdr', null, 'The transponder, still answering the radar. The tower can see you.', isBusy);
+  FL.thing('#i-radio', null, 'Fellstead Tower, one one eight decimal four zero five.', isBusy);
+  $('#knee').addEventListener('click', function () { if (!busy) FL.knee(['route', 'radio', 'hal', 'brief'], 'brief'); });
+  if (window.Link) Link.follow($('#go'), 'weather');
+  $('#go').addEventListener('click', function () { if (nextFile && !busy) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>
