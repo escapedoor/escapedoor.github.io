@@ -64,6 +64,28 @@
   .tape{opacity:0;transition:opacity .7s}
   .jig.done .tape{opacity:.8}
   .jig.done .slot{opacity:0}
+  .pcG{font-family:'Patrick Hand',cursive;font-size:25px;fill:#6f6a60;pointer-events:none}
+
+  /* Mrs Bell's black book: three names, and what you have against each charge */
+  .chg{width:min(1060px,96vw);background:#20241f;padding:14px 18px 14px;box-shadow:0 26px 70px rgba(0,0,0,.6);border-radius:5px}
+  .chg h5{margin:0 2px 10px;font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:#f6b93b}
+  .chg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .ch{background:#fffef7;color:#1f2f63;padding:10px 14px 12px;border-radius:2px;display:flex;flex-direction:column;min-width:0}
+  .ch b{display:block;font-family:'Alfa Slab One',serif;font-weight:normal;font-size:19px;letter-spacing:.03em;color:#b3372b}
+  .ch.out b{text-decoration:line-through;color:#8a8478}
+  .ch p{margin:3px 0 8px;font-family:'Patrick Hand','Caveat',cursive;font-size:20px;line-height:1.22;flex:1}
+  .ch-slot{min-height:92px;border:2px dashed #b9ae8c;border-radius:3px;padding:4px;display:grid;background:#f6f1e0}
+  .ch-slot:empty:before{content:'Not so, because \2026';align-self:center;text-align:center;font-family:'Patrick Hand',cursive;font-size:19px;color:#a89f84}
+  .ch-tray{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;min-height:150px;padding:8px;border:1px dashed rgba(255,255,255,.28);border-radius:4px;align-content:start}
+  .fact{padding:6px 9px 5px;background:#fff6b8;color:#2a2a2a;font-family:'Patrick Hand','Caveat',cursive;font-size:17px;line-height:1.16;box-shadow:0 4px 10px rgba(0,0,0,.4);
+    border-left:5px solid #1f7a76;-webkit-user-select:none;user-select:none;cursor:grab}
+  .fact.held{outline:3px solid #f6b93b;outline-offset:1px}
+  .fact.fly{position:fixed;z-index:90;box-shadow:0 14px 30px rgba(0,0,0,.55);transform:rotate(-2deg)}
+  .ch-slot .fact{box-shadow:none}
+  .chg.holding .ch-slot .fact{pointer-events:none}
+  .chg-foot{display:flex;gap:14px;align-items:center;margin-top:10px}
+  .chg-msg{flex:1;margin:0;min-height:68px;font-size:17.5px;line-height:1.36;font-style:italic;color:#fbe9c2}
+  .chg .btn{--accent:#f6b93b;color:#f6b93b}.chg .btn:hover{color:#20241f}
 </style>
 </head>
 <body>
@@ -250,13 +272,14 @@
 </svg>
 </div>
 <button type="button" class="gobtn" id="noteBtn">Put the note together</button>
+<button type="button" class="gobtn" id="bookBtn">Answer Mrs Bell</button>
 
 <script src="words.js"></script>
 <script src="cast.js"></script>
 <script src="../../assets/engine.js"></script>
 <script>
 (function () {
-  var $ = ER.$, svg = $('#scene'), ros = $('#ros'), busy = false, solved = false, noteDone = false, gotWheel = false, pinning = false;
+  var $ = ER.$, svg = $('#scene'), ros = $('#ros'), busy = false, solved = false, noteDone = false, gotWheel = false, charging = false, cleared = null, pinning = false;
   var heard = { dot: 0, alfie: 0, nash: 0 }, RX = 1150, RY = 318;
 
   function E(n, a, inner) {
@@ -294,26 +317,26 @@
     theme: 'mystery', story: 'gloria', storyTitle: 'Where Is Gloria?', id: 'teas', no: 'III', title: 'The Tea Tent',
     go: 'Follow your nose',
     intro: [
-      'The wider path. The scarecrow in the middle: not the tallest, and not the shortest. The longer bridge. The older shed. The squeak went that way, and so did you.',
-      'On the other side of the gate is the back of the tea tent. A wheelbarrow is standing in the doorway. It has one wheel, and there are orange seeds in it.',
+      'The wide path, as Miss Tan saw. The scarecrow in the middle, which is neither the tallest nor the smallest. Then the long bridge, whatever she supposed, because nobody gets forty-one kilos up three steps single-handed. (She would have told you that it could never get across. It got across.) And straight on past the older shed.',
+      'Beyond the gate is the back of the tea tent. A wheelbarrow is standing in the doorway. It has one wheel, and there are orange seeds in it.',
       'Inside, the queue goes all the way round the tent. Something smells wonderful.'
     ],
-    exit: {"next":"prize","w":{"b79d4315":"3c0dea8f"}}, tags: {},
+    exit: {"next":"hall","w":{"a96834b8":"0f792dc5"}}, tags: {"c1":["7e0d1094"],"c2":["57bd3aa4"],"c3":["ba98d5a7"],"said":["efd8d625","cd331f46","c74da083"],"proof":["a4076e51","50f6f212","28ab9dda"]},
     hints: hints,
     onBegin: begin
   });
 
   var HALF = '<p>Alfie!</p><p>Take the barrow.</p><p>Fetch me the pumpkin for the soup.</p><p>It is in the show tent, by the back door,</p><div class="tear"></div>';
   var WHOLE = HALF + '<p>under the table, in the green box.</p><p>NOT the big one on the table!</p><p>That one is Mr Pegg&rsquo;s.</p><p class="sign">Gran x</p>';
-  var SCRAP = '<p>That one is M&hellip;</p><p>&hellip;r Pegg&rsquo;s.</p><p>Gran x</p>';
+  var SCRAP = '<p>That one is M&hellip;</p><p>&hellip;r Pegg&rsquo;s.</p><p>Gran x</p><p style="margin-top:10px;font-family:\'Patrick Hand\',cursive;font-weight:normal;font-size:.72em;color:#6f6a60">And one in pencil, on different paper: &hellip;nions &middot; cream &middot; SALT !!</p>';
   var NAMES = { pot: 'the big pot', tomato: 'the little pot', cups: 'Mr Nash&rsquo;s cups', bucket: 'the bucket', barrow: 'the wheelbarrow', board: 'the blackboard',
     cake: 'the cake', saw: 'the saw', dot: 'Dot', alfie: 'Alfie', nash: 'Mr Nash' };
   var REPLY = {
     pot: 'For a moment nobody in the tea tent says anything at all. Then Mr Pegg asks, very politely, for a spoon.',
-    tomato: '&ldquo;That one is tomato, dear,&rdquo; says Dot. &ldquo;Nobody has asked for it all morning.&rdquo;',
-    cups: 'Four empty cups. Mr Nash looks at them, and then at you, and puts down his fifth cup very slowly. But the cups are empty now.',
+    tomato: '&ldquo;That one is tomato, dear,&rdquo; says Dot. &ldquo;Nobody has asked for it all morning.&rdquo; Whatever became of Gloria, she did not turn into a tomato.',
+    cups: 'Four empty cups. Mr Nash looks at them, and then at you, and puts down his fifth cup very slowly. Some of her has certainly been through here. But the cups are empty now.',
     bucket: 'Mr Pegg looks into the bucket of orange peel and goes very white. &ldquo;That is her coat,&rdquo; he says. &ldquo;Where is the rest of her?&rdquo;',
-    barrow: 'Seeds, and nothing else. She was in the wheelbarrow at ten o&rsquo;clock. She is not in it now.',
+    barrow: 'Seeds, and nothing else. She was in this wheelbarrow at ten o&rsquo;clock, when Miss Tan saw her go by. She is not in it now.',
     board: 'Mrs Bell reads the blackboard. Then she reads it again. &ldquo;Oh dear,&rdquo; she says. &ldquo;But you cannot pin first prize on a blackboard.&rdquo;',
     cake: 'Carrot cake. That is the wrong vegetable.',
     saw: 'The saw did the hard work. It did not win anything.',
@@ -330,32 +353,37 @@
     if (!heard.nash) left.push('the tall man at the end of the counter');
     if (left.length) return ['talk', [
       'Three people in this tent have something to tell you. You have not finished with ' + (left.length > 1 ? left.slice(0, -1).join(', ') + ' and ' : '') + left[left.length - 1] + '.',
-      'Click on each person and keep clicking Next to the last page. One of them has something in his pocket for you.'
+      'Click on each of them and keep clicking Next to the last page. One of them has something in his pocket for you.'
     ]];
     if (!gotWheel) return ['wheel', [
-      'Alfie says the other half of the note went under the wheelbarrow, and he ran over it. Where is the wheelbarrow now?',
+      'Alfie says the other half of the note blew under the wheelbarrow, and he ran over it. Where is that wheelbarrow now?',
       'It is in the doorway on the right. Click on it, and look at the wheel.'
     ]];
     if (!noteDone) return ['note', [
-      'You have Alfie&rsquo;s half of the note and four scraps. Use the button at the bottom to put them all on the counter.',
-      'Drag each scrap to its place under Alfie&rsquo;s half. Is a scrap the wrong way up? Click it to turn it. It only drops into place when it is the right way up.',
-      'Read every scrap. The words must go on from one piece to the next: &ldquo;under the ta&rdquo; needs &ldquo;ble&rdquo;. The scrap with Gran&rsquo;s name on it goes at the bottom, on the right.'
+      'You have Alfie&rsquo;s half of the note and a handful of scraps. Use the button at the bottom to lay them all out on the counter.',
+      'Drag each scrap to its place under Alfie&rsquo;s half. Is a scrap the wrong way up? Click it to turn it. It only drops into place when it is the right way up. One scrap is not Gran&rsquo;s at all: look at what it is written with.',
+      'Read every scrap. The words have to run on from one piece to the next: &ldquo;under the ta&rdquo; needs &ldquo;ble&rdquo;. The scrap with Gran&rsquo;s name on it goes at the bottom, on the right. The pencil scrap stays on the counter.'
+    ]];
+    if (!cleared) return ['book', [
+      'Mrs Bell will accept only two kinds of answer: something you saw with your own eyes, or something that is down in writing. Three of the slips are only what people say about themselves. Put those aside first.',
+      'Of the slips that are left, two are perfectly true and answer nothing. For each name, ask yourself exactly what Mrs Bell is accusing that person of. Then find the fact that makes it impossible.',
+      'Mr Nash: think about wheels. Alfie: she says he read the words NOT THE BIG ONE and took Gloria all the same. Those words are on the bottom half of the note. Where did you find the first piece of that half, back in the first room: inside the tent, or outside it? Dot: she says Dot sent for Gloria. What did Dot actually write?'
     ]];
     return ['pin', [
-      'Read the whole note again in your Notebook. Which pumpkin did Gran want? Which one did Alfie bring her?',
-      'Gran&rsquo;s own pumpkin is still in the green box under the table. You saw it there. So what did Dot cut up with a saw this morning?',
-      'Gloria is not round any more. Dot told you which pot the pumpkin went into. Drag the red rosette onto that pot.'
+      'Read the whole note again in your Notebook. Which pumpkin did Gran ask for? Which one did Alfie bring her?',
+      'Gran&rsquo;s own pumpkin is still in the green box under the table: you saw it there. So what was it that Dot had to cut up with a saw this morning?',
+      'Gloria is not round any longer. Dot told you which pot the pumpkin went into. Drag the red rosette onto that pot.'
     ]];
   }
-  function pips() { ER.pips(heard.dot + heard.alfie + heard.nash + (noteDone ? 1 : 0), 4); }
+  function pips() { ER.pips(heard.dot + heard.alfie + heard.nash + (noteDone ? 1 : 0) + (cleared ? 1 : 0), 5); }
   function begin() {
     pips();
     ER.narrate([
-      'It is warm in the tea tent, and loud. Cups, spoons, and people saying &ldquo;Mmm&rdquo;.',
+      'It is warm in the tea tent, and loud: cups, spoons, and a great many people saying &ldquo;Mmm&rdquo;.',
       'A boy in yellow boots is carrying cups. A tall man is sitting at the end of the counter. The woman behind it has not stopped smiling since you came in.'
     ]);
   }
-  function ready() { $('#noteBtn').classList.toggle('on', !!(heard.alfie && gotWheel && !noteDone)); }
+  function ready() { $('#noteBtn').classList.toggle('on', !!(heard.alfie && gotWheel && !noteDone)); $('#bookBtn').classList.toggle('on', !!(charging && !cleared)); }
 
   /* ---------- things to look at ---------- */
   function thing(sel, word, line) {
@@ -363,20 +391,20 @@
   }
   thing('#board', 'blackboard', 'The blackboard. Tea, cake, and the soup of the day. The soup of the day is pumpkin, at one pound a cup.');
   thing('#lights', null, 'Little lights, all the way across the tent.');
-  thing('#pot', 'ladle', 'A very big pot. It is more than half full of thick orange soup, and it smells wonderful.');
+  thing('#pot', 'ladle', 'A very big pot, still more than half full of thick orange soup. It smells wonderful.');
   thing('#tomato', 'pot', 'A little red pot with the lid on.');
   thing('#cups', null, 'Four empty cups, one inside another. Somebody has enjoyed himself.');
   thing('#cake', 'carrot cake', 'A carrot cake under a glass cover. A wasp would like to get in.');
-  thing('#saw', 'saw', 'A saw, on a kitchen counter. There is something orange on its teeth.');
-  thing('#bucket', 'peel', 'A bucket of orange peel. A lot of orange peel. And seeds all over the floor.');
+  thing('#saw', 'saw', 'A saw, which is an odd thing to find on a kitchen counter. There is something orange on its teeth.');
+  thing('#bucket', 'peel', 'A bucket of orange peel. A great deal of orange peel, in pieces as thick as your hand. And seeds all over the floor.');
   thing('#dothand', null, '&ldquo;Have a cup, dear,&rdquo; says Dot. &ldquo;One pound. It&rsquo;s still hot.&rdquo;');
   $('#barrow').addEventListener('click', function (e) {
     if (busy) return;
     ER.wordAt(e.clientX, e.clientY, 'wheelbarrow');
     if (gotWheel) return ER.say('The tea tent&rsquo;s wheelbarrow. One wheel, and it squeaks. There are orange seeds in it.');
     gotWheel = true; ER.sfx.paper(); $('#wheelHot').classList.add('done'); $('#wheelScraps').setAttribute('opacity', 0);
-    ER.say('The tea tent&rsquo;s wheelbarrow. One wheel. There are orange seeds in it, and two more scraps of paper are stuck to the wheel with mud.', 8000);
-    ER.addClue('scrap3', 'Two scraps from the wheel', SCRAP, 'scrap', 'Torn paper');
+    ER.say('The tea tent&rsquo;s wheelbarrow. One wheel. There are orange seeds in it, and three more scraps of paper are stuck to the wheel with mud: two in blue ink, and one in pencil.', 9000);
+    ER.addClue('scrap3', 'Three scraps from the wheel', SCRAP, 'scrap', 'Torn paper');
     ready();
   });
 
@@ -390,28 +418,28 @@
     });
   }
   talk('dot', 'dot', 'Dot Pringle, in the tea tent', null, [
-    'Soup, dear? It&rsquo;s the best I have ever made. Everybody says so. Mr Nash has had four cups.',
-    { q: 'Where did you get the pumpkin?', a: 'I grew it myself. I left it in the show tent at half past eight, in a green box, while I was helping Iris with the tablecloths. Under a table, out of the way.' },
-    'At a quarter to ten I was chopping onions and I couldn&rsquo;t leave the stove. So I wrote Alfie a note and sent him to fetch it with the barrow.',
-    'He was back in twenty minutes. I did think it was bigger than I remembered. A lot bigger. I thought, well done, Dot. I had to borrow a saw.',
-    { q: 'There are two pots.', a: 'The big one is the pumpkin soup. The little one is tomato, for people who don&rsquo;t like pumpkin. Nobody has asked for that one.' },
-    { q: 'Have you heard about Mr Pegg&rsquo;s pumpkin?', a: 'Stolen! Poor Walter. Who would do a thing like that? Have some soup, dear. You look worried.' }
+    'Soup, dear? It&rsquo;s the best I have ever made, and I am not the only one who says so. Mr Nash has had four cups already.',
+    { q: 'Where did the pumpkin come from?', a: 'Out of my own garden. I grew it myself. I left it in the show tent at half past eight, in a green box, while I was helping Iris with the tablecloths. Under a table, where nobody would fall over it.' },
+    'At a quarter to ten I was up to my elbows in onions and couldn&rsquo;t leave the stove. So I wrote Alfie a note, as clearly as I know how, and sent him off with the barrow to fetch it.',
+    'He was back within twenty minutes. I did think it had grown since I last saw it. Grown a good deal. I thought, well done, Dot. I had to borrow a saw to get into it.',
+    { q: 'There are two pots.', a: 'The big one is the pumpkin soup. The little one is tomato, for people who can&rsquo;t stand pumpkin. Nobody has asked for it yet.' },
+    { q: 'Have you heard about Mr Pegg&rsquo;s pumpkin?', a: 'Stolen! Poor Walter. Who would do such a thing? Have some soup, dear. You look worried.' }
   ]);
   talk('alfie', 'alfie', 'Alfie Pringle, in the tea tent', 'Take his half of the note', [
     'I did what the note said.',
-    'Gran was busy, so she wrote it all down. Take the barrow, fetch the pumpkin. So I did. I came back the quick way, through the allotments.',
-    'It was windy behind the show tent. I was untying the door when the wind took the note out of my hand. I caught half of it. The other half went under the barrow, and I ran over it.',
-    'But I had read the top half already. It says the pumpkin is in the show tent, by the back door. There was only one pumpkin by the back door. It was on the table.',
-    { q: 'Was it heavy?', a: 'It was heavier than me. I&rsquo;m thirty-eight kilos. So I made a slope with a plank and rolled it into the barrow. I thought Gran would be pleased.' },
+    'Gran was busy, so she wrote it all down. Take the barrow, fetch the pumpkin. So I did. And I came back the quick way, through the allotments.',
+    'It was windy round the back of the show tent. I was untying the door when the wind snatched the note out of my hand and tore it in two. I caught the top half. The rest blew under the barrow, and I ran over it on my way in.',
+    'But I had read the top half already. It says the pumpkin is in the show tent, by the back door. And there was only one pumpkin by the back door, as far as I could see. It was on the table.',
+    { q: 'Was it heavy?', a: 'It was heavier than me, and I&rsquo;m thirty-eight kilos. So I leaned a plank against the table and rolled it down into the barrow. I thought Gran would be pleased.' },
     { q: 'Have you still got your half of the note?', a: 'It&rsquo;s in my pocket. It&rsquo;s a bit sticky. Sorry.' }
   ], function () {
     ER.addClue('half', 'Alfie’s half of the note', HALF, 'gnote', 'Torn paper');
   });
   talk('nash', 'nash', 'Ted Nash, in the tea tent', null, [
     'Before you ask: no. I did not take Walter Pegg&rsquo;s pumpkin.',
-    'I have come second to that man five times. I want to beat him. I don&rsquo;t want to win because his pumpkin has gone. Where is the fun in that?',
-    { q: 'Mrs Bell saw you with a wheelbarrow at ten o&rsquo;clock.', a: 'At five to ten. I was taking my barrow back to my shed. It was empty. Ask Olive Tan. She sees everything.' },
-    'I have been sitting at this counter since a quarter past eleven. This is my fifth cup of soup. I don&rsquo;t even like pumpkin. I only grow them. But this one is very good.'
+    'I have come second to that man five times. I want to beat him. I don&rsquo;t want to win because his pumpkin has vanished. Where would be the fun in that?',
+    { q: 'Mrs Bell saw you with a wheelbarrow at about ten.', a: 'At five to ten, if she wants to be exact, and Iris generally does. I was taking my barrow back to my shed, and there was nothing in it. Ask Olive Tan. She misses nothing.' },
+    'I have been sitting at this counter since a quarter past eleven, and this is my fifth cup of soup. I don&rsquo;t even like pumpkin. I only grow them. But this one is remarkably good.'
   ]);
 
   /* ---------- the note: five pieces ---------- */
@@ -431,11 +459,14 @@
       lines: [[26, 366, 'That one is M', 126]] },
     { id: 'br', tx: -128, ty: 96, r: 0, c: [308, 377],
       poly: '160,316 220,321 280,315 340,322 400,314 460,320 460,440 164,440 158,410 162,380 156,350',
-      lines: [[168, 366, 'r Pegg&rsquo;s.', 84], [330, 414, 'Gran x', 62]] }
+      lines: [[168, 366, 'r Pegg&rsquo;s.', 84], [330, 414, 'Gran x', 62]] },
+    { id: 'sl', stray: true, tx: 150, ty: 262, r: 90, c: [62, 54],
+      poly: '0,4 44,0 86,6 124,2 120,52 126,108 80,102 40,108 2,104 6,56',
+      lines: [[14, 36, '&hellip;nions', 76], [14, 68, 'cream', 60], [14, 98, 'SALT !!', 84]] }
   ];
   function openNote() {
     var box = ER.el('div', 'jig' + (noteDone ? ' done' : '')), s, jsvg, msg;
-    s = '<p class="jig-say">Alfie&rsquo;s half is on the counter. Put the four scraps back where they belong. <b>Drag</b> a scrap to move it. <b>Click</b> it to turn it.</p>' +
+    s = '<p class="jig-say">Alfie&rsquo;s half is on the counter. Put back the scraps that belong to it. <b>Drag</b> a scrap to move it. <b>Click</b> it to turn it.</p>' +
       '<svg viewBox="0 0 1180 590" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="jg" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#fffaf0"/>' +
       '<rect width="30" height="60" fill="#d2452f" opacity=".22"/><rect width="60" height="30" fill="#d2452f" opacity=".22"/></pattern>' +
       '<clipPath id="jc"><rect width="1180" height="590"/></clipPath></defs>' +
@@ -451,18 +482,18 @@
     ER.glossIn(box, '.jig-say');
     jsvg = box.querySelector('svg'); msg = box.querySelector('.jig-msg');
     function put(p) { p.g.setAttribute('transform', 'translate(' + p.tx.toFixed(1) + ' ' + p.ty.toFixed(1) + ') rotate(' + p.r + ' ' + p.c[0] + ' ' + p.c[1] + ')'); }
-    function left() { return PIECES.filter(function (p) { return !p.home; }).length; }
+    function left() { return PIECES.filter(function (p) { return !p.home && !p.stray; }).length; }
     function tell() {
       var n = left();
       msg.textContent = noteDone ? 'The note is whole again. It is in your Notebook.' : (n === 4 ? '' : n + (n === 1 ? ' scrap' : ' scraps') + ' to go.');
     }
     PIECES.forEach(function (p) {
       var pts = 'M' + p.poly.split(' ').join('L') + 'Z', t = '';
-      p.lines.forEach(function (l) { t += E('text', { x: l[0], y: l[1], 'class': 'pcT', textLength: l[3], lengthAdjust: 'spacingAndGlyphs' }, l[2]); });
+      p.lines.forEach(function (l) { t += E('text', { x: l[0], y: l[1], 'class': p.stray ? 'pcG' : 'pcT', textLength: l[3], lengthAdjust: 'spacingAndGlyphs' }, l[2]); });
       p.g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       p.g.setAttribute('class', 'pc' + (p.home ? ' home' : '')); p.g.setAttribute('data-id', p.id);
-      p.g.innerHTML = E('path', { d: pts, fill: '#000', opacity: 0.22, transform: 'translate(4 5)' }) + E('path', { d: pts, fill: p.id === 'top' ? '#fbf4dc' : '#f3ead0', stroke: '#c9b98c', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }) +
-        (p.id === 'top' ? '' : E('clipPath', { id: 'jm-' + p.id }, E('path', { d: pts })) +
+      p.g.innerHTML = E('path', { d: pts, fill: '#000', opacity: 0.22, transform: 'translate(4 5)' }) + E('path', { d: pts, fill: p.id === 'top' ? '#fbf4dc' : (p.stray ? '#e6ecee' : '#f3ead0'), stroke: p.stray ? '#aab6ba' : '#c9b98c', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }) +
+        (p.id === 'top' || p.stray ? (p.stray ? E('path', { d: 'M8 30h110M8 62h112M8 92h112', stroke: '#9fc0cf', 'stroke-width': 1.2 }) + E('path', { d: 'M-6 96L70 -8', stroke: '#6e5234', 'stroke-width': 22, opacity: 0.2, 'clip-path': 'url(#jm-sl)' }) + E('clipPath', { id: 'jm-sl' }, E('path', { d: pts })) : '') : E('clipPath', { id: 'jm-' + p.id }, E('path', { d: pts })) +
           E('path', { d: TYRE, stroke: '#6e5234', 'stroke-width': 30, opacity: 0.24, 'clip-path': 'url(#jm-' + p.id + ')' }) +
           E('path', { d: TYRE, stroke: '#4a3520', 'stroke-width': 30, opacity: 0.2, 'stroke-dasharray': '4 13', 'clip-path': 'url(#jm-' + p.id + ')' })) + t;
       jsvg.querySelector('#jp').appendChild(p.g); put(p);
@@ -476,8 +507,9 @@
           p.tx = Math.max(-p.c[0] + 40, Math.min(1140 - p.c[0], q.x - sx)); p.ty = Math.max(-p.c[1] + 40, Math.min(550 - p.c[1], q.y - sy)); put(p);
         },
         end: function (e, moved) {
-          var lay = jsvg.querySelector('#jp'), near = Math.abs(p.tx - NX) < 30 && Math.abs(p.ty - NY) < 30;
+          var lay = jsvg.querySelector('#jp'), near = !p.stray && Math.abs(p.tx - NX) < 30 && Math.abs(p.ty - NY) < 30;
           if (!moved) { p.r = (p.r + 90) % 360; put(p); ER.sfx.paper(); }
+          if (p.stray) { if (moved && p.tx > NX - 90 && p.tx < NX + 440 && p.ty > NY + 130 && p.ty < NY + 420) msg.textContent = 'This scrap is in pencil, on paper with lines. Whatever it was, it was never part of Gran\u2019s note.'; else tell(); return; }
           if (near && p.r === 0) {
             p.tx = NX; p.ty = NY; p.home = true; put(p); p.g.classList.add('home'); ER.sfx.click();
             lay.insertBefore(p.g, lay.firstChild);
@@ -501,13 +533,77 @@
         ER.narrate([
           'Alfie reads the whole note over your shoulder. His lips move.',
           '&ldquo;Under,&rdquo; he says, very quietly. &ldquo;It says under.&rdquo;',
-          'Somebody is standing behind you. It is Mrs Bell, with Mr Pegg, and she is holding a red rosette. &ldquo;Well?&rdquo; she says. &ldquo;You followed the wheel. Where is Gloria?&rdquo;',
-          'She puts the rosette into your hand. &ldquo;First prize goes on the winner. Go and pin it on her.&rdquo;'
-        ], function () { busy = false; pinning = true; ros.classList.add('given'); });
+          'Somebody is standing behind you. It is Mrs Bell, with Mr Pegg at her elbow. She has a red rosette in one hand and her black book in the other.',
+          '&ldquo;I followed you across the allotments,&rdquo; she says, &ldquo;and I have three names in this book. One of them belongs to a thief. I will cross a name out for something you have SEEN, or for something that is down in WRITING. Not for what people say about themselves. Every thief I ever met said it wasn&rsquo;t him.&rdquo;'
+        ], function () { busy = false; charging = true; ready(); openBook(); });
       } });
     }, 2600);
   }
   $('#noteBtn').addEventListener('click', function () { if (!busy) openNote(); });
+
+  /* ---------- Mrs Bell's three names ---------- */
+  var CHARGES = [
+    ['c1', 'Ted Nash', '&ldquo;I saw him with my own eyes, at about ten, crossing the field with a wheelbarrow.&rdquo;'],
+    ['c2', 'The boy', '&ldquo;He took her on purpose. A child of eleven can read NOT THE BIG ONE.&rdquo;'],
+    ['c3', 'Dot Pringle', '&ldquo;She sent him to fetch her. The best soup she ever made, she says. I dare say it is!&rdquo;']
+  ], FACTS = [
+    ['heavy', 'the pumpkin weighs three kilos more than Alfie does.'],
+    ['nashsays', 'Mr Nash says that he would never want to win that way.'],
+    ['not', 'the note is in her own handwriting, and it says: NOT the big one on the table! That one is Mr Pegg&rsquo;s.'],
+    ['cups', 'Mr Nash is on his fifth cup of the soup.'],
+    ['mud', 'the bottom half of the note never went into the tent with him. A piece of it was lying in the mud outside the back door, with a wheel mark across it.'],
+    ['alfiesays', 'Alfie says that he only did as the note told him.'],
+    ['wheels', 'the barrow that left your tent runs on one wheel. Mr Nash&rsquo;s has two, and it is clean and dry.'],
+    ['dotsays', 'Dot says that she grew that pumpkin in her own garden.']
+  ], laid = {}, bookTries = 0;
+  function openBook() {
+    var box = ER.el('div', 'chg'), tray, msg, wait = false, s;
+    s = '<h5>Mrs Bell&rsquo;s black book &middot; three names</h5><div class="chg-row">';
+    CHARGES.forEach(function (c, i) { s += '<div class="ch" data-c="' + c[0] + '"><b>' + (i + 1) + '. ' + c[1] + '</b><p>' + c[2] + '</p><div class="ch-slot" data-c="' + c[0] + '"></div></div>'; });
+    s += '</div><div class="ch-tray">' + FACTS.map(function (f) { return '<div class="fact dnd-item" data-r="' + f[0] + '">&hellip; ' + f[1] + '</div>'; }).join('') + '</div>' +
+      '<div class="chg-foot"><p class="chg-msg"></p><button type="button" class="btn" id="putit">Put it to Mrs Bell</button></div>';
+    box.innerHTML = s;
+    tray = box.querySelector('.ch-tray'); msg = box.querySelector('.chg-msg');
+    function say(t) { msg.innerHTML = ER.gloss(t); }
+    function slot(k) { return box.querySelector('.ch-slot[data-c="' + k + '"]'); }
+    function read() { laid = {}; CHARGES.forEach(function (c) { var n = slot(c[0]).querySelector('.fact'); if (n) laid[c[0]] = n.getAttribute('data-r'); }); }
+    CHARGES.forEach(function (c) { var n = laid[c[0]] && tray.querySelector('.fact[data-r="' + laid[c[0]] + '"]'); if (n) slot(c[0]).appendChild(n); });
+    ER.dnd(box, { item: '.fact', slot: '.ch-slot', home: tray, lock: function () { return wait; }, change: read });
+    function holding() { setTimeout(function () { box.classList.toggle('holding', !!box.querySelector('.fact.held')); }, 0); }
+    box.addEventListener('pointerup', holding); box.addEventListener('click', holding);
+    box.querySelector('#putit').addEventListener('click', function () {
+      var i, k, said = 0, moved = 0, ok = 0;
+      if (wait || cleared) return;
+      read();
+      for (i = 0; i < 3; i++) if (!laid[CHARGES[i][0]]) { say('&ldquo;Three names,&rdquo; says Mrs Bell, &ldquo;and I want an answer to each of them. ' + CHARGES[i][1] + ' has none yet.&rdquo;'); return; }
+      for (i = 0; i < 3; i++) {
+        k = CHARGES[i][0];
+        if (ER.check(k, laid[k])) ok++;
+        else if (ER.check('said', laid[k])) said++;
+        else if (ER.check('proof', laid[k])) moved++;
+      }
+      if (ok === 3) {
+        wait = true; cleared = [laid.c1, laid.c2, laid.c3].join(','); pips(); ready(); ER.sfx.ok();
+        ER.$$('.ch', box).forEach(function (n) { n.classList.add('out'); });
+        say('Mrs Bell unscrews her pen. She crosses out TED NASH. She crosses out THE BOY. She looks at Dot for some time, and then she crosses out DOT PRINGLE as well.');
+        setTimeout(function () {
+          ER.closeAll(); busy = true;
+          ER.narrate([
+            '&ldquo;Then nobody stole her,&rdquo; says Mrs Bell. &ldquo;Nineteen years as Show Secretary, and I have never had to write that before.&rdquo; She shuts the book. &ldquo;So where IS she?&rdquo;',
+            'She puts the red rosette into your hand. &ldquo;First prize goes on the winner. Go and pin it on her, wherever she has got to.&rdquo;'
+          ], function () { busy = false; pinning = true; ros.classList.add('given'); });
+        }, 4200);
+        return;
+      }
+      ER.sfx.no(); bookTries++;
+      say(said ? '&ldquo;No,&rdquo; says Mrs Bell. &ldquo;One of those, at least, is only what somebody says about himself. So would a thief. Give me what you saw, or what is written down.&rdquo;' :
+        moved ? '&ldquo;No,&rdquo; says Mrs Bell. &ldquo;There is a good fact in there, but you have put it against the wrong name. It does not answer what I said about that person.&rdquo;' :
+        '&ldquo;No,&rdquo; says Mrs Bell. &ldquo;One of those is perfectly true, and it proves nothing whatever. Read what I am accusing each of them OF.&rdquo;');
+    });
+    say('Three names, and what Mrs Bell has against each. Answer every charge with ONE fact: drag a yellow slip onto it, or click the slip and then the name.');
+    ER.open('ov-lock', box);
+  }
+  $('#bookBtn').addEventListener('click', function () { if (!busy && charging && !cleared) openBook(); });
 
   /* ---------- first prize: pin it on Gloria ---------- */
   var ZONES = [['bucket', 926, 700, 1046, 834], ['saw', 902, 540, 1022, 580], ['cups', 384, 480, 478, 566], ['cake', 484, 496, 580, 572],
@@ -524,10 +620,10 @@
       move: function (e, moved) { if (!moved) return; var p = ER.pt(svg, e); x = p.x - ox; y = p.y - oy; ros.style.transform = 'translate(' + x + 'px,' + y + 'px)'; },
       end: function (e, moved) {
         var id = moved ? zoneAt(x, y) : null;
-        if (!moved) return ER.say('The first-prize rosette. Drag it onto Gloria, wherever she is now.');
+        if (!moved) return ER.say('The first-prize rosette. Drag it onto Gloria, wherever she has got to.');
         if (!id) { home(); return ER.say('You cannot pin a rosette on nothing. Drag it onto a thing.'); }
         ER.sfx.click();
-        if (ER.exit([id], { delay: 7600 })) {
+        if (ER.exit([cleared + '|' + id], { delay: 7600 })) {
           solved = true; busy = true;
           ER.say('You pin the red rosette on ' + NAMES[id] + '. ' + REPLY[id], 7600);
           return;

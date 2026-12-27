@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Village Hall · Where Is Gloria?</title>
+<link rel="stylesheet" href="../../assets/fonts-base.css">
+<link rel="stylesheet" href="../../assets/fonts-mystery.css">
+<link rel="stylesheet" href="../../assets/engine.css">
+<link rel="stylesheet" href="gloria.css">
+<style>
+  body{--bg:#4a3220;--accent:#e0b04a;--font-display:'IM Fell English SC',serif;--font-ui:'Oswald',sans-serif;--font-body:'Outfit',Arial,sans-serif;
+    --tc-bg:linear-gradient(#f4ecd6 0,#e6d8b2 100%);--tc-ink:#2b2015;
+    --cap-bg:rgba(250,244,226,.97);--cap-ink:#2b2015;--panel:#fbf5e4;--panel-ink:#2b2015;--q-ink:#7a2f24;
+    --hud-bg:rgba(52,32,18,.9);--hud-ink:#fbf1d6;--hud-line:rgba(251,241,214,.36);--ov-bg:rgba(30,18,10,.78);--fade:#f4ecd6}
+  .tc-theme{color:#2c6a3f}
+  .tc-room{font-size:clamp(40px,6.4vw,86px);letter-spacing:.03em;color:#7a2f24}
+  .tc .btn,.tk .btn{--accent:#7a2f24}
+  .tc .btn:hover:not([disabled]),.tk .btn:hover:not([disabled]){color:#fbf5e4}
+  .cap{border-top-color:#7a2f24;box-shadow:0 14px 44px rgba(30,16,6,.45)}
+  .cap em{color:#7a2f24}
+  .tk{border-color:#d2c097}
+  .tk-name{font-size:30px;letter-spacing:.03em;color:#7a2f24}
+  .tk-role{color:#2c6a3f}
+
+  .goldH{font-family:'IM Fell English SC',serif;font-size:25px;letter-spacing:3px;fill:#e6c66a;text-anchor:middle}
+  .gold{font-family:'IM Fell English SC',serif;font-size:19px;letter-spacing:1px;fill:#d9b65a}
+  .ruleH{font-family:'IM Fell English SC',serif;font-size:19px;letter-spacing:2px;fill:#2b2015;text-anchor:middle}
+  .tiny{font-family:'Oswald',sans-serif;font-weight:600;font-size:10px;letter-spacing:1.5px;fill:#2b2015;text-anchor:middle}
+  .agT{font-family:'IM Fell English SC',serif;font-size:22px;letter-spacing:3px;fill:#fbf5e4;text-anchor:middle}
+  .dust{animation:dust 14s linear infinite;opacity:0}
+  .dust.d2{animation-delay:-5s;animation-duration:18s}.dust.d3{animation-delay:-9s;animation-duration:11s}.dust.d4{animation-delay:-2s;animation-duration:16s}
+  @keyframes dust{0%{opacity:0;transform:translate(0,0)}20%{opacity:.8}80%{opacity:.6}100%{opacity:0;transform:translate(-60px,90px)}}
+  .flag{animation:flag 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+  @keyframes flag{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+  #pend{animation:pend 2s ease-in-out infinite alternate;transform-origin:1180px 262px}
+  @keyframes pend{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+  .glint{animation:glint 3.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes glint{0%,70%,100%{opacity:0;transform:scale(.3)}80%{opacity:1;transform:scale(1)}}
+  #agenda.ready #agPaper{animation:agGlow 1.8s steps(2,end) infinite}
+  @keyframes agGlow{50%{filter:brightness(1.12)}}
+  .gobtn{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);z-index:35;display:none;padding:13px 30px;border:2px solid #7a2f24;
+    color:#fbf5e4;background:#7a2f24;font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:.16em;text-transform:uppercase;border-radius:4px;
+    box-shadow:0 8px 22px rgba(30,16,6,.5)}
+  .gobtn.on{display:block}
+  .gobtn:hover{background:#e0b04a;border-color:#e0b04a;color:#2b2015}
+
+  /* the agenda: five motions, each wanting a decision and a rule */
+  .agd{width:min(940px,95vw);background:#fbf5e4;color:#2b2015;padding:0 30px 16px;box-shadow:0 26px 70px rgba(0,0,0,.6);border-radius:3px}
+  .agd h5{margin:0 -30px 6px;padding:13px 30px 10px;background:#2c6a3f;color:#fbf5e4;font-family:'IM Fell English SC',serif;font-weight:normal;font-size:25px;letter-spacing:.06em}
+  .agd h5 small{float:right;margin-top:8px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+  .mo{display:grid;grid-template-columns:34px 1fr 168px 104px;gap:12px;align-items:center;padding:9px 0 8px;border-bottom:1px dotted #b9a97a}
+  .mo i{font-family:'IM Fell English SC',serif;font-style:normal;font-size:27px;color:#7a2f24;text-align:center}
+  .mo p{margin:0;font-family:'EB Garamond',Georgia,serif;font-size:21px;line-height:1.22}
+  .mo p small{display:block;margin-top:1px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#7b6c4c}
+  .mo button{height:46px;border:2px dashed #b3a078;border-radius:4px;background:#fffdf4;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#9a8c68;cursor:pointer}
+  .mo button:hover{border-color:#7a2f24}
+  .mo .mv.yes{border:3px solid #2c6a3f;color:#2c6a3f;background:#eef6ea;transform:rotate(-2deg)}
+  .mo .mv.no{border:3px solid #b3372b;color:#b3372b;background:#fbeeea;transform:rotate(1.5deg)}
+  .mo .mr.set{border:2px solid #2b2015;color:#2b2015;background:#f3ead0}
+  .agd-foot{display:flex;gap:14px;align-items:center;margin-top:10px}
+  .agd-msg{flex:1;margin:0;min-height:72px;font-size:17.5px;line-height:1.36;font-style:italic;color:#7a2f24}
+  .agd .btn{--accent:#7a2f24}.agd .btn:hover{color:#fbf5e4}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8c9a2"/><stop offset=".3" stop-color="#efe3c2"/><stop offset="1" stop-color="#e6d8b2"/></linearGradient>
+  <linearGradient id="panelG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f6238"/><stop offset="1" stop-color="#6d4725"/></linearGradient>
+  <pattern id="panels" width="170" height="260" patternUnits="userSpaceOnUse"><rect width="170" height="260" fill="none"/><rect x="14" y="26" width="142" height="212" fill="none" stroke="#5a391c" stroke-width="3"/><rect x="18" y="30" width="134" height="204" fill="none" stroke="#a7784a" stroke-width="1.500"/></pattern>
+  <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d5730"/><stop offset="1" stop-color="#5c3d20"/></linearGradient>
+  <linearGradient id="baizeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7350"/><stop offset="1" stop-color="#235a3d"/></linearGradient>
+  <linearGradient id="silverG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa6ad"/><stop offset=".35" stop-color="#f4f8fa"/><stop offset=".65" stop-color="#c2ccd2"/><stop offset="1" stop-color="#8794a0"/></linearGradient>
+  <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86caef"/><stop offset="1" stop-color="#e6f5fb"/></linearGradient>
+  <linearGradient id="beamG" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".42"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
+  <radialGradient id="lampG"><stop offset="0" stop-color="#fff3c4" stop-opacity=".7"/><stop offset=".5" stop-color="#ffe29a" stop-opacity=".18"/><stop offset="1" stop-color="#ffe29a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="50%" cy="48%" r="74%"><stop offset="0" stop-color="#1c0f06" stop-opacity="0"/><stop offset=".7" stop-color="#1c0f06" stop-opacity=".12"/><stop offset="1" stop-color="#120a04" stop-opacity=".55"/></radialGradient>
+  <clipPath id="winClip"><rect x="1352" y="170" width="196" height="330"/></clipPath>
+</defs>
+
+<!-- wall, panelling, floor -->
+<rect x="-1000" y="-700" width="3600" height="1140" fill="url(#wallG)"/>
+<rect x="-1000" y="92" width="3600" height="10" fill="#b79c6a"/><rect x="-1000" y="102" width="3600" height="3" fill="#8f7648"/>
+<rect x="-1000" y="436" width="3600" height="260" fill="url(#panelG)"/><rect x="-1000" y="436" width="3600" height="260" fill="url(#panels)"/>
+<rect x="-1000" y="428" width="3600" height="12" fill="#5a391c"/><rect x="-1000" y="428" width="3600" height="4" fill="#a7784a"/>
+<rect x="-1000" y="690" width="3600" height="900" fill="url(#floorG)"/>
+<g id="boards" stroke="#4d3219" stroke-width="2.500" fill="none"></g>
+<rect x="-1000" y="686" width="3600" height="9" fill="#3f2913"/>
+<path d="M1352 500L1548 500L1120 900L700 900Z" fill="url(#beamG)" pointer-events="none"/>
+
+<!-- the lamps -->
+<g pointer-events="none">
+  <path d="M400 -700V86" stroke="#2b2015" stroke-width="3"/>
+  <path d="M370 118L400 84L430 118Z" fill="#2c6a3f"/><ellipse cx="400" cy="120" rx="30" ry="6" fill="#fff3c4"/><circle cx="400" cy="130" r="120" fill="url(#lampG)"/>
+</g>
+
+<!-- the noticeboard, with the rules -->
+<g id="board" class="hot">
+  <rect x="66" y="166" width="252" height="244" rx="4" fill="#7a5433"/><rect x="78" y="178" width="228" height="220" fill="#3f7350"/>
+  <g transform="rotate(-1.500 180 280)">
+    <rect x="98" y="192" width="136" height="188" fill="#000" opacity=".18" transform="translate(4 5)"/>
+    <rect x="98" y="192" width="136" height="188" fill="#fbf3da"/>
+    <text x="166" y="218" class="ruleH">RULES</text><text x="166" y="232" class="tiny">PRINTED 1987</text>
+    <path d="M110 246h112M110 258h104M110 270h112M110 282h90M110 294h112M110 306h100M110 318h112M110 330h96M110 342h112M110 354h70" stroke="#5a4a2c" stroke-width="2"/>
+    <path d="M110 368h112" stroke="#5a4a2c" stroke-width="1" stroke-dasharray="2 2"/>
+    <circle cx="166" cy="198" r="4.500" fill="#b3372b"/>
+  </g>
+  <g transform="rotate(4 270 230)"><rect x="244" y="196" width="52" height="64" fill="#f6c3b0"/><path d="M252 212h36M252 222h36M252 232h24" stroke="#8a4a3a" stroke-width="2"/><circle cx="270" cy="201" r="3.500" fill="#f2c230"/></g>
+  <g transform="rotate(-3 270 320)"><rect x="246" y="286" width="50" height="70" fill="#d6ecf0"/><path d="M254 302h34M254 312h34M254 322h34M254 332h20" stroke="#3f6a7a" stroke-width="2"/><circle cx="271" cy="291" r="3.500" fill="#2c6a3f"/></g>
+</g>
+
+<!-- the goat of 2008 -->
+<g id="goat" class="hot">
+  <path d="M410 172L432 150L454 172" stroke="#5a391c" stroke-width="2" fill="none"/>
+  <rect x="372" y="172" width="120" height="132" fill="#5a391c"/><rect x="382" y="182" width="100" height="112" fill="#e9e2cc"/>
+  <ellipse cx="432" cy="262" rx="34" ry="22" fill="#cdbf9d"/>
+  <path d="M414 250q-2-34 18-36t22 34q-2 22-20 22t-20-20z" fill="#f6f1e0" stroke="#8a7a5a" stroke-width="1.500"/>
+  <path d="M420 218q-12-18-4-28M446 218q12-18 4-28" stroke="#8a7a5a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M412 228l-14 6 12 6M454 228l14 6-12 6" fill="#f6f1e0" stroke="#8a7a5a" stroke-width="1.500"/>
+  <circle cx="424" cy="236" r="2.600" fill="#2b2015"/><circle cx="442" cy="236" r="2.600" fill="#2b2015"/><path d="M428 252q5 4 10 0" stroke="#8a7a5a" stroke-width="2" fill="none"/>
+  <path d="M433 262q-2 12 0 18" stroke="#f6f1e0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M440 254q14-6 20 4q-10 10-20 2z" fill="#6ea83c"/>
+  <rect x="408" y="308" width="48" height="13" rx="2" fill="#d9b65a"/><text x="432" y="318.500" class="tiny">2008</text>
+</g>
+
+<!-- the board of winners -->
+<g id="honours" class="hot">
+  <rect x="556" y="118" width="488" height="200" rx="6" fill="#2e1c0e"/><rect x="566" y="128" width="468" height="180" fill="none" stroke="#d9b65a" stroke-width="2"/>
+  <text x="800" y="160" class="goldH">HEAVIEST PUMPKIN</text><path d="M640 172h320" stroke="#d9b65a" stroke-width="1.500"/>
+  <g id="hrows"></g>
+</g>
+
+<!-- the clock: half past two -->
+<g id="clock" class="hot">
+  <rect x="1150" y="150" width="60" height="150" rx="6" fill="#5a391c"/><rect x="1160" y="246" width="40" height="46" fill="#2e1c0e"/>
+  <g id="pend"><path d="M1180 250V280" stroke="#d9b65a" stroke-width="2"/><circle cx="1180" cy="282" r="6" fill="#d9b65a"/></g>
+  <circle cx="1180" cy="196" r="36" fill="#5a391c"/><circle cx="1180" cy="196" r="29" fill="#fbf7ea"/>
+  <g id="ticks" stroke="#2b2015" stroke-width="2"></g>
+  <path id="hH" d="M1180 196l14.500-3.900" stroke="#2b2015" stroke-width="4" stroke-linecap="round"/><path id="hM" d="M1180 196v23" stroke="#2b2015" stroke-width="2.600" stroke-linecap="round"/><circle cx="1180" cy="196" r="3" fill="#b3372b"/>
+</g>
+
+<!-- the window on the green -->
+<g id="window" class="hot">
+  <rect x="1340" y="158" width="220" height="354" fill="#5a391c"/>
+  <rect x="1352" y="170" width="196" height="330" fill="url(#skyG)"/>
+  <g clip-path="url(#winClip)">
+    <ellipse cx="1420" cy="226" rx="46" ry="12" fill="#fff"/><ellipse cx="1450" cy="216" rx="28" ry="11" fill="#fff"/>
+    <path d="M1352 400q40-26 80-8t70-12 50 10v120h-200z" fill="#5a9a3e"/><rect x="1352" y="430" width="196" height="80" fill="#93c552"/>
+    <path d="M1372 430L1430 372L1488 430Z" fill="#fdfaf0"/><rect x="1380" y="430" width="100" height="44" fill="#f3ead4"/><path d="M1430 372V352" stroke="#6b5f48" stroke-width="2"/><path class="flag" d="M1430 352l18 5-18 5z" fill="#f4c430"/>
+    <path d="M1352 300Q1450 350 1548 290" stroke="#8a6a3a" stroke-width="2" fill="none"/>
+    <g id="wflags"></g>
+  </g>
+  <path d="M1450 170V500M1352 334H1548" stroke="#5a391c" stroke-width="8"/>
+  <rect x="1330" y="508" width="240" height="14" fill="#6d4725"/>
+  <path d="M1340 150H1396Q1380 330 1344 512H1340Z" fill="#b3372b"/><path d="M1560 150H1504Q1520 330 1556 512H1560Z" fill="#b3372b"/>
+  <path d="M1350 160Q1366 330 1348 500M1550 160Q1534 330 1552 500" stroke="#8f2a20" stroke-width="3" fill="none"/>
+  <rect x="1322" y="140" width="256" height="14" rx="5" fill="#d9b65a"/>
+</g>
+<g fill="#fff8d6" pointer-events="none"><circle class="dust" cx="1300" cy="560" r="2.400"/><circle class="dust d2" cx="1220" cy="620" r="2"/><circle class="dust d3" cx="1380" cy="600" r="1.800"/><circle class="dust d4" cx="1140" cy="700" r="2.200"/></g>
+
+<!-- chairs stacked in the corner -->
+<g id="chairs" class="hot">
+  <ellipse cx="170" cy="700" rx="110" ry="9" fill="#000" opacity=".25"/>
+  <g stroke="#c9a15a" stroke-width="7" stroke-linecap="round" fill="none"><path d="M96 700V520M244 700V520M96 520h148"/></g>
+  <g fill="#b3372b"><rect x="92" y="640" width="156" height="14" rx="3"/><rect x="92" y="616" width="156" height="14" rx="3"/><rect x="92" y="592" width="156" height="14" rx="3"/><rect x="92" y="568" width="156" height="14" rx="3"/><rect x="92" y="544" width="156" height="14" rx="3"/></g>
+  <rect x="104" y="484" width="132" height="40" rx="6" fill="#c2452f"/>
+</g>
+
+<!-- the committee, such as it is -->
+<g id="pegg" class="hot"><rect x="424" y="330" width="136" height="230" fill="transparent"/><use href="#ch-pegg" x="410" y="345" width="164" height="213"/></g>
+<g id="bell" class="hot"><rect x="732" y="330" width="136" height="230" fill="transparent"/><use href="#ch-iris" x="718" y="342" width="164" height="213"/></g>
+<g id="nash" class="hot"><rect x="1040" y="320" width="136" height="240" fill="transparent"/><use href="#ch-nash" x="1022" y="330" width="172" height="224"/></g>
+
+<!-- the table -->
+<ellipse cx="800" cy="784" rx="560" ry="16" fill="#000" opacity=".3"/>
+<path d="M290 584H1310L1288 550H312Z" fill="#2f7350"/><path d="M290 584H1310" stroke="#1d4a32" stroke-width="3"/>
+<rect x="290" y="584" width="1020" height="192" fill="url(#baizeG)"/>
+<path d="M420 588q-8 90 4 186M700 588q8 90-2 186M980 588q-6 90 4 186M1200 588q8 80 0 186" stroke="#1d4a32" stroke-width="2.500" fill="none" opacity=".7"/>
+<path d="M290 776h1020" stroke="#d9b65a" stroke-width="5" stroke-dasharray="3 5"/>
+
+<g id="cup" class="hot">
+  <rect x="604" y="536" width="64" height="14" rx="2" fill="#2b2015"/><rect x="627" y="512" width="18" height="26" fill="url(#silverG)"/>
+  <path d="M600 444h72q0 70-36 70t-36-70z" fill="url(#silverG)"/><path d="M600 454q-20 2-18 22t24 20M672 454q20 2 18 22t-24 20" stroke="#aeb9c0" stroke-width="5.500" fill="none"/>
+  <ellipse cx="636" cy="444" rx="36" ry="7" fill="#dfe6ea"/>
+  <path class="glint" d="M618 462l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="#fff"/>
+</g>
+<g id="book" class="hot">
+  <path d="M902 548h128l-8-34h-112z" fill="#7a2f24"/><path d="M908 544h116l-6-26h-104z" fill="#fbf5e4"/><path d="M966 518v26" stroke="#c9b98c" stroke-width="2"/>
+  <path d="M916 526h40M916 534h40M976 526h40M976 534h36" stroke="#8a7a5a" stroke-width="1.600"/>
+  <rect x="902" y="546" width="128" height="8" fill="#5a1f18"/>
+  <path d="M940 518v-12h12v12M992 518v-9h10v9" fill="#f2c230"/><path d="M1012 520v-14h9v14" fill="#9fd0e0"/>
+</g>
+<g id="gavel" class="hot">
+  <ellipse cx="840" cy="548" rx="26" ry="6" fill="#5a391c"/><rect x="822" y="524" width="36" height="20" rx="5" fill="#8f6238"/><rect x="826" y="528" width="28" height="4" fill="#b98a4e"/>
+  <path d="M840 534L884 510" stroke="#8f6238" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g id="agenda" class="hot">
+  <g id="agPaper" transform="rotate(-1.200 800 670)">
+    <rect x="700" y="596" width="200" height="158" fill="#000" opacity=".25" transform="translate(5 6)"/>
+    <rect x="700" y="596" width="200" height="158" fill="#fbf5e4"/><rect x="700" y="596" width="200" height="34" fill="#2c6a3f"/>
+    <text x="800" y="621" class="agT">AGENDA</text>
+    <g stroke="#5a4a2c" stroke-width="2.200"><path d="M730 650h150M730 672h150M730 694h150M730 716h150M730 738h150"/></g>
+    <g fill="#7a2f24"><circle cx="716" cy="650" r="4"/><circle cx="716" cy="672" r="4"/><circle cx="716" cy="694" r="4"/><circle cx="716" cy="716" r="4"/><circle cx="716" cy="738" r="4"/></g>
+  </g>
+</g>
+
+<!-- the front row, from behind -->
+<g pointer-events="none" opacity=".92">
+  <g fill="#2e1c0e"><rect x="60" y="836" width="250" height="90" rx="14"/><rect x="390" y="846" width="250" height="90" rx="14"/><rect x="1010" y="846" width="250" height="90" rx="14"/><rect x="1330" y="836" width="250" height="90" rx="14"/></g>
+  <g fill="#5a391c"><rect x="76" y="848" width="218" height="80" rx="9"/><rect x="406" y="858" width="218" height="80" rx="9"/><rect x="1026" y="858" width="218" height="80" rx="9"/><rect x="1346" y="848" width="218" height="80" rx="9"/></g>
+</g>
+<rect x="-1000" y="-700" width="3600" height="2300" fill="url(#vig)" pointer-events="none"/>
+</svg>
+</div>
+<button type="button" class="gobtn" id="go">Go out to the prize-giving</button>
+
+<script src="words.js"></script>
+<script src="cast.js"></script>
+<script src="../../assets/engine.js"></script>
+<script>
+(function () {
+  var $ = ER.$, busy = false, done = false, nextFile = null, heard = false, read = { rules: 0, book: 0 }, tries = 0;
+
+  function E(n, a, inner) {
+    var s = '<' + n, k;
+    for (k in a) s += ' ' + k + '="' + a[k] + '"';
+    return s + (inner == null ? '/>' : '>' + inner + '</' + n + '>');
+  }
+  (function () {
+    var s = '', i, b, r, y0, y1, an, x, rows = [690, 716, 748, 790, 842, 904, 980, 1080], cols = ['#d2452f', '#f2c230', '#3a7fb8', '#6ea83c', '#fff8e2', '#e9832b'];
+    for (r = 0; r < rows.length - 1; r++) {
+      y0 = rows[r]; y1 = rows[r + 1];
+      s += 'M-1000 ' + y1 + 'H2600';
+      for (i = -16; i < 17; i++) {
+        b = i * 190 + (r & 1 ? 95 : 0);
+        s += 'M' + (800 + b * (0.55 + (y0 - 690) / 470)).toFixed(0) + ' ' + y0 + 'L' + (800 + b * (0.55 + (y1 - 690) / 470)).toFixed(0) + ' ' + y1;
+      }
+    }
+    $('#boards').innerHTML = E('path', { d: s }); s = '';
+    for (i = 0; i < 12; i++) {
+      an = i * Math.PI / 6;
+      s += E('path', { d: 'M' + (1180 + Math.sin(an) * 24).toFixed(1) + ' ' + (196 - Math.cos(an) * 24).toFixed(1) + 'L' + (1180 + Math.sin(an) * 28).toFixed(1) + ' ' + (196 - Math.cos(an) * 28).toFixed(1) });
+    }
+    $('#ticks').innerHTML = s; s = '';
+    ['2021', '2022', '2023', '2024', '2025'].forEach(function (yr, j) {
+      x = j < 3 ? 610 : 830; r = 204 + (j < 3 ? j : j - 3) * 32;
+      s += E('text', { x: x, y: r, 'class': 'gold' }, yr + '&#160;&#160;W. PEGG');
+    });
+    s += E('path', { d: 'M830 268h150', stroke: '#d9b65a', 'stroke-width': 1.5, 'stroke-dasharray': '4 5' });
+    $('#hrows').innerHTML = s; s = '';
+    for (i = 0; i < 7; i++) {
+      x = 1366 + i * 28; b = 300 + 36 * Math.sin(Math.PI * (x - 1352) / 196) * 0.62;
+      s += '<g transform="translate(' + x + ' ' + b.toFixed(1) + ')">' + E('path', { 'class': 'flag', d: 'M-9 0H9L0 20Z', fill: cols[i % 6], style: 'animation-delay:' + (-(i * 0.4) % 3).toFixed(2) + 's' }) + '</g>';
+    }
+    $('#wflags').innerHTML = s;
+  })();
+
+  ER.init({
+    theme: 'mystery', story: 'gloria', storyTitle: 'Where Is Gloria?', id: 'hall', no: 'IV', title: 'The Village Hall',
+    go: 'Go in and sit down',
+    sound: ['village', { root: 45, bpm: 84, drop: ['mel'], level: 1.05, beds: [['crowd', 0.2]] }],
+    intro: [
+      'You pin the red rosette on the big pot. Gran asked for the little pumpkin in the green box under the table. Alfie, with half a note, took the big one that was on it. And Dot cut that one up with a borrowed saw and made the best soup of her life.',
+      'So nobody stole Gloria. Wickerby ate her, at a pound a cup, and came back for more. Mr Nash has gone rather quiet.',
+      'That ought to be the end of it. But the silver cup is to be presented at three o&rsquo;clock, the winner is in a saucepan, and everybody in the village has an opinion. At half past two Mrs Bell marches you into the village hall and shuts the door.'
+    ],
+    exit: {"next":"prize","w":{"1341abe9":"7d0d1aef"}}, tags: {"v1":["e247cd7e"],"v2":["e34ee6ed"],"v3":["1f4caae2"],"v4":["bdeb1077"],"v5":["418fbc31"],"r1":["5235e2fd"],"r2":["fa0ddb45"],"r3":["c55c1cbd"],"r4":["168dc435"],"r5":["bd38ae32"],"old":["9bfb4ae0"]},
+    hints: hints,
+    onBegin: begin
+  });
+
+  var RULES = '<h4>Wickerby Vegetable Show</h4><p class="sub">Rules &middot; printed 1987</p><ol>' +
+    '<li>Every exhibit must have been grown by the person who enters it. In the cookery classes, the main vegetable in the dish must have been grown by the cook.</li>' +
+    '<li>Exhibits are weighed and measured at nine o&rsquo;clock on the morning of the show. In the &ldquo;heaviest&rdquo; and &ldquo;longest&rdquo; classes, the prizes are decided by the figures written down then, and by nothing else.</li>' +
+    '<li>An exhibit must be on its table at the prize-giving. If it is not, it loses its prize, which goes to the next exhibit in its class.</li>' +
+    '<li>Anybody who takes or damages an exhibit, knowing that he has no right to, will be banned from the show for five years.</li>' +
+    '<li>Anybody who takes or damages an exhibit, whether he meant to or not, must make up for it in whatever way the Secretary decides.</li>' +
+    '<li>No dog may be brought into the show tent.</li>' +
+    '<li>The Secretary&rsquo;s decision is final, provided that it follows these rules.</li></ol>' +
+    '<p class="foot">The committee may change these rules. Every change is written into the Secretary&rsquo;s book, and wherever this sheet and the book disagree, the book is right.</p>';
+  var BOOK = '<h4>Secretary&rsquo;s book</h4><p class="sub">Changes to the rules</p>' +
+    '<p class="yr">2008</p><p>Rule 6 now reads: <i>No dog, goat or bicycle may be brought into the show tent.</i></p>' +
+    '<p class="yr">2009</p><p>Rule 3 now reads: <i>An exhibitor who takes his own exhibit away before the prize-giving loses his prize, which goes to the next exhibit in its class. But if an exhibit is taken, damaged or eaten by anybody else, its prize stands.</i></p>' +
+    '<p class="hand">Agreed after the cabbage of 2008. See Rule 6. &nbsp;I. B.</p>' +
+    '<p class="yr">2014</p><p>Added to Rule 5: <i>But nobody under sixteen may be made to pay money. He or she may be given work to do instead, until five o&rsquo;clock on show day and no later.</i></p>';
+  var MOTIONS = [
+    ['Mr Pegg', 'That first prize in Class 12 stay with Gloria, although she is no longer on her table.'],
+    ['a friend of Mr Nash', 'That the pumpkins in Class 12 be weighed again at three o&rsquo;clock, since one of them has changed.'],
+    ['Mrs Bell', 'That Alfie Pringle be banned from the show for five years.'],
+    ['his grandmother', 'That Alfie Pringle wash up in the tea tent until five o&rsquo;clock.'],
+    ['forty people in the soup queue', 'That Mrs Pringle&rsquo;s pumpkin soup be given first prize in Class 21, Soups.']
+  ], ans = [{}, {}, {}, {}, {}];
+
+  function hints() {
+    if (done) return ['go', ['It is five to three. Use the button at the bottom to go out onto the green.']];
+    if (!heard) return ['bell', [
+      'Three people are sitting behind the long table. The one in the middle called this meeting. Click on her, and hear her out.'
+    ]];
+    if (!read.rules || !read.book) return ['read', [
+      'Mrs Bell decides everything by the rules. Find them, and read them slowly: they are short, and every word counts.',
+      (read.rules ? '' : 'The rules are pinned to the green noticeboard on the wall, on the left. ') + (read.book ? '' : 'The Secretary&rsquo;s book is lying open on the table, between Mrs Bell and Mr Nash.')
+    ]];
+    return ['agenda', [
+      'Each motion is decided by ONE rule. Find the rule first, then read it slowly against what you know really happened. The small words do the work: knowing, whether or not, by anybody else, and by nothing else.',
+      'The sheet on the wall was printed in 1987. Read its last line, and then read the Secretary&rsquo;s book: one of the rules you need is no longer the rule on the wall. And ask yourself who really GREW the pumpkin in that soup. Dot believes that she did.',
+      'Gloria was eaten by other people, not taken away by Mr Pegg: read the new Rule 3. The weights were written down at nine: Rule 2. Alfie did not know that he had no right to her, so Rule 4 cannot ban him. But Rule 5 says &ldquo;whether he meant to or not&rdquo;, and it lets a boy of eleven work until five. And the soup was made from a pumpkin that its cook did not grow: Rule 1.'
+    ]];
+  }
+  function pips() { ER.pips((heard ? 1 : 0) + read.rules + read.book + (done ? 1 : 0), 4); $('#agenda').classList.toggle('ready', heard && !done); }
+  function begin() {
+    pips();
+    ER.narrate([
+      'The village hall smells of floor polish and old tea. Sunlight comes in sideways, with the noise of the green behind it.',
+      'A long table has been covered in green cloth. Behind it sit Mr Pegg, Mrs Bell and Mr Nash, in that order, like a very small court. On the table are the silver cup, a fat book, a wooden hammer and a sheet of paper headed AGENDA.'
+    ]);
+  }
+
+  /* ---------- things to look at ---------- */
+  function thing(sel, word, line) {
+    $(sel).addEventListener('click', function (e) { if (busy) return; if (word) ER.wordAt(e.clientX, e.clientY, word); if (line) ER.say(typeof line === 'function' ? line() : line); });
+  }
+  thing('#cup', 'silver cup', 'The silver cup for the heaviest pumpkin. It has W. PEGG on it five times already, and the engraver has left room for more.');
+  thing('#honours', null, 'HEAVIEST PUMPKIN. Five years, and the same name five times. There is no board for the people who came second.');
+  thing('#clock', null, function () { return done ? 'Five to three. The band is tuning up outside.' : 'Half past two. In half an hour, somebody has to be given a silver cup.'; });
+  thing('#goat', 'goat', 'A photograph in a frame: a goat, a cabbage, and a look of complete satisfaction. The plate underneath says 2008, and nothing else. Nobody in Wickerby needs to be told.');
+  thing('#window', 'bunting', 'The village green. Flags, a band tuning up, and a queue that still goes all the way round the tea tent.');
+  thing('#chairs', null, 'Forty folding chairs, stacked. The committee does not expect a crowd.');
+  thing('#gavel', 'gavel', 'A small wooden hammer. Mrs Bell says it is called a gavel, and that nobody else is to touch it.');
+  $('#board').addEventListener('click', function (e) {
+    if (busy) return;
+    ER.read({ html: RULES, cls: 'rules', clue: { id: 'rules', title: 'The rules on the wall (1987)', kind: 'Show paper' }, done: function () { if (!read.rules) { read.rules = 1; pips(); } } });
+  });
+  $('#book').addEventListener('click', function () {
+    if (busy) return;
+    ER.read({ html: BOOK, cls: 'changes', clue: { id: 'changes', title: 'The Secretary’s book', kind: 'Show paper' }, done: function () { if (!read.book) { read.book = 1; pips(); } } });
+  });
+
+  /* ---------- the three behind the table ---------- */
+  $('#bell').addEventListener('click', function () {
+    if (busy) return;
+    if (done) return ER.say('&ldquo;Five to three,&rdquo; says Mrs Bell. &ldquo;Out. I have a cup to present.&rdquo;');
+    var c = CAST.iris;
+    ER.talk({
+      who: c.who, role: c.role, face: FACE('iris'),
+      lines: [
+        'Sit down. Not on that one: that chair is for the committee. The committee is me.',
+        'In half an hour I have to stand up on the green and hand somebody a silver cup. Meanwhile half the village keeps shouting suggestions at me. I have written them all down, because I write everything down. Five of them. They are on the agenda.',
+        { q: 'How will you decide?', a: 'By the rules. That is what rules are for. They are on the wall behind you, where they have hung since 1987, and I know them by heart.' },
+        { q: 'And the book on the table?', a: 'The Secretary&rsquo;s book. Whenever the committee changes a rule, the change is pasted in there. I pasted the last two in myself. I can&rsquo;t say that I have opened it since.' },
+        'You found out what happened, so you had better tell me what follows from it. Go through the agenda. For each motion I want a decision, carried or not carried, and the number of the rule that says so. Then I shall bang this hammer, which is the only part of the job that I enjoy.'
+      ],
+      clue: { id: 'bell2', title: 'Mrs Bell, in the village hall' },
+      done: function (seen) { if (seen && !heard) { heard = true; pips(); ER.say('The rules are on the noticeboard, the book is on the table, and the agenda is hanging in front of Mrs Bell.', 6500); } }
+    });
+  });
+  $('#pegg').addEventListener('click', function () {
+    if (busy) return;
+    var c = CAST.pegg;
+    ER.talk({
+      who: c.who, role: c.role, face: FACE('pegg'),
+      lines: [
+        { note: 'He is holding an empty envelope, and turning it over and over.', a: 'Forty-one kilos at nine o&rsquo;clock. It is written on the sheet. I don&rsquo;t see that what happened to her afterwards has anything to do with it.' },
+        { q: 'Are you angry with Alfie?', a: 'He is eleven, and somebody told him to fetch a pumpkin. I was eleven once. I shouldn&rsquo;t like to see him banned. I should like to see him do a great deal of washing up.' },
+        { q: 'Have you tasted the soup?', a: 'Not yet. I am working up to it.' }
+      ],
+      clue: { id: 'pegg2', title: 'Mr Pegg, in the village hall' }
+    });
+  });
+  $('#nash').addEventListener('click', function () {
+    if (busy) return;
+    var c = CAST.nash;
+    ER.talk({
+      who: c.who, role: c.role, face: FACE('nash'),
+      lines: [
+        'I didn&rsquo;t ask for any of this. Some friend of mine has been telling Iris that the pumpkins ought to be weighed again, now that one of them is in a saucepan. Thirty-six kilos against nothing at all. Very funny.',
+        { q: 'Don&rsquo;t you want the cup?', a: 'I want to grow a bigger pumpkin than Walter Pegg. That is not the same thing. Next year.' },
+        { q: 'And the soup?', a: 'The best I ever tasted. It ought to win something. Though I expect there is a rule against that as well. There generally is.' }
+      ],
+      clue: { id: 'nash2', title: 'Mr Nash, in the village hall' }
+    });
+  });
+
+  /* ---------- the agenda ---------- */
+  function openAgenda() {
+    var box = ER.el('div', 'agd'), msg, s = '<h5>Agenda <small>to be decided before three o&rsquo;clock</small></h5>';
+    MOTIONS.forEach(function (m, i) {
+      s += '<div class="mo" data-i="' + i + '"><i>' + (i + 1) + '</i><p>' + m[1] + '<small>Proposed by ' + m[0] + '</small></p>' +
+        '<button type="button" class="mv"></button><button type="button" class="mr"></button></div>';
+    });
+    s += '<div class="agd-foot"><p class="agd-msg"></p><button type="button" class="btn" id="bang">Bang the gavel</button></div>';
+    box.innerHTML = s;
+    ER.glossIn(box, '.mo p');
+    msg = box.querySelector('.agd-msg');
+    function say(t) { msg.innerHTML = ER.gloss(t); }
+    function draw() {
+      ER.$$('.mo', box).forEach(function (row) {
+        var a = ans[+row.getAttribute('data-i')], v = row.querySelector('.mv'), r = row.querySelector('.mr');
+        v.className = 'mv' + (a.v ? ' ' + a.v : ''); v.textContent = a.v === 'yes' ? 'Carried' : (a.v === 'no' ? 'Not carried' : 'Decision ?');
+        r.className = 'mr' + (a.r ? ' set' : ''); r.textContent = a.r ? 'Rule ' + a.r : 'Rule ?';
+      });
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.mo button') : null, a;
+      if (!b || done) return;
+      a = ans[+b.parentNode.getAttribute('data-i')];
+      if (b.classList.contains('mv')) a.v = a.v === 'yes' ? 'no' : 'yes';
+      else a.r = ((a.r || 0) % 7) + 1;
+      ER.sfx.tick(); draw();
+    });
+    box.querySelector('#bang').addEventListener('click', function () {
+      var i, badV = 0, badR = 0, file;
+      if (done) return;
+      for (i = 0; i < 5; i++) if (!ans[i].v || !ans[i].r) { say('&ldquo;Motion ' + (i + 1) + ' is not finished,&rdquo; says Mrs Bell. &ldquo;A decision AND a rule, if you please.&rdquo;'); return; }
+      file = ER.exit([ans.map(function (a) { return a.v + a.r; }).join(',')], { wait: true });
+      if (file) {
+        done = true; busy = true; nextFile = file; pips(); ER.sfx.clunk();
+        $('#hH').setAttribute('d', 'M1180 196l15-0.700'); $('#hM').setAttribute('d', 'M1180 196l-11.500-19.900');
+        say('Mrs Bell reads the five decisions aloud, each with its rule, in the voice she keeps for church.');
+        setTimeout(function () {
+          ER.closeAll();
+          ER.narrate([
+            'Gloria keeps first prize: she was eaten by other people, and the rules have allowed for that ever since the goat. Nothing is to be weighed again, because the figures were written down at nine.',
+            'Alfie is not banned, because he did not know. But he is washing up until five, because he did it all the same. And the best soup in Wickerby cannot win a prize, since its cook did not grow the pumpkin. &ldquo;I truly thought I had,&rdquo; says Dot, from the doorway.',
+            '&ldquo;Carried,&rdquo; says Mrs Bell, &ldquo;not carried, not carried, carried, not carried.&rdquo; She brings the hammer down so hard that the cup jumps. It is five to three.'
+          ], function () { busy = false; $('#go').classList.add('on'); });
+        }, 3600);
+        return;
+      }
+      for (i = 0; i < 5; i++) { if (!ER.check('v' + (i + 1), ans[i].v)) badV++; else if (!ER.check('r' + (i + 1), ans[i].r)) badR++; }
+      ER.sfx.no(); tries++;
+      say(ER.check('old', ans[0].v + ans[0].r) ? 'Mrs Bell lifts the hammer. Mr Nash coughs. &ldquo;Iris. Before you bang that. When did you last read the bottom line of the sheet on the wall?&rdquo;' :
+        badV ? '&ldquo;I can&rsquo;t sign that,&rdquo; says Mrs Bell. &ldquo;At least one decision here says the opposite of what its own rule says. Read the small words: knowing, whether, although, by anybody else.&rdquo;' :
+        '&ldquo;The decisions will do,&rdquo; says Mrs Bell. &ldquo;But at least one of them is leaning on the wrong rule, and a decision is only as good as the rule underneath it.&rdquo;');
+    });
+    draw();
+    say('Five motions. Click <b>Decision</b> to stamp each one carried or not carried, and click <b>Rule</b> until it shows the number of the rule that decides it.');
+    ER.open('ov-lock', box);
+  }
+  $('#agenda').addEventListener('click', function () {
+    if (busy) return;
+    if (done) return ER.say('Five motions, five decisions, and one dent in the table where the hammer came down.');
+    if (!heard) return ER.say('A sheet of paper headed AGENDA, in very firm handwriting. The woman behind it is waiting to be spoken to.');
+    if (!read.rules) return ER.say('&ldquo;Read the rules first,&rdquo; says Mrs Bell. &ldquo;They are on the wall behind you. I am not having decisions made by guesswork.&rdquo;');
+    openAgenda();
+  });
+  $('#go').addEventListener('click', function () { if (nextFile) ER.leave(nextFile); });
+})();
+</script>
+</body>
+</html>

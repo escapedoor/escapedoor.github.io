@@ -64,7 +64,7 @@
   .pad label{display:block;margin:14px 0 6px;font-size:19px;font-weight:500;line-height:1.35}
   .pad textarea,.pad input[type=text]{width:100%;font-family:'Patrick Hand','Caveat',cursive;font-size:23px;line-height:1.35;color:#23335e;background:#fff;border:1px solid #cdbf9d;
     padding:8px 12px;border-radius:2px;resize:vertical;-webkit-user-select:text;user-select:text}
-  .pad textarea{min-height:104px}
+  .pad textarea{min-height:96px}
   .pad .count{margin-top:4px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;text-align:right}
   .pad .foot{display:flex;gap:10px;align-items:center;margin-top:14px}
   .pad .foot span{flex:1;font-size:16px;font-style:italic;opacity:.7}
@@ -299,14 +299,14 @@
   })();
 
   ER.init({
-    theme: 'mystery', story: 'gloria', storyTitle: 'Where Is Gloria?', id: 'prize', no: 'IV', title: 'Three o’clock',
+    theme: 'mystery', story: 'gloria', storyTitle: 'Where Is Gloria?', id: 'prize', no: 'V', title: 'Three o’clock',
     go: 'Go out onto the green',
     intro: [
-      'You pin the red rosette on the big pot.',
-      'Gran wanted the little pumpkin in the green box under the table. Alfie read half a note, and took the big one on the table. Dot cut it up with a borrowed saw and made the best soup of her life.',
-      'Nobody stole Gloria. Wickerby ate her, at one pound a cup, and came back for more.'
+      'Five motions, and a rule for each. The one that mattered most had been changed in 2009, on account of a goat, and only the Secretary&rsquo;s book remembered: if an exhibit is eaten by somebody else, its prize stands.',
+      'So Gloria keeps first prize, on the weight written down at nine o&rsquo;clock. Alfie did not know, and is not banned. He did it all the same, and is washing up. And the soup wins nothing at all, because the cook did not grow the pumpkin.',
+      'Mrs Bell bangs her hammer. It is three o&rsquo;clock.'
     ],
-    exit: {"last":true,"rooms":4,"stars":2}, tags: {},
+    exit: {"last":true,"rooms":5,"stars":3}, tags: {},
     onBegin: begin
   });
 
@@ -316,10 +316,10 @@
     setTimeout(ER.sfx.bell, 700);
     ER.narrate([
       'Three o&rsquo;clock on the village green. The band plays something slow.',
-      'Mrs Bell reads the rules of Class 12 twice. They say &ldquo;heaviest pumpkin&rdquo;. They do not say it has to be in one piece. Gloria weighed forty-one kilos at nine o&rsquo;clock this morning. First prize.',
-      'Mr Nash is second, for the sixth year. He says he does not mind. He has eaten five cups of the winner.',
-      'Mr Pegg tastes the soup at last. He says it needs salt.',
-      'Then he takes an envelope out of his pocket, goes back to the wheelbarrow, and picks up the seeds. Every one of them.'
+      'Mrs Bell reads out the result of Class 12 as though nothing whatever had happened. Heaviest pumpkin: Gloria, forty-one kilos at nine o&rsquo;clock this morning. First prize, and the silver cup. Nowhere do the rules say that the winner has to be in one piece.',
+      'Mr Nash is second, for the sixth year running. He says he does not mind. He has eaten five cups of the winner.',
+      'Mr Pegg tastes the soup at last. He says it needs salt. &ldquo;Salt was on my list,&rdquo; says Dot. Nobody can think what became of the list.',
+      'Then he takes an envelope out of his pocket, walks back to the wheelbarrow, and picks up the seeds. Every one of them.'
     ], function () {
       var mins = Math.max(1, Math.round((ER.flag('tEnd') - (st.t0 || ER.flag('tEnd'))) / 60000)), hn = ER.hintsUsed();
       $('#g-time').textContent = 'Day-off detective finds Gloria in ' + mins + (mins === 1 ? ' minute.' : ' minutes.');
@@ -341,8 +341,8 @@
   $('#b-write').addEventListener('click', function () {
     var saved = ER.flag('pad') || {}, box = ER.el('div', 'pad');
     box.innerHTML = '<h4>Tea tent &middot; kitchen pad</h4>' +
-      '<label for="w1">1. Gran&rsquo;s note went wrong when half of it was lost. Write it again for her. Say which pumpkin, and where it is, in the first sentence.</label><textarea id="w1" placeholder="Alfie! &hellip;"></textarea>' +
-      '<label for="w2">2. Alfie has to say sorry to Mr Pegg. Write his note for him: what he did, why he did it, and what he will do now.</label><textarea id="w2" placeholder="Dear Mr Pegg, &hellip;"></textarea>' +
+      '<label for="w1">1. Gran&rsquo;s note went wrong because half of it was lost. Write it again for her, so that it still works if Alfie reads only the first sentence. (30 to 50 words)</label><textarea id="w1" placeholder="Alfie! &hellip;"></textarea>' +
+      '<label for="w2">2. Alfie has to write to Mr Pegg. Write his letter for him: what he did, why it was an honest mistake, and what he will do to make up for it. (50 to 80 words)</label><textarea id="w2" placeholder="Dear Mr Pegg, &hellip;"></textarea>' +
       '<label for="w3">Signed</label><input type="text" id="w3" maxlength="60">' +
       '<div class="count"></div><div class="foot"><span>Saved in this browser as you type.</span><button type="button" class="btn" id="w-print">Print</button><button type="button" class="btn" id="w-done">Done</button></div>';
     ER.glossIn(box, 'label');

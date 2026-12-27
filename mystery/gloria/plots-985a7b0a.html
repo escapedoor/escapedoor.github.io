@@ -150,6 +150,7 @@
 <g id="bridgeS" class="hot" transform="translate(857 399) rotate(80)">
   <rect x="-33" y="-17" width="66" height="34" rx="3" fill="url(#deckG)"/><path d="M-22 -17v34M-11 -17v34M0 -17v34M11 -17v34M22 -17v34" stroke="#8f6030" stroke-width="2"/>
   <path d="M-33 -17H33M-33 17H33" stroke="#6f4a22" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#b98a4e" stroke="#6f4a22" stroke-width="1.500"><rect x="-39" y="-15" width="6" height="30"/><rect x="-45" y="-14" width="6" height="28"/><rect x="-51" y="-13" width="6" height="26"/><rect x="33" y="-15" width="6" height="30"/><rect x="39" y="-14" width="6" height="28"/><rect x="45" y="-13" width="6" height="26"/></g>
 </g>
 <g id="bridgeL" class="hot" transform="translate(1071 420) rotate(-47)">
   <rect x="-84" y="-17" width="168" height="34" rx="3" fill="url(#deckG)"/>
@@ -301,15 +302,16 @@
     ['crows', 'water', 'M560 640Q740 612 930 520', 26], ['crows', 'hens', 'M560 640Q680 740 800 790', 26],
     ['water', 'trees', 'M930 520Q880 460 856 400Q840 350 850 300', 26], ['trees', 'church', 'M850 300Q830 250 800 204', 26],
     ['water', 'sheds', 'M930 520Q1010 480 1070 420Q1110 372 1150 320', 26], ['sheds', 'top', 'M1150 320Q1230 280 1300 204', 26],
-    ['sheds', 'glass', 'M1150 320Q1280 350 1400 340', 26], ['glass', 'cars', 'M1400 340Q1480 332 1548 300', 26]
+    ['sheds', 'glass', 'M1150 320Q1280 350 1400 340', 26], ['glass', 'cars', 'M1400 340Q1480 332 1548 300', 26],
+    ['heap', 'hives', 'M170 600C185 470 360 520 400 410', 15], ['trees', 'sheds', 'M850 300Q1000 372 1150 320', 26], ['glass', 'top', 'M1400 340Q1335 280 1300 204', 26]
   ];
   var ENDS = {
-    river: 'This is the gate to the river. There are no wheel marks here, only ducks. The ducks have seen nothing.',
+    river: 'This is the gate to the river. There are no wheel marks here, only ducks. The ducks saw nothing.',
     road: 'This is the gate to the road. A bus goes by. Nobody on it is holding a pumpkin.',
-    hens: 'The path stops at the hen house. Five hens look at you. They have seen nothing, and they would not tell you anyway.',
-    church: 'This is the gate to the church. The grass here is long, and nothing has rolled over it.',
+    hens: 'The path stops at the hen house. Five hens look at you. They saw nothing, and they would not tell you if they had.',
+    church: 'This is the gate to the church. The grass is long here, and nothing has rolled over it.',
     cars: 'This is the gate to the car park. Forty cars. No wheelbarrow, no squeak, and nothing orange.',
-    top: 'This is the gate to the village hall. But you did not come the way Miss Tan told you, and there are no wheel marks here.'
+    top: 'This is the gate to the village hall. But before you go through it, you go back over the journey in your head, and it will not do. Somewhere on the way you walked where that barrow did not go, or could not have gone. A detective who guesses the middle of a journey has not followed it.'
   };
   function edge(a, b) {
     for (var i = 0; i < EDGES.length; i++) if ((EDGES[i][0] === a && EDGES[i][1] === b) || (EDGES[i][0] === b && EDGES[i][1] === a)) return EDGES[i];
@@ -478,10 +480,10 @@
     theme: 'mystery', story: 'gloria', storyTitle: 'Where Is Gloria?', id: 'plots', no: 'II', title: 'The Allotments',
     go: 'Follow the wheel',
     intro: [
-      'Nobody carried Gloria. Somebody untied the back door, took the plank from behind the table and made a slope with it, and rolled her down into something with one wheel. A straw bale kept the door open. The wheel went over the prize card on its way out.',
-      'One wheel means a wheelbarrow. Small boots mean somebody small.',
-      'The wheel mark goes across the grass and through a gate, into the allotments. Then the mud stops, the gravel begins, and the mark is gone.',
-      'A woman in a very large hat is sitting outside a blue shed. She looks as if she has been sitting there all morning.'
+      'Nobody carried Gloria anywhere. One person untied the back door, propped it open with a straw bale, leaned the plank against the table and rolled her down it into a wheelbarrow. On the way out, the wheel ran over the prize card. Mrs Bell has it all down in ink.',
+      'One wheel, then, and small boots. Mrs Bell is quite sure that she knows whose. She saw Ted Nash crossing the field with a wheelbarrow at about ten, and she has not stopped saying so.',
+      'The wheel mark runs across the grass and through a gate into the allotments. There the mud stops, the gravel begins, and the mark gives up.',
+      'A woman in a very large hat is sitting outside a blue shed. She has the look of somebody who has been sitting there all morning.'
     ],
     exit: {"next":"teas","w":{"7223707d":"2c369f2e"}}, tags: {},
     hints: hints,
@@ -489,25 +491,25 @@
   });
 
   var SCRAP = '<p>under the ta&hellip;</p><p>NOT the bi&hellip;</p>';
-  var JOT = '<h4>Mr Nash&rsquo;s wheelbarrow</h4><p>It is beside his green shed. It has two wheels, and it is clean and dry.</p><p>The mark in the mud had one wheel.</p>';
+  var JOT = '<h4>Mr Nash&rsquo;s wheelbarrow</h4><p>It is beside his green shed. It has two wheels, and it is clean and dry.</p><p>The mark in the mud was made by one wheel.</p>';
 
   function hints() {
     if (done) return ['go', ['This gate is open. Use the button at the bottom to go through it.']];
     if (!heard) return ['tan', [
       'The wheel mark stops where the gravel begins. But somebody has been sitting here all morning. Click on the woman in the big hat.',
-      'Listen to Miss Tan right to the end. She tells you which way the wheelbarrow went, one step at a time.'
+      'Hear Miss Tan out, right to the end. She tells you where the wheelbarrow went, one stretch of the way at a time.'
     ]];
     return ['route', [
-      'You are the red marker at the first gate. Click the next stone on the path to walk there. Miss Tan&rsquo;s words are in your Notebook: follow them one step at a time.',
-      'At every fork she compares two or three things. Which path is wider? Which bridge is longer? Which shed is older? Look at them, then choose.',
-      'The scarecrows are the hard part. Not the tallest, and not the shortest: so which one is left? If you take a wrong turn, click the stone you came from to walk back.'
+      'You are the red marker at the first gate. Click the next stone along a path to walk to it. Miss Tan talked about TWO wheelbarrows, so be sure which of them you are following. Everything she said is in your Notebook.',
+      'Miss Tan SAW most of the journey. But at one place she says &ldquo;I should think&rdquo; and &ldquo;it will have&rdquo;. That is a guess, not a thing she saw. Go and look at that place for yourself: click on each of the two bridges, and read what it is like.',
+      'The little bridge has three steps up and three steps down. Mr Pegg told you that nobody has ever lifted Gloria alone, and only one person was pushing. So the barrow crossed by the flat bridge, whatever &ldquo;everybody&rdquo; does. The rest she saw with her own eyes: the wide path, the scarecrow that is neither the tallest nor the smallest, the older shed, and never the greenhouses.'
     ]];
   }
   function begin() {
     ER.pips(0, 2); mark();
     ER.narrate([
       'It is quiet here, after the tent. Bees, hens, and somewhere a radio.',
-      'You are the red marker at the gate. The paths go off in every direction, and the gravel tells you nothing.'
+      'You are the red marker at the gate. Paths wander off in every direction, and the gravel is not saying which.'
     ]);
   }
 
@@ -556,7 +558,7 @@
     ER.narrate([
       'This gate is open. On the other side the grass is flat in one thin line.',
       'A scrap of paper is caught on the gate post. Blue ink, and mud. You have seen this handwriting before.',
-      'Behind the hedge, very near, something squeaks. And something smells wonderful.'
+      'Behind the hedge, very close, something squeaks. And something smells wonderful.'
     ], function () {
       ER.addClue('scrap2', 'A scrap of paper from the gate', SCRAP, 'scrap', 'Torn paper');
       busy = false; $('#go').classList.add('on');
@@ -568,7 +570,7 @@
     if (!n || busy || walking) return;
     k = n.getAttribute('data-n');
     if (done) { if (k === at && nextFile) ER.leave(nextFile); return; }
-    if (!heard) return ER.say('Which way? The gravel shows no wheel marks. Somebody here may have seen the wheelbarrow.');
+    if (!heard) return ER.say('Which way? Gravel keeps no wheel marks. But somebody here may have seen the wheelbarrow go by.');
     if (k === at) return ER.say('You are standing on this stone. Click the next one along a path.');
     if (!edge(at, k)) return ER.say('That stone is too far away. Walk one stone at a time.');
     go(k);
@@ -582,7 +584,7 @@
         var p = ER.pt(svg, e), best = null, bd = 90, k, d;
         place(NODES[at]);
         if (!moved) return ER.say('That is you. Click the next stone along a path, or drag yourself there.');
-        if (!heard) return ER.say('Which way? The gravel shows no wheel marks. Somebody here may have seen the wheelbarrow.');
+        if (!heard) return ER.say('Which way? Gravel keeps no wheel marks. But somebody here may have seen the wheelbarrow go by.');
         for (k in NODES) { d = Math.hypot(p.x - ox - NODES[k][0], p.y - oy - NODES[k][1]); if (k !== at && edge(at, k) && d < bd) { bd = d; best = k; } }
         if (best) go(best);
       }
@@ -596,28 +598,28 @@
   thing('#crowA', 'scarecrow', 'A scarecrow in a black hat and a long coat. A card on the coat says T. NASH.');
   thing('#crowB', 'scarecrow', 'A scarecrow in a grey jacket and a straw hat, with a flower. A card says W. PEGG.');
   thing('#crowC', 'scarecrow', 'A scarecrow with a bucket for a head and a painted smile. The children at Wickerby School made it.');
-  thing('#shedOld', 'shed', 'A grey shed. The door does not shut, and the roof is green with moss.');
+  thing('#shedOld', 'shed', 'A grey shed. The door no longer shuts, and the roof is green with moss.');
   thing('#shedNew', 'shed', 'A red shed with a white door. You can still smell the paint.');
-  thing('#nashShed', 'shed', 'A green shed. T. NASH. Everything round it is in straight lines.');
+  thing('#nashShed', 'shed', 'A green shed. T. NASH. Everything round it grows in perfectly straight lines.');
   thing('#tanShed', 'shed', 'A blue shed with a number 7 and curtains in the window.');
-  thing('#glassH', 'greenhouse', 'Two greenhouses, full of tomatoes.');
-  thing('#bridgeS', 'bridge', 'A little bridge. Three steps and you are over.');
-  thing('#bridgeL', 'bridge', 'A bridge of old planks over the wide part of the water. It moves a bit when you stand on it.');
+  thing('#glassH', 'greenhouse', 'Two greenhouses, full of tomatoes. A path runs past them to the top gate.');
+  thing('#bridgeS', 'bridge', 'The little bridge: three wooden steps up, a few planks, and three steps down again. For anybody on two feet, it is the quick way across.');
+  thing('#bridgeL', 'bridge', 'A long bridge of old planks over the wide part of the water, flat from one bank to the other. It moves a bit when you stand on it. You can see why people prefer the other one.');
   thing('#pond', 'pond', 'A pond, two ducks, and no pumpkin.');
   thing('#stream', 'stream', 'A stream. It comes out of the pond and goes off towards the river.');
   thing('#hivesG', 'beehives', 'Three beehives. The bees are busy. They did not see anything.');
-  thing('#compost', 'compost heap', 'A compost heap. It is warm, and it smells of old cabbage.');
+  thing('#compost', 'compost heap', 'A compost heap, beside the narrow path. It is warm, and it smells of old cabbage.');
   thing('#henH', 'hen house', 'The hen house, and five hens.');
   thing('#orchard', 'apple trees', null);
   thing('#suns', 'sunflowers', 'Sunflowers. Every one of them is looking at the sun.');
-  thing('#beans', 'beans', 'Miss Tan&rsquo;s beans. One metre sixty. You cannot see over them.');
+  thing('#beans', 'beans', 'Miss Tan&rsquo;s beans. One metre sixty of them, and thick. From her chair there must be parts of this field that she cannot see at all.');
   thing('#rhubarb', 'rhubarb', 'Rhubarb. Do not sit on it.');
   thing('#patch', 'hollow', 'This is where Gloria grew. There is a hollow in the straw as big as a bath. Beside it are a chair, a radio and a bottle of milk.');
   thing('#skyline', null, 'The roofs of Wickerby. The church clock says ten to twelve. Next to the village hall there is a striped tent, and a little steam.');
   $('#nashBarrow').addEventListener('click', function (e) {
     if (busy) return;
     ER.wordAt(e.clientX, e.clientY, 'wheelbarrow');
-    ER.say('A wheelbarrow with NASH on the side. It has two wheels, and it is clean and dry. The mark in the mud had one wheel.', 7000);
+    ER.say('A wheelbarrow with NASH painted on the side. It has two wheels, and it is clean and dry. The mark in the mud was made by one.', 7000);
     if (!seenBarrow) { seenBarrow = true; ER.addClue('nashbarrow', 'Mr Nash’s wheelbarrow', JOT, 'jot', 'What you saw'); }
   });
   $('#tanHot').addEventListener('click', function () {
@@ -627,21 +629,21 @@
       who: c.who, role: c.role, face: FACE('olive'),
       lines: [
         'Sit down, dear. Not there. That&rsquo;s the rhubarb.',
-        'Olive Tan, plot 7. I have been in this chair since eight o&rsquo;clock, and I see everything from here. Nobody ever asks me.',
-        { q: 'Did a wheelbarrow come through here this morning?', a: 'Two. Ted Nash came first, at five to ten. His barrow was empty. He put it away beside his shed and went off again. You can&rsquo;t miss Ted. He is taller than my beans.' },
-        'Then the church clock struck ten, and a second barrow came through that gate. This one squeaked. And there was something big and orange in it. Bigger than my best cabbage. Much bigger than my pumpkin, but don&rsquo;t tell anybody.',
-        { q: 'Who was pushing it?', a: 'I couldn&rsquo;t see. My beans are one metre sixty this year. So it was somebody shorter than my beans. Not Ted, then. I only saw the orange thing going along above the cabbages, like a small sun.' },
-        { q: 'Which way did it go?', a: 'I watched it all the way. From the gate it took the wider path, as far as the three scarecrows.' },
-        'There it turned. It did not go past the tallest scarecrow. That one is Ted&rsquo;s, of course. And it did not go past the shortest one, the one the school children made.',
-        'Then it came to the water. There are two bridges. It went over the longer one. I thought, that will never get across. It got across.',
-        'After the bridge there are two sheds. It went past the older one. That shed is older than I am, and I am eighty-four.',
-        'Then it went out through the gate behind the shed, and I lost it. But I could still hear the squeak.'
+        'Olive Tan, plot 7. I have been in this chair since eight o&rsquo;clock, and there is very little that I miss from it. Not that anybody ever asks.',
+        { q: 'Did a wheelbarrow come through here this morning?', a: 'Two of them. The first was Ted Nash&rsquo;s, at five to ten, and it was empty. He took the narrow path past the compost heap, as he always does, left the barrow beside his shed and went off again. You can&rsquo;t mistake Ted. He is taller than my beans.' },
+        'The church clock had just struck ten when the other one came through that gate. That one squeaked. And it was not empty: there was something big and orange in it. Bigger than my best cabbage. A great deal bigger than my pumpkin, but you needn&rsquo;t repeat that.',
+        { q: 'Who was pushing it?', a: 'That I can&rsquo;t tell you. My beans are one metre sixty this year, so whoever it was is shorter than my beans. Which rules out Ted, whatever Iris Bell may think. All I saw was the orange thing sailing along above the cabbages, like a small sun.' },
+        { q: 'Which way did it go?', a: 'Not the way Ted had gone. At the first fork it kept to the wide path, as far as the three scarecrows.' },
+        'There are three ways on from there, one past each scarecrow. If it had turned by the smallest, the one the schoolchildren made, it would have ended up at the hen house, because that path goes nowhere else. It didn&rsquo;t. Nor did it go round by the tallest. That one is Ted&rsquo;s, naturally.',
+        'After that comes the water, and I&rsquo;ll be honest with you: that is where my beans are thickest, and I did not see it cross. It will have taken the little bridge, I should think. Everybody does. It saves two minutes.',
+        'The next I saw of it, it was over on the far side, coming up to the two sheds. It went straight past the older one. That shed is older than I am, and I am eighty-four. It never went near the greenhouses.',
+        'Then out through the gate behind that shed, and I lost it. But I could hear the squeak for a good while afterwards.'
       ],
       clue: { id: 'tan', title: 'Miss Tan, at the allotments' },
       done: function (seen) {
         if (!seen || heard) return;
         heard = true; ER.pips(1, 2); $('#tanHot').classList.add('done'); mark();
-        ER.say('The stones on the paths are stepping stones. Click the next one to walk to it.', 6000);
+        ER.say('The stones along the paths are stepping stones. Click the next one to walk to it.', 6000);
       }
     });
   });
