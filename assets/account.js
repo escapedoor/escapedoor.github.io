@@ -7,6 +7,8 @@
                       keyhole.v2                the game of somebody playing without a name
                       keyhole.accounts          the players this computer has seen: {id: {name, key}}
                       keyhole.sent@<id>         what has reached the record book: {story: upd}
+                      keyhole.class             the code of the class link this browser came in by (…/?class=code). The record
+                                                book keeps the class and everybody else apart: two lists, two weeks' records
      in the record book (a Google Sheet behind a small web app, recordbook/Code.gs; its address is in src/config.json
                       and build.py writes it in below): the players, a copy of every saved game, and one tab of
                       finished stories for each week.
@@ -65,6 +67,20 @@ function sha256(str) {
 }
 A.sha256 = sha256;
 
+/* ---------- the class link ----------
+   The address a teacher gives to a class ends in ?class=code. The code is kept in the browser and taken out of the
+   address bar, so that a link copied from there and passed on is the public one. */
+var cameByLink = false;
+(function () {
+  var m = /[?&]class=([a-z0-9-]{4,30})(?=&|$)/.exec(location.search), rest;
+  if (!m) return;
+  cameByLink = get('keyhole.class', '') !== m[1];
+  put('keyhole.class', m[1]);
+  rest = location.search.slice(1).split('&').filter(function (p) { return p.indexOf('class=') !== 0; }).join('&');
+  try { history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
+})();
+A.classCode = function () { var c = get('keyhole.class', ''); return typeof c === 'string' ? c : ''; };
+
 /* ---------- who is here ---------- */
 A.user = function () { var u = get('keyhole.user', null); return u && u.id ? u : null; };
 A.storeKey = function (id) { if (id == null) id = A.user() ? A.user().id : ''; return BASE + (id ? '@' + id : ''); };
@@ -120,7 +136,7 @@ A.enter = function (name, pass, make) {
     signIn({ name: name, id: id, key: key }, null, true); return { ok: true, local: true, made: true };
   }
   if (!API) return Promise.resolve(here());
-  return call({ a: 'enter', name: name, key: key, make: !!make }).then(function (r) {
+  return call({ a: 'enter', name: name, key: key, make: !!make, cls: A.classCode() }).then(function (r) {
     if (r && r.ok) signIn({ name: r.name || name, id: id, key: key }, r.saves, !!r.made);
     return r && (r.ok || r.err === 'new' || r.err === 'pass' || r.err === 'chars' || r.err === 'rude' || r.err === 'private') ? r : { ok: false, err: 'net' };
   }, function () {
@@ -171,7 +187,9 @@ function localRank() {                                                 /* the pe
 /* -> a promise of {label: '5 Oct – 11 Oct', stories: {'cipher/wrong': {title, stars, rows: [{name, secs, hints, score}, ...]}}, local: true|undefined} */
 A.rank = function () {
   if (!API) return Promise.resolve(localRank());
-  return call({ a: 'rank' }).then(function (r) { return r && r.ok ? r : localRank(); }, function () { return localRank(); });
+  var u = A.user(), q = { a: 'rank', cls: A.classCode() };
+  if (u) { q.name = u.name; q.key = u.key; }
+  return call(q).then(function (r) { return r && r.ok ? r : localRank(); }, function () { return localRank(); });
 };
 /* A finished story goes into the week's records (once). st is the story's saved state: st.fin is marked here, and
    the caller saves it. -> a promise of the answer ({ok, rank, of} · {ok, again: true} · null: not sent) */
@@ -254,7 +272,9 @@ A.ui.card = function (done, o) {
     '<div class="ac-again" style="display:none"><label for="ac-pass2">The same password once more</label><input id="ac-pass2" type="password" maxlength="40" autocomplete="off"></div>' +
     '<div class="ac-msg"></div><button type="submit" class="ac-go">Come in</button><button type="button" class="ac-quiet ac-guest">Play without a name</button>' +
     (o.cancel ? '<button type="button" class="ac-quiet ac-stay">Not now</button>' : '') +
-    '<small>A nickname is fine. Choose a password that you do not use anywhere else. If you forget it, your teacher can let you choose a new one. Without a name, your game stays on this computer and is not in the records.</small>';
+    (A.classCode() && API ? '<small class="ac-class">You came in by your class’s link, so your name and your times go into the class’s own records.</small>' : '') +
+    '<small>A nickname is fine. Choose a password that you do not use anywhere else. If you forget it, your teacher can let you choose a new one. Without a name, your game stays on this computer and is not in the records.</small>' +
+    (D.getElementById('lift') ? '<small><a href="about.html" style="color:#8c2f24">What is this place?</a></small>' : '');
   veil.appendChild(card); D.body.appendChild(veil);
   var name = card.querySelector('#ac-name'), pass = card.querySelector('#ac-pass'), pass2 = card.querySelector('#ac-pass2'), msg = card.querySelector('.ac-msg'), go = card.querySelector('.ac-go');
   function say(t) { msg.textContent = t || ''; }
@@ -302,7 +322,7 @@ A.ui.board = function () {
   veil.addEventListener('keydown', function (e) { e.stopPropagation(); });
   A.rank().then(function (r) {
     var me = A.user(), keys = Object.keys(r.stories || {}).sort(), list = box.querySelector('.ac-list'), s = '';
-    box.querySelector('.ac-week').textContent = (r.label || '') + (r.local ? ' · on this computer only' : '');
+    box.querySelector('.ac-week').textContent = (r.label || '') + (r.local ? ' · on this computer only' : r.cls ? ' · our class' : '');
     keys.forEach(function (k) {
       var st = r.stories[k];
       s += '<h3>' + esc(st.title || k) + '<i>' + '★★★★★'.slice(0, st.stars || 0) + '</i></h3><table><tr><th></th><th class="l">Name</th><th>Time</th><th>Hints</th><th>Record</th></tr>';
@@ -379,11 +399,16 @@ A.ui.chip = function () {
   if (!D.getElementById('lift')) { chip.classList.add('ac-low'); D.body.classList.add('ac-haslow'); }      /* on a telephone: along the bottom of a story list, along the top of the building */
   return chip;
 };
+/* somebody who took a name before they had the class link: the record book moves that name over to the class */
+function joinClass() {
+  var u = A.user(); if (!cameByLink || !u) return Promise.resolve();
+  return call({ a: 'enter', name: u.name, key: u.key, make: false, cls: A.classCode() }).then(function () {}, function () {});
+}
 /* on the corridor: ask once who is playing, then show the plate. Calls ready() when the player is known. */
 A.ui.welcome = function (ready) {
   if (!API) { if (ready) ready(); return; }
   var guest = false; try { guest = sessionStorage.getItem('keyhole.guest') === '1'; } catch (e) {}
-  function go() { A.ui.chip(); pending().then(A.flush); if (ready) ready(); }
+  function go() { A.ui.chip(); joinClass().then(pending).then(A.flush); if (ready) ready(); }
   if (A.user() || guest) { go(); return; }
   A.ui.card(function (u) { if (u) location.reload(); else go(); });        /* a new player: the page reads that player's own game */
 };
